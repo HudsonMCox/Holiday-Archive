@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 24 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 26 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 12 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 13 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -43,6 +43,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── PositroidPluckerClusterStandalone.lean
 │   │   ├── BirkhoffPermanentVdwMathlib.lean
 │   │   ├── BirkhoffPermanentVdwStandalone.lean
+│   │   ├── KnapsackBellmanFptasMathlib.lean
+│   │   ├── KnapsackBellmanFptasStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -60,6 +62,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── optimistic_mirror_game_verifier.rs
 │   │       ├── positroid_plucker_cluster_verifier.rs
 │   │       ├── birkhoff_permanent_vdw_verifier.rs
+│   │       ├── knapsack_bellman_fptas_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -73,6 +76,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── optimistic_mirror_game_audit.json
 │   │       ├── positroid_plucker_cluster_audit.json
 │   │       ├── birkhoff_permanent_vdw_audit.json
+│   │       ├── knapsack_bellman_fptas_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -86,11 +90,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── OPTIMISTIC_MIRROR_GAME_SPEC.md
 │   ├── POSITROID_PLUCKER_CLUSTER_SPEC.md
 │   ├── BIRKHOFF_PERMANENT_VDW_SPEC.md
+│   ├── KNAPSACK_BELLMAN_FPTAS_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (230 Mathlib4 + 273 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (243 Mathlib4 + 296 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -106,6 +111,7 @@ algebraic-optimization-and-tensor-rank/
 | [`OptimisticMirrorGameMathlib.lean`](lean/AlgebraicOptTensorRank/OptimisticMirrorGameMathlib.lean) + [`OptimisticMirrorGameStandalone.lean`](lean/AlgebraicOptTensorRank/OptimisticMirrorGameStandalone.lean) | 13 Mathlib4 / 23 Standalone | Algorithmic Game Theory: Optimistic Mirror Descent (`OMD`) / Extragradient exact $1 - \eta^2 + \eta^4$ Lyapunov contraction (`1.0579e-2` vs Vanilla GDA explosion `1.0173e2`, `0` violations), RPS simplex Optimistic MWU (`KL = 1.253e-4` = `5.1e4x` closer than Vanilla MWU `6.3618`), honest $\eta > 1$ divergence wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PositroidPluckerClusterMathlib.lean`](lean/AlgebraicOptTensorRank/PositroidPluckerClusterMathlib.lean) + [`PositroidPluckerClusterStandalone.lean`](lean/AlgebraicOptTensorRank/PositroidPluckerClusterStandalone.lean) | 14 Mathlib4 / 23 Standalone | Positive Grassmannian $\mathrm{Gr}_{+}(2, 5)$ 3-term Plücker positroids & subtraction-free cluster mutations (`0` positivity/mutation violations across `500` matrices $\times 10$ minors $\times 5$ relations, `max_rel_err = 2.023e-15`), Type-$A_2$ pentagonal period-5 Laurent periodicity (`4.441e-16`), honest sign-flip wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BirkhoffPermanentVdwMathlib.lean`](lean/AlgebraicOptTensorRank/BirkhoffPermanentVdwMathlib.lean) + [`BirkhoffPermanentVdwStandalone.lean`](lean/AlgebraicOptTensorRank/BirkhoffPermanentVdwStandalone.lean) | 15 Mathlib4 / 23 Standalone | Egorychev–Falikman / van der Waerden permanent theorem on Birkhoff polytope (`0/200` violations across random $6\times 6$ doubly stochastic matrices, uniform $J_6/6$ Ryser permanent `err = 6.94e-17`), honest row-only stochastic zero-permanent wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KnapsackBellmanFptasMathlib.lean`](lean/AlgebraicOptTensorRank/KnapsackBellmanFptasMathlib.lean) + [`KnapsackBellmanFptasStandalone.lean`](lean/AlgebraicOptTensorRank/KnapsackBellmanFptasStandalone.lean) | 13 Mathlib4 / 23 Standalone | 0–1 Knapsack exact Bellman DP (`OPT = 254` vs Dantzig LP `255.0811` and Greedy `253`), FPTAS $(1-\varepsilon)$-approximation certifying exact rounding bound at $\varepsilon = 0.05$, honest adversarial `50x` Greedy failure wall (`2` vs `100`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -131,6 +137,7 @@ lean lean/AlgebraicOptTensorRank/StiefelGrassmannStandalone.lean
 lean lean/AlgebraicOptTensorRank/OptimisticMirrorGameStandalone.lean
 lean lean/AlgebraicOptTensorRank/PositroidPluckerClusterStandalone.lean
 lean lean/AlgebraicOptTensorRank/BirkhoffPermanentVdwStandalone.lean
+lean lean/AlgebraicOptTensorRank/KnapsackBellmanFptasStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -6,3 +6,5 @@ import KoopmanChaosRG.SpinGlassTapOnsagerMathlib
 import KoopmanChaosRG.SpinGlassTapOnsagerStandalone
 import KoopmanChaosRG.Euler2DArakawaCascadeMathlib
 import KoopmanChaosRG.Euler2DArakawaCascadeStandalone
+import KoopmanChaosRG.BoseEinsteinCondensateMathlib
+import KoopmanChaosRG.BoseEinsteinCondensateStandalone
