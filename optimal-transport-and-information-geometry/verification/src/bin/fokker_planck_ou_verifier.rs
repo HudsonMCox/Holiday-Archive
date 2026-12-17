@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-16 Batch 1 (Suite 172):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 172):
 // Ornstein-Uhlenbeck Fokker-Planck Propagator, Bakry-Emery Log-Sobolev KL Decay & Repulsive Blowup Wall
 // Zero external crates; compiles with `rustc -O`.
 

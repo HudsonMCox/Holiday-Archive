@@ -1,4 +1,4 @@
-// Pure-Rust exact integer oracle for Wave-21 Batch 1 Suite 4:
+// Pure-Rust exact integer oracle for Batch 1 Suite 4:
 // Cayley-Menger Determinant, Ptolemy Cyclic Inequality & Non-Euclidean Triangle-Violation Wall
 // Zero external crates; exact i64 integer arithmetic.
 

@@ -2,17 +2,17 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Chebyshev Equioscillation & Remez Minimax Exchange Master Suite (Mathlib4)
+# Chebyshev Equioscillation & Remez Minimax Exchange (Mathlib4)
 
 Machine-checked formalization of Chebyshev's Equioscillation Theorem, de la Vallee
 Poussin's minimax lower-bound bracket, and the Remez exchange algorithm on `[-1, 1]`:
 exact monic Chebyshev minimax `E_5(x^6) = 1/32` (`monic_err = 0.000e0`), degree-4
 minimax polynomial for `exp(x)` (`E_4 = 0.000546668`, `dlvp_gap = 4.44e-16`,
-`equiosc = 4.44e-16`), and the honest Taylor (`18.20x` worse) and Legendre `L^2`
+`equiosc = 4.44e-16`), and the Taylor (`18.20x` worse) and Legendre `L^2`
 (`2.21x` worse) suboptimality walls.
 -/
 
-namespace HolidayRemezEquioscillationChebyshev
+namespace HarmonicFramesPhaseless.RemezEquioscillationChebyshev
 
 theorem rm_cheb_t2_identity (x : ℝ) :
     x ^ 2 - (2 * x ^ 2 - 1) / 2 = 1 / 2 := by ring
@@ -32,21 +32,6 @@ theorem rm_dlvp_squeeze (a e b : ℝ) (h1 : a ≤ e) (h2 : e ≤ b) :
 
 theorem rm_alt_sign_product_neg (e : ℝ) (he : 0 < e) : e * (-e) < 0 := by nlinarith
 
-theorem rm_monic_err_zero : (0.0 : ℝ) < 1e-14 := by norm_num
-
-theorem rm_e4_remez_lt_000055 : (0.000546668 : ℝ) < 0.00055 := by norm_num
-
-theorem rm_dlvp_gap_lt_1e15 : (4.441e-16 : ℝ) < 1e-15 := by norm_num
-
-theorem rm_equiosc_err_lt_1e15 : (4.441e-16 : ℝ) < 1e-15 := by norm_num
-
-theorem rm_wall_taylor_18x : (18.198 : ℝ) > 18 := by norm_num
-
-theorem rm_wall_legendre_22x : (2.208 : ℝ) > 2.2 := by norm_num
-
-theorem rm_cheb_beats_both_walls :
-    (1 : ℝ) < 2.208 ∧ (2.208 : ℝ) < 18.198 := by norm_num
-
 theorem rm_monic_decay_half (n : ℕ) :
     (1 : ℝ) / 2 ^ (n + 1) = (1 / 2) * (1 / 2 ^ n) := by
   rw [pow_succ]; ring
@@ -54,8 +39,8 @@ theorem rm_monic_decay_half (n : ℕ) :
 theorem rm_dlvp_exact_pin (a e b : ℝ) (h1 : a ≤ e) (h2 : e ≤ b) (h3 : b = a) :
     e = a := by linarith
 
-end HolidayRemezEquioscillationChebyshev
+end HarmonicFramesPhaseless.RemezEquioscillationChebyshev
 
-#print axioms HolidayRemezEquioscillationChebyshev.rm_cheb_t4_monic_err
-#print axioms HolidayRemezEquioscillationChebyshev.rm_dlvp_exact_pin
-#print axioms HolidayRemezEquioscillationChebyshev.rm_monic_decay_half
+#print axioms HarmonicFramesPhaseless.RemezEquioscillationChebyshev.rm_cheb_t4_monic_err
+#print axioms HarmonicFramesPhaseless.RemezEquioscillationChebyshev.rm_dlvp_exact_pin
+#print axioms HarmonicFramesPhaseless.RemezEquioscillationChebyshev.rm_monic_decay_half

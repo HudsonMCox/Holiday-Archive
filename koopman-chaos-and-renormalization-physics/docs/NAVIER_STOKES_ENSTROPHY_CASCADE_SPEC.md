@@ -1,4 +1,4 @@
-# 2D Navier-Stokes Taylor-Green Energy/Enstrophy Dissipation & 3D Vortex-Stretching Blowup Wall
+# 2D Navier-Stokes Taylor-Green Energy/Enstrophy Dissipation & 3D Vortex-Stretching Blowup Boundary Analysis
 
 ## Overview
 
@@ -26,5 +26,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`NavierStokesEnstrophyCascadeMathlib.lean`)**: 16 theorems (incompressibility, exact dissipation identity, Riccati derivative $(1-x)^{-1}$, energy/enstrophy nonnegativity, and 3D blowup wall disproofs).
-- **Standalone Zero-Mathlib (`NavierStokesEnstrophyCascadeStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` 2D enstrophy dissipation, `8x8` Taylor-Green incompressible, `6x6` viscous energy decay).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`NavierStokesEnstrophyCascadeStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` 2D enstrophy dissipation, `8x8` Taylor-Green incompressible, `6x6` viscous energy decay).

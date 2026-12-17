@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayTutteDeletionContractionMatroidMaster
+namespace SheafHomologicalCoding.TutteDeletionContractionMatroid
 
 theorem tdc_k4_self_dual_poly (x y : ℤ) : x ^ 3 + 3 * x ^ 2 + 2 * x + 4 * x * y + 2 * y + 3 * y ^ 2 + y ^ 3 = y ^ 3 + 3 * y ^ 2 + 2 * y + 4 * y * x + 2 * x + 3 * x ^ 2 + x ^ 3 := by
   ring
@@ -54,21 +54,21 @@ theorem tdc_p4_exact_x3_27 : (3 : ℤ) ^ 3 = 27 := by norm_num
 
 theorem tdc_diamond_gap_pos : (0 : ℤ) < 24 - 14 := by norm_num
 
-end HolidayTutteDeletionContractionMatroidMaster
+end SheafHomologicalCoding.TutteDeletionContractionMatroid
 
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_self_dual_poly
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_cayley_trees_16
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_forests_38
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_subsets_64
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_acyclic_24
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_chrom_3_zero
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_chrom_4_24
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_chrom_5_120
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_wall_bridge_p4_err_9
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_wall_diamond_non_selfdual_10
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_chrom_factor
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_diamond_conn_14
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_cayley_4_sq
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_k4_subsets_2_pow_6
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_p4_exact_x3_27
-#print axioms HolidayTutteDeletionContractionMatroidMaster.tdc_diamond_gap_pos
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_self_dual_poly
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_cayley_trees_16
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_forests_38
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_subsets_64
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_acyclic_24
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_chrom_3_zero
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_chrom_4_24
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_chrom_5_120
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_wall_bridge_p4_err_9
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_wall_diamond_non_selfdual_10
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_chrom_factor
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_diamond_conn_14
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_cayley_4_sq
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_k4_subsets_2_pow_6
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_p4_exact_x3_27
+#print axioms SheafHomologicalCoding.TutteDeletionContractionMatroid.tdc_diamond_gap_pos

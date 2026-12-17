@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-16 Batch 1 (Suite 174):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 174):
 // Cholesky Factorization A = L L^T, Triangular O(n^2) Solve & Indefinite Negative-Pivot LDL^T Wall
 // Zero external crates; compiles with `rustc -O`.
 

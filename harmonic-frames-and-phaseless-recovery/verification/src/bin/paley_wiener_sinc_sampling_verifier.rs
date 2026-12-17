@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-20 Batch 2 Suite 1:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 1:
 // Whittaker-Shannon-Kotelnikov Sinc Interpolation, Cardinal Orthogonality & Sub-Nyquist Aliasing Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

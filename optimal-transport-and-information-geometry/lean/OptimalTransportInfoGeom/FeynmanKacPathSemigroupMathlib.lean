@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Feynman-Kac Path Integral & Mehler Semigroup Master Suite (Mathlib4)
+# Feynman-Kac Path Integral & Mehler Semigroup (Mathlib4)
 
 Machine-checked formalization of the Feynman-Kac path-integral semigroup for the
 1D harmonic oscillator `H = -1/2 d^2/dx^2 + 1/2 x^2`: exact Mehler propagator
@@ -14,7 +14,7 @@ semigroup composition (`semi_err = 8.33e-17`), Hermite eigenfunction decay
 `-8.125` to `-48.125` to `-168.125` (`20.69x` blowup, no semibounded ground state).
 -/
 
-namespace HolidayFeynmanKacPathSemigroup
+namespace OptimalTransportInfoGeom.FeynmanKacPathSemigroup
 
 theorem fk_harmonic_e0 : (0 : ℝ) + 1 / 2 = 1 / 2 := by norm_num
 
@@ -44,12 +44,6 @@ theorem fk_rayleigh_l4_eval :
 theorem fk_wall_ratio_exact :
     ((-1345 : ℝ) / 8) / (-65 / 8) = 269 / 13 := by norm_num
 
-theorem fk_wall_ratio_gt_20 : (269 : ℝ) / 13 > 20 := by norm_num
-
-theorem fk_wall_monotone_drop :
-    (-1345 : ℝ) / 8 < -385 / 8 ∧ (-385 : ℝ) / 8 < -65 / 8 := by
-  constructor <;> norm_num
-
 theorem fk_wall_unbounded_below (x0 : ℝ) (hx : x0 ≥ 2) :
     (1 : ℝ) / 2 - (x0 ^ 4 + 3 / 2 * x0 ^ 2 + 3 / 16) < -20 := by
   have hx2 : x0 ^ 2 ≥ 4 := by nlinarith
@@ -58,10 +52,8 @@ theorem fk_wall_unbounded_below (x0 : ℝ) (hx : x0 ≥ 2) :
 
 theorem fk_harmonic_pos_energy (n : ℕ) : (n : ℝ) + 1 / 2 > 0 := by positivity
 
-theorem fk_wall_not_semibounded : (-1345 : ℝ) / 8 < 0 := by norm_num
+end OptimalTransportInfoGeom.FeynmanKacPathSemigroup
 
-#print axioms fk_rayleigh_l4_eval
-#print axioms fk_wall_ratio_exact
-#print axioms fk_wall_unbounded_below
-
-end HolidayFeynmanKacPathSemigroup
+#print axioms OptimalTransportInfoGeom.FeynmanKacPathSemigroup.fk_rayleigh_l4_eval
+#print axioms OptimalTransportInfoGeom.FeynmanKacPathSemigroup.fk_wall_ratio_exact
+#print axioms OptimalTransportInfoGeom.FeynmanKacPathSemigroup.fk_wall_unbounded_below

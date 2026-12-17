@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Kirchhoff Matrix-Tree Theorem, Cayley n^(n-2) & Disconnected Zero-Tree Wall
+// Verification Numerical Oracle: Kirchhoff Matrix-Tree Theorem, Cayley n^(n-2) & Disconnected Zero-Tree Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Cayley's Formula via Kirchhoff's cofactor determinant det(L_{n-1}) == n^{n-2} for complete graphs K_3..K_8:
@@ -95,7 +95,7 @@ fn brute_force_trees(n: usize, edges: &[(usize, usize)]) -> usize {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: KIRCHHOFF MATRIX-TREE THEOREM, CAYLEY n^(n-2) & DISCONNECTED WALL ===");
+    println!("=== VERIFICATION: KIRCHHOFF MATRIX-TREE THEOREM, CAYLEY n^(n-2) & DISCONNECTED WALL ===");
 
     // 1. Cayley K_3..K_8
     let mut max_cayley_err = 0.0f64;

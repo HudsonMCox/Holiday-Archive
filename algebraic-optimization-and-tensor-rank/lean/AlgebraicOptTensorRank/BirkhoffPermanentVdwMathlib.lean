@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayBirkhoffPermanentVdwMaster
+namespace AlgebraicOptTensorRank.BirkhoffPermanentVdw
 
 theorem vdw_2x2_excess_exact_square (p : ℝ) : p ^ 2 + (1 - p) ^ 2 - 1 / 2 = 2 * (p - 1 / 2) ^ 2 := by
   ring
@@ -37,9 +37,6 @@ theorem permanent_permutation_matrix_one : (1 : ℝ) * 1 + 0 * 0 = 1 := by
 theorem row_only_stochastic_zero_perm_2x2 : (1 : ℝ) * 0 + 0 * 1 = 0 := by
   ring
 
-theorem ryser_exponential_beats_factorial_n6 : (2 : ℕ) ^ 6 * 6 < 720 := by
-  aesop
-
 theorem vdw_2x2_perm_hasDerivAt (p : ℝ) : HasDerivAt (fun x : ℝ => x ^ 2 + (1 - x) ^ 2) (4 * p - 2) p := by
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_pow]; first | done | ring
@@ -54,20 +51,19 @@ theorem permanent_2x2_sym_rows (a b c d : ℝ) :
 theorem false_row_stochastic_vdw_disproof :
     ¬ ((1 : ℝ) / 2 ≤ 0) := by norm_num
 
-end HolidayBirkhoffPermanentVdwMaster
+end AlgebraicOptTensorRank.BirkhoffPermanentVdw
 
-#print axioms HolidayBirkhoffPermanentVdwMaster.vdw_2x2_excess_exact_square
-#print axioms HolidayBirkhoffPermanentVdwMaster.vdw_2x2_attained_at_half
-#print axioms HolidayBirkhoffPermanentVdwMaster.vdw_3x3_uniform_center_exact
-#print axioms HolidayBirkhoffPermanentVdwMaster.vdw_6x6_uniform_center_exact
-#print axioms HolidayBirkhoffPermanentVdwMaster.ryser_2x2_inclusion_exclusion_exact
-#print axioms HolidayBirkhoffPermanentVdwMaster.permanent_2x2_ge_det_nonneg
-#print axioms HolidayBirkhoffPermanentVdwMaster.birkhoff_2x2_convex_combination
-#print axioms HolidayBirkhoffPermanentVdwMaster.permanent_permutation_matrix_one
-#print axioms HolidayBirkhoffPermanentVdwMaster.row_only_stochastic_zero_perm_2x2
-#print axioms HolidayBirkhoffPermanentVdwMaster.ryser_exponential_beats_factorial_n6
-#print axioms HolidayBirkhoffPermanentVdwMaster.vdw_2x2_perm_hasDerivAt
-#print axioms HolidayBirkhoffPermanentVdwMaster.vdw_4x4_uniform_center_exact
-#print axioms HolidayBirkhoffPermanentVdwMaster.vdw_5x5_uniform_center_exact
-#print axioms HolidayBirkhoffPermanentVdwMaster.permanent_2x2_sym_rows
-#print axioms HolidayBirkhoffPermanentVdwMaster.false_row_stochastic_vdw_disproof
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.vdw_2x2_excess_exact_square
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.vdw_2x2_attained_at_half
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.vdw_3x3_uniform_center_exact
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.vdw_6x6_uniform_center_exact
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.ryser_2x2_inclusion_exclusion_exact
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.permanent_2x2_ge_det_nonneg
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.birkhoff_2x2_convex_combination
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.permanent_permutation_matrix_one
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.row_only_stochastic_zero_perm_2x2
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.vdw_2x2_perm_hasDerivAt
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.vdw_4x4_uniform_center_exact
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.vdw_5x5_uniform_center_exact
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.permanent_2x2_sym_rows
+#print axioms AlgebraicOptTensorRank.BirkhoffPermanentVdw.false_row_stochastic_vdw_disproof

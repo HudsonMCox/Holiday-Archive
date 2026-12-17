@@ -1,0 +1,33 @@
+{
+  "suite": "Dedekind Eta Modular Transformation & Euler Pentagonal & Missing q^{1/24} Wall",
+  "module": "DedekindEtaModular",
+  "verifier": "dedekind_eta_modular_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 8,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_dedekind_eta_modular_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_ramanujan_discriminant_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_euler_pentagonal_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "DEDEKIND_ETA_ORACLE: mod_err=5.301e-16 delta_err=9.231e-15 pent_err=0.000e0 wall_ratio=2.009994 wall_exact=2.009994 wall_err=0.000e0",
+    "DEDEKIND_ETA_MODULAR_ORACLE_PASS"
+  ]
+}

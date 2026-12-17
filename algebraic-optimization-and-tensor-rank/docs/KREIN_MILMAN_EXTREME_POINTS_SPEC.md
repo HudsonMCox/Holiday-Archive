@@ -2,7 +2,7 @@
 
 ## Overview
 
-This suite formally verifies the Krein-Milman extreme-point hull theorem and Bauer's Maximum Principle (every continuous convex function on a compact convex body attains its global maximum at an extreme point) across $1{,}561$ points of the 3D octahedron $\lvert x \rvert + \lvert y \rvert + \lvert z \rvert \le 1$ (`0` violations, exact vertex max $8.59$ at $(0, 0, -1)$), juxtaposed with two sharp **honest failure walls**: the non-compact open interval $(0, 1)$ (zero extreme points, supremum never attained) and convex *minimization* on the closed unit disk where the unique minimum lies strictly in the interior $(0, 0)$ (value $0$ vs $1$ on all extreme points).
+This suite formally verifies the Krein-Milman extreme-point hull theorem and Bauer's Maximum Principle (every continuous convex function on a compact convex body attains its global maximum at an extreme point) across $1{,}561$ points of the 3D octahedron $\lvert x \rvert + \lvert y \rvert + \lvert z \rvert \le 1$ (`0` violations, exact vertex max $8.59$ at $(0, 0, -1)$), juxtaposed with two sharp **boundary counterexamples**: the non-compact open interval $(0, 1)$ (zero extreme points, supremum never attained) and convex *minimization* on the closed unit disk where the unique minimum lies strictly in the interior $(0, 0)$ (value $0$ vs $1$ on all extreme points).
 
 ## Mathematical Formulation
 
@@ -26,5 +26,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`KreinMilmanExtremePointsMathlib.lean`)**: 16 theorems (octahedron vertex evaluations, convex combination weights, midpoint proof of empty extreme set on $(0, 1)$, derivative identity, and wall disproofs).
-- **Standalone Zero-Mathlib (`KreinMilmanExtremePointsStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` Krein-Milman hull cone, `8x8` Bauer maximum convex, `6x6` octahedron extreme simplex).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`KreinMilmanExtremePointsStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` Krein-Milman hull cone, `8x8` Bauer maximum convex, `6x6` octahedron extreme simplex).

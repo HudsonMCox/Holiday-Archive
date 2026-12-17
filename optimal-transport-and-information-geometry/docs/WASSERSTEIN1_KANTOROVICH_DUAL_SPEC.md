@@ -1,4 +1,4 @@
-# Wasserstein-1 Kantorovich–Rubinstein Duality, Monotone Coupling & Non-Lipschitz / TV-Blindness Wall
+# Wasserstein-1 Kantorovich–Rubinstein Duality, Monotone Coupling & Non-Lipschitz / TV-Blindness Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -15,13 +15,10 @@ For $\mu = (0.5, 0.2, 0.1, 0.1, 0.1)$ and $\nu = (0.1, 0.1, 0.2, 0.3, 0.3)$ on $
 - **Exact Primal–Dual–CDF Triple Agreement**: $W_1^{\mathrm{CDF}} = \mathrm{primal} = \mathrm{dual} = 1.500000000000$ (`duality_gap = 2.220e-16`).
 - **Exhaustive Discrete 1-Lipschitz Verification**: `0` violations across all $3^4 = 81$ extremal $\lbrace -1, 0, +1 \rbrace$-slope potentials.
 
-## 3. Honest Failure Walls
+## 3. Boundary Conditions and Counterexamples
 
 1. **Non-1-Lipschitz Dual Witness Violates Upper Bound**: Evaluating $\phi_{\text{bad}}(k) = -3k$ ($\mathrm{Lip} = 3 > 1$) inflates the dual objective to `4.5 = 3 * W_1` (`excess = 3.0`), breaking Kantorovich upper-bounding.
 2. **Total Variation Blindness to Metric Separation**: For disjoint Dirac masses $\delta_0$ and $\delta_{100}$, $\mathrm{TV}(\delta_0, \delta_{100}) \equiv 1.0$ saturates completely, whereas $W_1(\delta_0, \delta_{100}) = 100.0$ ($100\times$ ratio) faithfully measures ground-space distance.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayWasserstein1KantorovichDualMaster.lean`)**: Exact simplex, CDF, mean-difference, Abel-summation duality identity, and non-Lipschitz / TV-blindness walls (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayWasserstein1KantorovichDualVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`Wasserstein1KantorovichDualMathlib.lean`)**: Exact simplex, CDF, mean-difference, Abel-summation duality identity, and non-Lipschitz / TV-blindness walls (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`Wasserstein1KantorovichDualStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

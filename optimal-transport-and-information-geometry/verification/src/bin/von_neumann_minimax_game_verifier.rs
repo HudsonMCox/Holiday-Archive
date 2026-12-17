@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-21 Batch 1 Suite 2:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 2:
 // von Neumann Minimax Theorem, Zero-Sum Mixed Nash Equilibrium & Pure-Strategy Duality Gap Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

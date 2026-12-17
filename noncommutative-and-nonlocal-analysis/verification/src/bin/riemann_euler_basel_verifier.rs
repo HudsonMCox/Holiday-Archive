@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Riemann Zeta Euler Product, Basel zeta(2)=pi^2/6 & s=1 Harmonic Pole Wall
+// Verification Numerical Oracle: Riemann Zeta Euler Product, Basel zeta(2)=pi^2/6 & s=1 Harmonic Pole Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Euler Product vs Dirichlet series for s=2, s=3, s=4:
@@ -29,7 +29,7 @@ fn sieve_primes(limit: usize) -> Vec<usize> {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: RIEMANN ZETA EULER PRODUCT, BASEL pi^2/6 & HARMONIC POLE WALL ===");
+    println!("=== VERIFICATION: RIEMANN ZETA EULER PRODUCT, BASEL pi^2/6 & HARMONIC POLE WALL ===");
 
     let primes_10k = sieve_primes(10_000);
     let primes_100k = sieve_primes(100_000);

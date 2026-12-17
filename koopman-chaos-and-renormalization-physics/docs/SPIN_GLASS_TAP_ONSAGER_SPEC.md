@@ -1,9 +1,8 @@
 # Spin-Glass TAP Onsager Reaction & de Almeida–Thouless RSB Boundary
 
-- **Mathlib4 Suite:** `HolidaySpinGlassTapOnsagerMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidaySpinGlassTapOnsagerVerified.lean`
+- **Mathlib4 Suite:** `SpinGlassTapOnsagerMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `SpinGlassTapOnsagerStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `spin_glass_tap_onsager_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `10` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -18,5 +17,5 @@ Replica-symmetric TAP solutions remain stable for $\lambda_{\mathrm{AT}} < 1$ an
 ## 2. Verified Formal & Numerical Results
 
 - **Exact $2^{14} = 16{,}384$-State Boltzmann Benchmark ($\beta = 0.70$, $h = 0.35$):** TAP + Onsager achieves `RMSE = 0.021095` vs Naive MF `0.564655` (`26.77x` more accurate, $\lambda_{\mathrm{AT}} = 0.4461 < 1$).
-- **Near-Critical Regime ($\beta = 0.90$, $h = 0.40$):** TAP + Onsager beats NMF by `17.03x` (`0.043116` vs `0.734473`, $\lambda_{\mathrm{AT}} = 0.6888$).
-- **Honest RSB Wall ($\beta = 1.80$, $h = 0.05$):** Detects $\lambda_{\mathrm{AT}} = 2.7693 > 1$, marking the onset of replica symmetry breaking.
+- **Near-Critical Regime ($\beta = 0.90$, $h = 0.40$):** TAP + Onsager outperforms NMF by `17.03x` (`0.043116` vs `0.734473`, $\lambda_{\mathrm{AT}} = 0.6888$).
+- **RSB Wall ($\beta = 1.80$, $h = 0.05$):** Detects $\lambda_{\mathrm{AT}} = 2.7693 > 1$, marking the onset of replica symmetry breaking.

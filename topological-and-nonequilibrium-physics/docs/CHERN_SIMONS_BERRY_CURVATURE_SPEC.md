@@ -1,4 +1,4 @@
-# Fukui–Hatsugai–Suzuki Discrete Berry Curvature, QWZ Chern Insulator & Gap-Closing Wall
+# Fukui–Hatsugai–Suzuki Discrete Berry Curvature, QWZ Chern Insulator & Gap-Closing Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -30,13 +30,10 @@ $$
 
 Under an arbitrary site-dependent random $U(1)$ local phase transformation $\lvert \psi(k) \rangle \mapsto e^{i\chi(k)}\lvert \psi(k) \rangle$ across all $1024$ lattice sites, the FHS Chern number is invariant to `gauge_inv_err = 3.331e-16`.
 
-## 3. Honest Failure Walls
+## 3. Boundary Conditions and Counterexamples
 
 1. **Gap-Closing Topological Phase Transition at $m = 0$**: At $m = 0$, the bulk spectral gap closes identically at the two Dirac cones $(0, \pi)$ and $(\pi, 0)$ ($\Delta_{\min} = 2.449 \times 10^{-16}$), breaking adiabatic Berry transport and producing a discontinuous topological jump $\Delta C_1 = C_1(+0.1) - C_1(-0.1) = +2$.
 2. **Non-Gauge-Invariant Connection Breakdown**: Summing raw non-gauge-invariant Berry overlaps $\mathrm{Im}\langle \psi(k) \vert \psi(k+\Delta k) \rangle$ around a closed Brillouin loop suffers a massive `8.976123` drift under the same local $U(1)$ phase gauge transformation.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayChernSimonsBerryCurvatureMaster.lean`)**: Exact Dirac gap vanishing, Chern quantization error bounds, $U(1)$ gauge invariance error bound, Bloch norm nonnegativity, and topological jump wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayChernSimonsBerryCurvatureVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`ChernSimonsBerryCurvatureMathlib.lean`)**: Exact Dirac gap vanishing, Chern quantization error bounds, $U(1)$ gauge invariance error bound, Bloch norm nonnegativity, and topological jump wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`ChernSimonsBerryCurvatureStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

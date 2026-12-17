@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-5 #4: Ramanujan Graphs, Alon-Boppana Spectral Barrier (lambda <= 2 sqrt(d-1)),
+// : Ramanujan Graphs, Alon-Boppana Spectral Barrier (lambda <= 2 sqrt(d-1)),
 // Paley Quadratic-Residue Expanders, Expander Mixing Lemma & Barbell Bottleneck Wall!
 
 fn jacobi_sym_eigs(mat: &[Vec<f64>], max_sweeps: usize) -> Vec<f64> {
@@ -57,7 +57,7 @@ fn paley_adj(q: usize) -> Vec<Vec<f64>> {
 }
 
 fn main() {
-    println!("=== WAVE-5 #4 ORACLE: PALEY RAMANUJAN EXPANDERS, ALON-BOPPANA & MIXING LEMMA ===");
+    println!("=== ORACLE: PALEY RAMANUJAN EXPANDERS, ALON-BOPPANA & MIXING LEMMA ===");
 
     // 1. Exact Paley Ramanujan Graph P(29) (29 vertices, d = 14 regular):
     // Nontrivial eigenvalues are EXACTLY (-1 +/- sqrt(29))/2 => max |lambda_i| = (1 + sqrt(29))/2 = 3.192582 << 2 sqrt(13) = 7.211103!

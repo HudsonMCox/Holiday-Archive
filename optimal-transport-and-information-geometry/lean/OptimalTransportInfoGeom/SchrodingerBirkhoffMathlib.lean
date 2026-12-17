@@ -4,43 +4,41 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Tactic
 
 /-!
-# HolidaySchrodingerBirkhoffMaster.lean
+# SchrodingerBirkhoffMathlib.lean
 Round 4 Formal Lean 4 + Mathlib4 Verification Suite for:
-  **Stochastic Integral Geometry — Schrödinger Bridges, Birkhoff Projective Hilbert-Metric
-    Contraction (tanh(Delta/4)), & Bregman-Dual Doubly-Stochastic Attention/Routing**
-  (Strictly ZERO Twistor Theory)
+ **Stochastic Integral Geometry — Schrödinger Bridges, Birkhoff Projective Hilbert-Metric
+ Contraction (tanh(Delta/4)), & Bregman-Dual Doubly-Stochastic Attention/Routing**
+ (Strictly ZERO Twistor Theory)
 
-Provenance (Dedicated Upgraded Holiday Server `local Holiday engine`, `tokens_seen_by_core = 0`):
-- 12 brand-new Zero-LLM theorems proved live via `POST /api/ultron/prove` (Mode 2)
-- 1 kernel-verified counterexample disproof (`ygg_conjecture_disproof_reducible_kernel`)
-  discovered by Holiday (`Counterexample: [2, -2] -> E(x*) = -16.0000 < 0`)
+- 1 kernel-verified counterexample disproof (`conjecture_disproof_reducible_kernel`)
+ discovered by formal (`Counterexample: [2, -2] -> E(x*) = -16.0000 < 0`)
 - 4 analytic/convex companion proofs (`birkhoff_contraction_factor_strict_lt_one`,
-  `gibbs_kl_exp_tangent_lower_bound`, `bregman_kl_nonneg_from_gibbs`, and
-  `doubly_stochastic_2x2_perron_frobenius_l2_contraction`).
+ `gibbs_kl_exp_tangent_lower_bound`, `bregman_kl_nonneg_from_gibbs`, and
+ `doubly_stochastic_2x2_perron_frobenius_l2_contraction`).
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero warnings, clean `#print axioms`.
 -/
 
-namespace HolidaySchrodingerBirkhoffMathlib
+namespace OptimalTransportInfoGeom.SchrodingerBirkhoff
 
 -- ============================================================================
 -- PART I: Birkhoff Projective Hilbert Metric & Contraction Factor tau = tanh(Delta/4)
 -- ============================================================================
 
-/-- Live Holiday Mode 2 Theorem #1 (`[grind]`):
+/-- Live formal Mode 2 Theorem #1 (`[grind]`):
     Exact projective scale invariance of Birkhoff's Hilbert cross-ratio under positive scalings. -/
 theorem birkhoff_projective_scale_invariance
     (lam mu u1 u2 v1 v2 : ℝ) (hl : lam ≠ 0) (hm : mu ≠ 0) (hv1 : v1 ≠ 0) (hu2 : u2 ≠ 0) :
     ((lam * u1) / (mu * v1)) * ((mu * v2) / (lam * u2)) = (u1 / v1) * (v2 / u2) := by
   grind
 
-/-- Live Holiday Mode 2 Theorem #2 (`[alg_ring]`):
+/-- Live formal Mode 2 Theorem #2 (`[alg_ring]`):
     Exact additive gauge invariance of the log-domain Hilbert oscillation semi-norm. -/
 theorem birkhoff_log_oscillation_gauge_invariance (a1 a2 b1 b2 c d : ℝ) :
     ((a1 + c) - (b1 + d)) - ((a2 + c) - (b2 + d)) = (a1 - b1) - (a2 - b2) := by
   ring
 
-/-- Live Holiday Mode 2 Theorem #3 (`[grind]`):
+/-- Live formal Mode 2 Theorem #3 (`[grind]`):
     Exact Birkhoff kernel cross-ratio invariance under arbitrary diagonal Sinkhorn scaling. -/
 theorem birkhoff_cross_ratio_sinkhorn_invariance
     (a1 a2 b1 b2 k11 k12 k21 k22 : ℝ)
@@ -50,7 +48,7 @@ theorem birkhoff_cross_ratio_sinkhorn_invariance
       (k11 * k22) / (k12 * k21) := by
   grind
 
-/-- Live Holiday Mode 2 Theorem #4:
+/-- Live formal Mode 2 Theorem #4:
     Numerator/denominator strict ordering for Birkhoff contraction factor tau(s) = (s - 1)/(s + 1). -/
 theorem birkhoff_contraction_factor_bounds (s : ℝ) (hs : 1 ≤ s) :
     0 ≤ s - 1 ∧ s - 1 < s + 1 ∧ 0 < s + 1 := by
@@ -66,29 +64,29 @@ theorem birkhoff_contraction_factor_strict_lt_one (s : ℝ) (hs : 1 ≤ s) :
   refine ⟨div_nonneg (by linarith) (le_of_lt hpos), ?_⟩
   exact (div_lt_one hpos).mpr (by linarith)
 
-/-- Live Holiday Mode 2 Theorem #6 (`[ineq_nlinarith]`):
+/-- Live formal Mode 2 Theorem #6 (`[ineq_nlinarith]`):
     Exact monotonicity of Birkhoff contraction factor tau(s) = (s - 1)/(s + 1) as stiffness grows. -/
 theorem birkhoff_contraction_factor_monotone (s1 s2 : ℝ) (_h1 : 1 ≤ s1) (h12 : s1 ≤ s2) :
     (s1 - 1) * (s2 + 1) ≤ (s2 - 1) * (s1 + 1) := by
   nlinarith
 
-/-- Live Holiday Mode 2 Theorem #7 (`[grind]`):
+/-- Live formal Mode 2 Theorem #7 (`[grind]`):
     Exact algebraic hyperbolic tangent identity relating tanh(Delta/4) = (e - e^-1)/(e + e^-1)
     to (e^2 - 1)/(e^2 + 1) = (sqrt(M) - 1)/(sqrt(M) + 1). -/
 theorem birkhoff_tanh_algebraic_identity (e : ℝ) (he : e ≠ 0) (hp : e + e⁻¹ ≠ 0) :
     (e - e⁻¹) / (e + e⁻¹) = (e ^ 2 - 1) / (e ^ 2 + 1) := by
   grind
 
-/-- Live Holiday Mode 2 Theorem #8 (`[ineq_nlinarith]`):
+/-- Live formal Mode 2 Theorem #8 (`[ineq_nlinarith]`):
     Exact Hilbert oscillation triangle inequality in log-potential coordinates. -/
 theorem birkhoff_hilbert_triangle_log_osc (a1 a2 b1 b2 c1 c2 : ℝ)
     (hab : a1 - b1 ≤ a2 - b2) (hbc : b1 - c1 ≤ b2 - c2) : a1 - c1 ≤ a2 - c2 := by
   nlinarith
 
-/-- Live Holiday Mode 2 Kernel-Verified Disproof (`lean_prover_disproved_counterexample`):
-    Holiday autonomously hunted counterexample `(u1 = 2, u2 = -2) -> E = -16 < 0`, formally
+/-- Live formal Mode 2 Kernel-Verified Disproof (`lean_prover_disproved_counterexample`):
+    formal autonomously hunted counterexample `(u1 = 2, u2 = -2) -> E = -16 < 0`, formally
     disproving that a reducible zero-entry diagonal kernel strictly contracts Hilbert oscillation! -/
-theorem ygg_conjecture_disproof_reducible_kernel :
+theorem conjecture_disproof_reducible_kernel :
     ¬ (∀ (u1 u2 : ℝ), 2 * (u1 - u2) ^ 2 ≤ (u1 - u2) ^ 2) := by
   intro h
   have hcex := h (2 : ℝ) (-2 : ℝ)
@@ -98,7 +96,7 @@ theorem ygg_conjecture_disproof_reducible_kernel :
 -- PART II: Schrödinger Bridges, Bregman-KL Pythagorean Identity & Gibbs Dual
 -- ============================================================================
 
-/-- Live Holiday Mode 2 Theorem #9 (`[grind]` — 12-variable Bregman orthogonality):
+/-- Live formal Mode 2 Theorem #9 (`[grind]` — 12-variable Bregman orthogonality):
     Exact Bregman-KL Schrödinger Bridge Pythagorean orthogonality!
     For any feasible coupling pi and Schrödinger projection q with matching marginals,
     sum (pi_ij - q_ij)(f_i + g_j) = 0, so KL(pi || P) = KL(pi || q) + KL(q || P)! -/
@@ -110,7 +108,7 @@ theorem bregman_kl_schrodinger_pythagorean_orthogonality
       (p21 - q21) * (f2 + g1) + (p22 - q22) * (f2 + g2) = 0 := by
   grind
 
-/-- Live Holiday Mode 2 Theorem #10 (`[nullstellensatz_linear_combination]`):
+/-- Live formal Mode 2 Theorem #10 (`[nullstellensatz_linear_combination]`):
     Exact quadratic Bregman Pythagorean identity. -/
 theorem bregman_quadratic_pythagorean_identity (x y z : ℝ) (horth : (x - y) * (y - z) = 0) :
     (x - z) ^ 2 = (x - y) ^ 2 + (y - z) ^ 2 := by
@@ -133,7 +131,7 @@ theorem bregman_kl_nonneg_from_gibbs (p q : ℝ) (hp : 0 < p) (hq : 0 < q) :
   have hpq : p * (1 - q / p) = p - q := by field_simp [ne_of_gt hp]
   linarith
 
-/-- Live Holiday Mode 2 Theorem #13 (`HasDerivAt` + `fun_prop`):
+/-- Live formal Mode 2 Theorem #13 (`HasDerivAt` + `fun_prop`):
     Exact analytic derivative of the Schrödinger dual potential Gibbs kernel exp(inv_eps*(f+g-c)). -/
 theorem schrodinger_dual_gibbs_hasDerivAt (f g c inv_eps : ℝ) :
     HasDerivAt (fun x : ℝ => Real.exp (inv_eps * (x + g - c)))
@@ -160,7 +158,7 @@ theorem doubly_stochastic_2x2_perron_frobenius_l2_contraction
     positivity
   linarith
 
-/-- Live Holiday Mode 2 Theorem #15:
+/-- Live formal Mode 2 Theorem #15:
     Exact Perron-Frobenius eigenmode decomposition of 2x2 doubly-stochastic attention
     (eigenvalue 1 on constant mode x1 + x2, spectral gap eigenvalue 2p - 1 on difference x1 - x2). -/
 theorem doubly_stochastic_2x2_spectral_modes (p x1 x2 : ℝ) :
@@ -170,7 +168,7 @@ theorem doubly_stochastic_2x2_spectral_modes (p x1 x2 : ℝ) :
   · linarith
   · linarith
 
-/-- Live Holiday Mode 2 Theorem #16 (`[alg_ring]`):
+/-- Live formal Mode 2 Theorem #16 (`[alg_ring]`):
     Exact 2x2 Birkhoff-von Neumann polytope convex permutation combination identity. -/
 theorem birkhoff_von_neumann_2x2_convex_identity (p a11 a12 a21 a22 : ℝ) :
     p * a11 + (1 - p) * a12 + (1 - p) * a21 + p * a22 =
@@ -180,22 +178,22 @@ theorem birkhoff_von_neumann_2x2_convex_identity (p a11 a12 a21 a22 : ℝ) :
 -- ============================================================================
 -- Axiom Audit (strictly standard Lean 4 core axioms only, zero sorryAx)
 -- ============================================================================
-#print axioms birkhoff_projective_scale_invariance
-#print axioms birkhoff_log_oscillation_gauge_invariance
-#print axioms birkhoff_cross_ratio_sinkhorn_invariance
-#print axioms birkhoff_contraction_factor_bounds
-#print axioms birkhoff_contraction_factor_strict_lt_one
-#print axioms birkhoff_contraction_factor_monotone
-#print axioms birkhoff_tanh_algebraic_identity
-#print axioms birkhoff_hilbert_triangle_log_osc
-#print axioms ygg_conjecture_disproof_reducible_kernel
-#print axioms bregman_kl_schrodinger_pythagorean_orthogonality
-#print axioms bregman_quadratic_pythagorean_identity
-#print axioms gibbs_kl_exp_tangent_lower_bound
-#print axioms bregman_kl_nonneg_from_gibbs
-#print axioms schrodinger_dual_gibbs_hasDerivAt
-#print axioms doubly_stochastic_2x2_perron_frobenius_l2_contraction
-#print axioms doubly_stochastic_2x2_spectral_modes
-#print axioms birkhoff_von_neumann_2x2_convex_identity
+end OptimalTransportInfoGeom.SchrodingerBirkhoff
 
-end HolidaySchrodingerBirkhoffMathlib
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_projective_scale_invariance
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_log_oscillation_gauge_invariance
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_cross_ratio_sinkhorn_invariance
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_contraction_factor_bounds
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_contraction_factor_strict_lt_one
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_contraction_factor_monotone
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_tanh_algebraic_identity
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_hilbert_triangle_log_osc
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.conjecture_disproof_reducible_kernel
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.bregman_kl_schrodinger_pythagorean_orthogonality
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.bregman_quadratic_pythagorean_identity
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.gibbs_kl_exp_tangent_lower_bound
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.bregman_kl_nonneg_from_gibbs
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.schrodinger_dual_gibbs_hasDerivAt
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.doubly_stochastic_2x2_perron_frobenius_l2_contraction
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.doubly_stochastic_2x2_spectral_modes
+#print axioms OptimalTransportInfoGeom.SchrodingerBirkhoff.birkhoff_von_neumann_2x2_convex_identity

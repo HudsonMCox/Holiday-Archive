@@ -57,7 +57,7 @@ fn is_prime(n: u64) -> bool {
 }
 
 fn main() {
-    println!("=== WAVE-7 #8 ORACLE: EULER TOTIENT, WILSON PRIMALITY & CARMICHAEL 561 WALL ===");
+    println!("=== ORACLE: EULER TOTIENT, WILSON PRIMALITY & CARMICHAEL 561 WALL ===");
     // 1. Gauss Divisor Totient Sum Identity: sum_{d | n} phi(d) == n across ALL n = 1..=2000!
     let mut totient_viol = 0usize;
     for n in 1..=2000u64 {

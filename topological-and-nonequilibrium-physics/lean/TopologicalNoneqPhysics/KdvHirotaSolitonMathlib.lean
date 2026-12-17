@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayKdvHirotaSolitonMaster
+namespace TopologicalNoneqPhysics.KdvHirotaSoliton
 
 theorem kdv_soliton_speed_twice_amplitude (k : ℝ) : 4 * k ^ 2 = 2 * (2 * k ^ 2) := by
   ring
@@ -44,9 +44,6 @@ theorem kdv_soliton_speed_hasDerivAt (k : ℝ) : HasDerivAt (fun x : ℝ => 4 * 
 theorem kdv_hirota_bilinear_diff (f fx fxx : ℝ) : (f * fxx - fx ^ 2) + fx ^ 2 = f * fxx := by
   ring
 
-theorem hirota_a12_exact_example :
-    ((1.0 - 0.6 : ℝ) / (1.0 + 0.6)) ^ 2 = 1 / 16 := by norm_num
-
 theorem kdv_faster_soliton_strictly_taller (k1 k2 : ℝ) (h2 : 0 < k2) (h12 : k2 < k1) :
     2 * k2 ^ 2 < 2 * k1 ^ 2 ∧ 4 * k2 ^ 2 < 4 * k1 ^ 2 := by
   constructor <;> nlinarith
@@ -56,20 +53,19 @@ theorem kdv_burgers_shock_time_pos : (0 : ℝ) < Real.sqrt 3 / 8 := by positivit
 theorem false_kdv_speed_constant_disproof : ¬ (∀ k : ℝ, 4 * k ^ 2 = 4) := by
   intro h; have h1 := h 2; norm_num at h1
 
-end HolidayKdvHirotaSolitonMaster
+end TopologicalNoneqPhysics.KdvHirotaSoliton
 
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_soliton_speed_twice_amplitude
-#print axioms HolidayKdvHirotaSolitonMaster.hirota_interaction_coeff_strict_lt_one
-#print axioms HolidayKdvHirotaSolitonMaster.hirota_interaction_coeff_nonneg
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_two_soliton_mass_additive
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_two_soliton_momentum_additive
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_phase_shift_momentum_balance
-#print axioms HolidayKdvHirotaSolitonMaster.miura_transform_quadratic_identity
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_l2_energy_nonneg
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_soliton_mass_pos
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_soliton_speed_hasDerivAt
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_hirota_bilinear_diff
-#print axioms HolidayKdvHirotaSolitonMaster.hirota_a12_exact_example
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_faster_soliton_strictly_taller
-#print axioms HolidayKdvHirotaSolitonMaster.kdv_burgers_shock_time_pos
-#print axioms HolidayKdvHirotaSolitonMaster.false_kdv_speed_constant_disproof
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_soliton_speed_twice_amplitude
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.hirota_interaction_coeff_strict_lt_one
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.hirota_interaction_coeff_nonneg
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_two_soliton_mass_additive
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_two_soliton_momentum_additive
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_phase_shift_momentum_balance
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.miura_transform_quadratic_identity
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_l2_energy_nonneg
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_soliton_mass_pos
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_soliton_speed_hasDerivAt
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_hirota_bilinear_diff
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_faster_soliton_strictly_taller
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.kdv_burgers_shock_time_pos
+#print axioms TopologicalNoneqPhysics.KdvHirotaSoliton.false_kdv_speed_constant_disproof

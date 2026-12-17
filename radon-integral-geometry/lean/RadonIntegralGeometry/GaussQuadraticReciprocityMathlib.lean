@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayGaussQuadraticReciprocityMaster
+namespace RadonIntegralGeometry.GaussQuadraticReciprocity
 
 theorem qr_pairs_below_200_count_990 : (45 : ℕ) * 44 / 2 = 990 := by
   ring
@@ -59,20 +59,20 @@ theorem qr_legendre_5_7_reciprocity :
     (-1 : ℤ) * (-1) = (-1) ^ 6 := by
   norm_num
 
-end HolidayGaussQuadraticReciprocityMaster
+end RadonIntegralGeometry.GaussQuadraticReciprocity
 
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_pairs_below_200_count_990
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_f101_half_qr_partition
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_jacobi_2_15_product_plus_one
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_second_supp_p7_p2_minus_1_div8
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_first_supp_p5_even_half
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_first_supp_p7_odd_half
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_reciprocity_exp_3_7_odd
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_reciprocity_exp_5_7_even
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_euler_criterion_sq_one
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_p2_minus_1_factor_identity
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_odd_square_mod8_witness
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_odd_sq_minus_one_div8
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_f101_multiplicativity_pair_count
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_legendre_3_7_reciprocity
-#print axioms HolidayGaussQuadraticReciprocityMaster.qr_legendre_5_7_reciprocity
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_pairs_below_200_count_990
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_f101_half_qr_partition
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_jacobi_2_15_product_plus_one
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_second_supp_p7_p2_minus_1_div8
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_first_supp_p5_even_half
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_first_supp_p7_odd_half
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_reciprocity_exp_3_7_odd
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_reciprocity_exp_5_7_even
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_euler_criterion_sq_one
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_p2_minus_1_factor_identity
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_odd_square_mod8_witness
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_odd_sq_minus_one_div8
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_f101_multiplicativity_pair_count
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_legendre_3_7_reciprocity
+#print axioms RadonIntegralGeometry.GaussQuadraticReciprocity.qr_legendre_5_7_reciprocity

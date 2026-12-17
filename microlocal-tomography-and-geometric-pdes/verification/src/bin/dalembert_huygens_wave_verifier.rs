@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: 1D d'Alembert Wave Equation, Symplectic Leapfrog Energy & Super-CFL Blowup Wall
+// Verification Numerical Oracle: 1D d'Alembert Wave Equation, Symplectic Leapfrog Energy & Super-CFL Blowup Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact 1D wave equation u_tt = c^2 u_xx (c = 1.0) on periodic [0, 2*pi):
@@ -12,7 +12,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: 1D D'ALEMBERT WAVE, MAGIC-CFL LEAPFROG & SUPER-CFL CAUSALITY WALL ===");
+    println!("=== VERIFICATION: 1D D'ALEMBERT WAVE, MAGIC-CFL LEAPFROG & SUPER-CFL CAUSALITY WALL ===");
 
     let n = 64usize;
     let dx = 2.0 * PI / (n as f64);

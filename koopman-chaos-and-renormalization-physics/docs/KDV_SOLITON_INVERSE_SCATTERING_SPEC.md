@@ -1,4 +1,4 @@
-# Korteweg–de Vries (KdV) Soliton Exact PDE, Miura–Gardner Invariants & Dispersion Wall
+# Korteweg–de Vries (KdV) Soliton Exact PDE, Miura–Gardner Invariants & Dispersion Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 For $c = 4$ ($k = 1$, peak $2.0$), the exact PDE cancels identically (`max_pde_res = 3.553e-15`) and the first three Gardner–Miura–Kruskal conserved integrals match their closed-form values $I_1 = 4$, $I_2 = 16/3$, $I_3 = 32/5 = 6.4$ between $t = 0$ and $t = 2$ within `1.510e-10`.
 
-## Honest Failure-Wall Control (Linear Airy Dispersion Peak Collapse)
+## Failure-Wall Control (Linear Airy Dispersion Peak Collapse)
 
 Dropping the nonlinear term $6 u u_x$ reduces the PDE to the linear Airy equation $u_t + u_{xxx} = 0$. Evolving the exact same initial condition $u(x, 0) = 2\operatorname{sech}^2(x)$ via exact Fourier integration collapses the peak amplitude at $t = 2.0$ from $2.000000$ down to $1.048150$ (**$47.59\%$ peak collapse**), proving nonlinearity is essential for soliton coherence.
 

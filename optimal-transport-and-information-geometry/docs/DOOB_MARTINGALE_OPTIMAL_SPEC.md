@@ -1,4 +1,4 @@
-# Doob Optional Stopping Theorem, Maximal Inequality & Unbounded Stopping Wall
+# Doob Optional Stopping Theorem, Maximal Inequality & Unbounded Stopping Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -10,14 +10,13 @@ For a martingale $(M_n)$ and a stopping time $\tau$ with $\mathbb{E}[\tau] < \in
 | :--- | :--- | :--- | :--- |
 | Two-sided barrier $[-4, +6]$ | $\mathbb{E}[S_\tau] = 0$, $\mathbb{E}[\tau] = \mathbb{E}[S_\tau^2] = 24$ | `ost_err = 4.89e-15`, `quad_err = 2.13e-14`, `e_tau = 24.000000` | PASS |
 | Exhaustive $2^{12} = 4096$ path Doob maximal check | $\mathbb{P}(\max \lvert S_k\rvert \ge 6) \le \frac{1}{3}$, $\mathbb{E}[\max S_k^2]/\mathbb{E}[S_N^2] \le 4$ | `p_ge6 = 0.1846 <= 0.3333`, `l2_ratio = 1.5176 <= 4.0` | PASS |
-| Unbounded One-Sided Wall ($\tau_1 = \inf\lbrace n : S_n = 1 \rbrace$) | $\mathbb{E}[S_{\tau_1}] = +1 \ne 0$ because $\mathbb{E}[\tau_1] = \infty$ ($O(\sqrt{K})$ growth) | `wall_viol = 1.0`, `E[tau_1 \wedge 2K] = [15.92, 50.45, 159.57]` (`10.02x`) | PASS (Wall Confirmed) |
+| Unbounded One-Sided Wall ($\tau_1 = \inf\lbrace n : S_n = 1 \rbrace$) | $\mathbb{E}[S_{\tau_1}] = +1 \ne 0$ because $\mathbb{E}[\tau_1] = \infty$ ($O(\sqrt{K})$ growth) | `wall_viol = 1.0`, `E[tau_1 \wedge 2K] = [15.92, 50.45, 159.57]` (`10.02x`) | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Dropping the $\mathbb{E}[\tau] < \infty$ integrability condition via the almost-surely finite one-sided hitting time $\tau_1 = \inf\lbrace n : S_n = +1 \rbrace$ violates Optional Stopping by `1.0` ($\mathbb{E}[S_{\tau_1}] = +1 \ne 0$) as the truncated mean hitting time diverges as $\sqrt{K}$ (`15.92 -> 159.57`, a `10.02x` jump over $100\times$ horizon).
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayDoobMartingaleOptimalMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayDoobMartingaleOptimalVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`DoobMartingaleOptimalMathlib.lean`):** 8 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`DoobMartingaleOptimalStandalone.lean`):** 9 machine-checked theorems (including verified SOS Gram certificates).

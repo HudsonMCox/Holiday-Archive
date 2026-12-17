@@ -2,7 +2,7 @@
 // 1. Ma-Trudinger-Wang (MTW) 4th-Order Cross-Curvature Obstructions (Relativistic vs Log-Cauchy vs Power-Law)
 // 2. Deterministic Spherical 5-Design (24-Cell, L=12 in R^4) vs Monte Carlo Sliced Wasserstein vs O(N^2) Sinkhorn
 // 3. Nonlinear Radon-OT Heavy-Tail Tensor/KV Quantization (Student-t / Anisotropic / Uniform negative control)
-// 4. Benamou-Brenier Dynamic Warped-Radon Trajectories for Holiday LagrangianExtractorV18
+// 4. Benamou-Brenier Dynamic Warped-Radon Trajectories for formal LagrangianExtractorV18
 //
 // Compile: rustc -O verification/src/bin/radon_ot_mtw_oracle.rs -o verification/src/bin/radon_ot_mtw_oracle
 
@@ -618,7 +618,7 @@ fn main() {
                     let (sq_nc_g, cov_nc_g, sw_nc_g) = eval_quant_warp(&unif, 0.45, 2);
 
                     println!(
-                        "{{\"n\":{n},\"sinkhorn_w2\":{sink:.6},\"sinkhorn_ms\":{sink_ms:.4},\"tdesign_sw2\":{sw_td:.6},\"tdesign_ms\":{td_ms:.4},\"speedup_vs_sinkhorn\":{:.2},\"mc12_sw2\":{sw_mc:.6},\"mc12_ms\":{mc_ms:.4},\"heavy_unif_sqnr\":{sq_u:.4},\"heavy_unif_cov\":{cov_u:.6},\"heavy_unif_sw\":{sw_u:.6},\"heavy_holiday_sqnr\":{sq_g:.4},\"heavy_holiday_cov\":{cov_g:.6},\"heavy_holiday_sw\":{sw_g:.6},\"negctrl_unif_sqnr\":{sq_nc_u:.4},\"negctrl_unif_cov\":{cov_nc_u:.6},\"negctrl_unif_sw\":{sw_nc_u:.6},\"negctrl_holiday_sqnr\":{sq_nc_g:.4},\"negctrl_holiday_cov\":{cov_nc_g:.6},\"negctrl_holiday_sw\":{sw_nc_g:.6}}}",
+                        "{{\"n\":{n},\"sinkhorn_w2\":{sink:.6},\"sinkhorn_ms\":{sink_ms:.4},\"tdesign_sw2\":{sw_td:.6},\"tdesign_ms\":{td_ms:.4},\"speedup_vs_sinkhorn\":{:.2},\"mc12_sw2\":{sw_mc:.6},\"mc12_ms\":{mc_ms:.4},\"heavy_unif_sqnr\":{sq_u:.4},\"heavy_unif_cov\":{cov_u:.6},\"heavy_unif_sw\":{sw_u:.6},\"heavy_opt_sqnr\":{sq_g:.4},\"heavy_opt_cov\":{cov_g:.6},\"heavy_opt_sw\":{sw_g:.6},\"negctrl_unif_sqnr\":{sq_nc_u:.4},\"negctrl_unif_cov\":{cov_nc_u:.6},\"negctrl_unif_sw\":{sw_nc_u:.6},\"negctrl_opt_sqnr\":{sq_nc_g:.4},\"negctrl_opt_cov\":{cov_nc_g:.6},\"negctrl_opt_sw\":{sw_nc_g:.6}}}",
                         sink_ms / td_ms.max(1e-9)
                     );
                 }

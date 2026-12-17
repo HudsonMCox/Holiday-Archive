@@ -100,7 +100,7 @@ fn householder_qr(a_cols: &[Vec<f64>]) -> Vec<Vec<f64>> {
 }
 
 fn main() {
-    println!("=== WAVE-9 #8 ORACLE: HOUSEHOLDER QR VS CLASSICAL GRAM-SCHMIDT LAUCHLI WALL ===");
+    println!("=== ORACLE: HOUSEHOLDER QR VS CLASSICAL GRAM-SCHMIDT LAUCHLI WALL ===");
     // 1. Classic Lauchli matrix (4x3) with eps = 1e-7 (condition number kappa ~ 1.73e7):
     // A = [[1, 1, 1], [eps, 0, 0], [0, eps, 0], [0, 0, eps]]
     // Classical Gram-Schmidt loses ALL orthogonality: ||Q^T Q - I||_max ~ 0.5000 (catastrophic!),

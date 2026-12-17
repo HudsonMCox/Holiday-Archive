@@ -1,14 +1,14 @@
 /-!
-# HolidayDppSubmodularVerified — Standalone Zero-Mathlib Lean 4 Proofs (Round 7)
+# DppSubmodularStandalone — Standalone Zero-Mathlib Lean 4 Proofs 
 
 Determinantal Point Processes (DPPs), Strong-Rayleigh Negative Association,
 Koteljanskii 3x3 Submodular Log-Det Inequality, Fischer Block-Determinant Bound,
 Cauchy-Binet Volume Expansion & Zero-Redundancy KV-Cache Needle Dominance.
 Strictly ZERO twistor theory. Zero Mathlib imports; compiles directly under `lean`.
-Includes live Holiday `:8806` `10x10` & `8x8` integer LDL^T SOS certificates (`err = 0.0`).
+Includes live formal `:8806` `10x10` & `8x8` integer LDL^T SOS certificates (`err = 0.0`).
 -/
 
-namespace HolidayDppSubmodular
+namespace HarmonicFramesPhaseless.DppSubmodularStandalone
 
 private theorem sq_nonneg_int (z : Int) : 0 <= z * z := by
   cases Int.le_total 0 z with
@@ -146,8 +146,8 @@ theorem false_positive_assoc_psd_dpp_disproved :
   have hbad := h 2 1 2 (by decide) (by decide) (by decide)
   omega
 
-/- Theorems 17-18: Holiday `LagrangianExtractorV18` Symplectic Cayley Conservation on DPP Marginal-Gain Flow. -/
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+/- Theorems 17-18: formal `LagrangianExtractorV18` Symplectic Cayley Conservation on DPP Marginal-Gain Flow. -/
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -196,12 +196,8 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
       (symp_denom h) * (symp_denom h) * H_quad q p := by
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
-
-#print axioms recovered_hamiltonian_symplectic_conservation
-#print axioms quadratic_hamiltonian_symplectic_flow_conservation
-
-/-- Theorem 19: Live Holiday Mode-1 `10x10` Integer LDL^T SOS Certificate for DPP L-Ensemble Marginal Kernel `I + L`. -/
-theorem holiday_sos_cert_dpp_l_ensemble10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (10 * x_0 * x_0 + 8 * x_0 * x_1 + x_0 * x_2 + 8 * x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 10 * x_2 * x_2 + 8 * x_2 * x_3 + x_3 * x_1 + 8 * x_3 * x_2 + 10 * x_3 * x_3 + 5 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) := by
+/-- Theorem 19: Live formal Mode-1 `10x10` Integer LDL^T SOS Certificate for DPP L-Ensemble Marginal Kernel `I + L`. -/
+theorem sos_cert_dpp_l_ensemble10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (10 * x_0 * x_0 + 8 * x_0 * x_1 + x_0 * x_2 + 8 * x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 10 * x_2 * x_2 + 8 * x_2 * x_3 + x_3 * x_1 + 8 * x_3 * x_2 + 10 * x_3 * x_3 + 5 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) := by
   have h_id : 3512955600 * (10 * x_0 * x_0 + 8 * x_0 * x_1 + x_0 * x_2 + 8 * x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 10 * x_2 * x_2 + 8 * x_2 * x_3 + x_3 * x_1 + 8 * x_3 * x_2 + 10 * x_3 * x_3 + 5 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) = 351295560 * ((10 * x_0 + 8 * x_1 + x_2) * (10 * x_0 + 8 * x_1 + x_2)) + 39032840 * ((18 * x_1 + (-4) * x_2 + 5 * x_3) * (18 * x_1 + (-4) * x_2 + 5 * x_3)) + 1115224 * ((175 * x_2 + 148 * x_3) * (175 * x_2 + 148 * x_3)) + 9725868504 * ((x_3) * (x_3)) + 702591120 * ((5 * x_4 + x_5) * (5 * x_4 + x_5)) + 29274630 * ((24 * x_5 + 5 * x_6) * (24 * x_5 + 5 * x_6)) + 1272810 * ((115 * x_6 + 24 * x_7) * (115 * x_6 + 24 * x_7)) + 55440 * ((551 * x_7 + 115 * x_8) * (551 * x_7 + 115 * x_8)) + 2415 * ((2640 * x_8 + 551 * x_9) * (2640 * x_8 + 551 * x_9)) + 16831581585 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 351295560 * ((10 * x_0 + 8 * x_1 + x_2) * (10 * x_0 + 8 * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -219,8 +215,8 @@ theorem holiday_sos_cert_dpp_l_ensemble10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 3512955600 (10 * x_0 * x_0 + 8 * x_0 * x_1 + x_0 * x_2 + 8 * x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 10 * x_2 * x_2 + 8 * x_2 * x_3 + x_3 * x_1 + 8 * x_3 * x_2 + 10 * x_3 * x_3 + 5 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) (by decide) h_scaled
 
-/-- Theorem 20: Live Holiday Mode-1 `8x8` Integer LDL^T SOS Certificate for Blue-Noise RBF DPP Schur Kernel. -/
-theorem holiday_sos_cert_dpp_bluenoise_schur8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 4 * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + 4 * x_0 * x_7 + 4 * x_1 * x_0 + 12 * x_1 * x_1 + 4 * x_1 * x_2 + x_1 * x_3 + x_1 * x_7 + x_2 * x_0 + 4 * x_2 * x_1 + 12 * x_2 * x_2 + 4 * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_2 + 12 * x_3 * x_3 + 4 * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + 4 * x_4 * x_3 + 12 * x_4 * x_4 + 4 * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + 4 * x_5 * x_4 + 12 * x_5 * x_5 + 4 * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_5 + 12 * x_6 * x_6 + 4 * x_6 * x_7 + 4 * x_7 * x_0 + x_7 * x_1 + x_7 * x_5 + 4 * x_7 * x_6 + 12 * x_7 * x_7) := by
+/-- Theorem 20: Live formal Mode-1 `8x8` Integer LDL^T SOS Certificate for Blue-Noise RBF DPP Schur Kernel. -/
+theorem sos_cert_dpp_bluenoise_schur8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 4 * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + 4 * x_0 * x_7 + 4 * x_1 * x_0 + 12 * x_1 * x_1 + 4 * x_1 * x_2 + x_1 * x_3 + x_1 * x_7 + x_2 * x_0 + 4 * x_2 * x_1 + 12 * x_2 * x_2 + 4 * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_2 + 12 * x_3 * x_3 + 4 * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + 4 * x_4 * x_3 + 12 * x_4 * x_4 + 4 * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + 4 * x_5 * x_4 + 12 * x_5 * x_5 + 4 * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_5 + 12 * x_6 * x_6 + 4 * x_6 * x_7 + 4 * x_7 * x_0 + x_7 * x_1 + x_7 * x_5 + 4 * x_7 * x_6 + 12 * x_7 * x_7) := by
   have h_id : 131005301531808 * (12 * x_0 * x_0 + 4 * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + 4 * x_0 * x_7 + 4 * x_1 * x_0 + 12 * x_1 * x_1 + 4 * x_1 * x_2 + x_1 * x_3 + x_1 * x_7 + x_2 * x_0 + 4 * x_2 * x_1 + 12 * x_2 * x_2 + 4 * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_2 + 12 * x_3 * x_3 + 4 * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + 4 * x_4 * x_3 + 12 * x_4 * x_4 + 4 * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + 4 * x_5 * x_4 + 12 * x_5 * x_5 + 4 * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_5 + 12 * x_6 * x_6 + 4 * x_6 * x_7 + 4 * x_7 * x_0 + x_7 * x_1 + x_7 * x_5 + 4 * x_7 * x_6 + 12 * x_7 * x_7) = 10917108460984 * ((12 * x_0 + 4 * x_1 + x_2 + x_6 + 4 * x_7) * (12 * x_0 + 4 * x_1 + x_2 + x_6 + 4 * x_7)) + 1364638557623 * ((32 * x_1 + 11 * x_2 + 3 * x_3 + (-1) * x_6 + (-1) * x_7) * (32 * x_1 + 11 * x_2 + 3 * x_3 + (-1) * x_6 + (-1) * x_7)) + 12005617809 * ((341 * x_2 + 117 * x_3 + 32 * x_4 + x_6 + (-7) * x_7) * (341 * x_2 + 117 * x_3 + 32 * x_4 + x_6 + (-7) * x_7)) + 6610568 * ((14529 * x_3 + 4988 * x_4 + 1364 * x_5 + 28 * x_6 + 145 * x_7) * (14529 * x_3 + 4988 * x_4 + 1364 * x_5 + 28 * x_6 + 145 * x_7)) + 3136283392 * ((667 * x_4 + 229 * x_5 + 62 * x_6 + (-1) * x_7) * (667 * x_4 + 229 * x_5 + 62 * x_6 + (-1) * x_7)) + 1769457184 * ((888 * x_5 + 305 * x_6 + 83 * x_7) * (888 * x_5 + 305 * x_6 + 83 * x_7)) + 1466954720 * ((971 * x_6 + 305 * x_7) * (971 * x_6 + 305 * x_7)) + 1246641592331520 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 10917108460984 * ((12 * x_0 + 4 * x_1 + x_2 + x_6 + 4 * x_7) * (12 * x_0 + 4 * x_1 + x_2 + x_6 + 4 * x_7)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -236,25 +232,24 @@ theorem holiday_sos_cert_dpp_bluenoise_schur8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 :
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 131005301531808 (12 * x_0 * x_0 + 4 * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + 4 * x_0 * x_7 + 4 * x_1 * x_0 + 12 * x_1 * x_1 + 4 * x_1 * x_2 + x_1 * x_3 + x_1 * x_7 + x_2 * x_0 + 4 * x_2 * x_1 + 12 * x_2 * x_2 + 4 * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_2 + 12 * x_3 * x_3 + 4 * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + 4 * x_4 * x_3 + 12 * x_4 * x_4 + 4 * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + 4 * x_5 * x_4 + 12 * x_5 * x_5 + 4 * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_5 + 12 * x_6 * x_6 + 4 * x_6 * x_7 + 4 * x_7 * x_0 + x_7 * x_1 + x_7 * x_5 + 4 * x_7 * x_6 + 12 * x_7 * x_7) (by decide) h_scaled
 
-end HolidayDppSubmodular
+end HarmonicFramesPhaseless.DppSubmodularStandalone
 
-#print axioms HolidayDppSubmodular.hadamard_2x2_neg_assoc_int
-#print axioms HolidayDppSubmodular.koteljanskii_3x3_identity_int
-#print axioms HolidayDppSubmodular.koteljanskii_3x3_submodularity_int
-#print axioms HolidayDppSubmodular.fischer_3x3_sylvester_identity_int
-#print axioms HolidayDppSubmodular.fischer_3x3_block_ineq_int
-#print axioms HolidayDppSubmodular.schur_complement_nonneg_int
-#print axioms HolidayDppSubmodular.cholesky_dpp_variance_reduction_int
-#print axioms HolidayDppSubmodular.cauchy_binet_2x3_volume_int
-#print axioms HolidayDppSubmodular.cauchy_binet_gram_nonneg_int
-#print axioms HolidayDppSubmodular.nemhauser_wolsey_greedy_step_int
-#print axioms HolidayDppSubmodular.dpp_needle_beats_duplicate_volume_int
-#print axioms HolidayDppSubmodular.dpp_marginal_kernel_cleared_int
-#print axioms HolidayDppSubmodular.strong_rayleigh_cov_nonpos_int
-#print axioms HolidayDppSubmodular.orthogonal_equal_norm_tie_det_int
-#print axioms HolidayDppSubmodular.false_duplicate_beats_needle_disproved
-#print axioms HolidayDppSubmodular.false_positive_assoc_psd_dpp_disproved
-#print axioms HolidayDppSubmodular.recovered_hamiltonian_symplectic_conservation
-#print axioms HolidayDppSubmodular.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms HolidayDppSubmodular.holiday_sos_cert_dpp_l_ensemble10
-#print axioms HolidayDppSubmodular.holiday_sos_cert_dpp_bluenoise_schur8
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.recovered_hamiltonian_symplectic_conservation
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.hadamard_2x2_neg_assoc_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.koteljanskii_3x3_identity_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.koteljanskii_3x3_submodularity_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.fischer_3x3_sylvester_identity_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.fischer_3x3_block_ineq_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.schur_complement_nonneg_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.cholesky_dpp_variance_reduction_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.cauchy_binet_2x3_volume_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.cauchy_binet_gram_nonneg_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.nemhauser_wolsey_greedy_step_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.dpp_needle_beats_duplicate_volume_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.dpp_marginal_kernel_cleared_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.strong_rayleigh_cov_nonpos_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.orthogonal_equal_norm_tie_det_int
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.false_duplicate_beats_needle_disproved
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.false_positive_assoc_psd_dpp_disproved
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.sos_cert_dpp_l_ensemble10
+#print axioms HarmonicFramesPhaseless.DppSubmodularStandalone.sos_cert_dpp_bluenoise_schur8

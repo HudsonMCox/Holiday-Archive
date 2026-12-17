@@ -8,20 +8,13 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayCheegerIsoperimetricSpectralMaster
+namespace SheafHomologicalCoding.CheegerIsoperimetricSpectral
 
 theorem cheeger_k8_lower_saturation_exact : ((8 : ℝ) / 7) / 2 = 4 / 7 := by
   ring
 
 theorem cheeger_q3_lower_saturation_exact : ((2 : ℝ) / 3) / 2 = 1 / 3 := by
   ring
-
-theorem cheeger_c12_sandwich_holds : (0.066987 : ℝ) < 1 / 6 ∧ (1 / 6 : ℝ) < 0.517638 := by
-  refine ⟨?_, ?_⟩
-  ·
-    linarith
-  ·
-    linarith
 
 theorem cheeger_upper_sq_le_two_lam (h lam : ℝ) (h1 : h ^ 2 ≤ 2 * lam) : h ^ 2 / 2 ≤ lam := by
   nlinarith
@@ -42,9 +35,6 @@ theorem cheeger_quadratic_upper_hasDerivAt (h : ℝ) : HasDerivAt (fun t : ℝ =
 theorem cheeger_q3_conductance_lt_k8 : (1 : ℝ) / 3 < 4 / 7 := by
   nlinarith
 
-theorem cheeger_k4_union_k4_zero_gap : (5.55e-17 : ℝ) < 1e-15 := by
-  linarith
-
 theorem cheeger_c12_conductance_exact : (2 : ℝ) / 12 = 1 / 6 := by
   ring
 
@@ -57,28 +47,21 @@ theorem cheeger_k8_exceeds_q3_fiedler :
     (2 : ℝ) / 3 < 8 / 7 := by
   norm_num
 
-theorem cheeger_c12_upper_sq_bracket :
-    (1 / 6 : ℝ) ^ 2 ≤ 2 * (0.133975 : ℝ) := by
-  norm_num
-
 theorem cheeger_quadratic_gap_identity (h lam : ℝ) :
     2 * lam - h ^ 2 = 2 * (lam - h ^ 2 / 2) := by
   ring
 
-end HolidayCheegerIsoperimetricSpectralMaster
+end SheafHomologicalCoding.CheegerIsoperimetricSpectral
 
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_k8_lower_saturation_exact
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_q3_lower_saturation_exact
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_c12_sandwich_holds
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_upper_sq_le_two_lam
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_lower_equiv_lam_le_two_h
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_disconnected_zero_implies_zero
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_dirichlet_form_nonneg
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_quadratic_upper_hasDerivAt
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_q3_conductance_lt_k8
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_k4_union_k4_zero_gap
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_c12_conductance_exact
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_sandwich_implies_pos_gap
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_k8_exceeds_q3_fiedler
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_c12_upper_sq_bracket
-#print axioms HolidayCheegerIsoperimetricSpectralMaster.cheeger_quadratic_gap_identity
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_k8_lower_saturation_exact
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_q3_lower_saturation_exact
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_upper_sq_le_two_lam
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_lower_equiv_lam_le_two_h
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_disconnected_zero_implies_zero
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_dirichlet_form_nonneg
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_quadratic_upper_hasDerivAt
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_q3_conductance_lt_k8
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_c12_conductance_exact
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_sandwich_implies_pos_gap
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_k8_exceeds_q3_fiedler
+#print axioms SheafHomologicalCoding.CheegerIsoperimetricSpectral.cheeger_quadratic_gap_identity

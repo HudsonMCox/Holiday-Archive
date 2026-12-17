@@ -1,4 +1,4 @@
-# Poincaré–Hopf Index Theorem & Hairy Ball Obstruction Wall
+# Poincaré–Hopf Index Theorem & Hairy Ball Obstruction Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -14,14 +14,13 @@ $$
 | :--- | :--- | :--- | :--- |
 | Local winding indices ($2048$-pt contour) | Source $+1$, sink $+1$, saddle $-1$, quadratic vortex $+2$ | `src=1, sink=1, sad=-1, dbl=2` | PASS |
 | Surface index sums ($S^2$ dipole/quadrupole, $T^2$) | $\chi(S^2) = 2$ ($1+1$, $2+2-2$, $2$), $\chi(T^2) = 0$ ($1-2+1$) | `chi_s2_dip=2, chi_s2_quad=2, chi_t2=0` | PASS |
-| Hairy Ball Wall on $S^2$ ($V(\mathbf{x}) = \mathbf{e}_z - (\mathbf{e}_z\cdot\mathbf{x})\mathbf{x}$) | $\chi(S^2) = 2 \ne 0 \implies$ forced zeros at both poles ($\lVert V\rVert = \sin\theta$) | `wall_pole_norm = 0.000e0`, `eq_norm = 1.0000` | PASS (Wall Confirmed) |
+| Hairy Ball Wall on $S^2$ ($V(\mathbf{x}) = \mathbf{e}_z - (\mathbf{e}_z\cdot\mathbf{x})\mathbf{x}$) | $\chi(S^2) = 2 \ne 0 \implies$ forced zeros at both poles ($\lVert V\rVert = \sin\theta$) | `wall_pole_norm = 0.000e0`, `eq_norm = 1.0000` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Because $\chi(S^2) = 2 \ne 0$, the **Hairy Ball Theorem** forbids any nowhere-vanishing continuous tangent vector field on $S^2$: projecting any nonzero ambient direction onto $T S^2$ inevitably collapses to `0.000e0` at the poles.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayPoincareHopfIndexMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayPoincareHopfIndexVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`PoincareHopfIndexMathlib.lean`):** 13 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`PoincareHopfIndexStandalone.lean`):** 13 machine-checked theorems (including verified SOS Gram certificates).

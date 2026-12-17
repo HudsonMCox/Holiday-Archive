@@ -1,4 +1,4 @@
-# Fredholm Alternative on Compact Separable Integral Operators & Resonant Incompatibility Wall
+# Fredholm Alternative on Compact Separable Integral Operators & Resonant Incompatibility Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -21,7 +21,7 @@ By the **Fredholm Alternative** for $(I - \lambda K)u = f$:
 - **Non-Resonant Unique Solution ($\lambda = 3$)**: `max_res = 1.243e-14`.
 - **Resonant Compatible 4-Member Family ($\lambda = 1$)**: $\lvert \langle f, \phi_1 \rangle \rvert = 2.259 \times 10^{-16}$, `max_res = 1.776e-14` across $c \in \lbrace -7, 0, 2.5, 13 \rbrace$.
 
-## 3. Honest Failure Wall: Resonant Incompatibility ($\lambda = 1$, $f = \phi_1$)
+## 3. boundary counterexample: Resonant Incompatibility ($\lambda = 1$, $f = \phi_1$)
 
 At resonance $\lambda = 1$, taking $f = \phi_1 \notin \ker(I - K^{\ast})^{\perp}$ yields $\langle (I - K)u - \phi_1, \phi_1 \rangle = -1$ for EVERY $u \in L^2([0, 1])$, forcing the strict positive residual floor
 
@@ -29,8 +29,5 @@ $$
 \inf_{u \in L^2([0, 1])} \lVert (I - K)u - \phi_1 \rVert_2 = 1.000000000000 > 0.
 $$
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayFredholmAlternativeCompactOpMaster.lean`)**: Exact Hilbert–Schmidt norm, Fredholm determinant roots, non-resonant resolvent coefficients, and resonant $L^2$ lower bound wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayFredholmAlternativeCompactOpVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`FredholmAlternativeCompactOpMathlib.lean`)**: Exact Hilbert–Schmidt norm, Fredholm determinant roots, non-resonant resolvent coefficients, and resonant $L^2$ lower bound wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`FredholmAlternativeCompactOpStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Cauchy-Goursat Theorem, Residue Formula & Pole-Inside-Contour Wall
+// Verification Numerical Oracle: Cauchy-Goursat Theorem, Residue Formula & Pole-Inside-Contour Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Cauchy-Goursat Analytic Vanishing: contour integral around |z| = 2 (N = 256 trapezoidal rule on periodic S^1 -> spectral accuracy!)
@@ -48,7 +48,7 @@ fn contour_int_div_2pii<F: Fn(C64) -> C64>(r: f64, n: usize, f: F) -> C64 {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: CAUCHY-GOURSAT, RESIDUE THEOREM & NON-HOLOMORPHIC WALL ===");
+    println!("=== VERIFICATION: CAUCHY-GOURSAT, RESIDUE THEOREM & NON-HOLOMORPHIC WALL ===");
 
     let n = 256usize;
 

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayStiefelGrassmannMaster
+namespace AlgebraicOptTensorRank.StiefelGrassmann
 
 theorem stiefel_grassmann_fiber_dim_exact (n p : ℝ) : 2 * (n * p - p * (p + 1) / 2) = 2 * (p * (n - p)) + p * (p - 1) := by
   ring
@@ -95,21 +95,21 @@ theorem false_euclidean_step_preserves_stiefel_disproof :
     ¬ (∀ tau g : ℝ, tau ≠ 0 → g ≠ 0 → 1 + (tau * g) ^ 2 = 1) := by
   intro h; have h1 := h 1 1 (by norm_num) (by norm_num); norm_num at h1
 
-end HolidayStiefelGrassmannMaster
+end AlgebraicOptTensorRank.StiefelGrassmann
 
-#print axioms HolidayStiefelGrassmannMaster.stiefel_grassmann_fiber_dim_exact
-#print axioms HolidayStiefelGrassmannMaster.cayley_2d_exact_orthogonality
-#print axioms HolidayStiefelGrassmannMaster.cayley_3d_rodrigues_col_norms_exact
-#print axioms HolidayStiefelGrassmannMaster.cayley_3d_rodrigues_col_orthog_exact
-#print axioms HolidayStiefelGrassmannMaster.grassmann_horizontal_proj_exact
-#print axioms HolidayStiefelGrassmannMaster.wen_yin_woodbury_cayley_exact
-#print axioms HolidayStiefelGrassmannMaster.cayley_2d_norm_preservation_exact
-#print axioms HolidayStiefelGrassmannMaster.brockett_rayleigh_stationarity_exact
-#print axioms HolidayStiefelGrassmannMaster.grassmann_chordal_proj_exact_relation
-#print axioms HolidayStiefelGrassmannMaster.grassmann_chordal_proj_sandwich
-#print axioms HolidayStiefelGrassmannMaster.grassmann_o2_projector_gauge_invariance
-#print axioms HolidayStiefelGrassmannMaster.euclidean_tangent_step_drift_exact
-#print axioms HolidayStiefelGrassmannMaster.wen_yin_2p_vs_n_cubic_dominance
-#print axioms HolidayStiefelGrassmannMaster.false_euclidean_step_preserves_stiefel_norm
-#print axioms HolidayStiefelGrassmannMaster.cayley_cos_curve_hasDerivAt_zero
-#print axioms HolidayStiefelGrassmannMaster.false_euclidean_step_preserves_stiefel_disproof
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.stiefel_grassmann_fiber_dim_exact
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.cayley_2d_exact_orthogonality
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.cayley_3d_rodrigues_col_norms_exact
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.cayley_3d_rodrigues_col_orthog_exact
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.grassmann_horizontal_proj_exact
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.wen_yin_woodbury_cayley_exact
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.cayley_2d_norm_preservation_exact
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.brockett_rayleigh_stationarity_exact
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.grassmann_chordal_proj_exact_relation
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.grassmann_chordal_proj_sandwich
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.grassmann_o2_projector_gauge_invariance
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.euclidean_tangent_step_drift_exact
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.wen_yin_2p_vs_n_cubic_dominance
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.false_euclidean_step_preserves_stiefel_norm
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.cayley_cos_curve_hasDerivAt_zero
+#print axioms AlgebraicOptTensorRank.StiefelGrassmann.false_euclidean_step_preserves_stiefel_disproof

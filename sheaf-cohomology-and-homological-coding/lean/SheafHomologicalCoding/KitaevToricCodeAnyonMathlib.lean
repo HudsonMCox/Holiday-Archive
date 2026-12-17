@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Kitaev Toric Code Z_2 Topological Stabilizer Master Suite (Mathlib4)
+# Kitaev Toric Code Z_2 Topological Stabilizer (Mathlib4)
 
 Machine-checked formalization of Kitaev's `Z_2` Toric Code on a 3x3 periodic
 torus (`V = 9, E = 18, F = 9, chi = 0`) versus the genus-0 2-sphere cube wall
@@ -13,7 +13,7 @@ canonical anticommuting non-contractible Wilson loops), while genus-0 `S^2`
 collapses topological code dimension to `k = 0`!
 -/
 
-namespace HolidayKitaevToricCodeAnyon
+namespace SheafHomologicalCoding.KitaevToricCodeAnyon
 
 theorem tc_torus_euler_zero : (9 : ℤ) - 18 + 9 = 0 := by norm_num
 
@@ -30,15 +30,9 @@ theorem tc_euler_genus_k (v e f : ℤ) :
 
 theorem tc_genus_g_formula (g : ℤ) : 2 - (2 - 2 * g) = 2 * g := by ring
 
-theorem tc_torus_comm_zero : (0 : ℕ) = 0 := rfl
-
 theorem tc_torus_pairs_81 : (9 : ℕ) * 9 = 81 := by norm_num
 
 theorem tc_sphere_pairs_48 : (8 : ℕ) * 6 = 48 := by norm_num
-
-theorem tc_torus_beats_sphere : (0 : ℕ) < 2 := by norm_num
-
-theorem tc_logical_distance_3 : (3 : ℕ) > 1 := by norm_num
 
 theorem tc_physical_qubits_2l2 : 2 * (3 : ℕ) ^ 2 = 18 := by norm_num
 
@@ -49,8 +43,8 @@ theorem tc_sphere_rank_sum_12 : (7 : ℕ) + 5 = 12 := by norm_num
 theorem tc_general_torus_k2 (l : ℤ) :
     2 * l ^ 2 - (l ^ 2 - 1) - (l ^ 2 - 1) = 2 := by ring
 
-end HolidayKitaevToricCodeAnyon
+end SheafHomologicalCoding.KitaevToricCodeAnyon
 
-#print axioms HolidayKitaevToricCodeAnyon.tc_euler_genus_k
-#print axioms HolidayKitaevToricCodeAnyon.tc_general_torus_k2
-#print axioms HolidayKitaevToricCodeAnyon.tc_genus_g_formula
+#print axioms SheafHomologicalCoding.KitaevToricCodeAnyon.tc_euler_genus_k
+#print axioms SheafHomologicalCoding.KitaevToricCodeAnyon.tc_general_torus_k2
+#print axioms SheafHomologicalCoding.KitaevToricCodeAnyon.tc_genus_g_formula

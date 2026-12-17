@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Legendre Orthogonal Polynomials, Christoffel-Darboux vs Hilbert Monomial Wall
+// Verification Numerical Oracle: Legendre Orthogonal Polynomials, Christoffel-Darboux vs Hilbert Monomial Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Legendre polynomials P_0..P_7 on [-1, 1] via 3-term Bonnet recurrence (n+1) P_{n+1} = (2n+1) x P_n - n P_{n-1}:
@@ -45,7 +45,7 @@ fn solve_linear(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Vec<f64> {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: LEGENDRE ORTHOGONALITY, CHRISTOFFEL-DARBOUX & HILBERT MONOMIAL WALL ===");
+    println!("=== VERIFICATION: LEGENDRE ORTHOGONALITY, CHRISTOFFEL-DARBOUX & HILBERT MONOMIAL WALL ===");
 
     // 1. Verify <P_m, P_n> = 2/(2n+1) delta_{mn} for m,n in 0..=6 via fine composite Simpson (2000 intervals)
     let m_int = 4000usize;

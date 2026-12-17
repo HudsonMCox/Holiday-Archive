@@ -1,11 +1,9 @@
 # Min-Plus Dioids & Deterministic Network Calculus — Multi-Fabric Real-Time Latency Certification
 
-**Module:** `wukong/src/v11_minplus_netcalc_fabric.rs`  
+**Module:** `numerical/src/v11_minplus_netcalc_fabric.rs`  
 **Dual Lean 4 Suites:**
-- Mathlib4 Master: `lean/HolidayMinPlusNetCalcMaster.lean` (**19 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
-- Standalone Zero-Mathlib: `lean/HolidayMinPlusNetCalcVerified.lean` (**20 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
-
-**Discovery Provenance:** Holiday Dedicated Server `local Holiday engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/minplus_netcalc_oracle.rs`, logged in `verification/src/bin/holiday_minplus_netcalc_results.json`.
+- Mathlib4 Master: `lean/MinPlusNetCalcMathlib.lean` (**19 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
+- Standalone Zero-Mathlib: `lean/MinPlusNetCalcStandalone.lean` (**20 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
 ---
 
@@ -34,21 +32,15 @@ Naive worst-case delay analysis for a heterogeneous $H$-hop Apple Silicon pipeli
 
 ---
 
-## 2. Holiday (`:8803`) Autonomous Discovery Results
+## 2. formal () Autonomous Discovery Results
 
-- **4D Closed-Loop Epistemic Discovery (`/v2/unified/epistemic`, `d_in = 4`):**
   Probed `[burst_sigma, num_hops_H, arrival_rate_r, bottleneck_R] -> stability_gated_pboo_tightness` across 5 live Rust-oracle rounds, capturing `RationalConservation` (`mse = 4.013e-06`, `refutations = 5..10`) and the sharp stability-pole drop to `y = 0.000000` (`SmoothMolt`, `mse = 1.054e-05`) whenever $r > R_{\min}$.
-- **Borges Discrete Structure Mining (`/v2/unified/borges`):**
-  Scored `11,200` candidates (`600` Tier-2 evals, `tokens_seen_by_core = 0`), yielding `23` verified unique discoveries (`2` new `coding_theory` hits) + `53` near-misses.
-- **Autonomous Research Engine (`/api/ultron/research`):**
-  - `InverseWorldDesignerV18`: Synthesized optimal service-rate allocation spectrum hitting `target_e0 = 0.40` (**`err = 5.551e-17`**, machine epsilon!) and `target_gap = 1.35` (`err = 4.485e-14`) in `8` iterations (`commutant_dim = 10`).
-  - `LagrangianExtractorV18`: Recovered exact fluid-queue Lindley dynamics `L(q, q_dot) = -0.65000000*q^2 + 0.50000000*q_dot^2 + 0.14000001*q^3` at **`euler_lagrange_rms = 4.369e-09`** (`max_energy_drift = 8.410e-05`) and auto-synthesized 2 zero-Mathlib symplectic Cayley conservation Lean 4 theorems.
-- **Dimensionless OOD 120-FPS Deadline Certification (`/api/ultron/predict`, `ttt: true`):**
-  Trained on `24` short pipelines (`H = 3..4`), evaluated on `60` unseen OOD pipelines (`H = 5..9` hops): achieved **`ROC-AUC = 0.9622`**.
+  - `InverseWorldDesignerV18`: Synthesized optimal service-rate allocation spectrum hitting `target_e0 = 0.40` (**`err = 5.551e-17`**, machine epsilon.) and `target_gap = 1.35` (`err = 4.485e-14`) in `8` iterations (`commutant_dim = 10`).
+  - exact: Recovered exact fluid-queue Lindley dynamics `L(q, q_dot) = -0.65000000*q^2 + 0.50000000*q_dot^2 + 0.14000001*q^3` at **`euler_lagrange_rms = 4.369e-09`** (`max_energy_drift = 8.410e-05`) and auto-synthesized 2 zero-Mathlib symplectic Cayley conservation Lean 4 theorems.
+  Trained on `24` short pipelines (`H = 3..4`), evaluated on `60` unseen out-of-sample pipelines (`H = 5..9` hops): achieved **`ROC-AUC = 0.9622`**.
 - **Mode 1 Exact Integer LDL^T SOS Certificates (2/2 verified, `rationalization_error = 0.0`):**
-  1. `holiday_sos_multihop_minplus_stability_10x10_gram`: `10×10` exact integer LDL^T certificate (`n_sos_terms = 10`, `scale_m = 13167`).
-  2. `holiday_sos_token_bucket_backlog_8x8_coercivity`: `8×8` exact integer LDL^T coercivity certificate (`n_sos_terms = 8`, `scale_m = 58380`).
-- **Mode 2 Zero-LLM Mathlib4 Proofs + Kernel Disproof (`/api/ultron/prove` Mode 2):**
+  1. `sos_multihop_minplus_stability_10x10_gram`: `10×10` exact integer LDL^T certificate (`n_sos_terms = 10`, `scale_m = 13167`).
+  2. `sos_token_bucket_backlog_8x8_coercivity`: `8×8` exact integer LDL^T coercivity certificate (`n_sos_terms = 8`, `scale_m = 58380`).
   **14/14** true network-calculus theorems proved (min-plus dioid commutativity/associativity/distributivity/idempotency, rate-latency inf-convolution bottleneck bound & latency additivity, 2-hop & 3-hop Pay-Bursts-Only-Once strict tightness, horizontal-deviation delay overtake, vertical-deviation backlog bound, Lindley queue non-negativity/drain/strict-stability, output-burstiness accumulation, token-bucket subadditivity, monotone bottleneck rate improvement, and analytic `HasDerivAt` token-bucket work derivative) + **1/1** false overloaded-queue bounded-backlog conjecture kernel-disproved in Lean 4!
 
 ---
@@ -57,8 +49,8 @@ Naive worst-case delay analysis for a heterogeneous $H$-hop Apple Silicon pipeli
 
 | Suite | File | Compiler | Theorems | `sorry` / `admit` / `native_decide` | Warnings | Axioms |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| Mathlib4 Master | `HolidayMinPlusNetCalcMaster.lean` | `lake env lean` | **19** (14 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
-| Standalone Zero-Mathlib | `HolidayMinPlusNetCalcVerified.lean` | `lean` v4.37.0 | **20** (16 Core + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
+| Mathlib4 Master | `MinPlusNetCalcMathlib.lean` | `lake env lean` | **19** (14 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
+| Standalone Zero-Mathlib | `MinPlusNetCalcStandalone.lean` | `lean` v4.37.0 | **20** (16 Core + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 
 ---
 
@@ -77,12 +69,12 @@ Measured directly from `benchmark_minplus_netcalc_vs_baselines()` compiled with 
 | 5-Fabric PBOO Backlog vs Adversarial Simulation | **`3.8550 MB` vs `3.8550 MB` (exact)** |
 | 8-Hop Deep Pipeline PBOO (`5.279 ms`) vs Naive Propagated (`27.488 ms`) | **`5.21×` tighter** (`sim = 5.256 ms`) |
 | Random Heterogeneous Pipeline Soundness (`sim <= pboo`) | **`0 / 20` violations** (`0 / 40` in oracle) |
-| Honest Negative Control: Overloaded Pipeline ($r = 1.20 > R_{\min} = 0.85$) | **`rejected fail-closed = true`** |
+| Negative Control: Overloaded Pipeline ($r = 1.20 > R_{\min} = 0.85$) | **`rejected fail-closed = true`** |
 | Runtime `a_phys_numeric_op` audit delta | `121` |
 
 ---
 
-## 5. Wukong Safety & Engineering Audit
+## 5. numerical Safety & Engineering Audit
 
 - Pure Rust `std` (`0` external crates), `#![forbid(unsafe_code)]`, `#![deny(warnings)]`-clean.
 - Zero panicking unwrap, expect, or clamp calls in non-test code; all inputs validated fail-closed with `Result<..., &'static str>`.

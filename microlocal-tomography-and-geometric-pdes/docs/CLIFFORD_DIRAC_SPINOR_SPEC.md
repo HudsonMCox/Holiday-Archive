@@ -1,9 +1,8 @@
 # Clifford Algebra Cl(1, 3), Dirac Gamma Matrices, Feynman Slash & Chirality
 
-- **Mathlib4 Suite:** `HolidayCliffordDiracSpinorMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayCliffordDiracSpinorVerified.lean`
+- **Mathlib4 Suite:** `CliffordDiracSpinorMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `CliffordDiracSpinorStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `clifford_dirac_spinor_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `11` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -17,4 +16,4 @@ $$
 
 - **Exhaustive $\mathrm{Cl}(1, 3)$ Anticommutators (`16/16` pairs) & $\gamma^5$ Chirality:** Exact `0.00e0` error on all anticommutators, $(\gamma^5)^2 - I_4 = 0.00\mathrm{e}0$, and $\lbrace \gamma^5, \gamma^{\mu} \rbrace = 0.00\mathrm{e}0$.
 - **Feynman Slash Identity ($p = [5, 1.2, -2.4, 3], m^2 = 8.80$):** $\lVert (\not{p})^2 - m^2 I_4 \rVert = 3.55\mathrm{e}{-15}$.
-- **Honest Tachyonic Spacelike Wall ($E = 2 < \lvert p \rvert = 3$):** $m^2 = -5.00 < 0$ exits the real-mass spinor hyperboloid.
+- **Tachyonic Spacelike Wall ($E = 2 < \lvert p \rvert = 3$):** $m^2 = -5.00 < 0$ exits the real-mass spinor hyperboloid.

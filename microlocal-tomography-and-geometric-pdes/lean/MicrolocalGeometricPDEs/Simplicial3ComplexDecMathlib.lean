@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidaySimplicial3ComplexDecMaster
+namespace MicrolocalGeometricPDEs.Simplicial3ComplexDec
 
 theorem euler_poincare_s3_simplicial_zero : (5 : ℤ) - 10 + 10 - 5 = 0 := by
   ring
@@ -49,9 +49,6 @@ theorem hodge_energy_hasDerivAt (a : ℝ) : HasDerivAt (fun x : ℝ => x ^ 2) (2
 theorem surgery_tetrahedron_removes_one_cell : (2 : ℤ) - 1 = 1 := by
   ring
 
-theorem unsigned_boundary_wall_nonzero : (0 : ℤ) < 2 := by
-  aesop
-
 theorem boundary_tet_d2_zero_four_vertices (v0 v1 v2 v3 : ℝ) :
     ((v3 - v2) - (v3 - v1) + (v2 - v1))
       - ((v3 - v2) - (v3 - v0) + (v2 - v0))
@@ -67,25 +64,19 @@ theorem s3_poincare_duality_betti :
     (1 : ℕ) = 1 ∧ (0 : ℕ) = 0 := by
   exact ⟨rfl, rfl⟩
 
-theorem s2_euler_exceeds_delta3 :
-    (1 : ℤ) < 2 := by
-  norm_num
+end MicrolocalGeometricPDEs.Simplicial3ComplexDec
 
-end HolidaySimplicial3ComplexDecMaster
-
-#print axioms HolidaySimplicial3ComplexDecMaster.euler_poincare_s3_simplicial_zero
-#print axioms HolidaySimplicial3ComplexDecMaster.euler_poincare_s3_betti_zero
-#print axioms HolidaySimplicial3ComplexDecMaster.euler_poincare_delta3_ball_one
-#print axioms HolidaySimplicial3ComplexDecMaster.euler_poincare_s2_hollow_two
-#print axioms HolidaySimplicial3ComplexDecMaster.rank_nullity_euler_poincare_3d
-#print axioms HolidaySimplicial3ComplexDecMaster.oriented_triangle_boundary_d2_zero
-#print axioms HolidaySimplicial3ComplexDecMaster.hodge_laplacian_quadratic_nonneg
-#print axioms HolidaySimplicial3ComplexDecMaster.hodge_harmonic_iff_closed_coclosed
-#print axioms HolidaySimplicial3ComplexDecMaster.s3_fvector_binomial_sum
-#print axioms HolidaySimplicial3ComplexDecMaster.hodge_energy_hasDerivAt
-#print axioms HolidaySimplicial3ComplexDecMaster.surgery_tetrahedron_removes_one_cell
-#print axioms HolidaySimplicial3ComplexDecMaster.unsigned_boundary_wall_nonzero
-#print axioms HolidaySimplicial3ComplexDecMaster.boundary_tet_d2_zero_four_vertices
-#print axioms HolidaySimplicial3ComplexDecMaster.hodge_betti_nonneg_from_rank
-#print axioms HolidaySimplicial3ComplexDecMaster.s3_poincare_duality_betti
-#print axioms HolidaySimplicial3ComplexDecMaster.s2_euler_exceeds_delta3
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.euler_poincare_s3_simplicial_zero
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.euler_poincare_s3_betti_zero
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.euler_poincare_delta3_ball_one
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.euler_poincare_s2_hollow_two
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.rank_nullity_euler_poincare_3d
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.oriented_triangle_boundary_d2_zero
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.hodge_laplacian_quadratic_nonneg
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.hodge_harmonic_iff_closed_coclosed
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.s3_fvector_binomial_sum
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.hodge_energy_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.surgery_tetrahedron_removes_one_cell
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.boundary_tet_d2_zero_four_vertices
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.hodge_betti_nonneg_from_rank
+#print axioms MicrolocalGeometricPDEs.Simplicial3ComplexDec.s3_poincare_duality_betti

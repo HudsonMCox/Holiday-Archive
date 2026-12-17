@@ -64,7 +64,7 @@ fn cut_capacity(cap: &[Vec<i64>], in_s: &[bool]) -> i64 {
 }
 
 fn main() {
-    println!("=== WAVE-10 #2 ORACLE: EDMONDS-KARP MAX-FLOW MIN-CUT DUALITY & BOTTLENECK WALL ===");
+    println!("=== ORACLE: EDMONDS-KARP MAX-FLOW MIN-CUT DUALITY & BOTTLENECK WALL ===");
     // 1. Classic CLRS 6-node directed flow network (s=0, t=5): exact Max-Flow == Min-Cut == 23!
     let n = 6usize;
     let mut cap = vec![vec![0i64; n]; n];

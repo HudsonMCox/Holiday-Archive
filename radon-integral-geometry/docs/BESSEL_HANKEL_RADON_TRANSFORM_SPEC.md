@@ -1,4 +1,4 @@
-# 2D Radial Hankel–Bessel Transform, Gaussian Self-Duality & Unweighted 1D Cosine Wall
+# 2D Radial Hankel–Bessel Transform, Gaussian Self-Duality & Unweighted 1D Cosine Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -20,12 +20,9 @@ $$
 - **Laguerre–Gaussian Mode**: `max_err = 1.110e-15`.
 - **Hankel–Plancherel Energy**: $E_{\text{space}} = E_{\text{freq}} = \pi = 3.141592653590$ (`err = 1.776e-15`).
 
-## 3. Honest Failure Wall: Unweighted 1D Cosine Transform Drops the Radial Jacobian $r\,dr$
+## 3. boundary counterexample: Unweighted 1D Cosine Transform Drops the Radial Jacobian $r\,dr$
 
 Replacing the 2D Hankel kernel $2\pi J_0(kr)\,r\,dr$ with a naive 1D cosine transform $2\int_0^\infty f(r)\cos(kr)\,dr$ drops the polar area element $2\pi r\,dr$, mispredicting the DC spectrum at $k = 0$ as $\sqrt{2\pi} = 2.506628275$ instead of $2\pi = 6.283185307$ — a **60.106% relative error** ($2.5\times$ attenuation).
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayBesselHankelRadonTransformMaster.lean`)**: Exact Laguerre polynomial `HasDerivAt`, radial Jacobian nonnegativity, machine-precision transform bounds, and 60% 1D-cosine wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayBesselHankelRadonTransformVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`BesselHankelRadonTransformMathlib.lean`)**: Exact Laguerre polynomial `HasDerivAt`, radial Jacobian nonnegativity, machine-precision transform bounds, and 60% 1D-cosine wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`BesselHankelRadonTransformStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

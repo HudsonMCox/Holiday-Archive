@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-14 Batch 1 (Suite 157):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 157):
 // Green-Stokes Circulation Theorem, Conservative Path Independence & Aharonov-Bohm Punctured-Plane Wall
 // Zero external crates; compiles with `rustc -O`.
 

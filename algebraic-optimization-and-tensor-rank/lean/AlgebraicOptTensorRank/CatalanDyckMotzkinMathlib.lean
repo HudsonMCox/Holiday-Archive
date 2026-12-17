@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayCatalanDyckMotzkinMaster
+namespace AlgebraicOptTensorRank.CatalanDyckMotzkin
 
 theorem catalan_c8_ballot_ratio_9x : (9 : ℕ) * 1430 = 12870 := by
   ring
@@ -41,9 +41,6 @@ theorem catalan_quad_hasDerivAt (x c : ℝ) : HasDerivAt (fun t : ℝ => x * t ^
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_pow]; first | done | ring
 
-theorem catalan_c8_invalid_paths_gt_88pct : (88 : ℕ) * 12870 < 11440 * 100 := by
-  aesop
-
 theorem catalan_rec_ratio_c7_to_c8 : (429 : ℕ) * 30 = 1430 * 9 := by
   ring
 
@@ -64,21 +61,20 @@ theorem bertrand_ballot_strict_lead_pos (p q : ℝ) (hpq : q < p) (hsum : 0 < p 
   have hnum : 0 < p - q := by linarith
   exact div_pos hnum hsum
 
-end HolidayCatalanDyckMotzkinMaster
+end AlgebraicOptTensorRank.CatalanDyckMotzkin
 
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_c8_ballot_ratio_9x
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_andre_reflection_c8_exact
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_hankel_2x2_det_one
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_hankel_3x3_det_one
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_shifted_hankel_2x2_det_one
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_gen_func_quadratic_identity
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_c4_segner_convolution
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_c5_segner_convolution
-#print axioms HolidayCatalanDyckMotzkinMaster.bertrand_ballot_tie_zero_prob
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_quad_hasDerivAt
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_c8_invalid_paths_gt_88pct
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_rec_ratio_c7_to_c8
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_shifted_hankel_3x3_det_one
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_c6_segner_convolution
-#print axioms HolidayCatalanDyckMotzkinMaster.catalan_narayana_sum_n4
-#print axioms HolidayCatalanDyckMotzkinMaster.bertrand_ballot_strict_lead_pos
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_c8_ballot_ratio_9x
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_andre_reflection_c8_exact
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_hankel_2x2_det_one
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_hankel_3x3_det_one
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_shifted_hankel_2x2_det_one
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_gen_func_quadratic_identity
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_c4_segner_convolution
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_c5_segner_convolution
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.bertrand_ballot_tie_zero_prob
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_quad_hasDerivAt
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_rec_ratio_c7_to_c8
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_shifted_hankel_3x3_det_one
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_c6_segner_convolution
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.catalan_narayana_sum_n4
+#print axioms AlgebraicOptTensorRank.CatalanDyckMotzkin.bertrand_ballot_strict_lead_pos

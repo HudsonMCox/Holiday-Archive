@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-15 Batch 2 (Suite 168):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 168):
 // Sturm-Liouville Self-Adjoint Orthogonality, Potential Monotonicity & Non-Self-Adjoint Convection Wall
 // Zero external crates; compiles with `rustc -O`.
 

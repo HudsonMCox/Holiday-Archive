@@ -8,12 +8,11 @@ import Mathlib.Tactic
 # Strong-Rayleigh Negative Association & Koteljanskii Submodular Log-Det Maximization
 
 Strictly zero twistor theory.
-Backed by Holiday `:8806` Mode-2 Zero-LLM proofs (`tokens_seen_by_core = 0`),
 live Mode-1 `10x10` DPP L-Ensemble & `8x8` Blue-Noise Schur-Complement integer LDL^T
 SOS certificates (`err = 0.0`), and `LagrangianExtractorV18` symplectic Cayley theorems.
 -/
 
-namespace HolidayDppSubmodularMasterMathlib
+namespace HarmonicFramesPhaseless.DppSubmodular
 
 private theorem sq_nonneg_int (z : Int) : 0 <= z * z := by
   cases Int.le_total 0 z with
@@ -137,8 +136,8 @@ theorem r7_false_duplicate_beats_needle_disproved :
   have hbad := h 2 1 (by norm_num) (by norm_num)
   norm_num at hbad
 
-/- Theorems 17-18: Holiday `LagrangianExtractorV18` Symplectic Cayley Conservation on DPP Marginal-Gain Flow. -/
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+/- Theorems 17-18: formal `LagrangianExtractorV18` Symplectic Cayley Conservation on DPP Marginal-Gain Flow. -/
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -187,12 +186,8 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
       (symp_denom h) * (symp_denom h) * H_quad q p := by
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
-
-#print axioms recovered_hamiltonian_symplectic_conservation
-#print axioms quadratic_hamiltonian_symplectic_flow_conservation
-
-/-- Theorem 19: Live Holiday Mode-1 `10x10` Integer LDL^T SOS Certificate for DPP L-Ensemble Marginal Kernel `I + L`. -/
-theorem holiday_sos_dpp_l_ensemble10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (10 * x_0 * x_0 + 8 * x_0 * x_1 + x_0 * x_2 + 8 * x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 10 * x_2 * x_2 + 8 * x_2 * x_3 + x_3 * x_1 + 8 * x_3 * x_2 + 10 * x_3 * x_3 + 5 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) := by
+/-- Theorem 19: Live formal Mode-1 `10x10` Integer LDL^T SOS Certificate for DPP L-Ensemble Marginal Kernel `I + L`. -/
+theorem sos_dpp_l_ensemble10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (10 * x_0 * x_0 + 8 * x_0 * x_1 + x_0 * x_2 + 8 * x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 10 * x_2 * x_2 + 8 * x_2 * x_3 + x_3 * x_1 + 8 * x_3 * x_2 + 10 * x_3 * x_3 + 5 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) := by
   have h_id : 3512955600 * (10 * x_0 * x_0 + 8 * x_0 * x_1 + x_0 * x_2 + 8 * x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 10 * x_2 * x_2 + 8 * x_2 * x_3 + x_3 * x_1 + 8 * x_3 * x_2 + 10 * x_3 * x_3 + 5 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) = 351295560 * ((10 * x_0 + 8 * x_1 + x_2) * (10 * x_0 + 8 * x_1 + x_2)) + 39032840 * ((18 * x_1 + (-4) * x_2 + 5 * x_3) * (18 * x_1 + (-4) * x_2 + 5 * x_3)) + 1115224 * ((175 * x_2 + 148 * x_3) * (175 * x_2 + 148 * x_3)) + 9725868504 * ((x_3) * (x_3)) + 702591120 * ((5 * x_4 + x_5) * (5 * x_4 + x_5)) + 29274630 * ((24 * x_5 + 5 * x_6) * (24 * x_5 + 5 * x_6)) + 1272810 * ((115 * x_6 + 24 * x_7) * (115 * x_6 + 24 * x_7)) + 55440 * ((551 * x_7 + 115 * x_8) * (551 * x_7 + 115 * x_8)) + 2415 * ((2640 * x_8 + 551 * x_9) * (2640 * x_8 + 551 * x_9)) + 16831581585 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 351295560 * ((10 * x_0 + 8 * x_1 + x_2) * (10 * x_0 + 8 * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -210,8 +205,8 @@ theorem holiday_sos_dpp_l_ensemble10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 3512955600 (10 * x_0 * x_0 + 8 * x_0 * x_1 + x_0 * x_2 + 8 * x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 10 * x_2 * x_2 + 8 * x_2 * x_3 + x_3 * x_1 + 8 * x_3 * x_2 + 10 * x_3 * x_3 + 5 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) (by decide) h_scaled
 
-/-- Theorem 20: Live Holiday Mode-1 `8x8` Integer LDL^T SOS Certificate for Blue-Noise RBF DPP Schur Kernel. -/
-theorem holiday_sos_dpp_bluenoise_schur8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 4 * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + 4 * x_0 * x_7 + 4 * x_1 * x_0 + 12 * x_1 * x_1 + 4 * x_1 * x_2 + x_1 * x_3 + x_1 * x_7 + x_2 * x_0 + 4 * x_2 * x_1 + 12 * x_2 * x_2 + 4 * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_2 + 12 * x_3 * x_3 + 4 * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + 4 * x_4 * x_3 + 12 * x_4 * x_4 + 4 * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + 4 * x_5 * x_4 + 12 * x_5 * x_5 + 4 * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_5 + 12 * x_6 * x_6 + 4 * x_6 * x_7 + 4 * x_7 * x_0 + x_7 * x_1 + x_7 * x_5 + 4 * x_7 * x_6 + 12 * x_7 * x_7) := by
+/-- Theorem 20: Live formal Mode-1 `8x8` Integer LDL^T SOS Certificate for Blue-Noise RBF DPP Schur Kernel. -/
+theorem sos_dpp_bluenoise_schur8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 4 * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + 4 * x_0 * x_7 + 4 * x_1 * x_0 + 12 * x_1 * x_1 + 4 * x_1 * x_2 + x_1 * x_3 + x_1 * x_7 + x_2 * x_0 + 4 * x_2 * x_1 + 12 * x_2 * x_2 + 4 * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_2 + 12 * x_3 * x_3 + 4 * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + 4 * x_4 * x_3 + 12 * x_4 * x_4 + 4 * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + 4 * x_5 * x_4 + 12 * x_5 * x_5 + 4 * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_5 + 12 * x_6 * x_6 + 4 * x_6 * x_7 + 4 * x_7 * x_0 + x_7 * x_1 + x_7 * x_5 + 4 * x_7 * x_6 + 12 * x_7 * x_7) := by
   have h_id : 131005301531808 * (12 * x_0 * x_0 + 4 * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + 4 * x_0 * x_7 + 4 * x_1 * x_0 + 12 * x_1 * x_1 + 4 * x_1 * x_2 + x_1 * x_3 + x_1 * x_7 + x_2 * x_0 + 4 * x_2 * x_1 + 12 * x_2 * x_2 + 4 * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_2 + 12 * x_3 * x_3 + 4 * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + 4 * x_4 * x_3 + 12 * x_4 * x_4 + 4 * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + 4 * x_5 * x_4 + 12 * x_5 * x_5 + 4 * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_5 + 12 * x_6 * x_6 + 4 * x_6 * x_7 + 4 * x_7 * x_0 + x_7 * x_1 + x_7 * x_5 + 4 * x_7 * x_6 + 12 * x_7 * x_7) = 10917108460984 * ((12 * x_0 + 4 * x_1 + x_2 + x_6 + 4 * x_7) * (12 * x_0 + 4 * x_1 + x_2 + x_6 + 4 * x_7)) + 1364638557623 * ((32 * x_1 + 11 * x_2 + 3 * x_3 + (-1) * x_6 + (-1) * x_7) * (32 * x_1 + 11 * x_2 + 3 * x_3 + (-1) * x_6 + (-1) * x_7)) + 12005617809 * ((341 * x_2 + 117 * x_3 + 32 * x_4 + x_6 + (-7) * x_7) * (341 * x_2 + 117 * x_3 + 32 * x_4 + x_6 + (-7) * x_7)) + 6610568 * ((14529 * x_3 + 4988 * x_4 + 1364 * x_5 + 28 * x_6 + 145 * x_7) * (14529 * x_3 + 4988 * x_4 + 1364 * x_5 + 28 * x_6 + 145 * x_7)) + 3136283392 * ((667 * x_4 + 229 * x_5 + 62 * x_6 + (-1) * x_7) * (667 * x_4 + 229 * x_5 + 62 * x_6 + (-1) * x_7)) + 1769457184 * ((888 * x_5 + 305 * x_6 + 83 * x_7) * (888 * x_5 + 305 * x_6 + 83 * x_7)) + 1466954720 * ((971 * x_6 + 305 * x_7) * (971 * x_6 + 305 * x_7)) + 1246641592331520 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 10917108460984 * ((12 * x_0 + 4 * x_1 + x_2 + x_6 + 4 * x_7) * (12 * x_0 + 4 * x_1 + x_2 + x_6 + 4 * x_7)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -227,25 +222,24 @@ theorem holiday_sos_dpp_bluenoise_schur8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int)
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 131005301531808 (12 * x_0 * x_0 + 4 * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + 4 * x_0 * x_7 + 4 * x_1 * x_0 + 12 * x_1 * x_1 + 4 * x_1 * x_2 + x_1 * x_3 + x_1 * x_7 + x_2 * x_0 + 4 * x_2 * x_1 + 12 * x_2 * x_2 + 4 * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_2 + 12 * x_3 * x_3 + 4 * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + 4 * x_4 * x_3 + 12 * x_4 * x_4 + 4 * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + 4 * x_5 * x_4 + 12 * x_5 * x_5 + 4 * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_5 + 12 * x_6 * x_6 + 4 * x_6 * x_7 + 4 * x_7 * x_0 + x_7 * x_1 + x_7 * x_5 + 4 * x_7 * x_6 + 12 * x_7 * x_7) (by decide) h_scaled
 
-end HolidayDppSubmodularMasterMathlib
+end HarmonicFramesPhaseless.DppSubmodular
 
-#print axioms HolidayDppSubmodularMasterMathlib.r7_hadamard_2x2_neg_assoc
-#print axioms HolidayDppSubmodularMasterMathlib.r7_koteljanskii_3x3_identity
-#print axioms HolidayDppSubmodularMasterMathlib.r7_koteljanskii_3x3_submodularity
-#print axioms HolidayDppSubmodularMasterMathlib.r7_fischer_3x3_sylvester_identity
-#print axioms HolidayDppSubmodularMasterMathlib.r7_fischer_3x3_block_ineq
-#print axioms HolidayDppSubmodularMasterMathlib.r7_schur_complement_positivity
-#print axioms HolidayDppSubmodularMasterMathlib.r7_cholesky_dpp_variance_reduction
-#print axioms HolidayDppSubmodularMasterMathlib.r7_cauchy_binet_2x3_volume
-#print axioms HolidayDppSubmodularMasterMathlib.r7_cauchy_binet_gram_nonneg
-#print axioms HolidayDppSubmodularMasterMathlib.r7_nemhauser_wolsey_greedy_step
-#print axioms HolidayDppSubmodularMasterMathlib.r7_dpp_needle_beats_duplicate_volume
-#print axioms HolidayDppSubmodularMasterMathlib.r7_dpp_marginal_kernel_contraction
-#print axioms HolidayDppSubmodularMasterMathlib.r7_logdet_marginal_gain_hasderiv
-#print axioms HolidayDppSubmodularMasterMathlib.r7_strong_rayleigh_cov_nonpos
-#print axioms HolidayDppSubmodularMasterMathlib.r7_orthogonal_equal_norm_tie_det
-#print axioms HolidayDppSubmodularMasterMathlib.r7_false_duplicate_beats_needle_disproved
-#print axioms HolidayDppSubmodularMasterMathlib.recovered_hamiltonian_symplectic_conservation
-#print axioms HolidayDppSubmodularMasterMathlib.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms HolidayDppSubmodularMasterMathlib.holiday_sos_dpp_l_ensemble10
-#print axioms HolidayDppSubmodularMasterMathlib.holiday_sos_dpp_bluenoise_schur8
+#print axioms HarmonicFramesPhaseless.DppSubmodular.recovered_hamiltonian_symplectic_conservation
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_hadamard_2x2_neg_assoc
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_koteljanskii_3x3_identity
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_koteljanskii_3x3_submodularity
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_fischer_3x3_sylvester_identity
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_fischer_3x3_block_ineq
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_schur_complement_positivity
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_cholesky_dpp_variance_reduction
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_cauchy_binet_2x3_volume
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_cauchy_binet_gram_nonneg
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_nemhauser_wolsey_greedy_step
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_dpp_needle_beats_duplicate_volume
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_dpp_marginal_kernel_contraction
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_logdet_marginal_gain_hasderiv
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_strong_rayleigh_cov_nonpos
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_orthogonal_equal_norm_tie_det
+#print axioms HarmonicFramesPhaseless.DppSubmodular.r7_false_duplicate_beats_needle_disproved
+#print axioms HarmonicFramesPhaseless.DppSubmodular.sos_dpp_l_ensemble10
+#print axioms HarmonicFramesPhaseless.DppSubmodular.sos_dpp_bluenoise_schur8

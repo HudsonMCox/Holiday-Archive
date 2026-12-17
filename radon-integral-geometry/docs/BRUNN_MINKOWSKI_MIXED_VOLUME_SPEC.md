@@ -1,4 +1,4 @@
-# Brunn–Minkowski Volume Concavity, Alexandrov–Fenchel Mixed Area & Un-Rooted Concavity Wall
+# Brunn–Minkowski Volume Concavity, Alexandrov–Fenchel Mixed Area & Un-Rooted Concavity Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -22,12 +22,9 @@ with equality if and only if $K$ and $L$ are homothetic. For $K = [0, 4] \times 
 - **Homothetic Equality ($L = 2K$)**: `homothetic_AF_gap = 0.000e0`.
 - **3D Prism Benchmark**: Midpoint $\frac{1}{2}(A + B)$ has $\mathrm{Vol} = \frac{81}{4} = 20.25$, giving $20.25^{1/3} - 2 = 0.725681 > 0$.
 
-## 3. Honest Failure Wall: Naive Un-Rooted Volume Concavity Failure
+## 3. boundary counterexample: Naive Un-Rooted Volume Concavity Failure
 
 Without the $1/d$ root exponent, raw volume $\mathrm{Vol}((1 - t)K + t L)$ is NOT concave in $t$. For homothetic squares $S_1 = [0, 1]^2$ ($A = 1$) and $S_2 = [0, 3]^2$ ($A = 9$), the midpoint square $[0, 2]^2$ has area $4 < 5 = \frac{1}{2}(1 + 9)$ (`deficit = -1.0`), whereas the $1/2$-root $\sqrt{4} = 2 = \frac{1}{2}(\sqrt{1} + \sqrt{9})$ holds with `0.000e0` error.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayBrunnMinkowskiMixedVolumeMaster.lean`)**: Exact mixed-area polynomial, universal 2D rectangle Alexandrov–Fenchel identity, `HasDerivAt`, and un-rooted concavity deficit wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayBrunnMinkowskiMixedVolumeVerified.lean`)**: 15 integer core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`BrunnMinkowskiMixedVolumeMathlib.lean`)**: Exact mixed-area polynomial, universal 2D rectangle Alexandrov–Fenchel identity, `HasDerivAt`, and un-rooted concavity deficit wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`BrunnMinkowskiMixedVolumeStandalone.lean`)**: 15 integer core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

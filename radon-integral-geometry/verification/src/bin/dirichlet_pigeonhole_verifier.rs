@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-17 Batch 2 (Suite 185):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 185):
 // Dirichlet Pigeonhole Diophantine Approximation, Hurwitz sqrt(5) Sharpness & Badly Approximable Wall
 // Zero external crates; compiles with `rustc -O`.
 

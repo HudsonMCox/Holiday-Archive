@@ -54,7 +54,7 @@ fn transmission_coeff(w: f64, energy: f64, l_sites: usize, seed_init: u64) -> f6
 }
 
 fn main() {
-    println!("=== WAVE-6 #8 ORACLE: 1D ANDERSON LOCALIZATION, FURSTENBERG SL(2,R) & BLOCH WALL ===");
+    println!("=== ORACLE: 1D ANDERSON LOCALIZATION, FURSTENBERG SL(2,R) & BLOCH WALL ===");
     // 1. Furstenberg positivity & Thouless weak-disorder scaling gamma(E=0) ~ W^2 / 105 (exact band-center Kappus-Wegner/Thouless W^2/96..105)
     let (g_w1, det_err1) = transfer_lyapunov(1.0, 0.0, 200_000, 1234567);
     let (g_w2, det_err2) = transfer_lyapunov(2.0, 0.0, 200_000, 2345678);

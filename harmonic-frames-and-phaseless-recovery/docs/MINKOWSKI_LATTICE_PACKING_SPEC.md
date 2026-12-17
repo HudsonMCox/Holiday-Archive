@@ -16,15 +16,15 @@ $$
 
 For 2D lattices, Lagrange-Gauss reduction uses unimodular shears $v \mapsto v - k u$ preserving $\det([u, v])$ and satisfying the Lagrange Gram identity $\lVert u \rVert^2 \lVert v \rVert^2 - (u \cdot v)^2 = (\det [u, v])^2$.
 
-## 2. Pure-Rust Numerical Oracle & Honest Minkowski Tightness Wall
+## 2. Pure-Rust Numerical Oracle & Minkowski Tightness Boundary Analysis
 
 | Experiment | Metric | Measured Result |
 | :--- | :--- | :--- |
 | Optimal Lattices vs. Cubic $\mathbb{Z}^d$ | Density $\Delta_{\Lambda}$ vs. $\Delta_{\mathbb{Z}^d}$ | $A_2$: $1.155\times$; $D_3$/FCC: $1.414\times$; $D_4$: $2.000\times$; $E_8$: $16.0\times$ ($0.253670$ vs. $0.015854$) |
 | $500$ Skewed 2D Lattices (Lagrange-Gauss SVP) | Minkowski disk & Hermite $\gamma_2$ violations | $0 / 500$ Minkowski violations, $0 / 500$ Hermite violations ($\max = 1.103896 < 1.154701$) |
-| Honest Minkowski Tightness Wall | Open box $(-1, 1)^2$ ($\mathrm{Vol} = 4 = 2^2 \det \mathbb{Z}^2$) | $0$ nonzero $\mathbb{Z}^2$ points (strict $> 2^d \det \Lambda$ required) |
+| Minkowski Tightness Wall | Open box $(-1, 1)^2$ ($\mathrm{Vol} = 4 = 2^2 \det \mathbb{Z}^2$) | $0$ nonzero $\mathbb{Z}^2$ points (strict $> 2^d \det \Lambda$ required) |
 
 ## 3. Formal Verification & Live Campaign Summary
 
-- **Mathlib4 Master (`HolidayMinkowskiLatticePackingMaster.lean`):** Machine-checked proofs of exact $E_8 / \mathbb{Z}^8 = 16\times$ and $D_4 / \mathbb{Z}^4 = 2\times$ density ratios, Lagrange 2D Gram determinant identity, unimodular shear invariance, Hermite inequalities, and refutations of sub-threshold open disks (`0 sorry`, `0` custom axioms).
-- **Standalone Zero-Mathlib Suite (`HolidayMinkowskiLatticePackingVerified.lean`):** Pure kernel-checked integer lattice geometry theorems combined with live Mode-1 Sum-of-Squares PSD certificates (`10x10`, `8x8`, `6x6`).
+- **Mathlib4 Master (`MinkowskiLatticePackingMathlib.lean`):** Machine-checked proofs of exact $E_8 / \mathbb{Z}^8 = 16\times$ and $D_4 / \mathbb{Z}^4 = 2\times$ density ratios, Lagrange 2D Gram determinant identity, unimodular shear invariance, Hermite inequalities, and refutations of sub-threshold open disks (`0 sorry`, `0` custom axioms).
+- **Standalone Zero-Mathlib Suite (`MinkowskiLatticePackingStandalone.lean`):** Pure kernel-checked integer lattice geometry theorems combined with live Sum-of-Squares PSD certificates (`10x10`, `8x8`, `6x6`).

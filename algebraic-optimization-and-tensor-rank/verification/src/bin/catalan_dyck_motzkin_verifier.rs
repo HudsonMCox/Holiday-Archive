@@ -71,7 +71,7 @@ fn count_dyck_paths_bf(n: usize) -> (usize, usize) {
 }
 
 fn main() {
-    println!("=== WAVE-7 #5 ORACLE: CATALAN DYCK REFLECTION, HANKEL DET=1 & BALLOT WALL ===");
+    println!("=== ORACLE: CATALAN DYCK REFLECTION, HANKEL DET=1 & BALLOT WALL ===");
     // 1. Exact brute-force Dyck path count vs C_n = C(2n,n)/(n+1) across n = 1..8
     let mut dyck_viol = 0usize;
     for n in 1..=8 {

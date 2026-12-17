@@ -1,4 +1,4 @@
-# Riemann-Lebesgue Oscillatory Decay, Kelvin Stationary Phase & Degenerate Cubic Airy Wall
+# Riemann-Lebesgue Oscillatory Decay, Kelvin Stationary Phase & Degenerate Cubic Airy Boundary Analysis
 
 ## Overview
 
@@ -25,5 +25,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`StationaryPhaseOscillatoryMathlib.lean`)**: 16 theorems (decay hierarchy, quadratic/cubic phase derivatives, Kelvin bracket, and Airy caustic wall disproofs).
-- **Standalone Zero-Mathlib (`StationaryPhaseOscillatoryStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` stationary-phase Hessian, `8x8` Riemann-Lebesgue oscillatory, `6x6` Airy degenerate caustic).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`StationaryPhaseOscillatoryStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` stationary-phase Hessian, `8x8` Riemann-Lebesgue oscillatory, `6x6` Airy degenerate caustic).

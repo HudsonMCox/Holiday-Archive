@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-16 Batch 2 (Suite 178):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 178):
 // Bellman Optimal LQR Control, Golden-Ratio Algebraic Riccati Equation & Uncontrollable Mode Wall
 // Zero external crates; compiles with `rustc -O`.
 

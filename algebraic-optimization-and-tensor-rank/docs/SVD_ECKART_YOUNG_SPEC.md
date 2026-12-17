@@ -1,4 +1,4 @@
-# Eckart–Young–Mirsky Optimal Low-Rank SVD Approximation & Orthogonal Incompressibility Wall
+# Eckart–Young–Mirsky Optimal Low-Rank SVD Approximation & Orthogonal Incompressibility Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 For $\Sigma = \operatorname{diag}(10, 4, 1.5, 0.4, 0.1)$ rotated by Householder orthogonal $U, V$, rank-2 truncation attains exact error squared $1.5^2 + 0.4^2 + 0.1^2 = 2.42$ (`ey_identity_err = 4.441e-16`), capturing $97.96\%$ of total Frobenius energy and beating all $200/200$ perturbed rank-2 subspaces (`min_excess = 0.657071`).
 
-## Honest Failure-Wall Control (Orthogonal Matrix Incompressibility)
+## Failure-Wall Control (Orthogonal Matrix Incompressibility)
 
 For a $5 \times 5$ orthogonal matrix $Q$ with flat spectrum $\sigma_1 = \cdots = \sigma_5 = 1$, **no** rank-2 approximation can escape losing $3/5 = 60.0\%$ of Frobenius energy (`orth_loss_sq = 3.0`) and $100\%$ spectral error ($\sigma_3 = 1.0$) — **$29.36\times$ worse** relative loss than the decaying-spectrum matrix $A$.
 

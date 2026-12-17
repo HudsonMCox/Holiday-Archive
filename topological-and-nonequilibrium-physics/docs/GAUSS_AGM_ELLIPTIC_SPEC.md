@@ -26,16 +26,16 @@ $$
 \frac{T(\theta_0)}{T_{\mathrm{lin}}} = \frac{2}{\pi} K\!\left(\sin\frac{\theta_0}{2}\right) = \frac{1}{M\!\left(1, \cos(\theta_0 / 2)\right)}.
 $$
 
-## 2. Pure-Rust Numerical Oracle & Honest Homoclinic Separatrix Wall
+## 2. Pure-Rust Numerical Oracle & Homoclinic Separatrix Boundary Analysis
 
 | Experiment | Metric | Measured Result |
 | :--- | :--- | :--- |
 | Right-Angle Pendulum ($\theta_0 = 90^\circ$, $k = 1/\sqrt{2}$) | 4-step AGM vs. quadrature error | $K_{\mathrm{AGM}} = 1.85407467730137$, err $= 2.89 \times 10^{-15}$ |
 | Right-Angle Period Dilation | $T / T_{\mathrm{lin}}$ | $1.180341$ ($+18.03\%$ nonlinear dilation) |
 | Near-Separatrix Pendulum ($\theta_0 = 170^\circ$) | 5-step AGM vs. quadrature error | $K_{\mathrm{AGM}} = 3.831741999784$, err $= 3.11 \times 10^{-15}$, $T / T_{\mathrm{lin}} = 2.4394\times$ |
-| Honest Homoclinic Separatrix Wall ($k' = 10^{-6}$) | Logarithmic blow-up at inverted equilibrium | $T / T_{\mathrm{lin}} = 9.6778\times \to +\infty$ as $k' \to 0^+$ |
+| Homoclinic Separatrix Wall ($k' = 10^{-6}$) | Logarithmic blow-up at inverted equilibrium | $T / T_{\mathrm{lin}} = 9.6778\times \to +\infty$ as $k' \to 0^+$ |
 
 ## 3. Formal Verification & Live Campaign Summary
 
-- **Mathlib4 Master (`HolidayGaussAgmEllipticMaster.lean`):** Formal real-analysis proofs of the AGM gap-squaring identity, AM-GM inequality, monotone contraction, scale homogeneity, Landen step nonnegativity, derivative identity, and refutations of isochronicity at $\theta_0 = 90^\circ$ (`0 sorry`, `0` custom axioms).
-- **Standalone Zero-Mathlib Suite (`HolidayGaussAgmEllipticVerified.lean`):** Pure kernel-checked scaled integer AGM and pendulum theorems paired with live Mode-1 Sum-of-Squares PSD certificates (`10x10`, `8x8`, `6x6`).
+- **Mathlib4 Master (`GaussAgmEllipticMathlib.lean`):** Formal real-analysis proofs of the AGM gap-squaring identity, AM-GM inequality, monotone contraction, scale homogeneity, Landen step nonnegativity, derivative identity, and refutations of isochronicity at $\theta_0 = 90^\circ$ (`0 sorry`, `0` custom axioms).
+- **Standalone Zero-Mathlib Suite (`GaussAgmEllipticStandalone.lean`):** Pure kernel-checked scaled integer AGM and pendulum theorems paired with live Sum-of-Squares PSD certificates (`10x10`, `8x8`, `6x6`).

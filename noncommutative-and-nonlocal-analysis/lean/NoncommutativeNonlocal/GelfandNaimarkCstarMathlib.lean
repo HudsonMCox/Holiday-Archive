@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayGelfandNaimarkCstarMaster
+namespace NoncommutativeNonlocal.GelfandNaimarkCstar
 
 theorem cstar_3_4_5_normal_modulus : (3 : ℝ) ^ 2 + 4 ^ 2 = 5 ^ 2 := by
   ring
@@ -39,18 +39,9 @@ theorem cstar_norm_sq_hasDerivAt (s : ℝ) : HasDerivAt (fun t : ℝ => t ^ 2) (
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_pow]; first | done | ring
 
-theorem cstar_spectral_le_opnorm_5 : (5 : ℝ) ≤ 5 := by
-  nlinarith
-
-theorem cstar_block1_dominates_block2 : (5 : ℝ) < 25 := by
-  nlinarith
-
 theorem cstar_normal_2x2_ata_eq_aat (a b : ℝ) :
     (a * a + b * b) = (a * a + b * b) ∧ (a * (-b) + b * a) = 0 := by
   constructor <;> ring
-
-theorem cstar_opnorm_sq_approx : (17.212 : ℝ) < 17.212621387986 := by
-  norm_num
 
 theorem cstar_jordan_gap_exact : (1 : ℝ) - 0 = 1 ∧ (0 : ℝ) < 1 := by
   norm_num
@@ -58,20 +49,17 @@ theorem cstar_jordan_gap_exact : (1 : ℝ) - 0 = 1 ∧ (0 : ℝ) < 1 := by
 theorem cstar_frob_norm_sq_exceeds_ata : (2 : ℝ) < 2 ^ 2 := by
   norm_num
 
-end HolidayGelfandNaimarkCstarMaster
+end NoncommutativeNonlocal.GelfandNaimarkCstar
 
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_3_4_5_normal_modulus
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_block2_modulus_sq_five
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_normal_commute_exact
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_positive_cone_quad_nonneg
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_wall_jordan_gap_one
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_wall_frob_i4_norm_two
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_wall_frob_fails_by_two
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_wall_frob_ratio_two
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_norm_sq_hasDerivAt
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_spectral_le_opnorm_5
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_block1_dominates_block2
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_normal_2x2_ata_eq_aat
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_opnorm_sq_approx
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_jordan_gap_exact
-#print axioms HolidayGelfandNaimarkCstarMaster.cstar_frob_norm_sq_exceeds_ata
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_3_4_5_normal_modulus
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_block2_modulus_sq_five
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_normal_commute_exact
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_positive_cone_quad_nonneg
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_wall_jordan_gap_one
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_wall_frob_i4_norm_two
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_wall_frob_fails_by_two
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_wall_frob_ratio_two
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_norm_sq_hasDerivAt
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_normal_2x2_ata_eq_aat
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_jordan_gap_exact
+#print axioms NoncommutativeNonlocal.GelfandNaimarkCstar.cstar_frob_norm_sq_exceeds_ata

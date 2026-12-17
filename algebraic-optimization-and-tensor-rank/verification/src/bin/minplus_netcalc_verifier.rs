@@ -279,8 +279,8 @@ fn run_epistemic(sigma: f64, hops_h: f64, r: f64, r_min: f64) {
     println!("{:.10}", score);
 }
 
-/// Dimensionless OOD classification dataset: 120 FPS deadline-certified & stable (label=1) vs
-/// deadline-violating or overloaded (label=0), trained on H=3..4 hops and tested on OOD H=5..9 hops!
+/// Dimensionless out-of-sample classification dataset: 120 FPS deadline-certified & stable (label=1) vs
+/// deadline-violating or overloaded (label=0), trained on H=3..4 hops and tested on out-of-sample H=5..9 hops!
 fn run_ood_batch() {
     let mut state: u64 = 1001_2026 ^ 0x9E37_79B9_7F4A_7C15;
     let mut next_u = || -> f64 {
@@ -335,7 +335,7 @@ fn run_ood_batch() {
         first = false;
         print!(
             "  {{\"split\": \"{}\", \"hops\": {}, \"x\": [{:.6}, {:.6}, {:.6}, {:.6}], \"y\": {}}}",
-            if is_train { "train" } else { "ood" },
+            if is_train { "train" } else { "out_of_sample" },
             nh, f0, f1, f2, f3, if cert { 1 } else { 0 }
         );
     }

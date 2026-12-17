@@ -1,9 +1,8 @@
 # Discrete Differential Geometry: Regge Gauss–Bonnet & Intrinsic Delaunay Cotangent Laplacians
 
-- **Mathlib4 Suite:** `HolidayReggeIntrinsicDelaunayMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayReggeIntrinsicDelaunayVerified.lean`
+- **Mathlib4 Suite:** `ReggeIntrinsicDelaunayMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `ReggeIntrinsicDelaunayStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `regge_intrinsic_delaunay_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `11` proved + `1` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 

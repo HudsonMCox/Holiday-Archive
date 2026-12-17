@@ -1,4 +1,4 @@
-// Pure-Rust exact integer oracle for Wave-18 Batch 1 Suite 4:
+// Pure-Rust exact integer oracle for Batch 1 Suite 4:
 // Exact Smith Normal Form, Invariant Factors & Homological Torsion over Z
 // Zero external crates; exact i128 integer arithmetic (zero floating-point error).
 

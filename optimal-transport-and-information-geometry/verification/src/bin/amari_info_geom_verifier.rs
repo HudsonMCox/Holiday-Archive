@@ -10,7 +10,7 @@
 //    statistical manifold (Poincare half-plane ds^2 = (dmu^2 + 2 dsigma^2)/sigma^2) &
 //    exact nonlinear reparametrization invariance check
 // 4. Exact alpha-Divergence interpolation (alpha = +1 KL, alpha = 0 Hellinger, alpha = -1 rev-KL)
-//    & Gaussian Fisher-Rao geodesic trajectory for Holiday LagrangianExtractorV18!
+//    & Gaussian Fisher-Rao geodesic trajectory for formal LagrangianExtractorV18!
 //
 // Compile: rustc -O verification/src/bin/amari_info_geom_oracle.rs -o verification/src/bin/amari_info_geom_oracle
 

@@ -1,4 +1,4 @@
-# Poincaré–Bendixson Trapping Annulus, Stuart–Landau Limit Cycle & 3D Lorenz Chaos Wall
+# Poincaré–Bendixson Trapping Annulus, Stuart–Landau Limit Cycle & 3D Lorenz Chaos Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -30,7 +30,7 @@ and exact Poincaré return map Floquet multiplier $P'(r^{\ast}) = e^{-2\mu T} = 
 - **Floquet Contraction Multiplier**: numerical central-difference $P'(2) = 0.000335460881$ vs exact $e^{-8} = 0.000335462628$ (`err = 1.747e-9`).
 - **Lyapunov Contraction Ratio**: $V(r(1))/V(r(0)) = 1.797 \times 10^{-6} < 10^{-5}$.
 
-## 3. Honest Failure Wall: 3D Lorenz Escape from Poincaré–Bendixson
+## 3. boundary counterexample: 3D Lorenz Escape from Poincaré–Bendixson
 
 In dimension $d = 3$, the Lorenz system ($\sigma = 10$, $\rho = 28$, $\beta = 8/3$) is strictly volume-contracting everywhere with constant negative divergence
 
@@ -40,8 +40,5 @@ $$
 
 and remains trapped inside a compact ellipsoid ($\max \lVert s(t) \rVert = 46.604 < 60$). Yet trajectories never converge to a fixed point or periodic limit cycle: Benettin tangent renormalization measures a strictly positive maximal Lyapunov exponent $\lambda_{\max} = 0.849003 > 0$, proving that Poincaré–Bendixson strictly fails in $\mathbb{R}^3$.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayPoincareBendixsonLimitCycleMaster.lean`)**: Exact flux signs, radial derivative `HasDerivAt`, Lyapunov nonnegativity & dissipation, and Lorenz divergence/Lyapunov wall bounds (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayPoincareBendixsonLimitCycleVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`PoincareBendixsonLimitCycleMathlib.lean`)**: Exact flux signs, radial derivative `HasDerivAt`, Lyapunov nonnegativity & dissipation, and Lorenz divergence/Lyapunov wall bounds (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`PoincareBendixsonLimitCycleStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

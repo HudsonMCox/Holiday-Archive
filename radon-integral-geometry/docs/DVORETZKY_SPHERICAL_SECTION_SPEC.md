@@ -1,4 +1,4 @@
-# Dvoretzky Almost-Euclidean 2D Section of $\ell_1^{16}$ & Coordinate-Plane Wall
+# Dvoretzky Almost-Euclidean 2D Section of $\ell_1^{16}$ & Coordinate-Plane Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -8,7 +8,7 @@ $$
 D(E_2) = \frac{\max_{\theta} \lVert \cos\theta\, u + \sin\theta\, v \rVert_1}{\min_{\theta} \lVert \cos\theta\, u + \sin\theta\, v \rVert_1} = \frac{1}{\cos(\pi/32)} \approx 1.00483857
 $$
 
-within `0.484%` of a perfect Euclidean circle!
+within `0.484%` of a perfect Euclidean circle.
 
 ## 2. Numerical Oracle Verification (`dvoretzky_spherical_section_oracle.rs`)
 
@@ -17,14 +17,13 @@ within `0.484%` of a perfect Euclidean circle!
 | Orthonormal section basis $(u, v) \subset \mathbb{R}^{16}$ | $\lVert u \rVert_2 = \lVert v \rVert_2 = 1, u \cdot v = 0$ | `orth_err = 2.220e-16` | PASS |
 | Dvoretzky $E_2$ distortion | $1/\cos(\pi/32) = 1.00483857$ | `dist_err = 4.441e-16`, `bnd_err = 8.882e-16` | PASS |
 | Ambient $\ell_1^{16}/\ell_2^{16}$ aspect ratio | $\sqrt{16} = 4.0000$ (`3.98x` compression) | `ambient_dist = 4.0000` | PASS |
-| Coordinate-Plane Wall ($\operatorname{span}(e_1, e_2)$) | $\sqrt{2} = 1.414214$ distortion | `wall_coord_dist = 1.414214`, `dev_ratio = 85.61x` | PASS (Wall Confirmed) |
+| Coordinate-Plane Wall ($\operatorname{span}(e_1, e_2)$) | $\sqrt{2} = 1.414214$ distortion | `wall_coord_dist = 1.414214`, `dev_ratio = 85.61x` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 An unrotated coordinate 2D section $\operatorname{span}(e_1, e_2)$ inherits the full diamond geometry of $\ell_1^2$, retaining distortion $\sqrt{2} \approx 1.414214$ — an `85.61x` larger deviation from Euclidean isotropy than the equispaced Dvoretzky section $E_2$.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayDvoretzkySphericalSectionMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayDvoretzkySphericalSectionVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`DvoretzkySphericalSectionMathlib.lean`):** 7 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`DvoretzkySphericalSectionStandalone.lean`):** 10 machine-checked theorems (including verified SOS Gram certificates).

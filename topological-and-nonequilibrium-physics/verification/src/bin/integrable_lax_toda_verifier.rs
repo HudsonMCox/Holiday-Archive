@@ -5,8 +5,8 @@
 //! Strictly ZERO twistor theory. Pure Rust std only.
 //! Usage:
 //!   ./integrable_lax_toda_oracle              -> full benchmark report (JSON + human summary)
-//!   ./integrable_lax_toda_oracle query g a dt n -> 4D blind oracle evaluation for Holiday epistemic loop
-//!   ./integrable_lax_toda_oracle trajectory   -> emits Toda soliton collision (q, p) trajectory for Holiday LagrangianExtractorV18
+//!   ./integrable_lax_toda_oracle query g a dt n -> 4D blind oracle evaluation for formal epistemic loop
+//!   ./integrable_lax_toda_oracle trajectory   -> emits Toda soliton collision (q, p) trajectory for formal LagrangianExtractorV18
 //!   ./integrable_lax_toda_oracle ood_dataset  -> emits integrable vs FPU-chaotic invariants across lattice sizes N=4..24
 
 use std::env;
@@ -468,7 +468,7 @@ fn exact_hirota_two_soliton_bond_profile(
     u
 }
 
-/// 4D blind oracle for Holiday's upgraded 4D /v2/unified/epistemic loop:
+/// 4D blind oracle for formal's upgraded 4D /v2/unified/epistemic loop:
 /// Inputs: [spectral_gap, soliton_amp, step_dt, n_particles]
 /// Output: log10 combined convergence-efficiency & soliton-coherence score exhibiting a sharp
 /// NonSmoothCusp at the dispersion / QR-shift superlinear transition.
@@ -666,7 +666,7 @@ fn run_full_report() {
 
 fn emit_trajectory_json() {
     // Clean 2-particle Toda / Flaschka soliton-core relative coordinate (r = q1 - q0, dr = p1 - p0)
-    // for Holiday LagrangianExtractorV18!
+    // for formal LagrangianExtractorV18!
     let mut r = -1.2_f64;
     let mut v = 0.0_f64;
     let dt = 0.04;
@@ -707,7 +707,7 @@ fn emit_trajectory_json() {
 fn emit_ood_dataset_json() {
     // Generate dimensionless spectral-invariant features for integrable Toda (beta=0, label=1)
     // vs non-integrable FPU-perturbed (beta in {0.15, 0.35, 0.70}, label=0)
-    // Train lattice sizes: N in {4, 5, 6, 8}; Unseen OOD test sizes: N in {10, 12, 16, 20, 24}.
+    // Train lattice sizes: N in {4, 5, 6, 8}; Unseen out-of-sample test sizes: N in {10, 12, 16, 20, 24}.
     let emit_samples = |sizes: &[usize]| -> Vec<(usize, f64, [f64; 4], i32)> {
         let mut out = Vec::new();
         for &n in sizes {

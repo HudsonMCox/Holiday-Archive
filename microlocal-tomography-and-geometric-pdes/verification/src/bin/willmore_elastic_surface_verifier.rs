@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-3 #6: Willmore Elastic Surface Energy W = int H^2 dA, Conformal Invariance of Round Spheres
+// : Willmore Elastic Surface Energy W = int H^2 dA, Conformal Invariance of Round Spheres
 // (W = 4 pi), Marques-Neves Clifford Torus Global Minimum (R/r = sqrt(2) => W = 2 pi^2) &
 // Strict Suboptimality of Non-Clifford Tori & Prolate Ellipsoids!
 
@@ -53,7 +53,7 @@ fn spheroid_willmore_quad(a: f64, c: f64, n: usize) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-3 #6 ORACLE: WILLMORE ELASTIC ENERGY, CONFORMAL SPHERE & CLIFFORD TORUS ===");
+    println!("=== ORACLE: WILLMORE ELASTIC ENERGY, CONFORMAL SPHERE & CLIFFORD TORUS ===");
 
     // 1. Scale / Conformal Invariance of Round Sphere (W = 4 pi for ALL radii R > 0)
     let w_sp_05 = spheroid_willmore_quad(0.5, 0.5, 4000);

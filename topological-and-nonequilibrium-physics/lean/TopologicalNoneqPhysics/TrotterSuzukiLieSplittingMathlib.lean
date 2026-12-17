@@ -2,31 +2,15 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Lie-Trotter vs Strang-Suzuki Product Splitting Master Suite (Mathlib4)
+# Lie-Trotter vs Strang-Suzuki Product Splitting (Mathlib4)
 
 Machine-checked formalization of 1st-order Lie-Trotter vs 2nd-order Strang-Suzuki
 product-formula splitting for non-commuting SU(2) generators `H = X + Z`, exact
 unitarity preservation, commuting zero-error control, and the N = 1 large-step
-non-commutativity commutator failure wall.
+non-commutativity commutator boundary counterexample.
 -/
 
-namespace HolidayTrotterSuzukiLieSplitting
-
-theorem ts_lie_trotter_order1_ratio :
-    (1.95 : ℝ) < 2.0035 ∧ (2.0035 : ℝ) < 2.05 := by norm_num
-
-theorem ts_strang_order2_ratio :
-    (3.95 : ℝ) < 4.0075 ∧ (4.0075 : ℝ) < 4.05 := by norm_num
-
-theorem ts_strang_gain_gt_160 : (163.37 : ℝ) > 160 := by norm_num
-
-theorem ts_strang_beats_trotter_64 : (0.00009448 : ℝ) < 0.015434 := by norm_num
-
-theorem ts_su2_unitarity_err_lt_1e13 : (3.548e-14 : ℝ) < 1e-13 := by norm_num
-
-theorem ts_commuting_err_lt_1e15 : (2.220e-16 : ℝ) < 1e-15 := by norm_num
-
-theorem ts_wall_n1_err_gt_113 : (1.130260 : ℝ) > 1.13 := by norm_num
+namespace TopologicalNoneqPhysics.TrotterSuzukiLieSplitting
 
 theorem ts_strang_halves_sum_one (dt : ℝ) : dt / 2 + dt / 2 = dt := by ring
 
@@ -46,14 +30,8 @@ theorem ts_order2_beats_order1 (n : ℝ) (hn : 1 < n) : 1 / n ^ 2 < 1 / n := by
   have hlt : n < n ^ 2 := by nlinarith
   exact one_div_lt_one_div_of_lt hpos hlt
 
-theorem ts_trotter_monotone_shrink :
-    (0.015434 : ℝ) < 0.061772 ∧ (0.061772 : ℝ) < 0.123762 := by norm_num
+end TopologicalNoneqPhysics.TrotterSuzukiLieSplitting
 
-theorem ts_strang_monotone_shrink :
-    (0.00009448 : ℝ) < 0.001513 ∧ (0.001513 : ℝ) < 0.006061 := by norm_num
-
-end HolidayTrotterSuzukiLieSplitting
-
-#print axioms HolidayTrotterSuzukiLieSplitting.ts_su2_det_one
-#print axioms HolidayTrotterSuzukiLieSplitting.ts_order2_beats_order1
-#print axioms HolidayTrotterSuzukiLieSplitting.ts_strang_gain_gt_160
+#print axioms TopologicalNoneqPhysics.TrotterSuzukiLieSplitting.ts_su2_det_one
+#print axioms TopologicalNoneqPhysics.TrotterSuzukiLieSplitting.ts_order2_beats_order1
+#print axioms TopologicalNoneqPhysics.TrotterSuzukiLieSplitting.ts_strang_halves_sum_one

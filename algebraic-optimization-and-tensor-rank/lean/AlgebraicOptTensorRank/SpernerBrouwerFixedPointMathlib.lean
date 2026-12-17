@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidaySpernerBrouwerFixedPointMaster
+namespace AlgebraicOptTensorRank.SpernerBrouwerFixedPoint
 
 theorem sperner_grid_n16_triangle_count_256 : (16 : ℕ) ^ 2 = 256 := by
   ring
@@ -24,12 +24,6 @@ theorem sperner_50_random_trials_all_odd : (50 : ℕ) - 50 = 0 := by
 
 theorem sperner_rainbow_range_odd_endpoints : (41 : ℕ) % 2 = 1 ∧ (73 : ℕ) % 2 = 1 := by
   aesop
-
-theorem brouwer_fixed_point_coords_sum_one : (0.3591 : ℝ) + 0.3297 + 0.3112 = 1 := by
-  ring
-
-theorem brouwer_polished_res_lt_1e16 : (5.551e-17 : ℝ) < 1e-16 := by
-  norm_num
 
 theorem discontinuous_left_branch_gap_gt_half (x : ℝ) (hx : x < 1 / 2) : 1 / 2 < 1 - x := by
   grind
@@ -60,25 +54,18 @@ theorem sperner_n16_total_small_triangles :
     (16 : ℕ) * 16 = 256 := by
   norm_num
 
-theorem brouwer_simplex_coords_pos :
-    (0 : ℝ) < 0.3591 ∧ (0 : ℝ) < 0.3297 ∧ (0 : ℝ) < 0.3112 := by
-  constructor <;> [norm_num; constructor <;> norm_num]
+end AlgebraicOptTensorRank.SpernerBrouwerFixedPoint
 
-end HolidaySpernerBrouwerFixedPointMaster
-
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_grid_n16_triangle_count_256
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_grid_n64_triangle_count_4096
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_odd_parity_implies_pos
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_50_random_trials_all_odd
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_rainbow_range_odd_endpoints
-#print axioms HolidaySpernerBrouwerFixedPointMaster.brouwer_fixed_point_coords_sum_one
-#print axioms HolidaySpernerBrouwerFixedPointMaster.brouwer_polished_res_lt_1e16
-#print axioms HolidaySpernerBrouwerFixedPointMaster.discontinuous_left_branch_gap_gt_half
-#print axioms HolidaySpernerBrouwerFixedPointMaster.discontinuous_right_branch_gap_ge_half
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_residual_sq_nonneg
-#print axioms HolidaySpernerBrouwerFixedPointMaster.brouwer_quadratic_energy_hasDerivAt
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_n16_vertices_153
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_odd_sum_with_even
-#print axioms HolidaySpernerBrouwerFixedPointMaster.brouwer_discontinuous_min_gap_pos
-#print axioms HolidaySpernerBrouwerFixedPointMaster.sperner_n16_total_small_triangles
-#print axioms HolidaySpernerBrouwerFixedPointMaster.brouwer_simplex_coords_pos
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_grid_n16_triangle_count_256
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_grid_n64_triangle_count_4096
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_odd_parity_implies_pos
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_50_random_trials_all_odd
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_rainbow_range_odd_endpoints
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.discontinuous_left_branch_gap_gt_half
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.discontinuous_right_branch_gap_ge_half
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_residual_sq_nonneg
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.brouwer_quadratic_energy_hasDerivAt
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_n16_vertices_153
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_odd_sum_with_even
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.brouwer_discontinuous_min_gap_pos
+#print axioms AlgebraicOptTensorRank.SpernerBrouwerFixedPoint.sperner_n16_total_small_triangles

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This suite formally verifies the Gauss-Lucas theorem (critical points of a complex polynomial lie in the convex hull of its roots) and Marden's theorem (the critical points of a cubic polynomial with non-collinear roots are the exact foci of the Steiner inellipse inscribed in the root triangle), juxtaposed with an explicit **complex Rolle's theorem failure wall** on $f(z) = e^{2\pi i z}$.
+This suite formally verifies the Gauss-Lucas theorem (critical points of a complex polynomial lie in the convex hull of its roots) and Marden's theorem (the critical points of a cubic polynomial with non-collinear roots are the exact foci of the Steiner inellipse inscribed in the root triangle), juxtaposed with an explicit **complex Rolle's theorem boundary counterexample** on $f(z) = e^{2\pi i z}$.
 
 ## Mathematical Formulation
 
@@ -15,7 +15,7 @@ f_1 = 3 + 3i, \quad f_2 = 3 + i.
 $$
 
 1. **Exact Marden Foci & Steiner Inellipse**: both $f_1, f_2$ satisfy $P'(f_i) = 0$ to $0.000 \times 10^0$ residual, lie strictly inside $\triangle z_1 z_2 z_3$ (barycentric cross products $\ge 6 > 0$), have exact midpoint equal to the centroid $G = 3 + 2i$, and yield constant focal sum $\lvert m - f_1 \rvert + \lvert m - f_2 \rvert = 4.000000000000$ across all three edge midpoints (spread $= 0.000 \times 10^0$).
-2. **Honest Failure Wall (Complex Rolle's Theorem)**: the entire holomorphic function $f(z) = e^{2\pi i z}$ satisfies $f(0) = f(1) = 1$ (endpoint difference $2.45 \times 10^{-16}$), yet $\lvert f'(t) \rvert = 2\pi \approx 6.283185 > 0$ identically everywhere on $[0, 1]$ — proving Rolle's theorem fails in $\mathbb{C}$ outside polynomials.
+2. **boundary counterexample (Complex Rolle's Theorem)**: the entire holomorphic function $f(z) = e^{2\pi i z}$ satisfies $f(0) = f(1) = 1$ (endpoint difference $2.45 \times 10^{-16}$), yet $\lvert f'(t) \rvert = 2\pi \approx 6.283185 > 0$ identically everywhere on $[0, 1]$ — proving Rolle's theorem fails in $\mathbb{C}$ outside polynomials.
 
 ## Pure-Rust (`-O`) Oracle Verification Summary
 
@@ -30,5 +30,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`GaussLucasMardenZerosMathlib.lean`)**: 16 theorems (centroid/foci Vieta identities, cubic derivative, Steiner major axis, interior positivity, and complex Rolle disproofs).
-- **Standalone Zero-Mathlib (`GaussLucasMardenZerosStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` Gauss-Lucas convex barycentric, `8x8` Marden Steiner inellipse, `6x6` cubic critical Vieta).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`GaussLucasMardenZerosStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` Gauss-Lucas convex barycentric, `8x8` Marden Steiner inellipse, `6x6` cubic critical Vieta).

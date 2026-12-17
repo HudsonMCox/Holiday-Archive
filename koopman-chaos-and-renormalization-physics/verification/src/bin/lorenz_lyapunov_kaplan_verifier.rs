@@ -105,7 +105,7 @@ fn compute_lyapunov(sigma: f64, rho: f64, beta: f64, steps: usize, dt: f64) -> [
 }
 
 fn main() {
-    println!("=== WAVE-6 #7 ORACLE: LORENZ-63 STRANGE ATTRACTOR, LYAPUNOV SPECTRUM & KAPLAN-YORKE ===");
+    println!("=== ORACLE: LORENZ-63 STRANGE ATTRACTOR, LYAPUNOV SPECTRUM & KAPLAN-YORKE ===");
     let sigma = 10.0;
     let beta = 8.0 / 3.0;
     let exact_div = -(sigma + 1.0 + beta); // -13.6666666667

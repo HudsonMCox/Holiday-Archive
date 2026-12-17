@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-14 Batch 1 (Suite 155):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 155):
 // Metropolis-Hastings Detailed Balance, Spectral Gap Mixing & Metastable Barrier / Broken-Cycle Wall
 // Zero external crates; compiles with `rustc -O`.
 

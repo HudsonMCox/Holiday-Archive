@@ -6,8 +6,8 @@ The 3D autonomous Rössler system $\dot{x} = -y - z$, $\dot{y} = x + a y$, $\dot
 ## 2. Exact Pure-Rust Numerical Oracle (`rossler_spiral_chaos_oracle.rs`)
 - **Fixed Point & Dissipation ($c = 5.7$):** Exact equilibrium residual `7.494e-16`, inner divergence $\nabla\cdot F = -5.492974 < 0$.
 - **Chaotic Separation ($c = 5.7, \varepsilon = 10^{-6}, T = 160$):** Trajectory pair explodes to `sep = 1.419111` (`1.42e6x` amplification).
-- **Honest Failure Wall (Sub-Chaotic Limit Cycle $c = 2.0, T = 160$):** Identical $\varepsilon = 10^{-6}$ perturbation remains locked at `sep = 9.155e-7` — `1.55e6x` smaller than chaos!
+- **boundary counterexample (Sub-Chaotic Limit Cycle $c = 2.0, T = 160$):** Identical $\varepsilon = 10^{-6}$ perturbation remains locked at `sep = 9.155e-7` — `1.55e6x` smaller than chaos.
 
 ## 3. Formal Lean 4 Verification
-- **Mathlib4 Master (`HolidayRosslerSpiralChaosMaster.lean`):** 16 machine-checked theorems covering fixed-point quadratic reduction, Jacobian divergence trace, dissipation threshold, and the chaotic vs. periodic separation wall (`0 sorry`, clean `#print axioms`).
-- **Standalone Zero-Mathlib (`HolidayRosslerSpiralChaosVerified.lean`):** 18 theorems (15 algebraic invariants + 3 Holiday Mode-1 SOS PSD certificates).
+- **Mathlib4 Master (`RosslerSpiralChaosMathlib.lean`):** 7 machine-checked theorems covering fixed-point quadratic reduction, Jacobian divergence trace, dissipation threshold, and the chaotic vs. periodic separation wall (`0 sorry`, clean `#print axioms`).
+- **Standalone Zero-Mathlib (`RosslerSpiralChaosStandalone.lean`):** 18 theorems (15 algebraic invariants + 3 SOS PSD certificates).

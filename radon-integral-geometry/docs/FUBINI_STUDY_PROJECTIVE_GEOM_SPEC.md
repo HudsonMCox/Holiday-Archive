@@ -18,14 +18,13 @@ is the unique $U(2)$-invariant, phase-gauge-invariant Riemannian geodesic distan
 | Hopf fibration Bloch isometry | $d_{\mathrm{FS}} = \frac{1}{2}\arccos(\mathbf{r}_\psi \cdot \mathbf{r}_\phi)$ | `hopf_err = 5.55e-17` | PASS |
 | Bargmann octant triangle ($\Omega = \pi/2$) | $\arg\Delta_3 = \pi/4$, $\lvert\Delta_3\rvert = \prod \cos d_{ij}$ | `barg_ph_err = 0.000e0`, `barg_mod_err = 0.000e0` | PASS |
 | Wirtinger volume of $\mathbb{CP}^1$ | $\int_0^{\pi/2} 2\pi\sin r\cos r\,dr = \pi$ | `vol_err = 1.06e-13` | PASS |
-| Dual Wall: Chordal gauge violation & $SL(2,\mathbb{C})$ boost | $\lVert\psi - (-\psi)\rVert_2 = 2$ vs $d_{\mathrm{FS}} = 0$; boost $\eta = 1.5$ distorts $d_{\mathrm{FS}}$ | `wall_chord = 2.0000`, `wall_sl2c = 0.7357` rad | PASS (Wall Confirmed) |
+| Dual Wall: Chordal gauge violation & $SL(2,\mathbb{C})$ boost | $\lVert\psi - (-\psi)\rVert_2 = 2$ vs $d_{\mathrm{FS}} = 0$; boost $\eta = 1.5$ distorts $d_{\mathrm{FS}}$ | `wall_chord = 2.0000`, `wall_sl2c = 0.7357` rad | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Dropping projective quotient invariance (using the ambient Hilbert chordal metric $\lVert \psi - \phi \rVert_2$) produces a maximal distance of `2.0000` between physically identical rays $\psi$ and $-\psi$ ($d_{\mathrm{FS}} = 0$). Extending the symmetry group from $U(2)$ to non-unitary $SL(2,\mathbb{C})$ boosts $\operatorname{diag}(e^\eta, e^{-\eta})$ at $\eta = 1.5$ breaks Fubini–Study isometry by `0.7357` rad.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayFubiniStudyProjectiveGeomMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayFubiniStudyProjectiveGeomVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`FubiniStudyProjectiveGeomMathlib.lean`):** 13 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`FubiniStudyProjectiveGeomStandalone.lean`):** 9 machine-checked theorems (including verified SOS Gram certificates).

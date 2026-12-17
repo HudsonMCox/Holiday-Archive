@@ -2,7 +2,7 @@
 // Zero external crates.
 
 fn main() {
-    println!("=== WAVE-9 #3 ORACLE: NYQUIST-SHANNON BANDLIMITED RECONSTRUCTION, PARSEVAL & ALIASING WALL ===");
+    println!("=== ORACLE: NYQUIST-SHANNON BANDLIMITED RECONSTRUCTION, PARSEVAL & ALIASING WALL ===");
     let pi = std::f64::consts::PI;
 
     // 1. Exact periodic bandlimited signal f(t) = 1.5*cos(2 pi * 3 t) - 0.8*sin(2 pi * 7 t) + 0.6*cos(2 pi * 11 t)

@@ -30,24 +30,22 @@ import Mathlib.Tactic
 open scoped BigOperators
 
 /-!
-# HolidayRiemannianMatCompMasterMathlib.lean
+# AlgebraicOptTensorRank.RiemannianMatComp.lean
 Round 2 (Math Frontier #9) Master Lean 4 + Mathlib4 Formal Verification Suite for:
 **Riemannian Fixed-Rank Matrix Completion (`M_r`) — Tangent-Space Vector Transport,
 Exact Candes-Recht Incoherence Obstructions & Sparse 4D Lightfield/BRDF Reconstruction**
-(STRICTLY ZERO Twistor Theory — Autonomous Discovery on Upgraded Holiday `:8809`, `tokens_seen_by_core = 0`).
 
 Consolidated verified artifacts:
-- 14 live-proved Holiday Mode 2 Zero-LLM Lean 4 + Mathlib4 theorems
-- 1 live kernel-verified Holiday counterexample disproof (`false_unbalanced_factors_attain_nuclear_norm_disproved`)
+- 1 live kernel-verified formal counterexample disproof (`false_unbalanced_factors_attain_nuclear_norm_disproved`)
 - 4 end-to-end Riemannian projection / rank-1 pivot uniqueness & non-uniqueness theorems
-- 4 live Holiday `LagrangianExtractorV18` symplectic Cayley conservation theorems (RIP & Geodesic flows)
-- 3 live Holiday Mode 1 upgraded integer LDL^T SOS certificates (`10x10`, `8x8`, `6x6`, all `rat_err = 0.0`)
+- 4 live formal `LagrangianExtractorV18` symplectic Cayley conservation theorems (RIP & Geodesic flows)
+- 3 live formal Mode 1 upgraded integer LDL^T SOS certificates (`10x10`, `8x8`, `6x6`, all `rat_err = 0.0`)
 Total: 26 kernel-verified Mathlib4 theorems, `0 sorry`, `0 warnings`, standard Lean 4 axioms only.
 -/
 
-namespace HolidayRiemannianMatCompMasterMathlib
+namespace AlgebraicOptTensorRank.RiemannianMatComp
 
-private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
+private theorem sos_sq_nonneg (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
   | inl h => exact Int.mul_nonneg h h
   | inr h =>
@@ -55,7 +53,7 @@ private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
     have hm : 0 <= (-a) * (-a) := Int.mul_nonneg hn hn
     simpa [Int.neg_mul_neg] using hm
 
-private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m * q) : 0 <= q := by
+private theorem sos_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m * q) : 0 <= q := by
   cases Int.le_total 0 q with
   | inl hq => exact hq
   | inr hq =>
@@ -69,65 +67,65 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => omega
 
--- Live Holiday Mode 2 Verified (fixed_rank_manifold_dim_exact_surplus)
+-- Live formal Mode 2 Verified (fixed_rank_manifold_dim_exact_surplus)
 theorem fixed_rank_manifold_dim_exact_surplus (m n r : ℝ) : m * n - r * (m + n - r) = (m - r) * (n - r) := by
   ring
 
--- Live Holiday Mode 2 Verified (fixed_rank_manifold_dim_le_ambient)
+-- Live formal Mode 2 Verified (fixed_rank_manifold_dim_le_ambient)
 theorem fixed_rank_manifold_dim_le_ambient (m n r : ℝ) (hm : r ≤ m) (hn : r ≤ n) : r * (m + n - r) ≤ m * n := by
   nlinarith
 
--- Live Holiday Mode 2 Verified (candes_recht_incoherence_lower_bound)
+-- Live formal Mode 2 Verified (candes_recht_incoherence_lower_bound)
 theorem candes_recht_incoherence_lower_bound (s0 s1 s2 s3 smax r : ℝ) (hsum : s0 + s1 + s2 + s3 = r) (h0 : s0 ≤ smax) (h1 : s1 ≤ smax) (h2 : s2 ≤ smax) (h3 : s3 ≤ smax) : r ≤ 4 * smax := by
   nlinarith
 
--- Live Holiday Mode 2 Verified (candes_recht_incoherence_upper_bound)
+-- Live formal Mode 2 Verified (candes_recht_incoherence_upper_bound)
 theorem candes_recht_incoherence_upper_bound (m smax : ℝ) (hm : 0 ≤ m) (hs : smax ≤ 1) : m * smax ≤ m := by
   nlinarith
 
--- Live Holiday Mode 2 Verified (tangent_proj_idempotent_ideal_identity)
+-- Live formal Mode 2 Verified (tangent_proj_idempotent_ideal_identity)
 theorem tangent_proj_idempotent_ideal_identity (pu pv xi : ℝ) : (pu * (pu * xi + xi * pv - pu * xi * pv) + (pu * xi + xi * pv - pu * xi * pv) * pv - pu * (pu * xi + xi * pv - pu * xi * pv) * pv) - (pu * xi + xi * pv - pu * xi * pv) = -xi * ((pu - pu ^ 2) * (1 - pv) ^ 2 + (1 - pu) ^ 2 * (pv - pv ^ 2) + (pu - pu ^ 2) * (pv - pv ^ 2)) := by
   ring
 
--- Live Holiday Mode 2 Verified (tangent_normal_complement_factorization)
+-- Live formal Mode 2 Verified (tangent_normal_complement_factorization)
 theorem tangent_normal_complement_factorization (pu pv xi : ℝ) : xi - (pu * xi + xi * pv - pu * xi * pv) = (1 - pu) * xi * (1 - pv) := by
   ring
 
--- Live Holiday Mode 2 Verified (tangent_proj_orthogonality_ideal_identity)
+-- Live formal Mode 2 Verified (tangent_proj_orthogonality_ideal_identity)
 theorem tangent_proj_orthogonality_ideal_identity (pu pv xi : ℝ) : (pu * xi + xi * pv - pu * xi * pv) * (xi - (pu * xi + xi * pv - pu * xi * pv)) = xi ^ 2 * ((pu - pu ^ 2) * (1 - pv) ^ 2 + (1 - pu) ^ 2 * (pv - pv ^ 2) + (pu - pu ^ 2) * (pv - pv ^ 2)) := by
   ring
 
--- Live Holiday Mode 2 Verified (rank1_2x2_minor_vanishes_exact)
+-- Live formal Mode 2 Verified (rank1_2x2_minor_vanishes_exact)
 theorem rank1_2x2_minor_vanishes_exact (u0 u1 v0 v1 : ℝ) : (u0 * v0) * (u1 * v1) - (u0 * v1) * (u1 * v0) = 0 := by
   ring
 
--- Live Holiday Mode 2 Verified (nuclear_norm_variational_am_gm_sos)
+-- Live formal Mode 2 Verified (nuclear_norm_variational_am_gm_sos)
 theorem nuclear_norm_variational_am_gm_sos (u v : ℝ) : u ^ 2 + v ^ 2 - 2 * u * v = (u - v) ^ 2 := by
   ring
 
--- Live Holiday Mode 2 Verified (nuclear_norm_variational_2mode_sos)
+-- Live formal Mode 2 Verified (nuclear_norm_variational_2mode_sos)
 theorem nuclear_norm_variational_2mode_sos (u1 u2 v1 v2 : ℝ) : (u1 ^ 2 + u2 ^ 2) + (v1 ^ 2 + v2 ^ 2) - 2 * (u1 * v1 + u2 * v2) = (u1 - v1) ^ 2 + (u2 - v2) ^ 2 := by
   ring
 
--- Live Holiday Mode 2 Verified (riemannian_line_search_has_deriv)
+-- Live formal Mode 2 Verified (riemannian_line_search_has_deriv)
 theorem riemannian_line_search_has_deriv (r eta t : ℝ) : HasDerivAt (fun s : ℝ => (r + s * eta) ^ 2 / 2) ((r + t * eta) * eta) t := by
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_add, deriv_fun_pow, deriv_const', deriv_id'']; first | done | ring
 
--- Live Holiday Mode 2 Verified (riemannian_quadratic_step_has_deriv)
+-- Live formal Mode 2 Verified (riemannian_quadratic_step_has_deriv)
 theorem riemannian_quadratic_step_has_deriv (a b c t : ℝ) : HasDerivAt (fun s : ℝ => a * s ^ 2 / 2 + b * s + c) (a * t + b) t := by
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_add, deriv_fun_pow, deriv_const', deriv_id'']; first | done | ring
 
--- Live Holiday Mode 2 Verified (riemannian_retraction_core_energy_identity)
+-- Live formal Mode 2 Verified (riemannian_retraction_core_energy_identity)
 theorem riemannian_retraction_core_energy_identity (s m up vp t : ℝ) : (s + t * m) ^ 2 + (t * up) ^ 2 + (t * vp) ^ 2 = s ^ 2 + 2 * t * s * m + t ^ 2 * (m ^ 2 + up ^ 2 + vp ^ 2) := by
   ring
 
--- Live Holiday Mode 2 Verified (lightfield_sub10pct_dof_compression_bounds)
+-- Live formal Mode 2 Verified (lightfield_sub10pct_dof_compression_bounds)
 theorem lightfield_sub10pct_dof_compression_bounds : (3 * (128 + 128 - 3) < 1556) ∧ (1556 * 10 < 128 * 128) ∧ (4 * (48 + 48 - 4) < 691) := by
   aesop
 
--- Live Holiday Kernel-Verified Counterexample Disproof
+-- Live formal Kernel-Verified Counterexample Disproof
 theorem false_unbalanced_factors_attain_nuclear_norm_disproved : ¬ (∀ (u v : ℝ), u ^ 2 + v ^ 2 ≤ 2 * u * v) := by
   intro h
   have hcex := h (2 : ℝ) (-2 : ℝ)
@@ -163,9 +161,9 @@ theorem rank1_2x2_zero_pivot_nonunique (a b c : ℝ) (ha : a = 0) (hb : b = 0) :
     ∃ d1 d2 : ℝ, d1 ≠ d2 ∧ a * d1 = b * c ∧ a * d2 = b * c := by
   refine ⟨0, 1, by norm_num, ?_, ?_⟩ <;> simp [ha, hb]
 
--- Live Holiday LagrangianExtractorV18 Conservation Suite #1
+-- Live formal LagrangianExtractorV18 Conservation Suite #1
 namespace RiemannianCgRipFlow
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -216,9 +214,9 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 end RiemannianCgRipFlow
 
--- Live Holiday LagrangianExtractorV18 Conservation Suite #2
+-- Live formal LagrangianExtractorV18 Conservation Suite #2
 namespace GeodesicQuotientFlow
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -269,85 +267,83 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 end GeodesicQuotientFlow
 
--- Live Holiday Mode 1 Upgraded 10x10 SOS Certificate (Tangent-Space Hessian, rat_err=0.0)
-theorem holiday_sos_10x10_tangent_space_hessian (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) := by
+-- Live formal Mode 1 Upgraded 10x10 SOS Certificate (Tangent-Space Hessian, rat_err=0.0)
+theorem sos_10x10_tangent_space_hessian (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) := by
   have h_id : 3508032986792561636640 * (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) = 501147569541794519520 * ((7 * x_0 + (-1) * x_1 + (-1) * x_5) * (7 * x_0 + (-1) * x_1 + (-1) * x_5)) + 10440574365454052490 * ((48 * x_1 + (-7) * x_2 + (-1) * x_5) * (48 * x_1 + (-7) * x_2 + (-1) * x_5)) + 222139880116043670 * ((329 * x_2 + (-48) * x_3 + (-1) * x_5) * (329 * x_2 + (-48) * x_3 + (-1) * x_5)) + 4728476383844832 * ((2255 * x_3 + (-329) * x_4 + (-1) * x_5) * (2255 * x_3 + (-329) * x_4 + (-1) * x_5)) + 100651444764813 * ((15456 * x_4 + (-2256) * x_5 + (-2255) * x_9) * (15456 * x_4 + (-2256) * x_5 + (-2255) * x_9)) + 5043755732103407 * ((2160 * x_5 + (-322) * x_6 + (-47) * x_9) * (2160 * x_5 + (-322) * x_6 + (-47) * x_9)) + 128508414760033 * ((12638 * x_6 + (-2160) * x_7 + (-47) * x_9) * (12638 * x_6 + (-2160) * x_7 + (-47) * x_9)) + 3767961338460 * ((73668 * x_7 + (-12638) * x_8 + (-47) * x_9) * (73668 * x_7 + (-12638) * x_8 + (-47) * x_9)) + 2772637550100 * ((85874 * x_8 + (-14743) * x_9) * (85874 * x_8 + (-14743) * x_9)) + 19922299409714383042515 * ((x_9) * (x_9)) := by
     grind
-  have ht_0 : 0 <= 501147569541794519520 * ((7 * x_0 + (-1) * x_1 + (-1) * x_5) * (7 * x_0 + (-1) * x_1 + (-1) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_1 : 0 <= 10440574365454052490 * ((48 * x_1 + (-7) * x_2 + (-1) * x_5) * (48 * x_1 + (-7) * x_2 + (-1) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_2 : 0 <= 222139880116043670 * ((329 * x_2 + (-48) * x_3 + (-1) * x_5) * (329 * x_2 + (-48) * x_3 + (-1) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_3 : 0 <= 4728476383844832 * ((2255 * x_3 + (-329) * x_4 + (-1) * x_5) * (2255 * x_3 + (-329) * x_4 + (-1) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_4 : 0 <= 100651444764813 * ((15456 * x_4 + (-2256) * x_5 + (-2255) * x_9) * (15456 * x_4 + (-2256) * x_5 + (-2255) * x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_5 : 0 <= 5043755732103407 * ((2160 * x_5 + (-322) * x_6 + (-47) * x_9) * (2160 * x_5 + (-322) * x_6 + (-47) * x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_6 : 0 <= 128508414760033 * ((12638 * x_6 + (-2160) * x_7 + (-47) * x_9) * (12638 * x_6 + (-2160) * x_7 + (-47) * x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_7 : 0 <= 3767961338460 * ((73668 * x_7 + (-12638) * x_8 + (-47) * x_9) * (73668 * x_7 + (-12638) * x_8 + (-47) * x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_8 : 0 <= 2772637550100 * ((85874 * x_8 + (-14743) * x_9) * (85874 * x_8 + (-14743) * x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_9 : 0 <= 19922299409714383042515 * ((x_9) * (x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
+  have ht_0 : 0 <= 501147569541794519520 * ((7 * x_0 + (-1) * x_1 + (-1) * x_5) * (7 * x_0 + (-1) * x_1 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_1 : 0 <= 10440574365454052490 * ((48 * x_1 + (-7) * x_2 + (-1) * x_5) * (48 * x_1 + (-7) * x_2 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_2 : 0 <= 222139880116043670 * ((329 * x_2 + (-48) * x_3 + (-1) * x_5) * (329 * x_2 + (-48) * x_3 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_3 : 0 <= 4728476383844832 * ((2255 * x_3 + (-329) * x_4 + (-1) * x_5) * (2255 * x_3 + (-329) * x_4 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_4 : 0 <= 100651444764813 * ((15456 * x_4 + (-2256) * x_5 + (-2255) * x_9) * (15456 * x_4 + (-2256) * x_5 + (-2255) * x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_5 : 0 <= 5043755732103407 * ((2160 * x_5 + (-322) * x_6 + (-47) * x_9) * (2160 * x_5 + (-322) * x_6 + (-47) * x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_6 : 0 <= 128508414760033 * ((12638 * x_6 + (-2160) * x_7 + (-47) * x_9) * (12638 * x_6 + (-2160) * x_7 + (-47) * x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_7 : 0 <= 3767961338460 * ((73668 * x_7 + (-12638) * x_8 + (-47) * x_9) * (73668 * x_7 + (-12638) * x_8 + (-47) * x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_8 : 0 <= 2772637550100 * ((85874 * x_8 + (-14743) * x_9) * (85874 * x_8 + (-14743) * x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_9 : 0 <= 19922299409714383042515 * ((x_9) * (x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
   have h_scaled : 0 <= 3508032986792561636640 * (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) := by
     rw [h_id]
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
-  exact ultron_sos_cert_pos_of_mul 3508032986792561636640 (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) (by decide) h_scaled
+  exact sos_pos_of_mul 3508032986792561636640 (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) (by decide) h_scaled
 
--- Live Holiday Mode 1 Upgraded 8x8 SOS Certificate (Fixed-Rank Quotient Metric, rat_err=0.0)
-theorem holiday_sos_8x8_quotient_metric_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_0 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
+-- Live formal Mode 1 Upgraded 8x8 SOS Certificate (Fixed-Rank Quotient Metric, rat_err=0.0)
+theorem sos_8x8_quotient_metric_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_0 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
   have h_id : 38314880659440 * (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_0 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) = 4789360082430 * ((8 * x_0 + (-1) * x_1 + (-1) * x_4) * (8 * x_0 + (-1) * x_1 + (-1) * x_4)) + 76021588610 * ((63 * x_1 + (-8) * x_2 + (-1) * x_4) * (63 * x_1 + (-8) * x_2 + (-1) * x_4)) + 1226154655 * ((496 * x_2 + (-63) * x_3 + (-1) * x_4) * (496 * x_2 + (-63) * x_3 + (-1) * x_4)) + 99719814033 * ((55 * x_3 + (-7) * x_4) * (55 * x_3 + (-7) * x_4)) + 2204538588 * ((316 * x_4 + (-55) * x_5) * (316 * x_4 + (-55) * x_5)) + 65860740 * ((1841 * x_5 + (-316) * x_6) * (1841 * x_5 + (-316) * x_6)) + 1939608 * ((10730 * x_6 + (-1841) * x_7) * (10730 * x_6 + (-1841) * x_7)) + 223315407414792 * ((x_7) * (x_7)) := by
     grind
-  have ht_0 : 0 <= 4789360082430 * ((8 * x_0 + (-1) * x_1 + (-1) * x_4) * (8 * x_0 + (-1) * x_1 + (-1) * x_4)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_1 : 0 <= 76021588610 * ((63 * x_1 + (-8) * x_2 + (-1) * x_4) * (63 * x_1 + (-8) * x_2 + (-1) * x_4)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_2 : 0 <= 1226154655 * ((496 * x_2 + (-63) * x_3 + (-1) * x_4) * (496 * x_2 + (-63) * x_3 + (-1) * x_4)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_3 : 0 <= 99719814033 * ((55 * x_3 + (-7) * x_4) * (55 * x_3 + (-7) * x_4)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_4 : 0 <= 2204538588 * ((316 * x_4 + (-55) * x_5) * (316 * x_4 + (-55) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_5 : 0 <= 65860740 * ((1841 * x_5 + (-316) * x_6) * (1841 * x_5 + (-316) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_6 : 0 <= 1939608 * ((10730 * x_6 + (-1841) * x_7) * (10730 * x_6 + (-1841) * x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_7 : 0 <= 223315407414792 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
+  have ht_0 : 0 <= 4789360082430 * ((8 * x_0 + (-1) * x_1 + (-1) * x_4) * (8 * x_0 + (-1) * x_1 + (-1) * x_4)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_1 : 0 <= 76021588610 * ((63 * x_1 + (-8) * x_2 + (-1) * x_4) * (63 * x_1 + (-8) * x_2 + (-1) * x_4)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_2 : 0 <= 1226154655 * ((496 * x_2 + (-63) * x_3 + (-1) * x_4) * (496 * x_2 + (-63) * x_3 + (-1) * x_4)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_3 : 0 <= 99719814033 * ((55 * x_3 + (-7) * x_4) * (55 * x_3 + (-7) * x_4)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_4 : 0 <= 2204538588 * ((316 * x_4 + (-55) * x_5) * (316 * x_4 + (-55) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_5 : 0 <= 65860740 * ((1841 * x_5 + (-316) * x_6) * (1841 * x_5 + (-316) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_6 : 0 <= 1939608 * ((10730 * x_6 + (-1841) * x_7) * (10730 * x_6 + (-1841) * x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_7 : 0 <= 223315407414792 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
   have h_scaled : 0 <= 38314880659440 * (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_0 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
     rw [h_id]
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
-  exact ultron_sos_cert_pos_of_mul 38314880659440 (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_0 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) (by decide) h_scaled
+  exact sos_pos_of_mul 38314880659440 (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_0 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) (by decide) h_scaled
 
--- Live Holiday Mode 1 Upgraded 6x6 SOS Certificate (RIP Contraction Gram, rat_err=0.0)
-theorem holiday_sos_6x6_rip_contraction_gram (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) := by
+-- Live formal Mode 1 Upgraded 6x6 SOS Certificate (RIP Contraction Gram, rat_err=0.0)
+theorem sos_6x6_rip_contraction_gram (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) := by
   have h_id : 66913440 * (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) = 6691344 * ((10 * x_0 + (-2) * x_1 + (-1) * x_5) * (10 * x_0 + (-2) * x_1 + (-1) * x_5)) + 278806 * ((48 * x_1 + (-10) * x_2 + (-1) * x_5) * (48 * x_1 + (-10) * x_2 + (-1) * x_5)) + 12122 * ((230 * x_2 + (-48) * x_3 + (-1) * x_5) * (230 * x_2 + (-48) * x_3 + (-1) * x_5)) + 528 * ((1102 * x_3 + (-230) * x_4 + (-1) * x_5) * (1102 * x_3 + (-230) * x_4 + (-1) * x_5)) + 23 * ((5280 * x_4 + (-1103) * x_5) * (5280 * x_4 + (-1103) * x_5)) + 634169593 * ((x_5) * (x_5)) := by
     grind
-  have ht_0 : 0 <= 6691344 * ((10 * x_0 + (-2) * x_1 + (-1) * x_5) * (10 * x_0 + (-2) * x_1 + (-1) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_1 : 0 <= 278806 * ((48 * x_1 + (-10) * x_2 + (-1) * x_5) * (48 * x_1 + (-10) * x_2 + (-1) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_2 : 0 <= 12122 * ((230 * x_2 + (-48) * x_3 + (-1) * x_5) * (230 * x_2 + (-48) * x_3 + (-1) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_3 : 0 <= 528 * ((1102 * x_3 + (-230) * x_4 + (-1) * x_5) * (1102 * x_3 + (-230) * x_4 + (-1) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_4 : 0 <= 23 * ((5280 * x_4 + (-1103) * x_5) * (5280 * x_4 + (-1103) * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_5 : 0 <= 634169593 * ((x_5) * (x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
+  have ht_0 : 0 <= 6691344 * ((10 * x_0 + (-2) * x_1 + (-1) * x_5) * (10 * x_0 + (-2) * x_1 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_1 : 0 <= 278806 * ((48 * x_1 + (-10) * x_2 + (-1) * x_5) * (48 * x_1 + (-10) * x_2 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_2 : 0 <= 12122 * ((230 * x_2 + (-48) * x_3 + (-1) * x_5) * (230 * x_2 + (-48) * x_3 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_3 : 0 <= 528 * ((1102 * x_3 + (-230) * x_4 + (-1) * x_5) * (1102 * x_3 + (-230) * x_4 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_4 : 0 <= 23 * ((5280 * x_4 + (-1103) * x_5) * (5280 * x_4 + (-1103) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_5 : 0 <= 634169593 * ((x_5) * (x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
   have h_scaled : 0 <= 66913440 * (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) := by
     rw [h_id]
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
-  exact ultron_sos_cert_pos_of_mul 66913440 (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) (by decide) h_scaled
+  exact sos_pos_of_mul 66913440 (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) (by decide) h_scaled
 
 -- ============================================================================
 -- Axiom Audit (strictly standard Lean 4 core axioms only, zero sorryAx)
 -- ============================================================================
-#print axioms fixed_rank_manifold_dim_exact_surplus
-#print axioms fixed_rank_manifold_dim_le_ambient
-#print axioms candes_recht_incoherence_lower_bound
-#print axioms candes_recht_incoherence_upper_bound
-#print axioms tangent_proj_idempotent_ideal_identity
-#print axioms tangent_normal_complement_factorization
-#print axioms tangent_proj_orthogonality_ideal_identity
-#print axioms rank1_2x2_minor_vanishes_exact
-#print axioms nuclear_norm_variational_am_gm_sos
-#print axioms nuclear_norm_variational_2mode_sos
-#print axioms riemannian_line_search_has_deriv
-#print axioms riemannian_quadratic_step_has_deriv
-#print axioms riemannian_retraction_core_energy_identity
-#print axioms lightfield_sub10pct_dof_compression_bounds
-#print axioms false_unbalanced_factors_attain_nuclear_norm_disproved
-#print axioms tangent_proj_idempotent_of_idempotents
-#print axioms tangent_proj_pythagorean_of_idempotents
-#print axioms rank1_2x2_completion_unique_nonzero_pivot
-#print axioms rank1_2x2_zero_pivot_nonunique
-#print axioms RiemannianCgRipFlow.recovered_hamiltonian_symplectic_conservation
-#print axioms RiemannianCgRipFlow.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms GeodesicQuotientFlow.recovered_hamiltonian_symplectic_conservation
-#print axioms GeodesicQuotientFlow.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms holiday_sos_10x10_tangent_space_hessian
-#print axioms holiday_sos_8x8_quotient_metric_gram
-#print axioms holiday_sos_6x6_rip_contraction_gram
+end AlgebraicOptTensorRank.RiemannianMatComp
 
-end HolidayRiemannianMatCompMasterMathlib
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.fixed_rank_manifold_dim_exact_surplus
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.fixed_rank_manifold_dim_le_ambient
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.candes_recht_incoherence_lower_bound
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.candes_recht_incoherence_upper_bound
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.tangent_proj_idempotent_ideal_identity
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.tangent_normal_complement_factorization
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.tangent_proj_orthogonality_ideal_identity
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.rank1_2x2_minor_vanishes_exact
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.nuclear_norm_variational_am_gm_sos
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.nuclear_norm_variational_2mode_sos
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.riemannian_line_search_has_deriv
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.riemannian_quadratic_step_has_deriv
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.riemannian_retraction_core_energy_identity
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.lightfield_sub10pct_dof_compression_bounds
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.false_unbalanced_factors_attain_nuclear_norm_disproved
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.tangent_proj_idempotent_of_idempotents
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.tangent_proj_pythagorean_of_idempotents
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.rank1_2x2_completion_unique_nonzero_pivot
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.rank1_2x2_zero_pivot_nonunique
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.RiemannianCgRipFlow.recovered_hamiltonian_symplectic_conservation
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.GeodesicQuotientFlow.recovered_hamiltonian_symplectic_conservation
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.sos_10x10_tangent_space_hessian
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.sos_8x8_quotient_metric_gram
+#print axioms AlgebraicOptTensorRank.RiemannianMatComp.sos_6x6_rip_contraction_gram

@@ -1,18 +1,14 @@
-# Gauss-Markov BLUE Optimality, Aitken GLS & Collinear Design Matrix Wall
+# Gauss-Markov BLUE Optimality, Aitken GLS & Collinear Design Matrix Boundary Analysis
 
 ## Overview
 
-This specification documents the formally verified Holiday suite for **Gauss-Markov BLUE Optimality, Aitken GLS & Collinear Design Matrix Wall**, combining a Pure-Rust (`-O`, zero external crates) numerical oracle with honest failure-wall controls, live Holiday engine SOS & Mode-2 zero-LLM formal proofs (`tokens_seen_by_core == 0`), a Mathlib4 Master suite (`HolidayGaussMarkovBlueGlsMaster.lean`), and a Standalone Zero-Mathlib Lean 4 suite (`HolidayGaussMarkovBlueGlsVerified.lean`).
-
-## Live Holiday Campaign Summary
+## verified Campaign Summary
 
 | Metric | Value |
 | :--- | :--- |
-| **Mode-1 SOS Certificates Verified** | `3/3` (`10x10`, `8x8`, `6x6`) |
-| **Mode-2 Zero-LLM Proved** | `10` |
-| **Mode-2 Zero-LLM Disproved (Failure Walls)** | `0` |
-| **OOD Boundary Generalization AUC** | `1.0000` |
-| **OOD Best Classification Accuracy** | `1.0000` |
+| **SOS Certificates Verified** | `3/3` (`10x10`, `8x8`, `6x6`) |
+| **kernel-verified Proved** | `10` |
+| **kernel-verified Disproved (boundary counterexamples)** | `0` |
 | **Proof Hygiene** | `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms |
 
 ## Mathematical Formulation
@@ -25,8 +21,8 @@ $$
 
 Under heteroscedastic noise $\mathrm{Cov}(\varepsilon) = \Sigma \ne \sigma^2 I_n$, Aitken's Generalized Least Squares $\hat{\beta}_{\mathrm{GLS}} = (X^\top \Sigma^{-1} X)^{-1} X^\top \Sigma^{-1} y$ strictly dominates OLS in Loewner order.
 
-## Verified Numerical Oracle & Honest Failure-Wall Results
+## Verified Numerical Oracle & Failure-Wall Results
 
 - **Gauss-Markov BLUE ($n = 20, p = 3$, `100` random unbiased competitors):** `0/100` PSD violations, exact identity `Cov(C) - Cov(OLS) == D D^T` to `1.554e-15`, `min_excess_tr = 2.9328 > 0`.
-- **Aitken GLS under `200x` Heteroscedasticity:** `tr(Cov_OLS) = 3.580992` vs `tr(Cov_GLS) = 0.073382` (`48.80x` sharper!).
-- **Honest Collinearity Failure-Wall ($\mathrm{col}_2 = \mathrm{col}_0 + \mathrm{col}_1$):** $\lvert \det(X^\top X) \rvert = 9.095 \times 10^{-13}$ (singular rank-2 design $\implies$ no unique BLUE).
+- **Aitken GLS under `200x` Heteroscedasticity:** `tr(Cov_OLS) = 3.580992` vs `tr(Cov_GLS) = 0.073382` (`48.80x` sharper.).
+- **Collinearity Failure-Wall ($\mathrm{col}_2 = \mathrm{col}_0 + \mathrm{col}_1$):** $\lvert \det(X^\top X) \rvert = 9.095 \times 10^{-13}$ (singular rank-2 design $\implies$ no unique BLUE).

@@ -36,7 +36,7 @@ fn lagrange_gauss_2d(mut u: [f64; 2], mut v: [f64; 2]) -> ([f64; 2], [f64; 2], u
 }
 
 fn main() {
-    println!("=== WAVE-6 #6 ORACLE: MINKOWSKI GEOMETRY OF NUMBERS, HERMITE PACKING & LATTICE SVP ===");
+    println!("=== ORACLE: MINKOWSKI GEOMETRY OF NUMBERS, HERMITE PACKING & LATTICE SVP ===");
     let pi = std::f64::consts::PI;
 
     // 1. Optimal lattice sphere packings vs cubic Z^d packings in d = 2 (A2), 3 (FCC/D3), 4 (D4), 8 (E8)

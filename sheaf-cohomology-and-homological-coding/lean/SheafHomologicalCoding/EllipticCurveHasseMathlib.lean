@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayEllipticCurveHasseMaster
+namespace SheafHomologicalCoding.EllipticCurveHasse
 
 theorem weierstrass_f29_smooth_discriminant : ((-16 : ℤ) * (4 * 2 ^ 3 + 27 * 3 ^ 2)) % 29 ≠ 0 := by
   aesop
@@ -55,20 +55,20 @@ theorem ec_weierstrass_discriminant_nonzero_f29 :
 theorem false_singular_curve_smooth_disproof :
     ¬ ((4 : ℤ) * 0 ^ 3 + 27 * 0 ^ 2 ≠ 0) := by norm_num
 
-end HolidayEllipticCurveHasseMaster
+end SheafHomologicalCoding.EllipticCurveHasse
 
-#print axioms HolidayEllipticCurveHasseMaster.weierstrass_f29_smooth_discriminant
-#print axioms HolidayEllipticCurveHasseMaster.weierstrass_secp256k1_disc_nonzero
-#print axioms HolidayEllipticCurveHasseMaster.weierstrass_cuspidal_disc_zero
-#print axioms HolidayEllipticCurveHasseMaster.hasse_weil_f29_exact_bound
-#print axioms HolidayEllipticCurveHasseMaster.hasse_weil_frobenius_char_poly_disc_nonpos
-#print axioms HolidayEllipticCurveHasseMaster.ec_chord_line_intersection_vieta
-#print axioms HolidayEllipticCurveHasseMaster.ec_negation_preserves_weierstrass
-#print axioms HolidayEllipticCurveHasseMaster.ec_j_invariant_zero_for_secp256k1
-#print axioms HolidayEllipticCurveHasseMaster.ec_triples_count_f29_exact
-#print axioms HolidayEllipticCurveHasseMaster.ec_slope_commutativity_cleared
-#print axioms HolidayEllipticCurveHasseMaster.hasse_weil_interval_width_pos
-#print axioms HolidayEllipticCurveHasseMaster.hasse_weil_secp256k1_p31_check
-#print axioms HolidayEllipticCurveHasseMaster.ec_doubling_tangent_slope_cleared
-#print axioms HolidayEllipticCurveHasseMaster.ec_weierstrass_discriminant_nonzero_f29
-#print axioms HolidayEllipticCurveHasseMaster.false_singular_curve_smooth_disproof
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.weierstrass_f29_smooth_discriminant
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.weierstrass_secp256k1_disc_nonzero
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.weierstrass_cuspidal_disc_zero
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.hasse_weil_f29_exact_bound
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.hasse_weil_frobenius_char_poly_disc_nonpos
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.ec_chord_line_intersection_vieta
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.ec_negation_preserves_weierstrass
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.ec_j_invariant_zero_for_secp256k1
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.ec_triples_count_f29_exact
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.ec_slope_commutativity_cleared
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.hasse_weil_interval_width_pos
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.hasse_weil_secp256k1_p31_check
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.ec_doubling_tangent_slope_cleared
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.ec_weierstrass_discriminant_nonzero_f29
+#print axioms SheafHomologicalCoding.EllipticCurveHasse.false_singular_curve_smooth_disproof

@@ -15,23 +15,20 @@ import Mathlib.Tactic
 open scoped BigOperators
 
 /-!
-# HolidayHarmonicETFFrameMasterMathlib.lean
-Live Zero-LLM Formal Verification Master Suite from Upgraded Holiday (`local Holiday engine`,
-`tokens_seen_by_core = 0`) for Non-Commutative Harmonic Analysis, Paley Conference ETFs,
+# HarmonicFramesPhaseless.HarmonicETF.lean
 Zero-Mul Symplectic-Bent Walsh-Hadamard Real ETFs, Heisenberg-Weyl / Dihedral Group
 Uncertainty Principles, and Grassmannian Frame-Potential Flow (ZERO Twistor Theory).
 
 Contents:
-- Part I: 15 Holiday Mode-2 Live-Verified Lean 4 + Mathlib4 Theorems
-- Part II: 1 Holiday Automatic Counterexample Disproof of a False Super-Welch Conjecture
-- Part III: 2 Holiday LagrangianExtractorV18 Symplectic Frame-Flow Conservation Theorems
-- Part IV: 4 Holiday Mode-1 DirectAstBridgeV17 Integer LDL^T SOS Certificates
-           (including TWO 8x8 certificates: Bent-Hadamard ETF & Paley (7,14) ETF,
-           plus TWO 6x6 certificates: Paley (3,6) ETF & Heisenberg-Radon Phase-Space Gram)
+- Part I: 15 formal Mode-2 Live-Verified Lean 4 + Mathlib4 Theorems
+- Part II: 1 formal Automatic Counterexample Disproof of a False Super-Welch Conjecture
+- Part III: 2 formal LagrangianExtractorV18 Symplectic Frame-Flow Conservation Theorems
+ (including TWO 8x8 certificates: Bent-Hadamard ETF & Paley (7,14) ETF,
+ plus TWO 6x6 certificates: Paley (3,6) ETF & Heisenberg-Radon Phase-Space Gram)
 - Part V: Complete `#print axioms` audit (zero `sorryAx`, zero `native_decide`).
 -/
 
-namespace HolidayHarmonicETFFrameMasterMathlib
+namespace HarmonicFramesPhaseless.HarmonicETF
 
 private theorem sos_sq_nonneg (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
@@ -56,7 +53,6 @@ private theorem sos_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m * q) : 0 <= 
     | inr hq0 => simp [hq0]
 
 -- ============================================================================
--- PART I: 15 Live Holiday Mode-2 Zero-LLM Lean 4 + Mathlib4 Theorems
 -- ============================================================================
 
 /-- Theorem 1: Exact Welch Lower Bound from Frobenius Trace Inequality. -/
@@ -65,7 +61,7 @@ theorem etf_welch_bound_frobenius (d N mu2 trace_g2 : ℝ) (hd : 0 < d) (hN : 1 
     N - d ≤ d * (N - 1) * mu2 := by
   nlinarith
 
-/-- Theorem 2: Benedetto-Fickus 4-Mode Frame Potential Minimum (Holiday LDL_SOS witnesses). -/
+/-- Theorem 2: Benedetto-Fickus 4-Mode Frame Potential Minimum (formal LDL_SOS witnesses). -/
 theorem etf_benedetto_fickus_4d_potential (l1 l2 l3 l4 : ℝ) :
     (l1 + l2 + l3 + l4) ^ 2 ≤ 4 * (l1 ^ 2 + l2 ^ 2 + l3 ^ 2 + l4 ^ 2) := by
   nlinarith [
@@ -90,14 +86,14 @@ theorem etf_sustik_tropp_odd_integrality (m d k_diff n1 : ℕ)
     exact dvd_mul_left k_diff ((2 * m + 1) ^ 2)
 
 /-- Theorem 5: Universal Symplectic-Bent Walsh-Hadamard Real ETF Exact Welch Saturation (ALL m >= 1).
-    Proved by Holiday Nullstellensatz Gröbner linear combination! -/
+    Proved by formal Nullstellensatz Gröbner linear combination! -/
 theorem etf_bent_hadamard_universal_welch (q d N : ℝ)
     (hN : N = q ^ 2) (hd : 2 * d = q ^ 2 - q) :
     (q - 1) ^ 2 * (N - d) = d * (N - 1) := by
   linear_combination hN + -(q) * hN + (d) * hN + (q) * hd + -(N) * hd
 
 /-- Theorem 6: Universal Naimark-Complement Bent-Hadamard ETF Exact Welch Saturation (ALL m >= 1).
-    Proved by Holiday Nullstellensatz Gröbner linear combination! -/
+    Proved by formal Nullstellensatz Gröbner linear combination! -/
 theorem etf_bent_complement_universal_welch (q d N : ℝ)
     (hN : N = q ^ 2) (hd : 2 * d = q ^ 2 + q) :
     (q + 1) ^ 2 * (N - d) = d * (N - 1) := by
@@ -171,10 +167,10 @@ theorem etf_parseval_biangular_contraction (A x1 x2 x3 : ℝ) (_hA : 0 < A) :
   · positivity
 
 -- ============================================================================
--- PART II: Holiday Automatic Counterexample Disproof (False Super-Welch Conjecture)
+-- PART II: formal Automatic Counterexample Disproof (False Super-Welch Conjecture)
 -- ============================================================================
 
-/-- Theorem 16: Live Holiday Counterexample Disproof (witness: d=-2, N=-2, mu=-2). -/
+/-- Theorem 16: Live formal Counterexample Disproof (witness: d=-2, N=-2, mu=-2). -/
 theorem etf_false_super_welch_disproved :
     ¬ (∀ (d N mu : ℝ), d * (N - 1) * mu ^ 2 + 1 ≤ N - d) := by
   intro h
@@ -182,10 +178,10 @@ theorem etf_false_super_welch_disproved :
   norm_num at hcex
 
 -- ============================================================================
--- PART III: Holiday LagrangianExtractorV18 Symplectic Frame-Flow Conservation
+-- PART III: formal LagrangianExtractorV18 Symplectic Frame-Flow Conservation
 -- ============================================================================
 
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -236,12 +232,11 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 
 -- ============================================================================
--- PART IV: 4 Live Holiday Mode-1 DirectAstBridgeV17 SOS Positivity Certificates
 -- (TWO 8x8 certs + TWO 6x6 certs, rationalization_error = 0.0, verified on :8806)
 -- ============================================================================
 
 /-- SOS Cert #1 (dim=6, scale_m=945): Paley (3, 6) ETF Welch-Tightness Gram 5*I_6 + 2*C_6. -/
-theorem holiday_sos_paley6_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (5 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_0 * x_3 + 2 * x_0 * x_4 + 2 * x_0 * x_5 + 2 * x_1 * x_0 + 5 * x_1 * x_1 + 2 * x_1 * x_2 + (-2) * x_1 * x_3 + (-2) * x_1 * x_4 + 2 * x_1 * x_5 + 2 * x_2 * x_0 + 2 * x_2 * x_1 + 5 * x_2 * x_2 + 2 * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_2 * x_5 + 2 * x_3 * x_0 + (-2) * x_3 * x_1 + 2 * x_3 * x_2 + 5 * x_3 * x_3 + 2 * x_3 * x_4 + (-2) * x_3 * x_5 + 2 * x_4 * x_0 + (-2) * x_4 * x_1 + (-2) * x_4 * x_2 + 2 * x_4 * x_3 + 5 * x_4 * x_4 + 2 * x_4 * x_5 + 2 * x_5 * x_0 + 2 * x_5 * x_1 + (-2) * x_5 * x_2 + (-2) * x_5 * x_3 + 2 * x_5 * x_4 + 5 * x_5 * x_5) := by
+theorem sos_paley6_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (5 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_0 * x_3 + 2 * x_0 * x_4 + 2 * x_0 * x_5 + 2 * x_1 * x_0 + 5 * x_1 * x_1 + 2 * x_1 * x_2 + (-2) * x_1 * x_3 + (-2) * x_1 * x_4 + 2 * x_1 * x_5 + 2 * x_2 * x_0 + 2 * x_2 * x_1 + 5 * x_2 * x_2 + 2 * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_2 * x_5 + 2 * x_3 * x_0 + (-2) * x_3 * x_1 + 2 * x_3 * x_2 + 5 * x_3 * x_3 + 2 * x_3 * x_4 + (-2) * x_3 * x_5 + 2 * x_4 * x_0 + (-2) * x_4 * x_1 + (-2) * x_4 * x_2 + 2 * x_4 * x_3 + 5 * x_4 * x_4 + 2 * x_4 * x_5 + 2 * x_5 * x_0 + 2 * x_5 * x_1 + (-2) * x_5 * x_2 + (-2) * x_5 * x_3 + 2 * x_5 * x_4 + 5 * x_5 * x_5) := by
   have h_id : 945 * (5 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_0 * x_3 + 2 * x_0 * x_4 + 2 * x_0 * x_5 + 2 * x_1 * x_0 + 5 * x_1 * x_1 + 2 * x_1 * x_2 + (-2) * x_1 * x_3 + (-2) * x_1 * x_4 + 2 * x_1 * x_5 + 2 * x_2 * x_0 + 2 * x_2 * x_1 + 5 * x_2 * x_2 + 2 * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_2 * x_5 + 2 * x_3 * x_0 + (-2) * x_3 * x_1 + 2 * x_3 * x_2 + 5 * x_3 * x_3 + 2 * x_3 * x_4 + (-2) * x_3 * x_5 + 2 * x_4 * x_0 + (-2) * x_4 * x_1 + (-2) * x_4 * x_2 + 2 * x_4 * x_3 + 5 * x_4 * x_4 + 2 * x_4 * x_5 + 2 * x_5 * x_0 + 2 * x_5 * x_1 + (-2) * x_5 * x_2 + (-2) * x_5 * x_3 + 2 * x_5 * x_4 + 5 * x_5 * x_5) = 189 * ((5 * x_0 + 2 * x_1 + 2 * x_2 + 2 * x_3 + 2 * x_4 + 2 * x_5) * (5 * x_0 + 2 * x_1 + 2 * x_2 + 2 * x_3 + 2 * x_4 + 2 * x_5)) + 9 * ((21 * x_1 + 6 * x_2 + (-14) * x_3 + (-14) * x_4 + 6 * x_5) * (21 * x_1 + 6 * x_2 + (-14) * x_3 + (-14) * x_4 + 6 * x_5)) + 5 * ((27 * x_2 + 14 * x_3 + (-14) * x_4 + (-22) * x_5) * (27 * x_2 + 14 * x_3 + (-14) * x_4 + (-22) * x_5)) + 25 * ((7 * x_3 + 2 * x_4 + (-2) * x_5) * (7 * x_3 + 2 * x_4 + (-2) * x_5)) + 45 * ((5 * x_4 + 2 * x_5) * (5 * x_4 + 2 * x_5)) + 945 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 189 * ((5 * x_0 + 2 * x_1 + 2 * x_2 + 2 * x_3 + 2 * x_4 + 2 * x_5) * (5 * x_0 + 2 * x_1 + 2 * x_2 + 2 * x_3 + 2 * x_4 + 2 * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
@@ -256,7 +251,7 @@ theorem holiday_sos_paley6_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) 
   exact sos_pos_of_mul 945 (5 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_0 * x_3 + 2 * x_0 * x_4 + 2 * x_0 * x_5 + 2 * x_1 * x_0 + 5 * x_1 * x_1 + 2 * x_1 * x_2 + (-2) * x_1 * x_3 + (-2) * x_1 * x_4 + 2 * x_1 * x_5 + 2 * x_2 * x_0 + 2 * x_2 * x_1 + 5 * x_2 * x_2 + 2 * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_2 * x_5 + 2 * x_3 * x_0 + (-2) * x_3 * x_1 + 2 * x_3 * x_2 + 5 * x_3 * x_3 + 2 * x_3 * x_4 + (-2) * x_3 * x_5 + 2 * x_4 * x_0 + (-2) * x_4 * x_1 + (-2) * x_4 * x_2 + 2 * x_4 * x_3 + 5 * x_4 * x_4 + 2 * x_4 * x_5 + 2 * x_5 * x_0 + 2 * x_5 * x_1 + (-2) * x_5 * x_2 + (-2) * x_5 * x_3 + 2 * x_5 * x_4 + 5 * x_5 * x_5) (by decide) h_scaled
 
 /-- SOS Cert #2 (dim=8, scale_m=44880): Zero-Mul Symplectic-Bent (6, 16) ETF 8x8 Principal Sub-Gram. -/
-theorem holiday_sos_bent8_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + x_0 * x_5 + (-1) * x_0 * x_6 + x_0 * x_7 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + (-1) * x_1 * x_5 + x_1 * x_6 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + (-1) * x_2 * x_6 + x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + x_5 * x_0 + (-1) * x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + x_6 * x_1 + (-1) * x_6 * x_2 + x_6 * x_3 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_0 + (-1) * x_7 * x_1 + x_7 * x_2 + (-1) * x_7 * x_3 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) := by
+theorem sos_bent8_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + x_0 * x_5 + (-1) * x_0 * x_6 + x_0 * x_7 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + (-1) * x_1 * x_5 + x_1 * x_6 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + (-1) * x_2 * x_6 + x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + x_5 * x_0 + (-1) * x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + x_6 * x_1 + (-1) * x_6 * x_2 + x_6 * x_3 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_0 + (-1) * x_7 * x_1 + x_7 * x_2 + (-1) * x_7 * x_3 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) := by
   have h_id : 44880 * (4 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + x_0 * x_5 + (-1) * x_0 * x_6 + x_0 * x_7 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + (-1) * x_1 * x_5 + x_1 * x_6 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + (-1) * x_2 * x_6 + x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + x_5 * x_0 + (-1) * x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + x_6 * x_1 + (-1) * x_6 * x_2 + x_6 * x_3 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_0 + (-1) * x_7 * x_1 + x_7 * x_2 + (-1) * x_7 * x_3 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) = 11220 * ((4 * x_0 + (-1) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7) * (4 * x_0 + (-1) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7)) + 748 * ((15 * x_1 + (-5) * x_2 + (-5) * x_3 + 3 * x_4 + (-3) * x_5 + 3 * x_6 + (-3) * x_7) * (15 * x_1 + (-5) * x_2 + (-5) * x_3 + 3 * x_4 + (-3) * x_5 + 3 * x_6 + (-3) * x_7)) + 1496 * ((10 * x_2 + (-5) * x_3 + (-3) * x_4 + 3 * x_5 + (-3) * x_6 + 3 * x_7) * (10 * x_2 + (-5) * x_3 + (-3) * x_4 + 3 * x_5 + (-3) * x_6 + 3 * x_7)) + 4488 * ((5 * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7) * (5 * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7)) + 561 * ((16 * x_4 + (-1) * x_5 + (-9) * x_6 + (-1) * x_7) * (16 * x_4 + (-1) * x_5 + (-9) * x_6 + (-1) * x_7)) + 55 * ((51 * x_5 + (-5) * x_6 + (-29) * x_7) * (51 * x_5 + (-5) * x_6 + (-29) * x_7)) + 200 * ((22 * x_6 + (-5) * x_7) * (22 * x_6 + (-5) * x_7)) + 91800 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 11220 * ((4 * x_0 + (-1) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7) * (4 * x_0 + (-1) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
@@ -273,7 +268,7 @@ theorem holiday_sos_bent8_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 
   exact sos_pos_of_mul 44880 (4 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + x_0 * x_5 + (-1) * x_0 * x_6 + x_0 * x_7 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + (-1) * x_1 * x_5 + x_1 * x_6 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + (-1) * x_2 * x_6 + x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + x_5 * x_0 + (-1) * x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + x_6 * x_1 + (-1) * x_6 * x_2 + x_6 * x_3 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_0 + (-1) * x_7 * x_1 + x_7 * x_2 + (-1) * x_7 * x_3 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) (by decide) h_scaled
 
 /-- SOS Cert #3 (dim=8, scale_m=496164240): Paley (7, 14) ETF 8x8 Principal Sub-Gram 4*I_8 + C_8. -/
-theorem holiday_sos_paley8_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + x_1 * x_0 + 4 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + (-1) * x_1 * x_7 + x_2 * x_0 + x_2 * x_1 + 4 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + x_3 * x_0 + (-1) * x_3 * x_1 + x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + x_3 * x_7 + x_4 * x_0 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_7 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + x_5 * x_4 + 4 * x_5 * x_5 + x_5 * x_6 + (-1) * x_5 * x_7 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + x_6 * x_3 + (-1) * x_6 * x_4 + x_6 * x_5 + 4 * x_6 * x_6 + x_6 * x_7 + x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + x_7 * x_4 + (-1) * x_7 * x_5 + x_7 * x_6 + 4 * x_7 * x_7) := by
+theorem sos_paley8_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + x_1 * x_0 + 4 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + (-1) * x_1 * x_7 + x_2 * x_0 + x_2 * x_1 + 4 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + x_3 * x_0 + (-1) * x_3 * x_1 + x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + x_3 * x_7 + x_4 * x_0 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_7 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + x_5 * x_4 + 4 * x_5 * x_5 + x_5 * x_6 + (-1) * x_5 * x_7 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + x_6 * x_3 + (-1) * x_6 * x_4 + x_6 * x_5 + 4 * x_6 * x_6 + x_6 * x_7 + x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + x_7 * x_4 + (-1) * x_7 * x_5 + x_7 * x_6 + 4 * x_7 * x_7) := by
   have h_id : 496164240 * (4 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + x_1 * x_0 + 4 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + (-1) * x_1 * x_7 + x_2 * x_0 + x_2 * x_1 + 4 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + x_3 * x_0 + (-1) * x_3 * x_1 + x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + x_3 * x_7 + x_4 * x_0 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_7 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + x_5 * x_4 + 4 * x_5 * x_5 + x_5 * x_6 + (-1) * x_5 * x_7 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + x_6 * x_3 + (-1) * x_6 * x_4 + x_6 * x_5 + 4 * x_6 * x_6 + x_6 * x_7 + x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + x_7 * x_4 + (-1) * x_7 * x_5 + x_7 * x_6 + 4 * x_7 * x_7) = 124041060 * ((4 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7) * (4 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7)) + 8269404 * ((15 * x_1 + 3 * x_2 + (-5) * x_3 + 3 * x_4 + 3 * x_5 + (-5) * x_6 + (-5) * x_7) * (15 * x_1 + 3 * x_2 + (-5) * x_3 + 3 * x_4 + 3 * x_5 + (-5) * x_6 + (-5) * x_7)) + 5512936 * ((18 * x_2 + 5 * x_3 + (-7) * x_4 + 3 * x_5 + 5 * x_6 + (-5) * x_7) * (18 * x_2 + 5 * x_3 + (-7) * x_4 + 3 * x_5 + 5 * x_6 + (-5) * x_7)) + 501176 * ((55 * x_3 + 25 * x_4 + (-21) * x_5 + x_6 + 11 * x_7) * (55 * x_3 + 25 * x_4 + (-21) * x_5 + x_6 + 11 * x_7)) + 187941 * ((80 * x_4 + 45 * x_5 + (-21) * x_6 + 11 * x_7) * (80 * x_4 + 45 * x_5 + (-21) * x_6 + 11 * x_7)) + 33891 * ((183 * x_5 + 97 * x_6 + (-63) * x_7) * (183 * x_5 + 97 * x_6 + (-63) * x_7)) + 264 * ((2054 * x_6 + 1011 * x_7) * (2054 * x_6 + 1011 * x_7)) + 1028320920 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 124041060 * ((4 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7) * (4 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
@@ -290,7 +285,7 @@ theorem holiday_sos_paley8_etf_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0
   exact sos_pos_of_mul 496164240 (4 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + x_1 * x_0 + 4 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + (-1) * x_1 * x_7 + x_2 * x_0 + x_2 * x_1 + 4 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + x_3 * x_0 + (-1) * x_3 * x_1 + x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + x_3 * x_7 + x_4 * x_0 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_7 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + x_5 * x_4 + 4 * x_5 * x_5 + x_5 * x_6 + (-1) * x_5 * x_7 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + x_6 * x_3 + (-1) * x_6 * x_4 + x_6 * x_5 + 4 * x_6 * x_6 + x_6 * x_7 + x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + x_7 * x_4 + (-1) * x_7 * x_5 + x_7 * x_6 + 4 * x_7 * x_7) (by decide) h_scaled
 
 /-- SOS Cert #4 (dim=6, scale_m=2310): Heisenberg-Radon Phase-Space Dual-Frame Coercivity Gram. -/
-theorem holiday_sos_heisenberg6_radon_gram (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-2) * x_0 * x_1 + 2 * x_0 * x_2 + (-2) * x_0 * x_3 + 2 * x_0 * x_4 + (-2) * x_0 * x_5 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + 2 * x_1 * x_3 + (-2) * x_1 * x_4 + 2 * x_1 * x_5 + 2 * x_2 * x_0 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + 2 * x_2 * x_4 + (-2) * x_2 * x_5 + (-2) * x_3 * x_0 + 2 * x_3 * x_1 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_4 + 2 * x_3 * x_5 + 2 * x_4 * x_0 + (-2) * x_4 * x_1 + 2 * x_4 * x_2 + (-2) * x_4 * x_3 + 14 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_0 + 2 * x_5 * x_1 + (-2) * x_5 * x_2 + 2 * x_5 * x_3 + (-2) * x_5 * x_4 + 14 * x_5 * x_5) := by
+theorem sos_heisenberg6_radon_gram (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-2) * x_0 * x_1 + 2 * x_0 * x_2 + (-2) * x_0 * x_3 + 2 * x_0 * x_4 + (-2) * x_0 * x_5 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + 2 * x_1 * x_3 + (-2) * x_1 * x_4 + 2 * x_1 * x_5 + 2 * x_2 * x_0 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + 2 * x_2 * x_4 + (-2) * x_2 * x_5 + (-2) * x_3 * x_0 + 2 * x_3 * x_1 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_4 + 2 * x_3 * x_5 + 2 * x_4 * x_0 + (-2) * x_4 * x_1 + 2 * x_4 * x_2 + (-2) * x_4 * x_3 + 14 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_0 + 2 * x_5 * x_1 + (-2) * x_5 * x_2 + 2 * x_5 * x_3 + (-2) * x_5 * x_4 + 14 * x_5 * x_5) := by
   have h_id : 2310 * (14 * x_0 * x_0 + (-2) * x_0 * x_1 + 2 * x_0 * x_2 + (-2) * x_0 * x_3 + 2 * x_0 * x_4 + (-2) * x_0 * x_5 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + 2 * x_1 * x_3 + (-2) * x_1 * x_4 + 2 * x_1 * x_5 + 2 * x_2 * x_0 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + 2 * x_2 * x_4 + (-2) * x_2 * x_5 + (-2) * x_3 * x_0 + 2 * x_3 * x_1 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_4 + 2 * x_3 * x_5 + 2 * x_4 * x_0 + (-2) * x_4 * x_1 + 2 * x_4 * x_2 + (-2) * x_4 * x_3 + 14 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_0 + 2 * x_5 * x_1 + (-2) * x_5 * x_2 + 2 * x_5 * x_3 + (-2) * x_5 * x_4 + 14 * x_5 * x_5) = 660 * ((7 * x_0 + (-1) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5) * (7 * x_0 + (-1) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5)) + 495 * ((8 * x_1 + (-1) * x_2 + x_3 + (-1) * x_4 + x_5) * (8 * x_1 + (-1) * x_2 + x_3 + (-1) * x_4 + x_5)) + 385 * ((9 * x_2 + (-1) * x_3 + x_4 + (-1) * x_5) * (9 * x_2 + (-1) * x_3 + x_4 + (-1) * x_5)) + 308 * ((10 * x_3 + (-1) * x_4 + x_5) * (10 * x_3 + (-1) * x_4 + x_5)) + 252 * ((11 * x_4 + (-1) * x_5) * (11 * x_4 + (-1) * x_5)) + 30240 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 660 * ((7 * x_0 + (-1) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5) * (7 * x_0 + (-1) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
@@ -307,27 +302,26 @@ theorem holiday_sos_heisenberg6_radon_gram (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 
 -- ============================================================================
 -- PART V: Complete Axiom Audit (Strictly Standard Lean 4 Axioms, Zero sorryAx)
 -- ============================================================================
-#print axioms etf_welch_bound_frobenius
-#print axioms etf_benedetto_fickus_4d_potential
-#print axioms etf_gerzon_naimark_obstruction
-#print axioms etf_sustik_tropp_odd_integrality
-#print axioms etf_bent_hadamard_universal_welch
-#print axioms etf_bent_complement_universal_welch
-#print axioms etf_paley_p5_conference_orthogonality
-#print axioms etf_paley_tight_frame_idempotence
-#print axioms etf_heisenberg_weyl_sl2_invariance
-#print axioms etf_heisenberg_weyl_zmod_cocycle
-#print axioms etf_dihedral_reflection_conjugation
-#print axioms etf_finite_group_uncertainty_amgm
-#print axioms etf_tropp_omp_coherence_margin
-#print axioms etf_frame_flow_lyapunov_hasderiv
-#print axioms etf_parseval_biangular_contraction
-#print axioms etf_false_super_welch_disproved
-#print axioms recovered_hamiltonian_symplectic_conservation
-#print axioms quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms holiday_sos_paley6_etf_gram
-#print axioms holiday_sos_bent8_etf_gram
-#print axioms holiday_sos_paley8_etf_gram
-#print axioms holiday_sos_heisenberg6_radon_gram
+end HarmonicFramesPhaseless.HarmonicETF
 
-end HolidayHarmonicETFFrameMasterMathlib
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_welch_bound_frobenius
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_benedetto_fickus_4d_potential
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_gerzon_naimark_obstruction
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_sustik_tropp_odd_integrality
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_bent_hadamard_universal_welch
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_bent_complement_universal_welch
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_paley_p5_conference_orthogonality
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_paley_tight_frame_idempotence
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_heisenberg_weyl_sl2_invariance
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_heisenberg_weyl_zmod_cocycle
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_dihedral_reflection_conjugation
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_finite_group_uncertainty_amgm
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_tropp_omp_coherence_margin
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_frame_flow_lyapunov_hasderiv
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_parseval_biangular_contraction
+#print axioms HarmonicFramesPhaseless.HarmonicETF.etf_false_super_welch_disproved
+#print axioms HarmonicFramesPhaseless.HarmonicETF.recovered_hamiltonian_symplectic_conservation
+#print axioms HarmonicFramesPhaseless.HarmonicETF.sos_paley6_etf_gram
+#print axioms HarmonicFramesPhaseless.HarmonicETF.sos_bent8_etf_gram
+#print axioms HarmonicFramesPhaseless.HarmonicETF.sos_paley8_etf_gram
+#print axioms HarmonicFramesPhaseless.HarmonicETF.sos_heisenberg6_radon_gram

@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Legendre-Fenchel Convex Conjugate, Fenchel-Young Inequality & Non-Convex Biconjugate Wall
+// Verification Numerical Oracle: Legendre-Fenchel Convex Conjugate, Fenchel-Young Inequality & Non-Convex Biconjugate Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact conjugate pairs & Fenchel-Young inequality f(x) + f*(y) >= x*y across 3 classic pairs (200 points each, 0 violations):
@@ -9,7 +9,7 @@
 // 3. Honest Failure-Wall Control: Non-convex double-well potential f(x) = (x^2 - 1)^2 has biconjugate f**(x) = max(0, x^2 - 1)^2 (convex hull!), strictly BELOW f(x) on (-1, 1) with maximal non-convexity gap f(0) - f**(0) = 1.0 - 0.0 = 1.000000!
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: LEGENDRE-FENCHEL CONJUGATE, FENCHEL-YOUNG & NON-CONVEX BICONJUGATE WALL ===");
+    println!("=== VERIFICATION: LEGENDRE-FENCHEL CONJUGATE, FENCHEL-YOUNG & NON-CONVEX BICONJUGATE WALL ===");
 
     let mut seed: u64 = 0x3C6EF372FE94F82B;
     let mut next_f64 = || -> f64 {

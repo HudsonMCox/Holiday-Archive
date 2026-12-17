@@ -1,4 +1,4 @@
-# Li–Yorke / Sharkovsky Period-3 Chaos, Ulam–von Neumann Conjugacy & Sub-Critical Threshold Wall
+# Li–Yorke / Sharkovsky Period-3 Chaos, Ulam–von Neumann Conjugacy & Sub-Critical Threshold Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -16,12 +16,9 @@ At full chaos $r = 4$, the exact **Ulam–von Neumann conjugacy** $x_n = \sin^2(
 - **Exact $r = 4$ Period-3 Orbit $\sin^2(k\pi/7)$**: `r4_p3_err = 2.220e-16`.
 - **Chaotic Lyapunov Exponent ($50{,}000$ steps)**: $\lambda_{\text{num}} = 0.693145871$ vs $\ln 2 = 0.693147181$ (`err = 1.310e-6`).
 
-## 3. Honest Failure Wall: Sub-Critical $r = 3.2 < 1 + \sqrt{8}$ Has Zero Period-3 Orbits
+## 3. boundary counterexample: Sub-Critical $r = 3.2 < 1 + \sqrt{8}$ Has Zero Period-3 Orbits
 
 Below the exact Sharkovsky threshold $r_c = 1 + \sqrt{8}$, at $r = 3.2$ (whose nonzero fixed point is $x^{\ast} = 11/16 = 0.6875$), sweeping $10{,}000$ points across $(0, 1)$ away from fixed points gives $\min \lvert f_{3.2}^3(x) - x \rvert = 0.052023 > 0$, confirming that NO period-3 orbit exists below $r_c$.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayLogisticBifurcationSharkovskyMaster.lean`)**: Exact threshold bracket, logistic `HasDerivAt`, $4x(1-x) \le 1$ bound, $2^3 \equiv 1 \pmod 7$, and sub-critical non-existence wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayLogisticBifurcationSharkovskyVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`LogisticBifurcationSharkovskyMathlib.lean`)**: Exact threshold bracket, logistic `HasDerivAt`, $4x(1-x) \le 1$ bound, $2^3 \equiv 1 \pmod 7$, and sub-critical non-existence wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`LogisticBifurcationSharkovskyStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

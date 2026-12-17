@@ -1,9 +1,8 @@
 # Quantum Fisher Information, Heisenberg 1/N Metrology & Pancharatnam–Berry Phase
 
-- **Mathlib4 Suite:** `HolidayQuantumFisherHeisenbergMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayQuantumFisherHeisenbergVerified.lean`
+- **Mathlib4 Suite:** `QuantumFisherHeisenbergMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `QuantumFisherHeisenbergStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `pancharatnam_bloch_qfi_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `9` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -17,4 +16,4 @@ $$
 
 - **Quantum Metrology ($N = 16$ qubits):** SQL QFI `16.000000` vs GHZ Heisenberg QFI `256.000000` (`err = 1.31e-8`, **`16.00x` Fisher variance gain**).
 - **Pancharatnam–Berry Octant Phase ($\Omega = \pi / 2$):** $\arg(\langle 0 \vert + \rangle \langle + \vert +i \rangle \langle +i \vert 0 \rangle) = \pi / 4$ (`err = 0.00e0`).
-- **Honest Dephasing Wall ($\eta = 0.85, N = 16$):** Noisy GHZ QFI collapses to `1.4114`, **`8.19x` worse** than noisy SQL (`11.5600`).
+- **Dephasing Wall ($\eta = 0.85, N = 16$):** Noisy GHZ QFI collapses to `1.4114`, **`8.19x` worse** than noisy SQL (`11.5600`).

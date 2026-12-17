@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Carnot Thermodynamic Efficiency, Clausius Entropy Inequality & Irreversible Mixing Wall
+// Verification Numerical Oracle: Carnot Thermodynamic Efficiency, Clausius Entropy Inequality & Irreversible Mixing Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact reversible ideal-gas Carnot cycle (T_h = 600 K, T_c = 300 K, V1 = 1, V2 = 2, gamma = 5/3, nR = 1):
@@ -12,7 +12,7 @@
 //    while work extracted is W = 0 (100% exergy destruction: lost work T_c * Delta S_univ = 35.335 J vs Carnot max work!).
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: CARNOT EFFICIENCY, CLAUSIUS ENTROPY & IRREVERSIBLE MIXING WALL ===");
+    println!("=== VERIFICATION: CARNOT EFFICIENCY, CLAUSIUS ENTROPY & IRREVERSIBLE MIXING WALL ===");
 
     // 1. Reversible Carnot Cycle (T_h = 600 K, T_c = 300 K, V1 = 1.0, V2 = 2.0, gamma = 5/3)
     let th = 600.0f64;

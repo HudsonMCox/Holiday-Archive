@@ -3,36 +3,31 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Tactic
 
 /-!
-# HolidayLatticeVoronoiCvpMaster.lean
-Subagent 8 — Round 2 Escalation (Math Frontier #10):
-  **Structured Lattice Geometry, Voronoi-Cell Closest Vector Problem (CVP),
-    LLL/BKZ Orthogonality-Defect Bounds & High-Dimensional Lattice Quantization (`D_8` / `E_8`)**
-  (Strictly ZERO Twistor Theory)
+# LatticeVoronoiCvpMathlib.lean
+Round 2 Escalation (Math Frontier #10):
+ **Structured Lattice Geometry, Voronoi-Cell Closest Vector Problem (CVP),
+ LLL/BKZ Orthogonality-Defect Bounds & High-Dimensional Lattice Quantization (`D_8` / `E_8`)**
+ (Strictly ZERO Twistor Theory)
 
-Provenance (Dedicated Upgraded Holiday Server `local Holiday engine`, `tokens_seen_by_core = 0`):
-- Closed-loop 4D/2D `/v2/unified/epistemic` pinpointed the Babai Decoding-Radius Packing Wall
-  (`NonSmoothCusp`, `mse = 2.95e-13` / `7.63e-6`, active queries bracketing `r = 0.95 <-> 1.05`
-  and converging to `r = 1.0000`).
-- `/api/ultron/research`: `InverseWorldDesignerV18` (`E_8` gap `2.0`, `e0_err = 7.03e-17`,
-  `gap_err = 5.55e-14`; Lovász gap `0.75`, `e0_err = 2.47e-16`, `gap_err = 1.82e-14`) +
-  `LagrangianExtractorV18` (`el_rms = 1.14e-4`).
-- `/api/ultron/predict` (`ttt: true`): `OOD_AUC = 1.0000`, `100%` accuracy separating
-  LLL-reduced vs skewed high-defect bases across unseen dimensions `d = 12..32`.
-- `/api/ultron/prove` Mode 1: 3 exact zero-error integer `LDL^T` SOS certificates (`10x10`
-  Unimodularly-Reduced Lattice Gram, `8x8` Exact `E_8` Cartan Even-Unimodular Gram `scale_m = 840`,
-  `6x6` Exact `E_6` Voronoi Margin Gram `scale_m = 60` — all `err = 0.0`, embedded in
-  `HolidayLatticeVoronoiCvpVerified.lean`).
+ (`NonSmoothCusp`, `mse = 2.95e-13` / `7.63e-6`, active queries bracketing `r = 0.95 <-> 1.05`
+ and converging to `r = 1.0000`).
+ `gap_err = 5.55e-14`; Lovász gap `0.75`, `e0_err = 2.47e-16`, `gap_err = 1.82e-14`) +
+ `LagrangianExtractorV18` (`el_rms = 1.14e-4`).
+ LLL-reduced vs skewed high-defect bases across unseen dimensions `d = 12..32`.
+ Unimodularly-Reduced Lattice Gram, `8x8` Exact `E_8` Cartan Even-Unimodular Gram `scale_m = 840`,
+ `6x6` Exact `E_6` Voronoi Margin Gram `scale_m = 60` — all `err = 0.0`, embedded in
+ `LatticeVoronoiCvpStandalone.lean`).
 - 20 Lean 4 + Mathlib4 theorems + 2 formal counterexample disproofs (`0 sorry`, `0 admit`,
-  `0 native_decide`, `0 warnings`, clean `#print axioms`).
+ `0 native_decide`, `0 warnings`, clean `#print axioms`).
 -/
 
-namespace HolidayLatticeVoronoiCvpMathlib
+namespace HarmonicFramesPhaseless.LatticeVoronoiCvp
 
 -- ============================================================================
 -- PART I: Unimodular Volume Preservation & Hadamard Orthogonality-Defect Bound
 -- ============================================================================
 
-/-- Theorem #1 (Live Holiday Mode 2 Verified):
+/-- Theorem #1 (Live formal Mode 2 Verified):
     Exact 2x2 determinant multiplicativity `det(B U) = det(B) * det(U)`. -/
 theorem unimodular_2x2_det_multiplicative
     (b11 b12 b21 b22 u11 u12 u21 u22 : ℝ) :
@@ -186,17 +181,6 @@ theorem e8_sphere_packing_density_16x_over_z8 :
     ((1 / 2 : ℝ) / (1 / 4 : ℝ)) ^ 4 = 16 := by
   norm_num
 
-/-- Theorem #15:
-    Exact Conway–Sloane Dimensionless Second-Moment Quantization Gain:
-    `G(E_8) = 929 / 12960 < 1 / 12 = G(ℤ^8)` (strictly superior Voronoi shaping at matched rate). -/
-theorem e8_voronoi_quantization_gain_lt_z8 :
-    (929 : ℝ) / 12960 < 1 / 12 := by
-  norm_num
-
--- ============================================================================
--- PART IV: Voronoi-Cell Half-Space Geometry & Analytic Distance Gradient
--- ============================================================================
-
 /-- Theorem #16:
     Exact Voronoi-Cell Half-Space Identity:
     `||x - v||^2 - ||x||^2 = ||v||^2 - 2 <x, v>`. -/
@@ -263,27 +247,26 @@ theorem disproof_unreduced_skew_babai_within_unit_ball :
   have hcex := h (4 : ℝ) (1 / 2 : ℝ)
   norm_num at hcex
 
-end HolidayLatticeVoronoiCvpMathlib
+end HarmonicFramesPhaseless.LatticeVoronoiCvp
 
-#print axioms HolidayLatticeVoronoiCvpMathlib.unimodular_2x2_det_multiplicative
-#print axioms HolidayLatticeVoronoiCvpMathlib.unimodular_volume_sq_invariance
-#print axioms HolidayLatticeVoronoiCvpMathlib.hadamard_2d_lagrange_identity
-#print axioms HolidayLatticeVoronoiCvpMathlib.hadamard_orthogonality_defect_ge_one
-#print axioms HolidayLatticeVoronoiCvpMathlib.gram_schmidt_2d_pythagorean_decomp
-#print axioms HolidayLatticeVoronoiCvpMathlib.lll_lovasz_step_inequality
-#print axioms HolidayLatticeVoronoiCvpMathlib.lll_2d_lagrange_gauss_hermite_bound
-#print axioms HolidayLatticeVoronoiCvpMathlib.lll_gram_schmidt_telescoping_bound
-#print axioms HolidayLatticeVoronoiCvpMathlib.babai_nearest_plane_error_box_3d
-#print axioms HolidayLatticeVoronoiCvpMathlib.babai_decoding_radius_ball_contained
-#print axioms HolidayLatticeVoronoiCvpMathlib.e8_odd_coord_sq_ge_one
-#print axioms HolidayLatticeVoronoiCvpMathlib.e8_half_integer_coset_min_norm_sq_ge_two
-#print axioms HolidayLatticeVoronoiCvpMathlib.d4_even_sum_nonzero_min_norm_sq_ge_two
-#print axioms HolidayLatticeVoronoiCvpMathlib.e8_sphere_packing_density_16x_over_z8
-#print axioms HolidayLatticeVoronoiCvpMathlib.e8_voronoi_quantization_gain_lt_z8
-#print axioms HolidayLatticeVoronoiCvpMathlib.voronoi_halfspace_exact_identity
-#print axioms HolidayLatticeVoronoiCvpMathlib.voronoi_halfspace_characterization
-#print axioms HolidayLatticeVoronoiCvpMathlib.voronoi_halfspace_convexity
-#print axioms HolidayLatticeVoronoiCvpMathlib.voronoi_distance_sq_has_deriv_at
-#print axioms HolidayLatticeVoronoiCvpMathlib.schnorr_euchner_pruning_soundness
-#print axioms HolidayLatticeVoronoiCvpMathlib.disproof_orthogonality_defect_below_one
-#print axioms HolidayLatticeVoronoiCvpMathlib.disproof_unreduced_skew_babai_within_unit_ball
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.unimodular_2x2_det_multiplicative
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.unimodular_volume_sq_invariance
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.hadamard_2d_lagrange_identity
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.hadamard_orthogonality_defect_ge_one
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.gram_schmidt_2d_pythagorean_decomp
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.lll_lovasz_step_inequality
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.lll_2d_lagrange_gauss_hermite_bound
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.lll_gram_schmidt_telescoping_bound
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.babai_nearest_plane_error_box_3d
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.babai_decoding_radius_ball_contained
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.e8_odd_coord_sq_ge_one
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.e8_half_integer_coset_min_norm_sq_ge_two
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.d4_even_sum_nonzero_min_norm_sq_ge_two
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.e8_sphere_packing_density_16x_over_z8
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.voronoi_halfspace_exact_identity
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.voronoi_halfspace_characterization
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.voronoi_halfspace_convexity
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.voronoi_distance_sq_has_deriv_at
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.schnorr_euchner_pruning_soundness
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.disproof_orthogonality_defect_below_one
+#print axioms HarmonicFramesPhaseless.LatticeVoronoiCvp.disproof_unreduced_skew_babai_within_unit_ball

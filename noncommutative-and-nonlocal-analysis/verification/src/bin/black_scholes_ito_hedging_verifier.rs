@@ -50,7 +50,7 @@ fn bs_call_put_greeks(s: f64, k: f64, r: f64, sigma: f64, tau: f64) -> (f64, f64
 }
 
 fn main() {
-    println!("=== WAVE-8 #1 ORACLE: BLACK-SCHOLES PDE, PUT-CALL PARITY & JUMP-GAP WALL ===");
+    println!("=== ORACLE: BLACK-SCHOLES PDE, PUT-CALL PARITY & JUMP-GAP WALL ===");
     let s = 100.0f64;
     let k = 100.0f64;
     let r = 0.05f64;

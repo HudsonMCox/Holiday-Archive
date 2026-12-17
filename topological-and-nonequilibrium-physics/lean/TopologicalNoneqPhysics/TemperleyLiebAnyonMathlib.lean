@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayTemperleyLiebAnyonMaster
+namespace TopologicalNoneqPhysics.TemperleyLiebAnyon
 
 theorem fibonacci_fusion_dim_equation (d : ℝ) (h : d ^ 2 = 1 + d) : d ^ 2 - d - 1 = 0 := by
   linear_combination h
@@ -57,20 +57,20 @@ theorem fibonacci_quantum_dim_exceeds_one (d : ℝ) (hd : 0 < d) (h : d ^ 2 = 1 
 theorem false_d2_satisfies_pentagon_disproof :
     ¬ ((2 : ℝ) ^ 2 = 1 + 2) := by norm_num
 
-end HolidayTemperleyLiebAnyonMaster
+end TopologicalNoneqPhysics.TemperleyLiebAnyon
 
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_fusion_dim_equation
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_f_matrix_involution_diag
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_f_matrix_orthogonality_offdiag
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_f_matrix_det_neg_one
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_total_quantum_dim_sq
-#print axioms HolidayTemperleyLiebAnyonMaster.temperley_lieb_e1_idempotent_scalar
-#print axioms HolidayTemperleyLiebAnyonMaster.temperley_lieb_jones_wenzl_p2_trace
-#print axioms HolidayTemperleyLiebAnyonMaster.braid_group_unitary_phase_norm
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_hilbert_dim_recurrence
-#print axioms HolidayTemperleyLiebAnyonMaster.broken_pentagon_d2_defect
-#print axioms HolidayTemperleyLiebAnyonMaster.temperley_lieb_eigenvalue_ratio
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_f_matrix_trace_zero
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_tl_braid_scalar_identity
-#print axioms HolidayTemperleyLiebAnyonMaster.fibonacci_quantum_dim_exceeds_one
-#print axioms HolidayTemperleyLiebAnyonMaster.false_d2_satisfies_pentagon_disproof
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_fusion_dim_equation
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_f_matrix_involution_diag
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_f_matrix_orthogonality_offdiag
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_f_matrix_det_neg_one
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_total_quantum_dim_sq
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.temperley_lieb_e1_idempotent_scalar
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.temperley_lieb_jones_wenzl_p2_trace
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.braid_group_unitary_phase_norm
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_hilbert_dim_recurrence
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.broken_pentagon_d2_defect
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.temperley_lieb_eigenvalue_ratio
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_f_matrix_trace_zero
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_tl_braid_scalar_identity
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.fibonacci_quantum_dim_exceeds_one
+#print axioms TopologicalNoneqPhysics.TemperleyLiebAnyon.false_d2_satisfies_pentagon_disproof

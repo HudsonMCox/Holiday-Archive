@@ -791,7 +791,7 @@ fn run_ood_batch() {
     let mut rng = DetRng::new(777_2026);
     println!("[");
     let mut first = true;
-    // 24 train on 8x8, 60 OOD test on 10x10..14x14
+    // 24 train on 8x8, 60 out-of-sample test on 10x10..14x14
     for idx in 0..84 {
         let is_train = idx < 24;
         let g = if is_train { 8usize } else { 10 + (idx % 3) * 2 };
@@ -833,7 +833,7 @@ fn run_ood_batch() {
         first = false;
         print!(
             "  {{\"split\": \"{}\", \"grid\": {}, \"x\": [{:.6}, {:.6}, {:.6}, {:.6}], \"y\": {}}}",
-            if is_train { "train" } else { "ood" },
+            if is_train { "train" } else { "out_of_sample" },
             g,
             f0, f1, f2, f3, label
         );

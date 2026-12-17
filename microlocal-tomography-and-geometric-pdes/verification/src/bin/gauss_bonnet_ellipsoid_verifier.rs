@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Gauss-Bonnet Total Curvature on Ellipsoids & Negative-Curvature Saddle Wall
+// Verification Numerical Oracle: Gauss-Bonnet Total Curvature on Ellipsoids & Negative-Curvature Saddle Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact Gauss-Bonnet theorem int_M K dA = 2 pi chi(M) = 4 pi across 4 distinct triaxial / prolate / oblate ellipsoids:
@@ -56,7 +56,7 @@ fn ellipsoid_total_curvature(a: f64, b: f64, c: f64) -> (f64, f64, f64) {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: GAUSS-BONNET ELLIPSOIDS, TORUS ZERO-CURVATURE & HYPERBOLIC SADDLE WALL ===");
+    println!("=== VERIFICATION: GAUSS-BONNET ELLIPSOIDS, TORUS ZERO-CURVATURE & HYPERBOLIC SADDLE WALL ===");
 
     let shapes: [(&str, f64, f64, f64); 4] = [
         ("Sphere(1,1,1)", 1.0, 1.0, 1.0),

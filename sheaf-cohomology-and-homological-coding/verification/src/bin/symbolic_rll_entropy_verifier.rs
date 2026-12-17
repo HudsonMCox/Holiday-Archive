@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-2 #7: Symbolic Dynamics, Perron-Frobenius Topological Entropy, Shannon-Parry
+// : Symbolic Dynamics, Perron-Frobenius Topological Entropy, Shannon-Parry
 // Maximal-Entropy Markov Measures & Run-Length-Limited (d, k)-RLL Constrained Channel Coding!
 
 fn power_perron(mat: &[Vec<f64>], iters: usize) -> (f64, Vec<f64>) {
@@ -51,7 +51,7 @@ fn markov_entropy_bits(pi: &[f64], p: &[Vec<f64>]) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-2 #7 ORACLE: SYMBOLIC DYNAMICS, PERRON-FROBENIUS ENTROPY & (d,k)-RLL CODING ===");
+    println!("=== ORACLE: SYMBOLIC DYNAMICS, PERRON-FROBENIUS ENTROPY & (d,k)-RLL CODING ===");
 
     // 1. Golden-Mean Subshift of Finite Type (forbidden word "11", i.e. (1, inf)-RLL):
     // Transition matrix A = [[1, 1], [1, 0]], Perron eigenvalue phi = (1 + sqrt(5))/2.

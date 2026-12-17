@@ -1,4 +1,4 @@
-# Legendre–Gauss–Lobatto Spectral Quadrature, Summation-by-Parts & Runge Explosion Wall
+# Legendre–Gauss–Lobatto Spectral Quadrature, Summation-by-Parts & Runge Explosion Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -17,7 +17,7 @@ Two foundational spectral theorems hold simultaneously:
    $$
    guaranteeing exact discrete energy balance $u^T W D u + (Du)^T W u = u_N^2 - u_0^2$ for spectral-element PDEs.
 
-## Honest Failure-Wall Control (Runge Equispaced Interpolation Explosion)
+## Failure-Wall Control (Runge Equispaced Interpolation Explosion)
 
 Interpolating the analytic Runge function $f(x) = (1 + 25 x^2)^{-1}$ on $[-1, 1]$ at $N = 24$ exposes the exponential Lebesgue-constant divergence of equispaced grids:
 

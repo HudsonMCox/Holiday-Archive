@@ -1,26 +1,25 @@
 /-
-  HolidayCellularSheafVerified.lean
-  Subagent 5 — Cellular Sheaf Architect
-  Consolidated Standalone Zero-Mathlib Lean 4 Verification Suite
-  (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning)
+ CellularSheafStandalone.lean
+ Cellular Sheaf Architect
+ Consolidated Standalone Zero-Mathlib Lean 4 Verification Suite
+ (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning)
 
-  Domain: Cellular Sheaf Cohomology, Non-Linear SO(n)/O(n) Orthogonal Sheaf
-  Synchronization & Hypergraph Frustration Obstruction Theory (Strictly Zero Twistor Theory).
+ Domain: Cellular Sheaf Cohomology, Non-Linear SO(n)/O(n) Orthogonal Sheaf
+ Synchronization & Hypergraph Frustration Obstruction Theory (Strictly Zero Twistor Theory).
 
-  Live Holiday (local Holiday engine, tokens_seen_by_core = 0) Certifications Included:
-  - 18 Mathlib4 theorems in HolidayCellularSheafMaster.lean (15 true + 2 disproofs live-verified + 1 corollary)
-  - 4 Exact Integer LDL^T SOS Certificates live-verified with rationalization_error = 0.0:
-      * 10x10 O(2) Frustrated C_5 Coercivity (3*L_F(C_5, -I) - I_10 >= 0, scale_m=17360, 10 terms)
-      *  8x8  O(2) Frustrated C_4 Coercivity (2*L_F(C_4, -I) - I_8  >= 0, scale_m=15,     8 terms)
-      *  6x6  O(2) Frustrated C_3 Sharp Coercivity (L_F(C_3, -I) - I_6 >= 0, scale_m=1,   2 terms)
-      *  6x6  O(2) Mobius Reflection C_3 PSD (L_F(C_3, refl) >= 0, scale_m=6,             5 terms)
-  - 18 Standalone Zero-Mathlib Kernel Theorems (16 true + 2 formal disproofs) + 4 SOS certs = 22 theorems.
+ - 18 Mathlib4 theorems in CellularSheafMathlib.lean (15 true + 2 disproofs live-verified + 1 corollary)
+ - 4 Exact Integer LDL^T SOS Certificates live-verified with rationalization_error = 0.0:
+ * 10x10 O(2) Frustrated C_5 Coercivity (3*L_F(C_5, -I) - I_10 >= 0, scale_m=17360, 10 terms)
+ * 8x8 O(2) Frustrated C_4 Coercivity (2*L_F(C_4, -I) - I_8 >= 0, scale_m=15, 8 terms)
+ * 6x6 O(2) Frustrated C_3 Sharp Coercivity (L_F(C_3, -I) - I_6 >= 0, scale_m=1, 2 terms)
+ * 6x6 O(2) Mobius Reflection C_3 PSD (L_F(C_3, refl) >= 0, scale_m=6, 5 terms)
+ - 18 Standalone Zero-Mathlib Kernel Theorems (16 true + 2 formal disproofs) + 4 SOS certs = 22 theorems.
 -/
 
-namespace HolidayCellularSheaf
+namespace SheafHomologicalCoding.CellularSheafStandalone
 
 -- ============================================================================
--- Shared Zero-Mathlib Int Helpers (Used by Core Theorems & Holiday SOS Certs)
+-- Shared Zero-Mathlib Int Helpers (Used by Core Theorems & formal SOS Certs)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -238,13 +237,11 @@ theorem false_scalar_laplacian_preserves_heterophily_disproof_int :
   omega
 
 -- ============================================================================
--- PART V: Live Holiday (:8807) DirectAstBridgeV17 Integer LDL^T SOS Certificates
---         (10x10 C_5, 8x8 C_4, 6x6 C_3 Sharp Coercivity, 6x6 Mobius PSD)
+-- (10x10 C_5, 8x8 C_4, 6x6 C_3 Sharp Coercivity, 6x6 Mobius PSD)
 -- ============================================================================
 
--- Live Holiday (:8807) DirectAstBridgeV17 10x10 SOS Cert (err=0.0, scale_m=17360, terms=10)
--- 3 * L_F(C_5, -I) - I_10 >= 0  (proves lambda_min(C_5, pi) >= 1/3)
-theorem holiday_sos_c5_o2_frustrated_coercivity_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (5 * x_0 * x_0 + (-3) * x_0 * x_2 + 3 * x_0 * x_8 + 5 * x_1 * x_1 + (-3) * x_1 * x_3 + 3 * x_1 * x_9 + (-3) * x_2 * x_0 + 5 * x_2 * x_2 + (-3) * x_2 * x_4 + (-3) * x_3 * x_1 + 5 * x_3 * x_3 + (-3) * x_3 * x_5 + (-3) * x_4 * x_2 + 5 * x_4 * x_4 + (-3) * x_4 * x_6 + (-3) * x_5 * x_3 + 5 * x_5 * x_5 + (-3) * x_5 * x_7 + (-3) * x_6 * x_4 + 5 * x_6 * x_6 + (-3) * x_6 * x_8 + (-3) * x_7 * x_5 + 5 * x_7 * x_7 + (-3) * x_7 * x_9 + 3 * x_8 * x_0 + (-3) * x_8 * x_6 + 5 * x_8 * x_8 + 3 * x_9 * x_1 + (-3) * x_9 * x_7 + 5 * x_9 * x_9) := by
+-- 3 * L_F(C_5, -I) - I_10 >= 0 (proves lambda_min(C_5, pi) >= 1/3)
+theorem sos_c5_o2_frustrated_coercivity_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (5 * x_0 * x_0 + (-3) * x_0 * x_2 + 3 * x_0 * x_8 + 5 * x_1 * x_1 + (-3) * x_1 * x_3 + 3 * x_1 * x_9 + (-3) * x_2 * x_0 + 5 * x_2 * x_2 + (-3) * x_2 * x_4 + (-3) * x_3 * x_1 + 5 * x_3 * x_3 + (-3) * x_3 * x_5 + (-3) * x_4 * x_2 + 5 * x_4 * x_4 + (-3) * x_4 * x_6 + (-3) * x_5 * x_3 + 5 * x_5 * x_5 + (-3) * x_5 * x_7 + (-3) * x_6 * x_4 + 5 * x_6 * x_6 + (-3) * x_6 * x_8 + (-3) * x_7 * x_5 + 5 * x_7 * x_7 + (-3) * x_7 * x_9 + 3 * x_8 * x_0 + (-3) * x_8 * x_6 + 5 * x_8 * x_8 + 3 * x_9 * x_1 + (-3) * x_9 * x_7 + 5 * x_9 * x_9) := by
   have h_id : 17360 * (5 * x_0 * x_0 + (-3) * x_0 * x_2 + 3 * x_0 * x_8 + 5 * x_1 * x_1 + (-3) * x_1 * x_3 + 3 * x_1 * x_9 + (-3) * x_2 * x_0 + 5 * x_2 * x_2 + (-3) * x_2 * x_4 + (-3) * x_3 * x_1 + 5 * x_3 * x_3 + (-3) * x_3 * x_5 + (-3) * x_4 * x_2 + 5 * x_4 * x_4 + (-3) * x_4 * x_6 + (-3) * x_5 * x_3 + 5 * x_5 * x_5 + (-3) * x_5 * x_7 + (-3) * x_6 * x_4 + 5 * x_6 * x_6 + (-3) * x_6 * x_8 + (-3) * x_7 * x_5 + 5 * x_7 * x_7 + (-3) * x_7 * x_9 + 3 * x_8 * x_0 + (-3) * x_8 * x_6 + 5 * x_8 * x_8 + 3 * x_9 * x_1 + (-3) * x_9 * x_7 + 5 * x_9 * x_9) = 3472 * ((5 * x_0 + (-3) * x_2 + 3 * x_8) * (5 * x_0 + (-3) * x_2 + 3 * x_8)) + 3472 * ((5 * x_1 + (-3) * x_3 + 3 * x_9) * (5 * x_1 + (-3) * x_3 + 3 * x_9)) + 217 * ((16 * x_2 + (-15) * x_4 + 9 * x_8) * (16 * x_2 + (-15) * x_4 + 9 * x_8)) + 217 * ((16 * x_3 + (-15) * x_5 + 9 * x_9) * (16 * x_3 + (-15) * x_5 + 9 * x_9)) + 31 * ((35 * x_4 + (-48) * x_6 + 27 * x_8) * (35 * x_4 + (-48) * x_6 + 27 * x_8)) + 31 * ((35 * x_5 + (-48) * x_7 + 27 * x_9) * (35 * x_5 + (-48) * x_7 + 27 * x_9)) + 16 * ((31 * x_6 + (-24) * x_8) * (31 * x_6 + (-24) * x_8)) + 16 * ((31 * x_7 + (-24) * x_9) * (31 * x_7 + (-24) * x_9)) + 6160 * ((x_8) * (x_8)) + 6160 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 3472 * ((5 * x_0 + (-3) * x_2 + 3 * x_8) * (5 * x_0 + (-3) * x_2 + 3 * x_8)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -262,9 +259,8 @@ theorem holiday_sos_c5_o2_frustrated_coercivity_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 17360 (5 * x_0 * x_0 + (-3) * x_0 * x_2 + 3 * x_0 * x_8 + 5 * x_1 * x_1 + (-3) * x_1 * x_3 + 3 * x_1 * x_9 + (-3) * x_2 * x_0 + 5 * x_2 * x_2 + (-3) * x_2 * x_4 + (-3) * x_3 * x_1 + 5 * x_3 * x_3 + (-3) * x_3 * x_5 + (-3) * x_4 * x_2 + 5 * x_4 * x_4 + (-3) * x_4 * x_6 + (-3) * x_5 * x_3 + 5 * x_5 * x_5 + (-3) * x_5 * x_7 + (-3) * x_6 * x_4 + 5 * x_6 * x_6 + (-3) * x_6 * x_8 + (-3) * x_7 * x_5 + 5 * x_7 * x_7 + (-3) * x_7 * x_9 + 3 * x_8 * x_0 + (-3) * x_8 * x_6 + 5 * x_8 * x_8 + 3 * x_9 * x_1 + (-3) * x_9 * x_7 + 5 * x_9 * x_9) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 8x8 SOS Cert (err=0.0, scale_m=15, terms=8)
--- 2 * L_F(C_4, -I) - I_8 >= 0   (proves lambda_min(C_4, pi) >= 1/2)
-theorem holiday_sos_c4_o2_frustrated_coercivity_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (3 * x_0 * x_0 + (-2) * x_0 * x_2 + 2 * x_0 * x_6 + 3 * x_1 * x_1 + (-2) * x_1 * x_3 + 2 * x_1 * x_7 + (-2) * x_2 * x_0 + 3 * x_2 * x_2 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + 3 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 3 * x_4 * x_4 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + 3 * x_5 * x_5 + (-2) * x_5 * x_7 + 2 * x_6 * x_0 + (-2) * x_6 * x_4 + 3 * x_6 * x_6 + 2 * x_7 * x_1 + (-2) * x_7 * x_5 + 3 * x_7 * x_7) := by
+-- 2 * L_F(C_4, -I) - I_8 >= 0 (proves lambda_min(C_4, pi) >= 1/2)
+theorem sos_c4_o2_frustrated_coercivity_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (3 * x_0 * x_0 + (-2) * x_0 * x_2 + 2 * x_0 * x_6 + 3 * x_1 * x_1 + (-2) * x_1 * x_3 + 2 * x_1 * x_7 + (-2) * x_2 * x_0 + 3 * x_2 * x_2 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + 3 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 3 * x_4 * x_4 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + 3 * x_5 * x_5 + (-2) * x_5 * x_7 + 2 * x_6 * x_0 + (-2) * x_6 * x_4 + 3 * x_6 * x_6 + 2 * x_7 * x_1 + (-2) * x_7 * x_5 + 3 * x_7 * x_7) := by
   have h_id : 15 * (3 * x_0 * x_0 + (-2) * x_0 * x_2 + 2 * x_0 * x_6 + 3 * x_1 * x_1 + (-2) * x_1 * x_3 + 2 * x_1 * x_7 + (-2) * x_2 * x_0 + 3 * x_2 * x_2 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + 3 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 3 * x_4 * x_4 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + 3 * x_5 * x_5 + (-2) * x_5 * x_7 + 2 * x_6 * x_0 + (-2) * x_6 * x_4 + 3 * x_6 * x_6 + 2 * x_7 * x_1 + (-2) * x_7 * x_5 + 3 * x_7 * x_7) = 5 * ((3 * x_0 + (-2) * x_2 + 2 * x_6) * (3 * x_0 + (-2) * x_2 + 2 * x_6)) + 5 * ((3 * x_1 + (-2) * x_3 + 2 * x_7) * (3 * x_1 + (-2) * x_3 + 2 * x_7)) + 1 * ((5 * x_2 + (-6) * x_4 + 4 * x_6) * (5 * x_2 + (-6) * x_4 + 4 * x_6)) + 1 * ((5 * x_3 + (-6) * x_5 + 4 * x_7) * (5 * x_3 + (-6) * x_5 + 4 * x_7)) + 1 * ((3 * x_4 + (-2) * x_6) * (3 * x_4 + (-2) * x_6)) + 1 * ((3 * x_5 + (-2) * x_7) * (3 * x_5 + (-2) * x_7)) + 5 * ((x_6) * (x_6)) + 5 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 5 * ((3 * x_0 + (-2) * x_2 + 2 * x_6) * (3 * x_0 + (-2) * x_2 + 2 * x_6)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -280,9 +276,8 @@ theorem holiday_sos_c4_o2_frustrated_coercivity_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 15 (3 * x_0 * x_0 + (-2) * x_0 * x_2 + 2 * x_0 * x_6 + 3 * x_1 * x_1 + (-2) * x_1 * x_3 + 2 * x_1 * x_7 + (-2) * x_2 * x_0 + 3 * x_2 * x_2 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + 3 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 3 * x_4 * x_4 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + 3 * x_5 * x_5 + (-2) * x_5 * x_7 + 2 * x_6 * x_0 + (-2) * x_6 * x_4 + 3 * x_6 * x_6 + 2 * x_7 * x_1 + (-2) * x_7 * x_5 + 3 * x_7 * x_7) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 6x6 SOS Cert (err=0.0, scale_m=1, terms=2)
--- L_F(C_3, -I) - I_6 >= 0       (proves sharp lambda_min(C_3, pi) >= 1)
-theorem holiday_sos_c3_o2_frustrated_sharp_coercivity_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (x_0 * x_0 + (-1) * x_0 * x_2 + x_0 * x_4 + x_1 * x_1 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_2 * x_0 + x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + x_3 * x_3 + (-1) * x_3 * x_5 + x_4 * x_0 + (-1) * x_4 * x_2 + x_4 * x_4 + x_5 * x_1 + (-1) * x_5 * x_3 + x_5 * x_5) := by
+-- L_F(C_3, -I) - I_6 >= 0 (proves sharp lambda_min(C_3, pi) >= 1)
+theorem sos_c3_o2_frustrated_sharp_coercivity_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (x_0 * x_0 + (-1) * x_0 * x_2 + x_0 * x_4 + x_1 * x_1 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_2 * x_0 + x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + x_3 * x_3 + (-1) * x_3 * x_5 + x_4 * x_0 + (-1) * x_4 * x_2 + x_4 * x_4 + x_5 * x_1 + (-1) * x_5 * x_3 + x_5 * x_5) := by
   have h_id : (x_0 * x_0 + (-1) * x_0 * x_2 + x_0 * x_4 + x_1 * x_1 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_2 * x_0 + x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + x_3 * x_3 + (-1) * x_3 * x_5 + x_4 * x_0 + (-1) * x_4 * x_2 + x_4 * x_4 + x_5 * x_1 + (-1) * x_5 * x_3 + x_5 * x_5) = 1 * ((x_0 + (-1) * x_2 + x_4) * (x_0 + (-1) * x_2 + x_4)) + 1 * ((x_1 + (-1) * x_3 + x_5) * (x_1 + (-1) * x_3 + x_5)) := by
     grind
   have ht_0 : 0 <= 1 * ((x_0 + (-1) * x_2 + x_4) * (x_0 + (-1) * x_2 + x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -290,9 +285,8 @@ theorem holiday_sos_c3_o2_frustrated_sharp_coercivity_6x6 (x_0 x_1 x_2 x_3 x_4 x
   rw [h_id]
   exact Int.add_nonneg (ht_0) ht_1
 
--- Live Holiday (:8807) DirectAstBridgeV17 6x6 SOS Cert (err=0.0, scale_m=6, terms=5)
--- L_F(C_3, refl) >= 0           (non-orientable Mobius sheaf PSD, dim H^0 = 1)
-theorem holiday_sos_c3_o2_mobius_reflection_psd_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (2 * x_0 * x_0 + (-1) * x_0 * x_2 + (-1) * x_0 * x_4 + 2 * x_1 * x_1 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_2 * x_0 + 2 * x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + 2 * x_3 * x_3 + (-1) * x_3 * x_5 + (-1) * x_4 * x_0 + (-1) * x_4 * x_2 + 2 * x_4 * x_4 + x_5 * x_1 + (-1) * x_5 * x_3 + 2 * x_5 * x_5) := by
+-- L_F(C_3, refl) >= 0 (non-orientable Mobius sheaf PSD, dim H^0 = 1)
+theorem sos_c3_o2_mobius_reflection_psd_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (2 * x_0 * x_0 + (-1) * x_0 * x_2 + (-1) * x_0 * x_4 + 2 * x_1 * x_1 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_2 * x_0 + 2 * x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + 2 * x_3 * x_3 + (-1) * x_3 * x_5 + (-1) * x_4 * x_0 + (-1) * x_4 * x_2 + 2 * x_4 * x_4 + x_5 * x_1 + (-1) * x_5 * x_3 + 2 * x_5 * x_5) := by
   have h_id : 6 * (2 * x_0 * x_0 + (-1) * x_0 * x_2 + (-1) * x_0 * x_4 + 2 * x_1 * x_1 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_2 * x_0 + 2 * x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + 2 * x_3 * x_3 + (-1) * x_3 * x_5 + (-1) * x_4 * x_0 + (-1) * x_4 * x_2 + 2 * x_4 * x_4 + x_5 * x_1 + (-1) * x_5 * x_3 + 2 * x_5 * x_5) = 3 * ((2 * x_0 + (-1) * x_2 + (-1) * x_4) * (2 * x_0 + (-1) * x_2 + (-1) * x_4)) + 3 * ((2 * x_1 + (-1) * x_3 + x_5) * (2 * x_1 + (-1) * x_3 + x_5)) + 9 * ((x_2 + (-1) * x_4) * (x_2 + (-1) * x_4)) + 1 * ((3 * x_3 + (-1) * x_5) * (3 * x_3 + (-1) * x_5)) + 8 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 3 * ((2 * x_0 + (-1) * x_2 + (-1) * x_4) * (2 * x_0 + (-1) * x_2 + (-1) * x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -305,27 +299,27 @@ theorem holiday_sos_c3_o2_mobius_reflection_psd_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : I
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4
   exact pos_of_mul_int 6 (2 * x_0 * x_0 + (-1) * x_0 * x_2 + (-1) * x_0 * x_4 + 2 * x_1 * x_1 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_2 * x_0 + 2 * x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + 2 * x_3 * x_3 + (-1) * x_3 * x_5 + (-1) * x_4 * x_0 + (-1) * x_4 * x_2 + 2 * x_4 * x_4 + x_5 * x_1 + (-1) * x_5 * x_3 + 2 * x_5 * x_5) (by decide) h_scaled
 
-end HolidayCellularSheaf
+end SheafHomologicalCoding.CellularSheafStandalone
 
-#print axioms HolidayCellularSheaf.sheaf_dirichlet_energy_nonneg_int
-#print axioms HolidayCellularSheaf.sheaf_harmonic_kernel_characterization_int
-#print axioms HolidayCellularSheaf.so2_orthogonality_norm_preservation_int
-#print axioms HolidayCellularSheaf.so2_edge_gauge_energy_invariance_int
-#print axioms HolidayCellularSheaf.flat_bundle_so2_cycle_harmonic_existence_int
-#print axioms HolidayCellularSheaf.frustrated_signed_triangle_exact_sos_identity_int
-#print axioms HolidayCellularSheaf.frustrated_signed_triangle_coercivity_bound_int
-#print axioms HolidayCellularSheaf.frustrated_signed_triangle_h0_collapse_int
-#print axioms HolidayCellularSheaf.frustrated_so2_2d_triangle_coercivity_int
-#print axioms HolidayCellularSheaf.mobius_o2_reflection_cycle_partial_coercivity_int
-#print axioms HolidayCellularSheaf.anti_oversmoothing_heterophilic_energy_gap_int
-#print axioms HolidayCellularSheaf.anti_oversmoothing_bipartite_c4_separation_int
-#print axioms HolidayCellularSheaf.sheaf_coboundary_nilpotency_2simplex_flat_int
-#print axioms HolidayCellularSheaf.hypergraph_triangle_cocycle_gauge_invariance_int
-#print axioms HolidayCellularSheaf.z2_cellular_cochain_nilpotency_2simplex
-#print axioms HolidayCellularSheaf.sheaf_lyapunov_nonpos_and_coercive_gap_int
-#print axioms HolidayCellularSheaf.false_frustrated_cycle_harmonic_disproof_int
-#print axioms HolidayCellularSheaf.false_scalar_laplacian_preserves_heterophily_disproof_int
-#print axioms HolidayCellularSheaf.holiday_sos_c5_o2_frustrated_coercivity_10x10
-#print axioms HolidayCellularSheaf.holiday_sos_c4_o2_frustrated_coercivity_8x8
-#print axioms HolidayCellularSheaf.holiday_sos_c3_o2_frustrated_sharp_coercivity_6x6
-#print axioms HolidayCellularSheaf.holiday_sos_c3_o2_mobius_reflection_psd_6x6
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.sheaf_dirichlet_energy_nonneg_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.sheaf_harmonic_kernel_characterization_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.so2_orthogonality_norm_preservation_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.so2_edge_gauge_energy_invariance_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.flat_bundle_so2_cycle_harmonic_existence_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.frustrated_signed_triangle_exact_sos_identity_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.frustrated_signed_triangle_coercivity_bound_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.frustrated_signed_triangle_h0_collapse_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.frustrated_so2_2d_triangle_coercivity_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.mobius_o2_reflection_cycle_partial_coercivity_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.anti_oversmoothing_heterophilic_energy_gap_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.anti_oversmoothing_bipartite_c4_separation_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.sheaf_coboundary_nilpotency_2simplex_flat_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.hypergraph_triangle_cocycle_gauge_invariance_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.z2_cellular_cochain_nilpotency_2simplex
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.sheaf_lyapunov_nonpos_and_coercive_gap_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.false_frustrated_cycle_harmonic_disproof_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.false_scalar_laplacian_preserves_heterophily_disproof_int
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.sos_c5_o2_frustrated_coercivity_10x10
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.sos_c4_o2_frustrated_coercivity_8x8
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.sos_c3_o2_frustrated_sharp_coercivity_6x6
+#print axioms SheafHomologicalCoding.CellularSheafStandalone.sos_c3_o2_mobius_reflection_psd_6x6

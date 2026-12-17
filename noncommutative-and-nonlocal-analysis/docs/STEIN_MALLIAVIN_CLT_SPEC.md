@@ -1,9 +1,8 @@
 # Stein's Method, Malliavin–Stein Fourth-Moment CLT & Heavy-Tail Non-CLT Walls
 
-- **Mathlib4 Suite:** `HolidaySteinMalliavinCltMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidaySteinMalliavinCltVerified.lean`
+- **Mathlib4 Suite:** `SteinMalliavinCltMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `SteinMalliavinCltStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `stein_malliavin_clt_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `11` proved + `1` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -17,4 +16,4 @@ $$
 
 - **Stein Operator Identity ($f(z) = z^3 + \sin z$):** $\lvert \mathbb{E}[f'(Z) - Z f(Z)] \rvert = 3.831\mathrm{e}{-15}$, $\lvert \mathbb{E}[Z^4] - 3 \rvert = 1.199\mathrm{e}{-14}$.
 - **Exact Rademacher Scaling ($n = 16, 64, 256$):** KS distance decays monotonically (`0.09819 -> 0.04967 -> 0.02491`) strictly below the $1/\sqrt{n}$ Stein bound; $\lvert \mathbb{E}[S_n^4] - 3 \rvert = 2/n$ verified to `4.44e-16`.
-- **Honest Heavy-Tail Cauchy Wall:** Standardized Cauchy averages remain invariant with $d_{\mathrm{KS}} = 0.12558$ for all $n$ (`5.04x` worse than $S_{256}$).
+- **Heavy-Tail Cauchy Wall:** Standardized Cauchy averages remain invariant with $d_{\mathrm{KS}} = 0.12558$ for all $n$ (`5.04x` worse than $S_{256}$).

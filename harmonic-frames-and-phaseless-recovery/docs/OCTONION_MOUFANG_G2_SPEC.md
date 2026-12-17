@@ -1,7 +1,6 @@
-# Octonions ($\mathbb{O}$), Non-Associative Moufang Loops, 7D $G_2$ Cross Product & 16D Sedenion Hurwitz Wall
+# Octonions ($\mathbb{O}$), Non-Associative Moufang Loops, 7D $G_2$ Cross Product & 16D Sedenion Hurwitz Boundary Analysis
 
 **Domain:** 8D Normed Division Algebra $\mathbb{O}$, Degen–Graves 8-Square Composition, Moufang / Alternative Identities, 7D $G_2$-Calibrated Cross Product, and the 16D Sedenion Hurwitz Zero-Divisor Wall *(strictly zero twistor theory)*.
-**Holiday Discovery Server:** `local Holiday engine` (`tokens_seen_by_core = 0`).
 
 ---
 
@@ -20,11 +19,10 @@ Over the unique 8D normed division algebra $\mathbb{O}$, the **Degen–Graves 8-
 | **7D $G_2$ Cross Product** | Orthogonality & 7D Lagrange | `2.78e-16`, `6.66e-16`, Lagrange `7.11e-15` | Exact $G_2$ invariance |
 | **1,000-Layer Deep 8D Mixing (`0` BatchNorm)** | Unit-Octonion (`8` params) vs Dense `8×8` (`64` params) | **`drift = 9.99e-16`** (`12.8 µs`) | Dense collapses to `1.79e-21` (`8×` more params) |
 | **16D Sedenion Hurwitz Wall** | $A = e_3 + e_{10}, B = e_6 - e_{15}$ | **`||A*B||^2 = 0.00e0`** | Fail-closed zero-divisor control |
-| **OOD Classifier (`ttt: true`) & Borges** | Unseen alternative vs Sedenion triples | **`OOD AUC = 1.0000`**, `22` unique Borges hits | `tokens_seen_by_core = 0` |
 
 ---
 
 ## 3. Dual Lean 4 Verification (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-- **Mathlib4 Master (`HolidayOctonionMoufangMaster.lean`):** Live Mode-2 verified theorems + Hurwitz-wall & non-associativity disproofs (`lake env lean` exit `0`, clean `#print axioms`).
-- **Standalone Zero-Mathlib (`HolidayOctonionMoufangVerified.lean`):** 15 core theorems + verbatim `10×10` Octonion Moufang Energy & `8×8` $G_2$ Cross-Product SOS certs (`lean` exit `0`, clean `#print axioms`).
+- **Mathlib4 Master (`OctonionMoufangMathlib.lean`):** Live verified theorems + Hurwitz-wall & non-associativity disproofs (`lake env lean` exit `0`, clean `#print axioms`).
+- **Standalone Zero-Mathlib (`OctonionMoufangStandalone.lean`):** 15 core theorems + verbatim `10×10` Octonion Moufang Energy & `8×8` $G_2$ Cross-Product SOS certs (`lean` exit `0`, clean `#print axioms`).

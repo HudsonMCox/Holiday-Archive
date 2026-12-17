@@ -87,7 +87,7 @@ fn eval_epistemic_4d(shell_r: f64, damping_eta: f64, curl_div_ratio: f64, noise_
 }
 
 /// Simulate exact 2D radial Euler-Poisson-Darboux / Acoustic Wave trajectory (t, q(t), q_dot(t))
-/// for Holiday's LagrangianExtractorV18: symplectic Leapfrog wave mode oscillation.
+/// for formal's LagrangianExtractorV18: symplectic Leapfrog wave mode oscillation.
 fn emit_epd_wave_trajectory() {
     let dt = 0.05;
     let steps = 36usize;
@@ -115,7 +115,7 @@ fn emit_epd_wave_trajectory() {
     println!("]}}");
 }
 
-/// Generate dimensionless OOD DEC Hodge 1-form topology dataset:
+/// Generate dimensionless out-of-sample DEC Hodge 1-form topology dataset:
 /// Features (scale- and grid-size-invariant!):
 ///   [ ||d1 w|| / (||d1 w|| + ||w||),  ||h|| / ||w||,  ||d0^T w|| / (||d0^T w|| + ||w||),
 ///     (||d1 w|| + ||h||) / (||d1 w|| + ||h|| + ||d0^T w|| + 1e-12) ]
@@ -174,10 +174,10 @@ fn emit_topology_dataset() {
         }
     }
 
-    // OOD test on unseen larger meshes N=14, 16, 20, unseen frequencies 3..4, large amplitudes, pure harmonic & pure curl!
+    // out-of-sample test on unseen larger meshes N=14, 16, 20, unseen frequencies 3..4, large amplitudes, pure harmonic & pure curl!
     let mut x_qry = Vec::new();
     let mut y_qry = Vec::new();
-    let ood = [
+    let out_of_sample = [
         (14, false, 3.0, 2.0, 4.0, 0.0),
         (14, true,  3.0, 2.0, 4.0, 1.5),
         (14, false, 2.0, 3.0, 7.0, 0.0),
@@ -195,7 +195,7 @@ fn emit_topology_dataset() {
         (24, false, 3.0, 3.0, 10.0, 0.0),
         (24, true,  3.0, 3.0, 10.0, 1.0),
     ];
-    for &(n, nt, fx, fy, amp, ha) in &ood {
+    for &(n, nt, fx, fy, amp, ha) in &out_of_sample {
         x_qry.push(make_feat(n, nt, fx, fy, amp, ha));
         y_qry.push(if nt { 1.0 } else { 0.0 });
     }
@@ -253,7 +253,7 @@ fn run_baseline_benchmark() {
     let ip_gh: f64 = gx.iter().map(|a| a * hx).sum::<f64>() + gy.iter().map(|a| a * hy).sum::<f64>();
     let ip_ch: f64 = cx.iter().map(|a| a * hx).sum::<f64>() + cy.iter().map(|a| a * hy).sum::<f64>();
 
-    // 2. Exact integer SPD Grams for Holiday Mode 1 SOS Certification (10x10 + 8x8 + 6x6!)
+    // 2. Exact integer SPD Grams for formal Mode 1 SOS Certification (10x10 + 8x8 + 6x6!)
     // (a) 10x10 Discrete Hodge 1-Form Laplacian L_1 + harmonic stabilization (2 coupled 5-edge rings!)
     let mut gram_10x10 = vec![0i64; 100];
     for blk in [0usize, 5] {

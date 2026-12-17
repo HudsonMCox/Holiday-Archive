@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-18 Batch 1 Suite 2:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 2:
 // Integral Geometry — Crofton Perimeter, Barbier Constant-Width Theorem & Blaschke-Lebesgue
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

@@ -2,7 +2,7 @@
 // Zero external crates, exact Velocity-Verlet symplectic integration of 2-body coupled spring-pendulum system.
 
 fn main() {
-    println!("=== WAVE-9 #1 ORACLE: NOETHER SYMMETRY CONSERVATION (P, L, E) & SYMMETRY-BREAKING WALL ===");
+    println!("=== ORACLE: NOETHER SYMMETRY CONSERVATION (P, L, E) & SYMMETRY-BREAKING WALL ===");
     // 1. Translation-invariant & rotation-invariant 2-body central harmonic system in 2D:
     // V(r1, r2) = 0.5 * k * ||r1 - r2||^2 (depends ONLY on ||r1 - r2|| => invariant under R^2 translation, SO(2) rotation, and time shift!)
     // Masses m1 = 1.5, m2 = 2.5, k = 3.0

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayNlsHirotaRogueMaster
+namespace MicrolocalGeometricPDEs.NlsHirotaRogue
 
 theorem peregrine_peak_amplitude_three : (1 - 4 / (1 + 4 * (0 : ℝ) ^ 2 + 4 * (0 : ℝ) ^ 2)) ^ 2 = 9 := by
   ring
@@ -62,21 +62,21 @@ theorem defocusing_nls_energy_coercive (ux u : ℝ) :
 theorem false_peregrine_bounded_by_two_disproof :
     ¬ ((3 : ℝ) ^ 2 ≤ 4) := by norm_num
 
-end HolidayNlsHirotaRogueMaster
+end MicrolocalGeometricPDEs.NlsHirotaRogue
 
-#print axioms HolidayNlsHirotaRogueMaster.peregrine_peak_amplitude_three
-#print axioms HolidayNlsHirotaRogueMaster.peregrine_exact_norm_sq_formula
-#print axioms HolidayNlsHirotaRogueMaster.peregrine_zero_intensity_roots
-#print axioms HolidayNlsHirotaRogueMaster.benjamin_feir_max_achieved_at_k2_eq_2
-#print axioms HolidayNlsHirotaRogueMaster.benjamin_feir_cutoff_stability
-#print axioms HolidayNlsHirotaRogueMaster.defocusing_nls_hamiltonian_nonneg
-#print axioms HolidayNlsHirotaRogueMaster.defocusing_dispersion_always_real
-#print axioms HolidayNlsHirotaRogueMaster.strang_split_phase_preserves_mass
-#print axioms HolidayNlsHirotaRogueMaster.nls_bright_soliton_virial_balance
-#print axioms HolidayNlsHirotaRogueMaster.peregrine_denominator_strictly_pos
-#print axioms HolidayNlsHirotaRogueMaster.benjamin_feir_growth_sq_hasDerivAt
-#print axioms HolidayNlsHirotaRogueMaster.peregrine_intensity_nine_times_background
-#print axioms HolidayNlsHirotaRogueMaster.benjamin_feir_unstable_band_pos
-#print axioms HolidayNlsHirotaRogueMaster.benjamin_feir_max_growth_factor_exact
-#print axioms HolidayNlsHirotaRogueMaster.defocusing_nls_energy_coercive
-#print axioms HolidayNlsHirotaRogueMaster.false_peregrine_bounded_by_two_disproof
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.peregrine_peak_amplitude_three
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.peregrine_exact_norm_sq_formula
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.peregrine_zero_intensity_roots
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.benjamin_feir_max_achieved_at_k2_eq_2
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.benjamin_feir_cutoff_stability
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.defocusing_nls_hamiltonian_nonneg
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.defocusing_dispersion_always_real
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.strang_split_phase_preserves_mass
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.nls_bright_soliton_virial_balance
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.peregrine_denominator_strictly_pos
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.benjamin_feir_growth_sq_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.peregrine_intensity_nine_times_background
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.benjamin_feir_unstable_band_pos
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.benjamin_feir_max_growth_factor_exact
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.defocusing_nls_energy_coercive
+#print axioms MicrolocalGeometricPDEs.NlsHirotaRogue.false_peregrine_bounded_by_two_disproof

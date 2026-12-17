@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-17 Batch 1 (Suite 180):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 180):
 // Wirtinger-Poincare Optimal Sobolev Constant, Saturation & Constant Zero-Mode Wall
 // Zero external crates; compiles with `rustc -O`.
 

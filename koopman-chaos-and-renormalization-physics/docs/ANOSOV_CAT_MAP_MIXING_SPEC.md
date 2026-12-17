@@ -1,4 +1,4 @@
-# Arnold Hyperbolic Anosov Cat Map Mixing & Parabolic Shear Wall
+# Arnold Hyperbolic Anosov Cat Map Mixing & Parabolic Shear Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -10,14 +10,13 @@
 | :--- | :--- | :--- | :--- |
 | Hyperbolic spectrum & Lyapunov exponent | $\det = 1, \operatorname{Tr} = 3, \lambda = 2\ln\varphi = 0.962424$ | `det_err = 0.000e0`, `tr_err = 0.000e0`, `lyap_err = 0.0135` | PASS |
 | Strong mixing ($128^2$ grid, $k = 8$ iterates) | Target $[0.5, 0.75]^2$ hit fraction $= 1/16 = 0.0625$ | `cat_frac = 0.06250`, `mix_err = 0.00000`, `cat_cos = 0.0004` | PASS |
-| Parabolic Shear Wall ($`S = \bigl[\begin{smallmatrix}1 & 1\\0 & 1\end{smallmatrix}\bigr]`$) | Non-hyperbolic ($\operatorname{Tr}=2, \Delta=0$), invariant $y$-strip | `wall_shear_frac = 0.000000`, `shear_cos = 0.636624` | PASS (Wall Confirmed) |
+| Parabolic Shear Wall ($`S = \bigl[\begin{smallmatrix}1 & 1\\0 & 1\end{smallmatrix}\bigr]`$) | Non-hyperbolic ($\operatorname{Tr}=2, \Delta=0$), invariant $y$-strip | `wall_shear_frac = 0.000000`, `shear_cos = 0.636624` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Replacing hyperbolic $A$ ($\operatorname{Tr} = 3$) with the area-preserving parabolic shear $`S = \bigl[\begin{smallmatrix}1 & 1\\0 & 1\end{smallmatrix}\bigr]`$ ($\det = 1, \operatorname{Tr} = 2$, zero Lyapunov exponent) traps every orbit on its initial horizontal fiber $y_n = y_0$: points starting in $[0, 0.25]^2$ have `0.000000` hit fraction in $[0.5, 0.75]^2$ for all $k \ge 0$, completely breaking mixing.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayAnosovCatMapMixingMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayAnosovCatMapMixingVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`AnosovCatMapMixingMathlib.lean`):** 11 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`AnosovCatMapMixingStandalone.lean`):** 14 machine-checked theorems (including verified SOS Gram certificates).

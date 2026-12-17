@@ -25,5 +25,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`FubiniTonelliIteratedMathlib.lean`)**: 16 theorems ($L^1$ exact $3/4$, antisymmetry, exact quotient derivative `HasDerivAt`, positivity, and Cauchy non-$L^1$ order-flip disproofs).
-- **Standalone Zero-Mathlib (`FubiniTonelliIteratedStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` Fubini $L^1$ product measure, `8x8` Tonelli nonnegative iterated, `6x6` Gauss-Legendre tensor).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`FubiniTonelliIteratedStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` Fubini $L^1$ product measure, `8x8` Tonelli nonnegative iterated, `6x6` Gauss-Legendre tensor).

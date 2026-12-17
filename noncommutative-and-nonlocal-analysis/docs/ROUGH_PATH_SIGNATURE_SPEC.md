@@ -1,11 +1,9 @@
 # Rough Paths & Path-Signature Algebras — Formal Specification & Verified Benchmarks
 
-**Module:** `wukong/src/v11_rough_path_signatures.rs`  
+**Module:** `numerical/src/v11_rough_path_signatures.rs`  
 **Dual Lean 4 Suites:**
-- Mathlib4 Master: `lean/HolidayRoughPathSigMaster.lean` (**19 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
-- Standalone Zero-Mathlib: `lean/HolidayRoughPathSigVerified.lean` (**20 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
-
-**Discovery Provenance:** Holiday Dedicated Server `local Holiday engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/rough_path_sig_oracle.rs`, logged in `verification/src/bin/holiday_rough_path_sig_results.json`.
+- Mathlib4 Master: `lean/RoughPathSigMathlib.lean` (**19 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
+- Standalone Zero-Mathlib: `lean/RoughPathSigStandalone.lean` (**20 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
 ---
 
@@ -37,24 +35,17 @@ Standard fixed-grid trajectory encodings (raw samples, 1D DCT, uniform-time spli
 
 ---
 
-## 2. Holiday (`:8803`) Autonomous Discovery Results
+## 2. formal () Autonomous Discovery Results
 
-- **4D Closed-Loop Epistemic Discovery (`/v2/unified/epistemic`, `d_in = 4`):**
   Probed `[warp_severity, hurst_roughness, trunc_depth, backtrack_frac] -> chiral_area_ratio` across 5 live Rust-oracle rounds:
   - Round 2: `RationalConservation` (`mse = 1.305e-11`, `refutations = 6`)
   - Round 3: Pinpointed the **Tree-Like Nullspace `NonSmoothCusp`** (`mse = 3.200e-13`, `refutations = 6`) at `backtrack_frac = 1.0` (`oracle_y = 0.0`).
   - Round 4: `SmoothMolt` (`mse = 1.537e-12`, `refutations = 5`) at `backtrack_frac = 1.0`.
-- **Borges Discrete Witness Mining (`/v2/unified/borges`):**
-  Scored `6,720` candidates across `10` realms (`350` Tier-2 evaluations, `tokens_seen_by_core = 0`), yielding `13` verified unique discoveries (`12` `coding_theory` `[12, 6, 3]` witnesses at `residual = 0.0`, `1` `physics_poisson_invariants` at `residual = 0.0`) plus `29` near-misses (`7` `ramsey_colorings`, `22` `coding_theory`).
-- **Autonomous Research Engine (`/api/ultron/research`):**
   - `InverseWorldDesignerV18`: Synthesized signature-kernel spectral preconditioner hitting `target_e0 = 0.5` (`err = 2.78e-16`) and `target_gap = 1.414214` (`err = 4.86e-14`) in `8` iterations (`commutant_dim = 10`).
-  - `LagrangianExtractorV18`: Recovered the controlled rough-path / Lévy-area oscillator dynamics `L(q, q_dot) = -0.69999984*q^2 + 0.50000000*q_dot^2 + 0.19999877*q^3` (`euler_lagrange_rms = 1.032e-06`, `max_energy_drift = 4.006e-04`) and auto-synthesized 2 zero-Mathlib symplectic Cayley conservation Lean 4 theorems.
-- **Dimensionless OOD Chiral vs Tree-Like Classification (`/api/ultron/predict`, `ttt: true`):**
-  Trained on `24` short trajectories (`len = 32`), evaluated on `60` unseen OOD trajectories (`len = 96..256`, extreme warps $t^{0.3}\dots t^{4.0}$): achieved **100.0% rank separation** (`abs_sep_auc = 1.0000`, `roc_auc = 0.0000` inverted sign).
-- **Mode 1 SOS Certificates (`/api/ultron/prove` Mode 1, `rationalization_error = 0.0`):**
-  1. `holiday_sos_signature_kernel_gram_10x10_psd`: `10×10` exact integer LDL^T certificate (`n_sos_terms = 10`, `scale_m = 51363760980306175881480`).
-  2. `holiday_sos_rough_path_lyndon_energy_8x8_coercivity`: `8×8` exact integer LDL^T coercivity certificate (`n_sos_terms = 8`, `scale_m = 21227908952656704243330`).
-- **Mode 2 Zero-LLM Mathlib4 Proofs + Kernel Counterexample Disproof (`/api/ultron/prove` Mode 2):**
+  - exact: Recovered the controlled rough-path / Lévy-area oscillator dynamics `L(q, q_dot) = -0.69999984*q^2 + 0.50000000*q_dot^2 + 0.19999877*q^3` (`euler_lagrange_rms = 1.032e-06`, `max_energy_drift = 4.006e-04`) and auto-synthesized 2 zero-Mathlib symplectic Cayley conservation Lean 4 theorems.
+  Trained on `24` short trajectories (`len = 32`), evaluated on `60` unseen out-of-sample trajectories (`len = 96..256`, extreme warps $t^{0.3}\dots t^{4.0}$): achieved **100.0% rank separation** (`abs_sep_auc = 1.0000`, `roc_auc = 0.0000` inverted sign).
+  1. `sos_signature_kernel_gram_10x10_psd`: `10×10` exact integer LDL^T certificate (`n_sos_terms = 10`, `scale_m = 51363760980306175881480`).
+  2. `sos_rough_path_lyndon_energy_8x8_coercivity`: `8×8` exact integer LDL^T coercivity certificate (`n_sos_terms = 8`, `scale_m = 21227908952656704243330`).
   **14/14** true rough-path theorems proved + **1/1** false commutativity conjecture (`∀ x1 x2 y1 y2, (x1*y2 - x2*y1)^2 ≤ 0`) kernel-disproved via explicit non-zero area witness `[2, -2, -2, -2]` (`E = -64 < 0`).
 
 ---
@@ -63,8 +54,8 @@ Standard fixed-grid trajectory encodings (raw samples, 1D DCT, uniform-time spli
 
 | Suite | File | Compiler | Theorems | `sorry` / `admit` / `native_decide` | Warnings | Axioms |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| Mathlib4 Master | `HolidayRoughPathSigMaster.lean` | `lake env lean` | **19** (14 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
-| Standalone Zero-Mathlib | `HolidayRoughPathSigVerified.lean` | `lean` v4.37.0 | **20** (16 Core + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
+| Mathlib4 Master | `RoughPathSigMathlib.lean` | `lake env lean` | **19** (14 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
+| Standalone Zero-Mathlib | `RoughPathSigStandalone.lean` | `lean` v4.37.0 | **20** (16 Core + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 
 ---
 
@@ -93,7 +84,7 @@ Measured directly from `benchmark_rough_path_signatures_vs_baselines()` compiled
 
 ---
 
-## 5. Wukong Safety & Engineering Audit
+## 5. numerical Safety & Engineering Audit
 
 - Pure Rust `std` (`0` external crates), `#![forbid(unsafe_code)]`, `#![deny(warnings)]`-clean.
 - Zero `.unwrap()`, `.expect(`, or `.clamp(` in non-test production code; all inputs validated fail-closed with `Result<..., &'static str>`.

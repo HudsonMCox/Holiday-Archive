@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-15 Batch 1 (Suite 165):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 165):
 // Special Relativity Lorentz Boost SO+(1,1), Rapidity Additivity & Galilean Superluminal Wall
 // Zero external crates; compiles with `rustc -O`.
 

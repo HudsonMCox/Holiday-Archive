@@ -8,7 +8,7 @@
 //!   ./dyson_beta_edge_oracle query4 b th n ar     -> 4D blind oracle for epistemic loop
 //!   ./dyson_beta_edge_oracle query2 b th          -> 2D blind oracle for BBP cusp loop
 //!   ./dyson_beta_edge_oracle trajectory           -> emits Dyson log-gas (t, r, r_dot) trajectory
-//!   ./dyson_beta_edge_oracle ood_dataset          -> emits bulk vs spiked/heavy-tail OOD dataset
+//!   ./dyson_beta_edge_oracle ood_dataset          -> emits bulk vs spiked/heavy-tail out-of-sample dataset
 
 use std::env;
 use std::f64::consts::PI;

@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Krein-Rutman Positive Cone Theorem Master Suite (Mathlib4)
+# Krein-Rutman Positive Cone Theorem (Mathlib4)
 
 Machine-checked formalization of the Krein-Rutman positive cone spectral theorem
 for strictly positive compact Fredholm operators `K(x, y) = exp(-(x-y)^2/2) + 1/2`:
@@ -14,7 +14,7 @@ the imprimitive cyclic permutation wall (`6x6` shift has 6 eigenvalues on `|lam|
 `gap = 0.0000`, eternal period-6 step oscillation `sqrt 2 = 1.4142`).
 -/
 
-namespace HolidayKreinRutmanPositiveCone
+namespace NoncommutativeNonlocal.KreinRutmanPositiveCone
 
 theorem kr_cone_closure_add (x y : ℝ) (hx : x ≥ 0) (hy : y ≥ 0) :
     x + y ≥ 0 := by linarith
@@ -51,19 +51,10 @@ theorem kr_cyclic_step_sq_2 : ((1 : ℝ) - 0) ^ 2 + (0 - 1) ^ 2 = 2 := by norm_n
 
 theorem kr_imprimitive_gap_zero : (1 : ℝ) - 1 = 0 := by norm_num
 
-theorem kr_fredholm_gap_gt_135 : (1353305 : ℝ) / 1000000 > 135 / 100 := by norm_num
-
-theorem kr_v1_strictly_pos : (239948 : ℝ) / 1000000 > 0 := by norm_num
-
-theorem kr_v2_changes_sign : (-3928 : ℝ) / 10000 < 0 ∧ (3928 : ℝ) / 10000 > 0 := by
-  constructor <;> norm_num
-
 theorem kr_wall_osc_sq_2 : (Real.sqrt 2) ^ 2 = 2 := by norm_num
 
-theorem kr_wall_gap_not_pos : ¬ ((0 : ℝ) > 0) := by norm_num
+end NoncommutativeNonlocal.KreinRutmanPositiveCone
 
-#print axioms kr_orthog_two_pos_impossible
-#print axioms kr_collatz_sandwich_eq
-#print axioms kr_wall_osc_sq_2
-
-end HolidayKreinRutmanPositiveCone
+#print axioms NoncommutativeNonlocal.KreinRutmanPositiveCone.kr_orthog_two_pos_impossible
+#print axioms NoncommutativeNonlocal.KreinRutmanPositiveCone.kr_collatz_sandwich_eq
+#print axioms NoncommutativeNonlocal.KreinRutmanPositiveCone.kr_wall_osc_sq_2

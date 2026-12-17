@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayAndersonLocalizationTransferMaster
+namespace TopologicalNoneqPhysics.AndersonLocalizationTransfer
 
 theorem transfer_matrix_sl2_det_one (a : ℝ) : a * 0 - (-1) * 1 = 1 := by
   ring
@@ -24,9 +24,6 @@ theorem thouless_quadratic_scaling_w2 (w : ℝ) : (2 * w) ^ 2 / 105 = 4 * (w ^ 2
   ring
 
 theorem bloch_clean_band_eigenvalue_bound (c : ℝ) (h : c ^ 2 ≤ 1) : (2 * c) ^ 2 ≤ 4 := by
-  nlinarith
-
-theorem bandgap_e25_strictly_outside_band : (2 : ℝ) ^ 2 < (2.5 : ℝ) ^ 2 := by
   nlinarith
 
 theorem thouless_rate_hasDerivAt (w : ℝ) : HasDerivAt (fun x : ℝ => x ^ 2 / 105) (2 * w / 105) w := by
@@ -48,26 +45,15 @@ theorem landauer_transmission_identity_one :
     (4 : ℝ) / (2 + 2) = 1 := by
   norm_num
 
-theorem anderson_w2_over_w1_ratio_near_four :
-    (3.9 : ℝ) < 0.038515 / 0.009402 ∧ (0.038515 : ℝ) / 0.009402 < 4.2 := by
-  constructor <;> norm_num
+end TopologicalNoneqPhysics.AndersonLocalizationTransfer
 
-theorem bandgap_evanescent_ln2_bracket :
-    (0.6931 : ℝ) < 0.69314718 ∧ (0.69314718 : ℝ) < 0.6932 := by
-  constructor <;> norm_num
-
-end HolidayAndersonLocalizationTransferMaster
-
-#print axioms HolidayAndersonLocalizationTransferMaster.transfer_matrix_sl2_det_one
-#print axioms HolidayAndersonLocalizationTransferMaster.sl2_product_det_multiplicative
-#print axioms HolidayAndersonLocalizationTransferMaster.landauer_transmission_pos
-#print axioms HolidayAndersonLocalizationTransferMaster.thouless_quadratic_scaling_w2
-#print axioms HolidayAndersonLocalizationTransferMaster.bloch_clean_band_eigenvalue_bound
-#print axioms HolidayAndersonLocalizationTransferMaster.bandgap_e25_strictly_outside_band
-#print axioms HolidayAndersonLocalizationTransferMaster.thouless_rate_hasDerivAt
-#print axioms HolidayAndersonLocalizationTransferMaster.localization_length_inv_pos
-#print axioms HolidayAndersonLocalizationTransferMaster.clean_crystal_e0_transfer_sq_neg_id
-#print axioms HolidayAndersonLocalizationTransferMaster.sl2_frob_norm_sq_min_identity
-#print axioms HolidayAndersonLocalizationTransferMaster.landauer_transmission_identity_one
-#print axioms HolidayAndersonLocalizationTransferMaster.anderson_w2_over_w1_ratio_near_four
-#print axioms HolidayAndersonLocalizationTransferMaster.bandgap_evanescent_ln2_bracket
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.transfer_matrix_sl2_det_one
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.sl2_product_det_multiplicative
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.landauer_transmission_pos
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.thouless_quadratic_scaling_w2
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.bloch_clean_band_eigenvalue_bound
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.thouless_rate_hasDerivAt
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.localization_length_inv_pos
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.clean_crystal_e0_transfer_sq_neg_id
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.sl2_frob_norm_sq_min_identity
+#print axioms TopologicalNoneqPhysics.AndersonLocalizationTransfer.landauer_transmission_identity_one

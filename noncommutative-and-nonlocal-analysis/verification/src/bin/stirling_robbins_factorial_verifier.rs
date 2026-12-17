@@ -2,7 +2,7 @@
 // Zero external crates.
 
 fn main() {
-    println!("=== WAVE-9 #6 ORACLE: STIRLING ASYMPTOTIC FORMULA, ROBBINS BOUNDS & EXPONENTIAL WALL ===");
+    println!("=== ORACLE: STIRLING ASYMPTOTIC FORMULA, ROBBINS BOUNDS & EXPONENTIAL WALL ===");
     let pi = std::f64::consts::PI;
 
     // 1. Exact Robbins Double-Sided Stirling Inequality across n = 1..=100 (in log-space for exact precision up to 100!):

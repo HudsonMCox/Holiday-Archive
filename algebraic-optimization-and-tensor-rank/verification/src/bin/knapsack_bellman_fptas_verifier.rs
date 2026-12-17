@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-5 #7: 0-1 Knapsack Combinatorial Optimization — Exact Bellman Dynamic Programming,
+// : 0-1 Knapsack Combinatorial Optimization — Exact Bellman Dynamic Programming,
 // Fractional LP Upper Bound (Dantzig Relaxation), FPTAS (1-eps) Scaling Certification &
 // Honest Unbounded Greedy-Ratio Failure Wall!
 
@@ -56,7 +56,7 @@ fn knapsack_lp_upper(weights: &[usize], values: &[u64], cap: usize) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-5 #7 ORACLE: 0-1 KNAPSACK BELLMAN DP, DANTZIG LP RELAXATION & GREEDY FAILURE WALL ===");
+    println!("=== ORACLE: 0-1 KNAPSACK BELLMAN DP, DANTZIG LP RELAXATION & GREEDY FAILURE WALL ===");
 
     // 1. Multi-Item Knapsack Benchmark (N = 20 items, W = 120):
     // Verify Bellman DP <= Dantzig LP Upper Bound AND Greedy strictly suboptimal!

@@ -5,12 +5,11 @@ import Mathlib.Tactic
 # Study-Quadric Motor Lie Algebras & Division-Free Plucker Incidence Geometry
 
 Strictly zero twistor theory.
-Backed by automated zero-LLM Mode-2 Lean 4 + Mathlib4 proofs, live Mode-1 `10x10`
 Study-Metric Hessian & `8x8` Plucker-Motor Coercivity integer LDL^T SOS certificates
 (`err = 0.0`), and `LagrangianExtractorV18` symplectic Cayley conservation laws.
 -/
 
-namespace HolidayPgaMotorMaster
+namespace MicrolocalGeometricPDEs.PgaMotorGeom
 
 private theorem sq_nonneg_int (z : Int) : 0 <= z * z := by
   cases Int.le_total 0 z with
@@ -166,7 +165,7 @@ theorem h8_false_arbitrary_even_study_zero_disproved :
   norm_num at hbad
 
 /- Theorems 17-18: `LagrangianExtractorV18` Symplectic Cayley Conservation on Chasles Screw-Orbit Flow. -/
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -215,12 +214,8 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
       (symp_denom h) * (symp_denom h) * H_quad q p := by
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
-
-#print axioms recovered_hamiltonian_symplectic_conservation
-#print axioms quadratic_hamiltonian_symplectic_flow_conservation
-
 /-- Theorem 19: Live Mode-1 `10x10` Integer LDL^T SOS Certificate for PGA Study-Metric Hessian. -/
-theorem holiday_sos_pga_study_metric10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (10 * x_0 * x_0 + 2 * x_0 * x_1 + (-1) * x_0 * x_3 + 2 * x_1 * x_0 + 10 * x_1 * x_1 + 2 * x_1 * x_2 + (-1) * x_1 * x_4 + 2 * x_2 * x_1 + 10 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_5 + (-1) * x_3 * x_0 + x_3 * x_2 + 10 * x_3 * x_3 + 2 * x_3 * x_4 + (-1) * x_4 * x_1 + 2 * x_4 * x_3 + 10 * x_4 * x_4 + 2 * x_4 * x_5 + (-1) * x_5 * x_2 + 2 * x_5 * x_4 + 10 * x_5 * x_5 + 8 * x_6 * x_6 + 2 * x_6 * x_7 + x_6 * x_9 + 2 * x_7 * x_6 + 8 * x_7 * x_7 + 2 * x_7 * x_8 + 2 * x_8 * x_7 + 8 * x_8 * x_8 + 2 * x_8 * x_9 + x_9 * x_6 + 2 * x_9 * x_8 + 8 * x_9 * x_9) := by
+theorem sos_pga_study_metric10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (10 * x_0 * x_0 + 2 * x_0 * x_1 + (-1) * x_0 * x_3 + 2 * x_1 * x_0 + 10 * x_1 * x_1 + 2 * x_1 * x_2 + (-1) * x_1 * x_4 + 2 * x_2 * x_1 + 10 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_5 + (-1) * x_3 * x_0 + x_3 * x_2 + 10 * x_3 * x_3 + 2 * x_3 * x_4 + (-1) * x_4 * x_1 + 2 * x_4 * x_3 + 10 * x_4 * x_4 + 2 * x_4 * x_5 + (-1) * x_5 * x_2 + 2 * x_5 * x_4 + 10 * x_5 * x_5 + 8 * x_6 * x_6 + 2 * x_6 * x_7 + x_6 * x_9 + 2 * x_7 * x_6 + 8 * x_7 * x_7 + 2 * x_7 * x_8 + 2 * x_8 * x_7 + 8 * x_8 * x_8 + 2 * x_8 * x_9 + x_9 * x_6 + 2 * x_9 * x_8 + 8 * x_9 * x_9) := by
   have h_id : 385434000 * (10 * x_0 * x_0 + 2 * x_0 * x_1 + (-1) * x_0 * x_3 + 2 * x_1 * x_0 + 10 * x_1 * x_1 + 2 * x_1 * x_2 + (-1) * x_1 * x_4 + 2 * x_2 * x_1 + 10 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_5 + (-1) * x_3 * x_0 + x_3 * x_2 + 10 * x_3 * x_3 + 2 * x_3 * x_4 + (-1) * x_4 * x_1 + 2 * x_4 * x_3 + 10 * x_4 * x_4 + 2 * x_4 * x_5 + (-1) * x_5 * x_2 + 2 * x_5 * x_4 + 10 * x_5 * x_5 + 8 * x_6 * x_6 + 2 * x_6 * x_7 + x_6 * x_9 + 2 * x_7 * x_6 + 8 * x_7 * x_7 + 2 * x_7 * x_8 + 2 * x_8 * x_7 + 8 * x_8 * x_8 + 2 * x_8 * x_9 + x_9 * x_6 + 2 * x_9 * x_8 + 8 * x_9 * x_9) = 38543400 * ((10 * x_0 + 2 * x_1 + (-1) * x_3) * (10 * x_0 + 2 * x_1 + (-1) * x_3)) + 1605975 * ((48 * x_1 + 10 * x_2 + x_3 + (-5) * x_4) * (48 * x_1 + 10 * x_2 + x_3 + (-5) * x_4)) + 69825 * ((230 * x_2 + 23 * x_3 + 5 * x_4 + (-24) * x_5) * (230 * x_2 + 23 * x_3 + 5 * x_4 + (-24) * x_5)) + 393300 * ((98 * x_3 + 20 * x_4 + x_5) * (98 * x_3 + 20 * x_4 + x_5)) + 8 * ((21375 * x_4 + 4511 * x_5) * (21375 * x_4 + 4511 * x_5)) + 3650934532 * ((x_5) * (x_5)) + 48179250 * ((8 * x_6 + 2 * x_7 + x_9) * (8 * x_6 + 2 * x_7 + x_9)) + 3211950 * ((30 * x_7 + 8 * x_8 + (-1) * x_9) * (30 * x_7 + 8 * x_8 + (-1) * x_9)) + 229425 * ((112 * x_8 + 31 * x_9) * (112 * x_8 + 31 * x_9)) + 2811603375 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 38543400 * ((10 * x_0 + 2 * x_1 + (-1) * x_3) * (10 * x_0 + 2 * x_1 + (-1) * x_3)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -239,7 +234,7 @@ theorem holiday_sos_pga_study_metric10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 
   exact pos_of_mul_int 385434000 (10 * x_0 * x_0 + 2 * x_0 * x_1 + (-1) * x_0 * x_3 + 2 * x_1 * x_0 + 10 * x_1 * x_1 + 2 * x_1 * x_2 + (-1) * x_1 * x_4 + 2 * x_2 * x_1 + 10 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_5 + (-1) * x_3 * x_0 + x_3 * x_2 + 10 * x_3 * x_3 + 2 * x_3 * x_4 + (-1) * x_4 * x_1 + 2 * x_4 * x_3 + 10 * x_4 * x_4 + 2 * x_4 * x_5 + (-1) * x_5 * x_2 + 2 * x_5 * x_4 + 10 * x_5 * x_5 + 8 * x_6 * x_6 + 2 * x_6 * x_7 + x_6 * x_9 + 2 * x_7 * x_6 + 8 * x_7 * x_7 + 2 * x_7 * x_8 + 2 * x_8 * x_7 + 8 * x_8 * x_8 + 2 * x_8 * x_9 + x_9 * x_6 + 2 * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
 
 /-- Theorem 20: Live Mode-1 `8x8` Integer LDL^T SOS Certificate for PGA Plucker-Motor Coercivity Gram. -/
-theorem holiday_sos_pga_plucker_gram8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (9 * x_0 * x_0 + x_0 * x_1 + 2 * x_0 * x_4 + x_1 * x_0 + 9 * x_1 * x_1 + x_1 * x_2 + 2 * x_1 * x_5 + x_2 * x_1 + 9 * x_2 * x_2 + x_2 * x_3 + 2 * x_2 * x_6 + x_3 * x_2 + 9 * x_3 * x_3 + 2 * x_3 * x_7 + 2 * x_4 * x_0 + 9 * x_4 * x_4 + x_4 * x_5 + 2 * x_5 * x_1 + x_5 * x_4 + 9 * x_5 * x_5 + x_5 * x_6 + 2 * x_6 * x_2 + x_6 * x_5 + 9 * x_6 * x_6 + x_6 * x_7 + 2 * x_7 * x_3 + x_7 * x_6 + 9 * x_7 * x_7) := by
+theorem sos_pga_plucker_gram8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (9 * x_0 * x_0 + x_0 * x_1 + 2 * x_0 * x_4 + x_1 * x_0 + 9 * x_1 * x_1 + x_1 * x_2 + 2 * x_1 * x_5 + x_2 * x_1 + 9 * x_2 * x_2 + x_2 * x_3 + 2 * x_2 * x_6 + x_3 * x_2 + 9 * x_3 * x_3 + 2 * x_3 * x_7 + 2 * x_4 * x_0 + 9 * x_4 * x_4 + x_4 * x_5 + 2 * x_5 * x_1 + x_5 * x_4 + 9 * x_5 * x_5 + x_5 * x_6 + 2 * x_6 * x_2 + x_6 * x_5 + 9 * x_6 * x_6 + x_6 * x_7 + 2 * x_7 * x_3 + x_7 * x_6 + 9 * x_7 * x_7) := by
   have h_id : 3860018813391965375760 * (9 * x_0 * x_0 + x_0 * x_1 + 2 * x_0 * x_4 + x_1 * x_0 + 9 * x_1 * x_1 + x_1 * x_2 + 2 * x_1 * x_5 + x_2 * x_1 + 9 * x_2 * x_2 + x_2 * x_3 + 2 * x_2 * x_6 + x_3 * x_2 + 9 * x_3 * x_3 + 2 * x_3 * x_7 + 2 * x_4 * x_0 + 9 * x_4 * x_4 + x_4 * x_5 + 2 * x_5 * x_1 + x_5 * x_4 + 9 * x_5 * x_5 + x_5 * x_6 + 2 * x_6 * x_2 + x_6 * x_5 + 9 * x_6 * x_6 + x_6 * x_7 + 2 * x_7 * x_3 + x_7 * x_6 + 9 * x_7 * x_7) = 428890979265773930640 * ((9 * x_0 + x_1 + 2 * x_4) * (9 * x_0 + x_1 + 2 * x_4)) + 5361137240822174133 * ((80 * x_1 + 9 * x_2 + (-2) * x_4 + 18 * x_5) * (80 * x_1 + 9 * x_2 + (-2) * x_4 + 18 * x_5)) + 67862496719268027 * ((711 * x_2 + 80 * x_3 + 2 * x_4 + (-18) * x_5 + 160 * x_6) * (711 * x_2 + 80 * x_3 + 2 * x_4 + (-18) * x_5 + 160 * x_6)) + 859154888042640 * ((6319 * x_3 + (-2) * x_4 + 18 * x_5 + (-160) * x_6 + 1422 * x_7) * (6319 * x_3 + (-2) * x_4 + 18 * x_5 + (-160) * x_6 + 1422 * x_7)) + 11306552749520 * ((54027 * x_4 + 6639 * x_5 + (-36) * x_6 + 4 * x_7) * (54027 * x_4 + 6639 * x_5 + (-36) * x_6 + 4 * x_7)) + 1414326289180 * ((151548 * x_5 + 18945 * x_6 + (-104) * x_7) * (151548 * x_5 + 18945 * x_6 + (-104) * x_7)) + 19978024020 * ((1274931 * x_6 + 159332 * x_7) * (1274931 * x_6 + 159332 * x_7)) + 32495694662465611856400 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 428890979265773930640 * ((9 * x_0 + x_1 + 2 * x_4) * (9 * x_0 + x_1 + 2 * x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -255,25 +250,24 @@ theorem holiday_sos_pga_plucker_gram8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 3860018813391965375760 (9 * x_0 * x_0 + x_0 * x_1 + 2 * x_0 * x_4 + x_1 * x_0 + 9 * x_1 * x_1 + x_1 * x_2 + 2 * x_1 * x_5 + x_2 * x_1 + 9 * x_2 * x_2 + x_2 * x_3 + 2 * x_2 * x_6 + x_3 * x_2 + 9 * x_3 * x_3 + 2 * x_3 * x_7 + 2 * x_4 * x_0 + 9 * x_4 * x_4 + x_4 * x_5 + 2 * x_5 * x_1 + x_5 * x_4 + 9 * x_5 * x_5 + x_5 * x_6 + 2 * x_6 * x_2 + x_6 * x_5 + 9 * x_6 * x_6 + x_6 * x_7 + 2 * x_7 * x_3 + x_7 * x_6 + 9 * x_7 * x_7) (by decide) h_scaled
 
-end HolidayPgaMotorMaster
+end MicrolocalGeometricPDEs.PgaMotorGeom
 
-#print axioms HolidayPgaMotorMaster.h8_pga_nilpotent_dual_mul
-#print axioms HolidayPgaMotorMaster.h8_study_quadric_multiplicative_closure
-#print axioms HolidayPgaMotorMaster.h8_motor_norm_multiplicativity
-#print axioms HolidayPgaMotorMaster.h8_rigid_tr_motor_study_zero
-#print axioms HolidayPgaMotorMaster.h8_plucker_klein_quadric_join
-#print axioms HolidayPgaMotorMaster.h8_plucker_side_symmetry
-#print axioms HolidayPgaMotorMaster.h8_plane_line_meet_incidence
-#print axioms HolidayPgaMotorMaster.h8_cayley_motor_exact_unitarity
-#print axioms HolidayPgaMotorMaster.h8_cayley_3d_motor_unitarity
-#print axioms HolidayPgaMotorMaster.h8_rotor_sandwich_norm_preservation
-#print axioms HolidayPgaMotorMaster.h8_chasles_pitch_orthogonality
-#print axioms HolidayPgaMotorMaster.h8_study_quadric_projection_exact
-#print axioms HolidayPgaMotorMaster.h8_motor_translation_recovery
-#print axioms HolidayPgaMotorMaster.h8_plane_point_signed_distance_invariance
-#print axioms HolidayPgaMotorMaster.h8_motor_reverse_norm_nonneg
-#print axioms HolidayPgaMotorMaster.h8_false_arbitrary_even_study_zero_disproved
-#print axioms HolidayPgaMotorMaster.recovered_hamiltonian_symplectic_conservation
-#print axioms HolidayPgaMotorMaster.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms HolidayPgaMotorMaster.holiday_sos_pga_study_metric10
-#print axioms HolidayPgaMotorMaster.holiday_sos_pga_plucker_gram8
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.recovered_hamiltonian_symplectic_conservation
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_pga_nilpotent_dual_mul
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_study_quadric_multiplicative_closure
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_motor_norm_multiplicativity
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_rigid_tr_motor_study_zero
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_plucker_klein_quadric_join
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_plucker_side_symmetry
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_plane_line_meet_incidence
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_cayley_motor_exact_unitarity
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_cayley_3d_motor_unitarity
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_rotor_sandwich_norm_preservation
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_chasles_pitch_orthogonality
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_study_quadric_projection_exact
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_motor_translation_recovery
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_plane_point_signed_distance_invariance
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_motor_reverse_norm_nonneg
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.h8_false_arbitrary_even_study_zero_disproved
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.sos_pga_study_metric10
+#print axioms MicrolocalGeometricPDEs.PgaMotorGeom.sos_pga_plucker_gram8

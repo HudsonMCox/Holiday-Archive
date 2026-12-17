@@ -15,7 +15,7 @@ $$
 
 1. **Arnold Cat Map** $`J = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}`$: exact unimodular hyperbolic toral automorphism ($\det J = 1$, $\operatorname{tr} J = 3$, characteristic polynomial $t^2 - 3t + 1 = 0$) with exact Lyapunov exponents $\lambda_1 = \ln\bigl(\frac{3+\sqrt{5}}{2}\bigr) = 2\ln\varphi \approx 0.962423650119$ and $\lambda_2 = -\lambda_1$, obeying $\lambda_1 + \lambda_2 = 0$.
 2. **Hénon Strange Attractor** ($a = 1.4, b = 0.3$): constant Jacobian determinant $\det Df = -b = -0.3$, enforcing the exact dissipative sum law $\lambda_1 + \lambda_2 = \ln(0.3) \approx -1.203972804326$ and Kaplan-Yorke fractal dimension $D_{\mathrm{KY}} = 1 + \lambda_1 / \lvert \lambda_2 \rvert \approx 1.257631934$.
-3. **Honest Failure Wall (Naive $J^N$ Collapse)**: multiplying $J^{40}$ directly without Benettin QR causes both tangent columns to align with the unstable eigendirection to $1 - \lvert \cos\theta \rvert = 1.110 \times 10^{-16}$, collapsing the computed determinant from $1$ to $0.0$ ($100\%$ failure).
+3. **boundary counterexample (Naive $J^N$ Collapse)**: multiplying $J^{40}$ directly without Benettin QR causes both tangent columns to align with the unstable eigendirection to $1 - \lvert \cos\theta \rvert = 1.110 \times 10^{-16}$, collapsing the computed determinant from $1$ to $0.0$ ($100\%$ failure).
 
 ## Pure-Rust (`-O`) Oracle Verification Summary
 
@@ -30,6 +30,5 @@ $$
 
 ## Machine-Checked Formal Proof Coverage
 
-- **Mathlib4 Master (`LyapunovOseledetsBenettinMathlib.lean`)**: 16 theorems (characteristic polynomial roots, unimodular determinant/trace, Hénon constant Jacobian determinant, Kaplan-Yorke dimension brackets, derivative identity, and honest wall disproofs).
-- **Standalone Zero-Mathlib (`LyapunovOseledetsBenettinStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` Oseledets tangent Gram, `8x8` Benettin QR cocycle, `6x6` Kaplan-Yorke contraction).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`LyapunovOseledetsBenettinMathlib.lean`)**: 16 theorems (characteristic polynomial roots, unimodular determinant/trace, Hénon constant Jacobian determinant, Kaplan-Yorke dimension brackets, derivative identity, and wall disproofs).
+- **Standalone Zero-Mathlib (`LyapunovOseledetsBenettinStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` Oseledets tangent Gram, `8x8` Benettin QR cocycle, `6x6` Kaplan-Yorke contraction).

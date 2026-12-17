@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-19 Batch 2 Suite 1:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 1:
 // Chirikov Standard Map, KAM Diophantine Torus Stability & Supercritical Resonance Overlap Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

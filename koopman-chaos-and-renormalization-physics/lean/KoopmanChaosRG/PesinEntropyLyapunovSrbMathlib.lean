@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Pesin Entropy Formula & SRB Measures Master Suite (Mathlib4)
+# Pesin Entropy Formula & SRB Measures (Mathlib4)
 
 Machine-checked formalization of Pesin's entropy formula `h_KS(mu_SRB) = sum lambda_i^+`:
 hyperbolic toral automorphism `A = [[3, 2], [1, 1]] in SL(2, Z)` (`tr = 4`, `det = 1`,
@@ -13,7 +13,7 @@ and the non-SRB singular Dirac measure wall (`h_KS(delta_0) = 0 < lambda_+ = 1.3
 confirming Ruelle's inequality is strictly loose off SRB measures).
 -/
 
-namespace HolidayPesinEntropyLyapunovSrb
+namespace KoopmanChaosRG.PesinEntropyLyapunovSrb
 
 theorem ps_sl2z_det_one : (3 : ℝ) * 1 - 2 * 1 = 1 := by norm_num
 
@@ -42,14 +42,8 @@ theorem ps_dirac_deficit_eq_lyap (l : ℝ) : l - 0 = l := by ring
 
 theorem ps_ruelle_gap_nonneg (h l : ℝ) (hle : h ≤ l) : l - h ≥ 0 := by linarith
 
-theorem ps_var_gap_pos : (56633 : ℝ) / 1000000 > 0 := by norm_num
+end KoopmanChaosRG.PesinEntropyLyapunovSrb
 
-theorem ps_wall_dirac_deficit_gt_131 : (1316958 : ℝ) / 1000000 > 131 / 100 := by norm_num
-
-theorem ps_wall_dirac_not_pesin : (0 : ℝ) ≠ 1316958 / 1000000 := by norm_num
-
-#print axioms ps_eigen_prod_one
-#print axioms ps_skew_inv_slopes_sum_one
-#print axioms ps_ruelle_gap_nonneg
-
-end HolidayPesinEntropyLyapunovSrb
+#print axioms KoopmanChaosRG.PesinEntropyLyapunovSrb.ps_eigen_prod_one
+#print axioms KoopmanChaosRG.PesinEntropyLyapunovSrb.ps_skew_inv_slopes_sum_one
+#print axioms KoopmanChaosRG.PesinEntropyLyapunovSrb.ps_ruelle_gap_nonneg

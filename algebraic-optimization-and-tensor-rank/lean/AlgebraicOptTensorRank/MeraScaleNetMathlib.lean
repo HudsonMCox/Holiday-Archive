@@ -9,13 +9,13 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
 /-!
-# HolidayMeraScaleNetMaster.lean
+# AlgebraicOptTensorRank.MeraScaleNet.lean
 Machine-checked Lean 4 + Mathlib4 formalization of the Multiscale Entanglement
 Renormalization Ansatz (MERA), Binary Causal-Cone Ascending Superoperators,
 Disentangled Scale-Invariant Wavelets & Power-Law Critical Correlations.
 -/
 
-namespace HolidayMeraScaleNetMaster
+namespace AlgebraicOptTensorRank.MeraScaleNet
 
 /-- Theorem 1: Orthogonal 2x2 Givens disentangler exact norm preservation `(c x - s y)^2 + (s x + c y)^2 = x^2 + y^2`. -/
 theorem mera_givens_disentangler_norm_preservation (c s x y : ℝ) (h : c ^ 2 + s ^ 2 = 1) :
@@ -167,25 +167,25 @@ theorem false_unnormalized_coarse_grainer_preserves_norm_disproof :
   have h1 := h 2 1
   norm_num at h1
 
-end HolidayMeraScaleNetMaster
+end AlgebraicOptTensorRank.MeraScaleNet
 
-#print axioms HolidayMeraScaleNetMaster.mera_givens_disentangler_norm_preservation
-#print axioms HolidayMeraScaleNetMaster.mera_causal_cone_identity_cancellation
-#print axioms HolidayMeraScaleNetMaster.mera_isometry_4x2_norm_preservation
-#print axioms HolidayMeraScaleNetMaster.mera_ascending_superoperator_unital
-#print axioms HolidayMeraScaleNetMaster.mera_scaling_eigenvalue_contraction
-#print axioms HolidayMeraScaleNetMaster.mera_power_law_dyadic_scaling
-#print axioms HolidayMeraScaleNetMaster.mera_two_layer_correlation_scaling
-#print axioms HolidayMeraScaleNetMaster.mera_ising_scaling_dimension_exact
-#print axioms HolidayMeraScaleNetMaster.mera_renyi2_purity_schmidt_identity
-#print axioms HolidayMeraScaleNetMaster.mera_disentangler_strict_purity_lift
-#print axioms HolidayMeraScaleNetMaster.mera_coarse_detail_pythagorean_conservation
-#print axioms HolidayMeraScaleNetMaster.mera_causal_cone_beats_statevector_exp
-#print axioms HolidayMeraScaleNetMaster.mera_scaling_dimension_hasDerivAt
-#print axioms HolidayMeraScaleNetMaster.mera_scaling_dimension_strictly_decreasing_deriv
-#print axioms HolidayMeraScaleNetMaster.mera_renyi2_purity_hasDerivAt
-#print axioms HolidayMeraScaleNetMaster.mera_renyi2_purity_lower_bound
-#print axioms HolidayMeraScaleNetMaster.mera_unnormalized_isometry_norm_defect
-#print axioms HolidayMeraScaleNetMaster.mera_haar_coarse_energy_split
-#print axioms HolidayMeraScaleNetMaster.false_exponential_mps_dominates_power_law_disproof
-#print axioms HolidayMeraScaleNetMaster.false_unnormalized_coarse_grainer_preserves_norm_disproof
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_givens_disentangler_norm_preservation
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_causal_cone_identity_cancellation
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_isometry_4x2_norm_preservation
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_ascending_superoperator_unital
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_scaling_eigenvalue_contraction
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_power_law_dyadic_scaling
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_two_layer_correlation_scaling
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_ising_scaling_dimension_exact
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_renyi2_purity_schmidt_identity
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_disentangler_strict_purity_lift
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_coarse_detail_pythagorean_conservation
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_causal_cone_beats_statevector_exp
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_scaling_dimension_hasDerivAt
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_scaling_dimension_strictly_decreasing_deriv
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_renyi2_purity_hasDerivAt
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_renyi2_purity_lower_bound
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_unnormalized_isometry_norm_defect
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.mera_haar_coarse_energy_split
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.false_exponential_mps_dominates_power_law_disproof
+#print axioms AlgebraicOptTensorRank.MeraScaleNet.false_unnormalized_coarse_grainer_preserves_norm_disproof

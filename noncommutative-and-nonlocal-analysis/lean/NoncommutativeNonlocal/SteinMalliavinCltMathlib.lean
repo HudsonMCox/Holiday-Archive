@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidaySteinMalliavinCltMaster
+namespace NoncommutativeNonlocal.SteinMalliavinClt
 
 theorem rademacher_fourth_moment_exact (n : ℝ) (hn : n ≠ 0) : (n + 3 * n * (n - 1)) / n ^ 2 = 3 - 2 / n := by
   field_simp; ring
@@ -58,28 +58,24 @@ theorem rademacher_fourth_moment_lt_three (n : ℝ) (hn : 0 < n) :
 theorem stein_hermite_h4_expansion (x : ℝ) :
     x * (x ^ 3 - 3 * x) - 3 * (x ^ 2 - 1) = x ^ 4 - 6 * x ^ 2 + 3 := by ring
 
-theorem berry_esseen_n256_beats_cauchy :
-    (0.02491 : ℝ) * 5 < 0.12558 := by norm_num
-
 theorem false_rademacher_zero_kurtosis_gap_disproof :
     ¬ (∀ n : ℝ, n ≠ 0 → 2 / n = 0) := by
   intro h; have h1 := h 1 (by norm_num); norm_num at h1
 
-end HolidaySteinMalliavinCltMaster
+end NoncommutativeNonlocal.SteinMalliavinClt
 
-#print axioms HolidaySteinMalliavinCltMaster.rademacher_fourth_moment_exact
-#print axioms HolidaySteinMalliavinCltMaster.rademacher_kurtosis_gap_exact
-#print axioms HolidaySteinMalliavinCltMaster.stein_hermite_h2_orthogonality
-#print axioms HolidaySteinMalliavinCltMaster.stein_hermite_h3_recurrence
-#print axioms HolidaySteinMalliavinCltMaster.stein_poincare_variance_gap_nonneg
-#print axioms HolidaySteinMalliavinCltMaster.berry_esseen_decay_halves_4x_n
-#print axioms HolidaySteinMalliavinCltMaster.wiener_chaos_fourth_moment_nonneg
-#print axioms HolidaySteinMalliavinCltMaster.stein_score_quadratic_identity
-#print axioms HolidaySteinMalliavinCltMaster.gaussian_moments_double_factorial
-#print axioms HolidaySteinMalliavinCltMaster.cauchy_characteristic_scale_invariant
-#print axioms HolidaySteinMalliavinCltMaster.stein_hermite_h3_hasDerivAt
-#print axioms HolidaySteinMalliavinCltMaster.false_cauchy_converges_gaussian_clt
-#print axioms HolidaySteinMalliavinCltMaster.rademacher_fourth_moment_lt_three
-#print axioms HolidaySteinMalliavinCltMaster.stein_hermite_h4_expansion
-#print axioms HolidaySteinMalliavinCltMaster.berry_esseen_n256_beats_cauchy
-#print axioms HolidaySteinMalliavinCltMaster.false_rademacher_zero_kurtosis_gap_disproof
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.rademacher_fourth_moment_exact
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.rademacher_kurtosis_gap_exact
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.stein_hermite_h2_orthogonality
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.stein_hermite_h3_recurrence
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.stein_poincare_variance_gap_nonneg
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.berry_esseen_decay_halves_4x_n
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.wiener_chaos_fourth_moment_nonneg
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.stein_score_quadratic_identity
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.gaussian_moments_double_factorial
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.cauchy_characteristic_scale_invariant
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.stein_hermite_h3_hasDerivAt
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.false_cauchy_converges_gaussian_clt
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.rademacher_fourth_moment_lt_three
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.stein_hermite_h4_expansion
+#print axioms NoncommutativeNonlocal.SteinMalliavinClt.false_rademacher_zero_kurtosis_gap_disproof

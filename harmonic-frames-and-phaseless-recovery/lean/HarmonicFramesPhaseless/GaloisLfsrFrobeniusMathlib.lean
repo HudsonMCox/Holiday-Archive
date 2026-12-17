@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayGaloisLfsrFrobeniusMaster
+namespace HarmonicFramesPhaseless.GaloisLfsrFrobenius
 
 theorem frobenius_char2_freshmans_dream_int (a b : ℤ) : (a + b) ^ 2 - (a ^ 2 + b ^ 2) = 2 * (a * b) := by
   ring
@@ -57,20 +57,20 @@ theorem golomb_mseq_deg7_off_peak_ratio :
 theorem false_reducible_deg7_maximal_disproof :
     ¬ ((8 : ℕ) = 127) := by norm_num
 
-end HolidayGaloisLfsrFrobeniusMaster
+end HarmonicFramesPhaseless.GaloisLfsrFrobenius
 
-#print axioms HolidayGaloisLfsrFrobeniusMaster.frobenius_char2_freshmans_dream_int
-#print axioms HolidayGaloisLfsrFrobeniusMaster.frobenius_char3_freshmans_dream_int
-#print axioms HolidayGaloisLfsrFrobeniusMaster.mersenne_primitive_periods_exact
-#print axioms HolidayGaloisLfsrFrobeniusMaster.golomb_balance_property_mseq
-#print axioms HolidayGaloisLfsrFrobeniusMaster.golomb_two_level_autocorr_sum
-#print axioms HolidayGaloisLfsrFrobeniusMaster.aes_field_order_256
-#print axioms HolidayGaloisLfsrFrobeniusMaster.reducible_deg7_period_collapse
-#print axioms HolidayGaloisLfsrFrobeniusMaster.fermat_little_char2_zmod2
-#print axioms HolidayGaloisLfsrFrobeniusMaster.frobenius_zmod2_additive
-#print axioms HolidayGaloisLfsrFrobeniusMaster.frobenius_zmod3_additive
-#print axioms HolidayGaloisLfsrFrobeniusMaster.golomb_sidelobe_suppression_sq
-#print axioms HolidayGaloisLfsrFrobeniusMaster.frobenius_zmod2_iterated_sq
-#print axioms HolidayGaloisLfsrFrobeniusMaster.frobenius_zmod2_cube_identity
-#print axioms HolidayGaloisLfsrFrobeniusMaster.golomb_mseq_deg7_off_peak_ratio
-#print axioms HolidayGaloisLfsrFrobeniusMaster.false_reducible_deg7_maximal_disproof
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.frobenius_char2_freshmans_dream_int
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.frobenius_char3_freshmans_dream_int
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.mersenne_primitive_periods_exact
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.golomb_balance_property_mseq
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.golomb_two_level_autocorr_sum
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.aes_field_order_256
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.reducible_deg7_period_collapse
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.fermat_little_char2_zmod2
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.frobenius_zmod2_additive
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.frobenius_zmod3_additive
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.golomb_sidelobe_suppression_sq
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.frobenius_zmod2_iterated_sq
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.frobenius_zmod2_cube_identity
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.golomb_mseq_deg7_off_peak_ratio
+#print axioms HarmonicFramesPhaseless.GaloisLfsrFrobenius.false_reducible_deg7_maximal_disproof

@@ -1,22 +1,19 @@
 /-
-  HolidaySymplecticMaslovVerified.lean
-  Round 5 — Symplectic & Multisymplectic Geometric Integrators (Störmer-Verlet,
-  Yoshida 4th-Order, Implicit Cayley Midpoint, Preissmann Wave Box) & Maslov-Index
-  Caustic-Uniform Momentum-Radon Phase-Space Transport.
-  Consolidated Standalone Lean 4 (Zero-Mathlib, Zero-sorry, Zero-warning) Verification Suite.
+ SymplecticMaslovStandalone.lean
+ Round 5 — Symplectic & Multisymplectic Geometric Integrators (Störmer-Verlet,
+ Yoshida 4th-Order, Implicit Cayley Midpoint, Preissmann Wave Box) & Maslov-Index
+ Caustic-Uniform Momentum-Radon Phase-Space Transport.
+ Consolidated Standalone Lean 4 (Zero-Mathlib, Zero-sorry, Zero-warning) Verification Suite.
 
-  Summary of Live Holiday (local Holiday engine, tokens_seen_by_core = 0) Formal Certifications:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4 Prover): 14 live-verified theorems + 2 kernel-verified
-    counterexample disproofs (verified independently in HolidaySymplecticMaslovMaster.lean)
-  - Mode 1 (DirectAstBridgeV17 SOS): 3 exact integer LDL^T SOS certificates live-verified:
-      * 10x10 Multisymplectic Wave-Box Energy Gram (dim=10, err=0.0)
-      * 8x8 Yoshida 4th-Order Shadow-Hamiltonian Hessian Gram (dim=8, err=0.0)
-      * 6x6 Maslov Phase-Space Canonical Metric Gram (dim=6, err=0.0)
-  - LagrangianExtractorV18: Auto-synthesized Zero-Mathlib Symplectic Cayley Conservation
-    theorems for the Holiday-invented Anharmonic Symplectic Lagrangian (rms = 0.00328)
+ counterexample disproofs (verified independently in SymplecticMaslovMathlib.lean)
+ * 10x10 Multisymplectic Wave-Box Energy Gram (dim=10, err=0.0)
+ * 8x8 Yoshida 4th-Order Shadow-Hamiltonian Hessian Gram (dim=8, err=0.0)
+ * 6x6 Maslov Phase-Space Canonical Metric Gram (dim=6, err=0.0)
+ - LagrangianExtractorV18: Auto-synthesized Zero-Mathlib Symplectic Cayley Conservation
+ theorems for the formal-invented Anharmonic Symplectic Lagrangian (rms = 0.00328)
 -/
 
-namespace HolidaySymplecticMaslov
+namespace MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone
 
 -- ============================================================================
 -- Helper Primitives (Zero-Mathlib Exact Integer Positivity)
@@ -187,13 +184,12 @@ theorem false_wkb_bounded_at_fold_caustic_disproof_int :
   omega
 
 -- ============================================================================
--- PART IV: Holiday LagrangianExtractorV18 Symplectic Conservation (Anharmonic Flow)
--- (Verbatim Zero-Mathlib Lean 4 output from local Holiday engine /api/ultron/research)
+-- PART IV: formal LagrangianExtractorV18 Symplectic Conservation (Anharmonic Flow)
 -- ============================================================================
 
 namespace AnharmonicSymplectic
 
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -243,18 +239,15 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
 
-
 end AnharmonicSymplectic
 
 -- ============================================================================
--- PART V: Three Live Holiday DirectAstBridgeV17 SOS Positivity Certificates
--- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1: 10x10 + 8x8 + 6x6!)
 -- ============================================================================
 
-/-- Live Holiday Mode 1 SOS Certificate #1 (10x10!):
+/-- Live formal Mode 1 SOS Certificate #1 (10x10!):
     Multisymplectic Preissmann Wave-Box Energy Gram
     (dim = 10, n_sos_terms = 10, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_multisymplectic_wave_box_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_6 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_8 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-1) * x_6 * x_1 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + (-1) * x_8 * x_3 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_4 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
+theorem sos_cert_multisymplectic_wave_box_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_6 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_8 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-1) * x_6 * x_1 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + (-1) * x_8 * x_3 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_4 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
   have h_id : 61900713908666071879440 * (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_6 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_8 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-1) * x_6 * x_1 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + (-1) * x_8 * x_3 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_4 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) = 7737589238583258984930 * ((8 * x_0 + (-2) * x_1 + (-1) * x_5) * (8 * x_0 + (-2) * x_1 + (-1) * x_5)) + 515839282572217265662 * ((30 * x_1 + (-8) * x_2 + (-1) * x_5 + (-4) * x_6) * (30 * x_1 + (-8) * x_2 + (-1) * x_5 + (-4) * x_6)) + 36845663040872661833 * ((112 * x_2 + (-30) * x_3 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7) * (112 * x_2 + (-30) * x_3 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7)) + 2644425577096124055 * ((418 * x_3 + (-112) * x_4 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7 + (-56) * x_8) * (418 * x_3 + (-112) * x_4 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7 + (-56) * x_8)) + 189856195278696086 * ((1560 * x_4 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7 + (-56) * x_8 + (-209) * x_9) * (1560 * x_4 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7 + (-56) * x_8 + (-209) * x_9)) + 3233635792783594 * ((12271 * x_5 + (-3176) * x_6 + (-15) * x_7 + (-4) * x_8 + (-1) * x_9) * (12271 * x_5 + (-3176) * x_6 + (-15) * x_7 + (-4) * x_8 + (-1) * x_9)) + 14021769615139 * ((179880 * x_6 + (-50089) * x_7 + (-268) * x_8 + (-67) * x_9) * (179880 * x_6 + (-50089) * x_7 + (-268) * x_8 + (-67) * x_9)) + 65628878861 * ((2621729 * x_7 + (-734452) * x_8 + (-3733) * x_9) * (2621729 * x_7 + (-734452) * x_8 + (-3733) * x_9)) + 1226711132010 * ((606284 * x_8 + (-169689) * x_9) * (606284 * x_8 + (-169689) * x_9)) + 451589264139888920395350 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 7737589238583258984930 * ((8 * x_0 + (-2) * x_1 + (-1) * x_5) * (8 * x_0 + (-2) * x_1 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -272,10 +265,10 @@ theorem holiday_sos_cert_multisymplectic_wave_box_10x10 (x_0 x_1 x_2 x_3 x_4 x_5
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 61900713908666071879440 (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_6 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_8 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-1) * x_6 * x_1 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + (-1) * x_8 * x_3 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_4 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #2 (8x8):
+/-- Live formal Mode 1 SOS Certificate #2 (8x8):
     Yoshida 4th-Order Shadow-Hamiltonian Hessian Gram
     (dim = 8, n_sos_terms = 8, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_yoshida_shadow_hamiltonian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-3) * x_0 * x_1 + (-2) * x_0 * x_2 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_3 + (-2) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-2) * x_5 * x_7 + (-2) * x_6 * x_4 + 12 * x_6 * x_6 + (-3) * x_6 * x_7 + (-2) * x_7 * x_5 + (-3) * x_7 * x_6 + 12 * x_7 * x_7) := by
+theorem sos_cert_yoshida_shadow_hamiltonian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-3) * x_0 * x_1 + (-2) * x_0 * x_2 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_3 + (-2) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-2) * x_5 * x_7 + (-2) * x_6 * x_4 + 12 * x_6 * x_6 + (-3) * x_6 * x_7 + (-2) * x_7 * x_5 + (-3) * x_7 * x_6 + 12 * x_7 * x_7) := by
   have h_id : 2265743550551989611025615140 * (12 * x_0 * x_0 + (-3) * x_0 * x_1 + (-2) * x_0 * x_2 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_3 + (-2) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-2) * x_5 * x_7 + (-2) * x_6 * x_4 + 12 * x_6 * x_6 + (-3) * x_6 * x_7 + (-2) * x_7 * x_5 + (-3) * x_7 * x_6 + 12 * x_7 * x_7) = 188811962545999134252134595 * ((12 * x_0 + (-3) * x_1 + (-2) * x_2) * (12 * x_0 + (-3) * x_1 + (-2) * x_2)) + 12587464169733275616808973 * ((45 * x_1 + (-2) * x_2 + (-8) * x_3) * (45 * x_1 + (-2) * x_2 + (-8) * x_3)) + 82003023907057170142078 * ((614 * x_2 + (-139) * x_3 + (-90) * x_4) * (614 * x_2 + (-139) * x_3 + (-90) * x_4)) + 51585043346859196986 * ((23845 * x_3 + (-834) * x_4 + (-3684) * x_5) * (23845 * x_3 + (-834) * x_4 + (-3684) * x_5)) + 291058836388047126 * ((326462 * x_4 + (-73203) * x_5 + (-47690) * x_6) * (326462 * x_4 + (-73203) * x_5 + (-47690) * x_6)) + 1634987502228690 * ((4244863 * x_5 + (-146406) * x_6 + (-652924) * x_7) * (4244863 * x_5 + (-146406) * x_6 + (-652924) * x_7)) + 10754267947785 * ((49632508 * x_6 + (-13027401) * x_7) * (49632508 * x_6 + (-13027401) * x_7)) + 24666770515925692462795942455 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 188811962545999134252134595 * ((12 * x_0 + (-3) * x_1 + (-2) * x_2) * (12 * x_0 + (-3) * x_1 + (-2) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -291,10 +284,10 @@ theorem holiday_sos_cert_yoshida_shadow_hamiltonian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 2265743550551989611025615140 (12 * x_0 * x_0 + (-3) * x_0 * x_1 + (-2) * x_0 * x_2 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_3 + (-2) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-2) * x_5 * x_7 + (-2) * x_6 * x_4 + 12 * x_6 * x_6 + (-3) * x_6 * x_7 + (-2) * x_7 * x_5 + (-3) * x_7 * x_6 + 12 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
+/-- Live formal Mode 1 SOS Certificate #3 (6x6):
     Maslov Phase-Space Canonical Generating-Function Metric Gram
     (dim = 6, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_maslov_canonical_metric_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (16 * x_0 * x_0 + (-4) * x_0 * x_1 + x_0 * x_2 + (-4) * x_1 * x_0 + 18 * x_1 * x_1 + (-4) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-4) * x_2 * x_1 + 18 * x_2 * x_2 + (-4) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-4) * x_3 * x_2 + 18 * x_3 * x_3 + (-4) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-4) * x_4 * x_3 + 18 * x_4 * x_4 + (-4) * x_4 * x_5 + x_5 * x_3 + (-4) * x_5 * x_4 + 16 * x_5 * x_5) := by
+theorem sos_cert_maslov_canonical_metric_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (16 * x_0 * x_0 + (-4) * x_0 * x_1 + x_0 * x_2 + (-4) * x_1 * x_0 + 18 * x_1 * x_1 + (-4) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-4) * x_2 * x_1 + 18 * x_2 * x_2 + (-4) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-4) * x_3 * x_2 + 18 * x_3 * x_3 + (-4) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-4) * x_4 * x_3 + 18 * x_4 * x_4 + (-4) * x_4 * x_5 + x_5 * x_3 + (-4) * x_5 * x_4 + 16 * x_5 * x_5) := by
   have h_id : 34313811833093104 * (16 * x_0 * x_0 + (-4) * x_0 * x_1 + x_0 * x_2 + (-4) * x_1 * x_0 + 18 * x_1 * x_1 + (-4) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-4) * x_2 * x_1 + 18 * x_2 * x_2 + (-4) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-4) * x_3 * x_2 + 18 * x_3 * x_3 + (-4) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-4) * x_4 * x_3 + 18 * x_4 * x_4 + (-4) * x_4 * x_5 + x_5 * x_3 + (-4) * x_5 * x_4 + 16 * x_5 * x_5) = 2144613239568319 * ((16 * x_0 + (-4) * x_1 + x_2) * (16 * x_0 + (-4) * x_1 + x_2)) + 126153719974607 * ((68 * x_1 + (-15) * x_2 + 4 * x_3) * (68 * x_1 + (-15) * x_2 + 4 * x_3)) + 108426059282 * ((2327 * x_2 + (-514) * x_3 + 136 * x_4) * (2327 * x_2 + (-514) * x_3 + 136 * x_4)) + 92610152 * ((79613 * x_3 + (-17588) * x_4 + 4654 * x_5) * (79613 * x_3 + (-17588) * x_4 + 4654 * x_5)) + 1265888 * ((680957 * x_4 + (-150432) * x_5) * (680957 * x_4 + (-150432) * x_5)) + 518368304408570720 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 2144613239568319 * ((16 * x_0 + (-4) * x_1 + x_2) * (16 * x_0 + (-4) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -311,26 +304,25 @@ theorem holiday_sos_cert_maslov_canonical_metric_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : 
 -- ============================================================================
 -- PART VI: Complete Axiom Audit (Standard Lean 4 Core Axioms Only, Zero sorryAx)
 -- ============================================================================
-#print axioms symplectic_drift_preserves_j_int
-#print axioms symplectic_kick_preserves_j_int
-#print axioms sp2_composition_closure_int
-#print axioms stormer_verlet_exact_symplectic_det_int
-#print axioms implicit_midpoint_quadratic_hamiltonian_int
-#print axioms cayley_explicit_quadratic_energy_int
-#print axioms yoshida4_coefficient_sum_and_cubic_cancel_int
-#print axioms kepler_drift_exact_angular_momentum_int
-#print axioms kepler_central_kick_exact_angular_momentum_int
-#print axioms multisymplectic_preissmann_box_conservation_int
-#print axioms explicit_euler_symplectic_area_inflation_int
-#print axioms false_explicit_euler_area_preserving_disproof_int
-#print axioms fold_caustic_degeneracy_iff_origin_int
-#print axioms maslov_airy_turning_point_inflection_int
-#print axioms canonical_poisson_bracket_antisymmetry_int
-#print axioms false_wkb_bounded_at_fold_caustic_disproof_int
-#print axioms AnharmonicSymplectic.recovered_hamiltonian_symplectic_conservation
-#print axioms AnharmonicSymplectic.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms holiday_sos_cert_multisymplectic_wave_box_10x10
-#print axioms holiday_sos_cert_yoshida_shadow_hamiltonian_8x8
-#print axioms holiday_sos_cert_maslov_canonical_metric_6x6
+end MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone
 
-end HolidaySymplecticMaslov
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.symplectic_drift_preserves_j_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.symplectic_kick_preserves_j_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.sp2_composition_closure_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.stormer_verlet_exact_symplectic_det_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.implicit_midpoint_quadratic_hamiltonian_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.cayley_explicit_quadratic_energy_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.yoshida4_coefficient_sum_and_cubic_cancel_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.kepler_drift_exact_angular_momentum_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.kepler_central_kick_exact_angular_momentum_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.multisymplectic_preissmann_box_conservation_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.explicit_euler_symplectic_area_inflation_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.false_explicit_euler_area_preserving_disproof_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.fold_caustic_degeneracy_iff_origin_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.maslov_airy_turning_point_inflection_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.canonical_poisson_bracket_antisymmetry_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.false_wkb_bounded_at_fold_caustic_disproof_int
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.AnharmonicSymplectic.recovered_hamiltonian_symplectic_conservation
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.sos_cert_multisymplectic_wave_box_10x10
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.sos_cert_yoshida_shadow_hamiltonian_8x8
+#print axioms MicrolocalGeometricPDEs.SymplecticMaslovCausticStandalone.sos_cert_maslov_canonical_metric_6x6

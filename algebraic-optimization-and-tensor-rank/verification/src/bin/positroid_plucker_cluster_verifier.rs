@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-3 #7: Positive Grassmannian Gr_+(2, n), Exact 3-Term Plucker Cluster Mutations,
+// : Positive Grassmannian Gr_+(2, n), Exact 3-Term Plucker Cluster Mutations,
 // Cauchy-Binet Total Positivity & Postnikov Positroid Boundary Measurements!
 
 fn lcg(state: &mut u64) -> f64 {
@@ -12,7 +12,7 @@ fn minor2(m: &[[f64; 5]; 2], i: usize, j: usize) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-3 #7 ORACLE: POSITIVE GRASSMANNIAN Gr_+(2,5), PLUCKER RELATIONS & CLUSTER MUTATION ===");
+    println!("=== ORACLE: POSITIVE GRASSMANNIAN Gr_+(2,5), PLUCKER RELATIONS & CLUSTER MUTATION ===");
 
     // 1. Construct 500 Totally Positive Gr_+(2, 5) points via ordered positive Vandermonde/exponential parameterization:
     // Row 0 = [1, 1, 1, 1, 1], Row 1 = [t_1, t_2, t_3, t_4, t_5] with 0 < t_1 < t_2 < t_3 < t_4 < t_5,

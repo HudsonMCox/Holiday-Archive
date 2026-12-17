@@ -1,4 +1,4 @@
-# Grönwall-Bellman Differential Inequality, Lipschitz Uniqueness & Non-Lipschitz Peano Wall
+# Grönwall-Bellman Differential Inequality, Lipschitz Uniqueness & Non-Lipschitz Peano Boundary Analysis
 
 ## Overview
 
@@ -22,5 +22,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`GronwallBellmanPeanoOdeMathlib.lean`)**: 16 theorems (Bernoulli comparison, complete-square slope bound, Peano derivative & ODE identity, and non-uniqueness disproofs).
-- **Standalone Zero-Mathlib (`GronwallBellmanPeanoOdeStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` Grönwall exponential envelope, `8x8` Lipschitz Picard contraction, `6x6` Bernoulli damped Lyapunov).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`GronwallBellmanPeanoOdeStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` Grönwall exponential envelope, `8x8` Lipschitz Picard contraction, `6x6` Bernoulli damped Lyapunov).

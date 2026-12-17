@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayHallKonigBipartiteMaster
+namespace AlgebraicOptTensorRank.HallKonigBipartite
 
 theorem hall_d_regular_double_counting (d s ns : ℝ) (hd : 0 < d) (h : d * s ≤ d * ns) : s ≤ ns := by
   nlinarith
@@ -42,13 +42,6 @@ theorem hall_deficiency_quadratic_hasDerivAt (d : ℝ) : HasDerivAt (fun x : ℝ
 theorem hall_deficient_cover_equals_matching_6 : (3 : ℕ) + 3 = 6 := by
   ring
 
-theorem konig_mean_matching_gt_9 : (9 : ℝ) < 9.1667 := by
-  norm_num
-
-theorem hall_deficient_strict_gap :
-    (6 : ℝ) < 8 := by
-  norm_num
-
 theorem konig_ore_identity_real (n s ns : ℝ) :
     n - (s - ns) = (n - s) + ns := by
   ring
@@ -61,20 +54,18 @@ theorem hall_deficiency_nonneg_when_violated (s ns : ℝ) (h : ns ≤ s) :
     0 ≤ s - ns := by
   linarith
 
-end HolidayHallKonigBipartiteMaster
+end AlgebraicOptTensorRank.HallKonigBipartite
 
-#print axioms HolidayHallKonigBipartiteMaster.hall_d_regular_double_counting
-#print axioms HolidayHallKonigBipartiteMaster.hall_deficient_n8_s5_ns3_cap_6
-#print axioms HolidayHallKonigBipartiteMaster.hall_n12_subsets_checked_4095
-#print axioms HolidayHallKonigBipartiteMaster.konig_weak_duality_matching_le_cover
-#print axioms HolidayHallKonigBipartiteMaster.birkhoff_4regular_n8_edge_count
-#print axioms HolidayHallKonigBipartiteMaster.konig_sweep_24_exact_zero_gap
-#print axioms HolidayHallKonigBipartiteMaster.hall_deficiency_strictly_caps_perfect
-#print axioms HolidayHallKonigBipartiteMaster.bipartite_cover_partition_sum
-#print axioms HolidayHallKonigBipartiteMaster.hall_deficiency_quadratic_hasDerivAt
-#print axioms HolidayHallKonigBipartiteMaster.hall_deficient_cover_equals_matching_6
-#print axioms HolidayHallKonigBipartiteMaster.konig_mean_matching_gt_9
-#print axioms HolidayHallKonigBipartiteMaster.hall_deficient_strict_gap
-#print axioms HolidayHallKonigBipartiteMaster.konig_ore_identity_real
-#print axioms HolidayHallKonigBipartiteMaster.birkhoff_factor_sum_real
-#print axioms HolidayHallKonigBipartiteMaster.hall_deficiency_nonneg_when_violated
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.hall_d_regular_double_counting
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.hall_deficient_n8_s5_ns3_cap_6
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.hall_n12_subsets_checked_4095
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.konig_weak_duality_matching_le_cover
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.birkhoff_4regular_n8_edge_count
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.konig_sweep_24_exact_zero_gap
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.hall_deficiency_strictly_caps_perfect
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.bipartite_cover_partition_sum
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.hall_deficiency_quadratic_hasDerivAt
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.hall_deficient_cover_equals_matching_6
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.konig_ore_identity_real
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.birkhoff_factor_sum_real
+#print axioms AlgebraicOptTensorRank.HallKonigBipartite.hall_deficiency_nonneg_when_violated

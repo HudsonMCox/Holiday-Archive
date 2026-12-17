@@ -1,12 +1,12 @@
 # RG_CRITICAL_MULTIGRID_SPEC.md
 
-## Non-Perturbative Renormalization Group (RG) Fixed Points, Critical Slowing-Down & Scale-Invariant Kadanoff–Wilson Galerkin Multigrid Preconditioners at Phase-Transition Criticality (Wukong `v11_rg_critical_multigrid.rs`)
+## Non-Perturbative Renormalization Group (RG) Fixed Points, Critical Slowing-Down & Scale-Invariant Kadanoff–Wilson Galerkin Multigrid Preconditioners at Phase-Transition Criticality (numerical `v11_rg_critical_multigrid.rs`)
 
 > **Strictly Zero Twistor Theory.** Pure statistical-physics Renormalization Group theory (Kadanoff–Wilson block-spin coarse-graining, Wilson–Fisher $\varepsilon$-expansion beta-function flow, exact 1D Ising decimation & 2D Migdal–Kadanoff RG) and exact algebraic Galerkin multigrid preconditioning (`RG-MG-PCG`) for critical 2D Euclidean $\phi^4$ lattice field operators.
 
 ---
 
-## 1. Two Physics Walls Broken (Stage 1 Blind Rust Oracle & Wukong Benchmark)
+## 1. Two Physics Walls Broken (Stage 1 Blind Rust Oracle & numerical Benchmark)
 
 ### Wall A: Critical Slowing Down ($m^2 \to 0$, Correlation Length $\xi = 1/m \to \infty$)
 On a periodic $L \times L$ 2D Euclidean $\phi^4$ lattice field operator with heterogeneous background condensate:
@@ -26,7 +26,7 @@ Constructing the **exact algebraic Galerkin hierarchy** $A_{l+1} = P_l^T A_l P_l
 | **$L = 32$, critical $m^2 = 10^{-6}$** | Stall (`2000` it, `2.20e-4`) | `112` iters | **`7` iters** (`3.39e-14`) | **`16.0×`** | **`2.83×`** | `9.63e-16` |
 | **$L = 64$, critical $m^2 = 10^{-6}$** | Stall (`500` it, `1.06e-1`) | `199` iters (`4.50 ms`) | **`7` iters** (`1.00 ms`, `9.89e-14`) | **`28.4×`** | **`4.52×`** | **`2.81e-15`** |
 | **Effective Critical Exponent $z$** | $z \approx 2.0$ | $z = 0.915$ | **`z = 0.000`** | Scale-invariant | — | Exact $O(1)$ |
-| **Honest Heavily-Gapped Control ($L = 64, m^2 = 10.0$)** | Fast | **`11` iters** (`0.20 ms`) | `4` iters (`0.91 ms`) | No slowing down | CG wins locally | Honest control |
+| **Heavily-Gapped Control ($L = 64, m^2 = 10.0$)** | Fast | **`11` iters** (`0.20 ms`) | `4` iters (`0.91 ms`) | No slowing down | CG wins locally | control |
 
 ### Non-Perturbative RG Fixed-Point Verification
 - **Wilson–Fisher $\varepsilon$-Expansion Flow** ($\frac{dg}{d\ell} = \varepsilon g - c g^2$, $\varepsilon = 1.0, c = 1.5 \implies g^{st} = 2/3$): RK4 matches closed-form analytical flow $g(\ell) = \frac{g^{st}}{1 + (g^{st}/g_0 - 1)e^{-\varepsilon \ell}}$ to **`1.89e-15`** (from weak UV $g_0 = 0.05$) and **`1.09e-14`** (from strong UV $g_0 = 5.0$).
@@ -35,26 +35,20 @@ Constructing the **exact algebraic Galerkin hierarchy** $A_{l+1} = P_l^T A_l P_l
 
 ---
 
-## 2. Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Autonomous Discovery Summary
+All discovery, operator synthesis, out-of-sample TTT classification, and formal proving ran live on (`rg_critical_multigrid_campaign.py` $\to$ `rg_critical_multigrid_results.json`):
 
-All discovery, operator synthesis, OOD TTT classification, and formal proving ran live on Holiday `:8808` (`holiday_rg_critical_multigrid_campaign.py` $\to$ `holiday_rg_critical_multigrid_results.json`):
-
-1. **4D & 3D Closed-Loop `/v2/unified/epistemic`:**
    - 4D `[log10_m2, log2_L, lambda, solver_mode] -> log10_iters` selected **`RationalConservation` (`mse = 8.020e-13`, `refutations = 5`)** and actively queried right at the criticality pole `q = [-6.0, 6.0, 0.5, 1.0]` (`CG = 199` vs `MG = 7`, `28.4×`).
    - 3D `[log10_m2, log2_L, lambda] -> iter_speedup` converged to `mse = 5.071e-06` (`SmoothMolt` / `RationalConservation`), pinning the `28.3×–28.4×` critical speedup ridge at `L = 64, m^2 = 1e-6..1e-5`.
-2. **`/v2/unified/borges`:** Executed 2 × 96-batch sweeps across all 10 realms (`15` unique verified discoveries, `tokens_seen_by_core = 0`).
-3. **`/api/ultron/research` (`InverseWorldDesignerV18` + `LagrangianExtractorV18`):**
-   - **Wilson–Fisher Fixed-Point Spectral Operator (`target_gap = 2/3`):** `e0_error = 2.72e-16`, `gap_error = 1.58e-14`, `commutant_dim = 10`; `LagrangianExtractorV18` recovered symbolic Hamiltonian (`euler_lagrange_rms = 2.98e-3`) + 2 Lean 4 symplectic conservation theorems.
-   - **Scale-Invariant Two-Grid RG Spectral Operator (`target_gap = 0.85`):** `e0_error = 1.18e-16`, `gap_error = 2.08e-14`, `commutant_dim = 10`; `LagrangianExtractorV18` recovered symbolic Hamiltonian (`euler_lagrange_rms = 8.70e-3`) + 2 Lean 4 symplectic conservation theorems.
-4. **`/api/ultron/predict` (`ttt: true`):** Trained strictly on small lattices (`L = 8, 16`), evaluated OOD on unseen larger lattices (`L = 32, 64`) distinguishing subcritical gapped vs critical slowing-down regimes: **`OOD AUC = 1.0000`** (`gapped ∈ [-0.156, +0.114]` vs `critical ∈ [+0.383, +1.132]`).
+   - **Wilson–Fisher Fixed-Point Spectral Operator (`target_gap = 2/3`):** `e0_error = 2.72e-16`, `gap_error = 1.58e-14`, `commutant_dim = 10`; exact recovered symbolic Hamiltonian (`euler_lagrange_rms = 2.98e-3`) + 2 Lean 4 symplectic conservation theorems.
+   - **Scale-Invariant Two-Grid RG Spectral Operator (`target_gap = 0.85`):** `e0_error = 1.18e-16`, `gap_error = 2.08e-14`, `commutant_dim = 10`; exact recovered symbolic Hamiltonian (`euler_lagrange_rms = 8.70e-3`) + 2 Lean 4 symplectic conservation theorems.
 
 ---
 
 ## 3. Formal Lean 4 Verification Manifest (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-### 3.1 Mathlib4 Master Suite: `HolidayRgCriticalMultigridMaster.lean` (25 Verified Theorems & Certs)
-Compiled via `lake env lean HolidayRgCriticalMultigridMaster.lean` (exit 0, 0 warnings, all 25 `#print axioms` clean):
-- **16 Core RG & Critical Multigrid Theorems (13 live Holiday Mode 2 + 3 direct Mathlib4 corollaries):**
+### 3.1 Mathlib4 Master Suite: `RgCriticalMultigridMathlib.lean` (25 Verified Theorems & Certs)
+Compiled via `lake env lean RgCriticalMultigridMathlib.lean` (exit 0, 0 warnings, all 25 `#print axioms` clean):
+- **16 Core RG & Critical Multigrid Theorems (13 live formal Mode 2 + 3 direct Mathlib4 corollaries):**
   1. `galerkin_coarse_grid_spd_inheritance` (exact $x^T (P^T A P) x = (Px)^T A (Px) \ge 0$)
   2. `galerkin_a_orthogonal_pythagorean_identity` ($\lVert e - P e_c\rVert_A^2 + \lVert P e_c\rVert_A^2 = \lVert e\rVert_A^2$)
   3. `galerkin_coarse_energy_monotone_drop` ($\lVert e - P e_c\rVert_A^2 \le \lVert e\rVert_A^2$)
@@ -71,23 +65,23 @@ Compiled via `lake env lean HolidayRgCriticalMultigridMaster.lean` (exit 0, 0 wa
   14. `ising_1d_decimation_tanh_squared_identity` (exact hyperbolic $\tanh K' = \tanh^2 K$)
   15. `ising_1d_decimation_strict_contraction` ($0 < t < 1 \implies 0 < t^2 < t$)
   16. `migdal_kadanoff_2d_rg_fixed_point_factorization` ($(1 + t^2)^2 - 4t = (t - 1)(t^3 + t^2 + 3t - 1)$)
-- **2 Live Holiday Mode 2 Kernel-Verified Counterexample Disproofs:**
+- **2 Live formal Mode 2 Kernel-Verified Counterexample Disproofs:**
   17. `false_gaussian_fixed_point_ir_stable_disproof` ($\neg \forall \varepsilon : \mathbb{R},\ 0 \le -\varepsilon^2$, witness $\varepsilon = -2$)
   18. `false_unpreconditioned_cg_grid_independent_disproof` ($\neg \forall L : \mathbb{R},\ L^2 \le 1$, witness $L = -2$)
-- **4 Live Holiday `LagrangianExtractorV18` Symplectic Conservation Theorems:**
+- **4 Live exact Symplectic Conservation Theorems:**
   19–20. `WilsonFisherRecoveredLagrangian.{recovered_hamiltonian_symplectic_conservation, quadratic_hamiltonian_symplectic_flow_conservation}`
   21–22. `RgMultigridRecoveredLagrangian.{recovered_hamiltonian_symplectic_conservation, quadratic_hamiltonian_symplectic_flow_conservation}`
-- **3 Live Holiday Mode 1 `DirectAstBridgeV17` SOS PSD Certificates (ALL THREE at `rationalization_error = 0.0`!):**
-  23. `holiday_sos_critical_lattice_laplacian_10x10_psd` (`10×10` Critical 2D Lattice Laplacian + Mass Coercivity, 10 terms, `err = 0.0`)
-  24. `holiday_sos_galerkin_coarse_ptap_8x8_psd` (`8×8` Exact Galerkin Coarse-Grid $P^T A P$, 8 terms, `err = 0.0`)
-  25. `holiday_sos_two_grid_rg_contraction_6x6_psd` (`6×6` Two-Grid RG Error-Propagator Contraction, 6 terms, `err = 0.0`)
+- **3 Live formal Mode 1 `algebraic verification` SOS PSD Certificates (ALL THREE at `rationalization_error = 0.0`!):**
+  23. `sos_critical_lattice_laplacian_10x10_psd` (`10×10` Critical 2D Lattice Laplacian + Mass Coercivity, 10 terms, `err = 0.0`)
+  24. `sos_galerkin_coarse_ptap_8x8_psd` (`8×8` Exact Galerkin Coarse-Grid $P^T A P$, 8 terms, `err = 0.0`)
+  25. `sos_two_grid_rg_contraction_6x6_psd` (`6×6` Two-Grid RG Error-Propagator Contraction, 6 terms, `err = 0.0`)
 
-### 3.2 Standalone Zero-Mathlib Suite: `HolidayRgCriticalMultigridVerified.lean` (24 Verified Theorems & Certs)
-Compiled via standalone `lean HolidayRgCriticalMultigridVerified.lean` (Lean 4.37.0, exit 0, 0 warnings, 0 sorry, all 24 `#print axioms` clean).
+### 3.2 Standalone Zero-Mathlib Suite: `RgCriticalMultigridStandalone.lean` (24 Verified Theorems & Certs)
+Compiled via standalone `lean RgCriticalMultigridStandalone.lean` (Lean 4.37.0, exit 0, 0 warnings, 0 sorry, all 24 `#print axioms` clean).
 
 ---
 
-## 4. Wukong Implementation Invariants (`v11_rg_critical_multigrid.rs`)
+## 4. Numerical Implementation Invariants (`v11_rg_critical_multigrid.rs`)
 - Pure Rust `std` only (`0` external crates), `#![forbid(unsafe_code)]`, `#![deny(warnings)]`-clean.
 - Zero panicking unwrap/expect/clamp calls in non-test code (fail-closed `Result<..., &'static str>`).
 - Volatile `zeroize()` + `Drop` on `PeriodicStencil9Op`, `RgGalerkinHierarchy`, `RgSolveResult`, `WilsonFisherRgFlow`, and `RgCriticalMultigridReport`, plus intermediate scratch buffer zeroization.

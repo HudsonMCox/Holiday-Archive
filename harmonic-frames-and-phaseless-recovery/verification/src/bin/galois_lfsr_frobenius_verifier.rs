@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-4 #3: Finite-Field Galois Polynomial Algebra, Frobenius Endomorphism (x+y)^p = x^p + y^p,
+// : Finite-Field Galois Polynomial Algebra, Frobenius Endomorphism (x+y)^p = x^p + y^p,
 // Primitive Polynomial LFSR Maximal-Length (2^m - 1) m-Sequences & Reducible Period-Collapse Wall!
 
 fn lfsr_period(deg: usize, taps_mask: u32, init_state: u32) -> usize {
@@ -40,7 +40,7 @@ fn poly_mod_f2(mut a: u64, m: u64) -> u64 {
 }
 
 fn main() {
-    println!("=== WAVE-4 #3 ORACLE: GALOIS F_2^m PRIMITIVE LFSR, FROBENIUS & AUTOCORRELATION ===");
+    println!("=== ORACLE: GALOIS F_2^m PRIMITIVE LFSR, FROBENIUS & AUTOCORRELATION ===");
 
     // 1. Exact Maximal-Length m-Sequences for Primitive Polynomials over F_2:
     // deg 5: x^5 + x^2 + 1 -> taps bits 0 and 2 (mask 0b00101 = 5? Wait: shifts right, bit 0 is x^5, bit 3 is x^2 -> mask 0b01001 or standard taps)

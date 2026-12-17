@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical & rational oracle for Wave-19 Batch 1 Suite 4:
+// Pure-Rust exact numerical & rational oracle for Batch 1 Suite 4:
 // Combinatorial Convexity Trio: Radon Partition, Caratheodory 3-Point Hull & Helly Pairwise Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

@@ -1,9 +1,8 @@
 # Galois Finite Fields F_{2^m}, Primitive LFSR m-Sequences & AES Frobenius Endomorphism
 
-- **Mathlib4 Suite:** `HolidayGaloisLfsrFrobeniusMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayGaloisLfsrFrobeniusVerified.lean`
+- **Mathlib4 Suite:** `GaloisLfsrFrobeniusMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `GaloisLfsrFrobeniusStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `galois_polynomial_factor_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `11` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -18,4 +17,4 @@ $$
 - **Primitive LFSR Maximal Periods:** Verified exact $2^m - 1$ periods across degrees 5 (`31`), 7 (`127`), 10 (`1,023`), and 12 (`4,095`).
 - **Ideal Golomb Two-Level Autocorrelation ($L = 127$):** $R(0) = +127$ and $R(\tau) = -1$ across all `126` non-zero shifts with `0` deviation.
 - **AES $\mathbb{F}_{256}$ Frobenius Endomorphism (`65,536` pairs):** `0` violations across all $(a, b) \in \mathbb{F}_{256}^2$.
-- **Honest Reducible LFSR Collapse Wall:** Reducible deg-7 feedback collapses to period `8 << 127` (`15.9x` shorter).
+- **Reducible LFSR Collapse Wall:** Reducible deg-7 feedback collapses to period `8 << 127` (`15.9x` shorter).

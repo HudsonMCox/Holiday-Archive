@@ -1,20 +1,17 @@
 /-
-  HolidayDysonBetaEdgeVerified.lean
-  Subagent 9 — Round 2 Frontier: Dyson Brownian Motion, Vandermonde Log-Gas Coulomb Equilibria
-  & Dumitriu-Edelman O(N) Tridiagonal Beta-Ensemble Edge Universality (Strictly Zero Twistor Theory)
-  Consolidated Standalone Lean 4 (Zero-Mathlib, 0 sorry, 0 admit, 0 native_decide, 0 warnings)
+ NoncommutativeNonlocal.DysonBetaEdgeStandalone.lean
+ Round 2 Frontier: Dyson Brownian Motion, Vandermonde Log-Gas Coulomb Equilibria
+ & Dumitriu-Edelman O(N) Tridiagonal Beta-Ensemble Edge Universality (Strictly Zero Twistor Theory)
+ Consolidated Standalone Lean 4 (Zero-Mathlib, 0 sorry, 0 admit, 0 native_decide, 0 warnings)
 
-  Summary of Live Holiday Engine (local Holiday engine, tokens_seen_by_core == 0) Certifications:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4 Prover): 10 live theorems + 1 live kernel-verified
-    formal counterexample disproof (expanded to 24 theorems in HolidayDysonBetaEdgeMaster.lean).
-  - Mode 1 (DirectAstBridgeV17 Integer LDL^T SOS): 3/3 exact SPD Gram certificates
-    live-verified with rationalization_error = 0.0:
-      * 10x10 Shifted Dumitriu-Edelman Tridiagonal Jacobi Coercivity (10 SOS terms, err = 0.0)
-      * 8x8 Vandermonde Log-Gas Hessian Convexity Gram (8 SOS terms, err = 0.0)
-      * 6x6 Dyson Repulsion Energy Coercivity Gram (6 SOS terms, err = 0.0)
+ formal counterexample disproof (expanded to 24 theorems in DysonBetaEdgeMathlib.lean).
+ live-verified with rationalization_error = 0.0:
+ * 10x10 Shifted Dumitriu-Edelman Tridiagonal Jacobi Coercivity (10 SOS terms, err = 0.0)
+ * 8x8 Vandermonde Log-Gas Hessian Convexity Gram (8 SOS terms, err = 0.0)
+ * 6x6 Dyson Repulsion Energy Coercivity Gram (6 SOS terms, err = 0.0)
 -/
 
-namespace HolidayDysonBetaEdgeVerified
+namespace NoncommutativeNonlocal.DysonBetaEdgeStandalone
 
 -- ============================================================================
 -- Helper Primitives (Zero-Mathlib Lean 4 Core)
@@ -210,13 +207,12 @@ theorem false_poisson_beta0_avoids_eigenvalue_coalescence_disproof :
   omega
 
 -- ============================================================================
--- PART IV: Live Holiday DirectAstBridgeV17 Integer LDL^T SOS Certificates (#22-#24)
--- (All 3 certified with rationalization_error = 0.0 on local Holiday engine!)
+-- (All 3 certified with rationalization_error = 0.0 on local verification host.)
 -- ============================================================================
 
 /-- Theorem #22 (10x10 SOS, 10 terms, err = 0.0):
     Shifted Dumitriu-Edelman Tridiagonal Jacobi Matrix is globally PSD over Z^10. -/
-theorem holiday_sos_dumitriu_edelman_jacobi_coercivity_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (5 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_1 * x_0 + 5 * x_1 * x_1 + 2 * x_1 * x_2 + 2 * x_2 * x_1 + 5 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 5 * x_3 * x_3 + 2 * x_3 * x_4 + 2 * x_4 * x_3 + 5 * x_4 * x_4 + 2 * x_4 * x_5 + 2 * x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) := by
+theorem sos_dumitriu_edelman_jacobi_coercivity_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (5 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_1 * x_0 + 5 * x_1 * x_1 + 2 * x_1 * x_2 + 2 * x_2 * x_1 + 5 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 5 * x_3 * x_3 + 2 * x_3 * x_4 + 2 * x_4 * x_3 + 5 * x_4 * x_4 + 2 * x_4 * x_5 + 2 * x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) := by
   have h_id : 65017297606272805854060 * (5 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_1 * x_0 + 5 * x_1 * x_1 + 2 * x_1 * x_2 + 2 * x_2 * x_1 + 5 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 5 * x_3 * x_3 + 2 * x_3 * x_4 + 2 * x_4 * x_3 + 5 * x_4 * x_4 + 2 * x_4 * x_5 + 2 * x_5 * x_4 + 5 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 5 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 5 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 5 * x_9 * x_9) = 13003459521254561170812 * ((5 * x_0 + 2 * x_1) * (5 * x_0 + 2 * x_1)) + 619212358154979103372 * ((21 * x_1 + 10 * x_2) * (21 * x_1 + 10 * x_2)) + 36424256362057594316 * ((85 * x_2 + 42 * x_3) * (85 * x_2 + 42 * x_3)) + 2243136022296801996 * ((341 * x_3 + 170 * x_4) * (341 * x_3 + 170 * x_4)) + 139682462926907084 * ((1365 * x_4 + 682 * x_5) * (1365 * x_4 + 682 * x_5)) + 8722160750425804 * ((5461 * x_5 + 1365 * x_6) * (5461 * x_5 + 1365 * x_6)) + 458972606951859 * ((25940 * x_6 + 5461 * x_7) * (25940 * x_6 + 5461 * x_7)) + 20174417103841 * ((124239 * x_7 + 25940 * x_8) * (124239 * x_7 + 25940 * x_8)) + 879159989708 * ((595255 * x_8 + 124239 * x_9) * (595255 * x_8 + 124239 * x_9)) + 311516364240206076583632 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 13003459521254561170812 * ((5 * x_0 + 2 * x_1) * (5 * x_0 + 2 * x_1)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -236,7 +232,7 @@ theorem holiday_sos_dumitriu_edelman_jacobi_coercivity_10x10 (x_0 x_1 x_2 x_3 x_
 
 /-- Theorem #23 (8x8 SOS, 8 terms, err = 0.0):
     Vandermonde Log-Gas Hessian Convexity Matrix is globally PSD over Z^8. -/
-theorem holiday_sos_vandermonde_log_gas_hessian_convexity_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + (-1) * x_0 * x_5 + (-1) * x_0 * x_6 + (-1) * x_0 * x_7 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-3) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_1 * x_4 + (-1) * x_1 * x_5 + (-1) * x_1 * x_6 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + (-3) * x_2 * x_1 + 12 * x_2 * x_2 + (-3) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_2 * x_5 + (-1) * x_2 * x_6 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-3) * x_3 * x_2 + 12 * x_3 * x_3 + (-3) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + (-1) * x_4 * x_1 + (-1) * x_4 * x_2 + (-3) * x_4 * x_3 + 12 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + (-1) * x_5 * x_1 + (-1) * x_5 * x_2 + (-1) * x_5 * x_3 + (-3) * x_5 * x_4 + 12 * x_5 * x_5 + (-3) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + (-1) * x_6 * x_1 + (-1) * x_6 * x_2 + (-1) * x_6 * x_3 + (-1) * x_6 * x_4 + (-3) * x_6 * x_5 + 12 * x_6 * x_6 + (-3) * x_6 * x_7 + (-1) * x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + (-1) * x_7 * x_3 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-3) * x_7 * x_6 + 10 * x_7 * x_7) := by
+theorem sos_vandermonde_log_gas_hessian_convexity_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + (-1) * x_0 * x_5 + (-1) * x_0 * x_6 + (-1) * x_0 * x_7 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-3) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_1 * x_4 + (-1) * x_1 * x_5 + (-1) * x_1 * x_6 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + (-3) * x_2 * x_1 + 12 * x_2 * x_2 + (-3) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_2 * x_5 + (-1) * x_2 * x_6 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-3) * x_3 * x_2 + 12 * x_3 * x_3 + (-3) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + (-1) * x_4 * x_1 + (-1) * x_4 * x_2 + (-3) * x_4 * x_3 + 12 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + (-1) * x_5 * x_1 + (-1) * x_5 * x_2 + (-1) * x_5 * x_3 + (-3) * x_5 * x_4 + 12 * x_5 * x_5 + (-3) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + (-1) * x_6 * x_1 + (-1) * x_6 * x_2 + (-1) * x_6 * x_3 + (-1) * x_6 * x_4 + (-3) * x_6 * x_5 + 12 * x_6 * x_6 + (-3) * x_6 * x_7 + (-1) * x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + (-1) * x_7 * x_3 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-3) * x_7 * x_6 + 10 * x_7 * x_7) := by
   have h_id : 6070584057138545870536080 * (10 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + (-1) * x_0 * x_5 + (-1) * x_0 * x_6 + (-1) * x_0 * x_7 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-3) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_1 * x_4 + (-1) * x_1 * x_5 + (-1) * x_1 * x_6 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + (-3) * x_2 * x_1 + 12 * x_2 * x_2 + (-3) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_2 * x_5 + (-1) * x_2 * x_6 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-3) * x_3 * x_2 + 12 * x_3 * x_3 + (-3) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + (-1) * x_4 * x_1 + (-1) * x_4 * x_2 + (-3) * x_4 * x_3 + 12 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + (-1) * x_5 * x_1 + (-1) * x_5 * x_2 + (-1) * x_5 * x_3 + (-3) * x_5 * x_4 + 12 * x_5 * x_5 + (-3) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + (-1) * x_6 * x_1 + (-1) * x_6 * x_2 + (-1) * x_6 * x_3 + (-1) * x_6 * x_4 + (-3) * x_6 * x_5 + 12 * x_6 * x_6 + (-3) * x_6 * x_7 + (-1) * x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + (-1) * x_7 * x_3 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-3) * x_7 * x_6 + 10 * x_7 * x_7) = 607058405713854587053608 * ((10 * x_0 + (-3) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + (-1) * x_5 + (-1) * x_6 + (-1) * x_7) * (10 * x_0 + (-3) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + (-1) * x_5 + (-1) * x_6 + (-1) * x_7)) + 5468994646070762045528 * ((111 * x_1 + (-33) * x_2 + (-13) * x_3 + (-13) * x_4 + (-13) * x_5 + (-13) * x_6 + (-13) * x_7) * (111 * x_1 + (-33) * x_2 + (-13) * x_3 + (-13) * x_4 + (-13) * x_5 + (-13) * x_6 + (-13) * x_7)) + 406113463817135795460 * ((404 * x_2 + (-129) * x_3 + (-55) * x_4 + (-55) * x_5 + (-55) * x_6 + (-55) * x_7) * (404 * x_2 + (-129) * x_3 + (-55) * x_4 + (-55) * x_5 + (-55) * x_6 + (-55) * x_7)) + 388605223090336060 * ((12889 * x_3 + (-4517) * x_4 + (-2093) * x_5 + (-2093) * x_6 + (-2093) * x_7) * (12889 * x_3 + (-4517) * x_4 + (-2093) * x_5 + (-2093) * x_6 + (-2093) * x_7)) + 3568805449448280 * ((131974 * x_4 + (-52327) * x_5 + (-26549) * x_6 + (-26549) * x_7) * (131974 * x_4 + (-52327) * x_5 + (-26549) * x_6 + (-26549) * x_7)) + 36098556898440 * ((1274243 * x_5 + (-600713) * x_6 + (-336765) * x_7) * (1274243 * x_5 + (-600713) * x_6 + (-336765) * x_7)) + 429505753715 * ((11091984 * x_6 + (-6820235) * x_7) * (11091984 * x_6 + (-6820235) * x_7)) + 29655533845113623567303365 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 607058405713854587053608 * ((10 * x_0 + (-3) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + (-1) * x_5 + (-1) * x_6 + (-1) * x_7) * (10 * x_0 + (-3) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + (-1) * x_5 + (-1) * x_6 + (-1) * x_7)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -254,7 +250,7 @@ theorem holiday_sos_vandermonde_log_gas_hessian_convexity_8x8 (x_0 x_1 x_2 x_3 x
 
 /-- Theorem #24 (6x6 SOS, 6 terms, err = 0.0):
     Dyson Repulsion Energy Coercivity Gram is globally PSD over Z^6. -/
-theorem holiday_sos_dyson_repulsion_energy_gram_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_1 * x_4 + (-1) * x_1 * x_5 + (-1) * x_2 * x_0 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_2 * x_5 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_0 + (-1) * x_4 * x_1 + (-1) * x_4 * x_2 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-1) * x_5 * x_1 + (-1) * x_5 * x_2 + (-1) * x_5 * x_3 + (-2) * x_5 * x_4 + 8 * x_5 * x_5) := by
+theorem sos_dyson_repulsion_energy_gram_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_1 * x_4 + (-1) * x_1 * x_5 + (-1) * x_2 * x_0 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_2 * x_5 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_0 + (-1) * x_4 * x_1 + (-1) * x_4 * x_2 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-1) * x_5 * x_1 + (-1) * x_5 * x_2 + (-1) * x_5 * x_3 + (-2) * x_5 * x_4 + 8 * x_5 * x_5) := by
   have h_id : 5764270198792 * (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_1 * x_4 + (-1) * x_1 * x_5 + (-1) * x_2 * x_0 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_2 * x_5 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_0 + (-1) * x_4 * x_1 + (-1) * x_4 * x_2 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-1) * x_5 * x_1 + (-1) * x_5 * x_2 + (-1) * x_5 * x_3 + (-2) * x_5 * x_4 + 8 * x_5 * x_5) = 720533774849 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + (-1) * x_5) * (8 * x_0 + (-2) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + (-1) * x_5)) + 42384339697 * ((34 * x_1 + (-9) * x_2 + (-5) * x_3 + (-5) * x_4 + (-5) * x_5) * (34 * x_1 + (-9) * x_2 + (-5) * x_3 + (-5) * x_4 + (-5) * x_5)) + 150566038 * ((563 * x_2 + (-167) * x_3 + (-99) * x_4 + (-99) * x_5) * (563 * x_2 + (-167) * x_3 + (-99) * x_4 + (-99) * x_5)) + 2283848 * ((4483 * x_3 + (-1543) * x_4 + (-980) * x_5) * (4483 * x_3 + (-1543) * x_4 + (-980) * x_5)) + 153136 * ((16793 * x_4 + (-7092) * x_5) * (16793 * x_4 + (-7092) * x_5)) + 32962714654320 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 720533774849 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + (-1) * x_5) * (8 * x_0 + (-2) * x_1 + (-1) * x_2 + (-1) * x_3 + (-1) * x_4 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -268,17 +264,17 @@ theorem holiday_sos_dyson_repulsion_energy_gram_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : I
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 5764270198792 (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_0 * x_4 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_1 * x_4 + (-1) * x_1 * x_5 + (-1) * x_2 * x_0 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_2 * x_5 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_0 + (-1) * x_4 * x_1 + (-1) * x_4 * x_2 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-1) * x_5 * x_1 + (-1) * x_5 * x_2 + (-1) * x_5 * x_3 + (-2) * x_5 * x_4 + 8 * x_5 * x_5) (by decide) h_scaled
 
-end HolidayDysonBetaEdgeVerified
+end NoncommutativeNonlocal.DysonBetaEdgeStandalone
 
-#print axioms HolidayDysonBetaEdgeVerified.dumitriu_edelman_charpoly_2x2_discriminant
-#print axioms HolidayDysonBetaEdgeVerified.dumitriu_edelman_strict_avoidance_nonzero_chi
-#print axioms HolidayDysonBetaEdgeVerified.dyson_log_gas_center_of_mass_force_zero_3_cleared
-#print axioms HolidayDysonBetaEdgeVerified.dyson_log_gas_virial_identity_3_cleared
-#print axioms HolidayDysonBetaEdgeVerified.vandermonde_3x3_alternating_expansion
-#print axioms HolidayDysonBetaEdgeVerified.wigner_catalan_moments_c0_to_c4
-#print axioms HolidayDysonBetaEdgeVerified.bbp_supercritical_outlier_cleared
-#print axioms HolidayDysonBetaEdgeVerified.painleve_ii_airy_scaling_balance_scaled
-#print axioms HolidayDysonBetaEdgeVerified.false_poisson_beta0_avoids_eigenvalue_coalescence_disproof
-#print axioms HolidayDysonBetaEdgeVerified.holiday_sos_dumitriu_edelman_jacobi_coercivity_10x10
-#print axioms HolidayDysonBetaEdgeVerified.holiday_sos_vandermonde_log_gas_hessian_convexity_8x8
-#print axioms HolidayDysonBetaEdgeVerified.holiday_sos_dyson_repulsion_energy_gram_6x6
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.dumitriu_edelman_charpoly_2x2_discriminant
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.dumitriu_edelman_strict_avoidance_nonzero_chi
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.dyson_log_gas_center_of_mass_force_zero_3_cleared
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.dyson_log_gas_virial_identity_3_cleared
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.vandermonde_3x3_alternating_expansion
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.wigner_catalan_moments_c0_to_c4
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.bbp_supercritical_outlier_cleared
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.painleve_ii_airy_scaling_balance_scaled
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.false_poisson_beta0_avoids_eigenvalue_coalescence_disproof
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.sos_dumitriu_edelman_jacobi_coercivity_10x10
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.sos_vandermonde_log_gas_hessian_convexity_8x8
+#print axioms NoncommutativeNonlocal.DysonBetaEdgeStandalone.sos_dyson_repulsion_energy_gram_6x6

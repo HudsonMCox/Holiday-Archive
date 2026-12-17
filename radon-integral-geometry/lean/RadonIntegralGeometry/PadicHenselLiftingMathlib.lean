@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayPadicHenselLiftingMaster
+namespace RadonIntegralGeometry.PadicHenselLifting
 
 theorem hensel_sqrt2_mod7_base : ((3 : ℕ) * 3) % 7 = 2 := by
   ring
@@ -50,18 +50,18 @@ theorem hensel_lift_7pow8_mod_check : (7 : ℕ) ^ 8 = 5764801 ∧ (5 : ℕ) ^ 8 
 theorem false_sqrt3_in_z7_disproof : ¬ (∃ x : ZMod 7, x ^ 2 = 3) := by
   decide
 
-end HolidayPadicHenselLiftingMaster
+end RadonIntegralGeometry.PadicHenselLifting
 
-#print axioms HolidayPadicHenselLiftingMaster.hensel_sqrt2_mod7_base
-#print axioms HolidayPadicHenselLiftingMaster.hensel_sqrt2_mod49_step1
-#print axioms HolidayPadicHenselLiftingMaster.hensel_sqrt2_mod2401_step2
-#print axioms HolidayPadicHenselLiftingMaster.hensel_sqrt2_z7_mod7pow8_exact
-#print axioms HolidayPadicHenselLiftingMaster.hensel_sqrt_neg1_z5_mod5pow8_exact
-#print axioms HolidayPadicHenselLiftingMaster.hensel_quadratic_precision_doubling
-#print axioms HolidayPadicHenselLiftingMaster.z7_sqrt2_exact_zmod7
-#print axioms HolidayPadicHenselLiftingMaster.z5_sqrt_neg1_exact_zmod5
-#print axioms HolidayPadicHenselLiftingMaster.hensel_newton_step_identity
-#print axioms HolidayPadicHenselLiftingMaster.z7_sqrt2_unique_up_to_sign
-#print axioms HolidayPadicHenselLiftingMaster.z5_sqrt_neg1_unique_up_to_sign
-#print axioms HolidayPadicHenselLiftingMaster.hensel_lift_7pow8_mod_check
-#print axioms HolidayPadicHenselLiftingMaster.false_sqrt3_in_z7_disproof
+#print axioms RadonIntegralGeometry.PadicHenselLifting.hensel_sqrt2_mod7_base
+#print axioms RadonIntegralGeometry.PadicHenselLifting.hensel_sqrt2_mod49_step1
+#print axioms RadonIntegralGeometry.PadicHenselLifting.hensel_sqrt2_mod2401_step2
+#print axioms RadonIntegralGeometry.PadicHenselLifting.hensel_sqrt2_z7_mod7pow8_exact
+#print axioms RadonIntegralGeometry.PadicHenselLifting.hensel_sqrt_neg1_z5_mod5pow8_exact
+#print axioms RadonIntegralGeometry.PadicHenselLifting.hensel_quadratic_precision_doubling
+#print axioms RadonIntegralGeometry.PadicHenselLifting.z7_sqrt2_exact_zmod7
+#print axioms RadonIntegralGeometry.PadicHenselLifting.z5_sqrt_neg1_exact_zmod5
+#print axioms RadonIntegralGeometry.PadicHenselLifting.hensel_newton_step_identity
+#print axioms RadonIntegralGeometry.PadicHenselLifting.z7_sqrt2_unique_up_to_sign
+#print axioms RadonIntegralGeometry.PadicHenselLifting.z5_sqrt_neg1_unique_up_to_sign
+#print axioms RadonIntegralGeometry.PadicHenselLifting.hensel_lift_7pow8_mod_check
+#print axioms RadonIntegralGeometry.PadicHenselLifting.false_sqrt3_in_z7_disproof

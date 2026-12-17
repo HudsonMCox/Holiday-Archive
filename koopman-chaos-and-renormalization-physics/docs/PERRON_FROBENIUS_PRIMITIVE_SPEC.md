@@ -1,4 +1,4 @@
-# Perron-Frobenius Primitive Mixing, Wielandt Exponent & Imprimitive Cycle Wall
+# Perron-Frobenius Primitive Mixing, Wielandt Exponent & Imprimitive Cycle Boundary Analysis
 
 ## Overview
 
@@ -17,7 +17,7 @@ P = \begin{pmatrix} 1/2 & 1/2 & 0 \\ 1/2 & 0 & 1/2 \\ 0 & 1/2 & 1/2 \end{pmatrix
 $$
 
 1. **Primitive Mixing & Sharp Wielandt Bound**: $\min_{i,j} (P^2)_{ij} = 1/4 > 0$, $\lVert P^{40} e_1 - \pi \rVert_{\mathrm{TV}} = 6.063 \times 10^{-13} < 2^{-40}$, and the $3 \times 3$ Wielandt matrix hits $(3-1)^2 + 1 = 5$ sharply ($1$ zero in $W^4$, $\min W^5 = 1$).
-2. **Honest Failure Wall (Imprimitive 3-Cycle $C_3$)**: $C_3$ is irreducible with stationary distribution $\pi = (1/3, 1/3, 1/3)$, yet has peripheral eigenvalues $e^{\pm 2\pi i / 3}$ on the unit circle; $\lVert C_3^{40} e_1 - \pi \rVert_{\mathrm{TV}} = 2/3$ forever ($1.0995 \times 10^{12}\times$ larger than $P^{40}$).
+2. **boundary counterexample (Imprimitive 3-Cycle $C_3$)**: $C_3$ is irreducible with stationary distribution $\pi = (1/3, 1/3, 1/3)$, yet has peripheral eigenvalues $e^{\pm 2\pi i / 3}$ on the unit circle; $\lVert C_3^{40} e_1 - \pi \rVert_{\mathrm{TV}} = 2/3$ forever ($1.0995 \times 10^{12}\times$ larger than $P^{40}$).
 
 ## Pure-Rust (`-O`) Oracle Verification Summary
 
@@ -31,5 +31,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`PerronFrobeniusPrimitiveMixingMathlib.lean`)**: 16 theorems (stochastic rows, stationary fixed point, Wielandt formula & derivative, spectral gap, and imprimitive cycle disproofs).
-- **Standalone Zero-Mathlib (`PerronFrobeniusPrimitiveMixingStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` Perron primitive spectral, `8x8` Wielandt exponent cone, `6x6` Markov $L^2$ contraction).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`PerronFrobeniusPrimitiveMixingStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` Perron primitive spectral, `8x8` Wielandt exponent cone, `6x6` Markov $L^2$ contraction).

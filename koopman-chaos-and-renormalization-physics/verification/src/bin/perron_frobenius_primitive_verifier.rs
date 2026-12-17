@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-20 Batch 1 Suite 2:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 2:
 // Perron-Frobenius Primitive Mixing, Wielandt Exponent & Imprimitive Period-2 Oscillation Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

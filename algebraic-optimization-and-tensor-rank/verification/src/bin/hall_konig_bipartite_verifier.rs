@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Hall's Marriage Theorem, Konig Bipartite Vertex-Cover Duality & Deficient-Subset Wall
+// Verification Numerical Oracle: Hall's Marriage Theorem, Konig Bipartite Vertex-Cover Duality & Deficient-Subset Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Augmenting-path maximum bipartite matching (Hopcroft-Karp / DFS) across random & structured d-regular bipartite graphs (d=3, n=12 -> perfect matching |M|=12, 0 Hall violations across all 2^12 subsets).
@@ -111,7 +111,7 @@ fn hall_max_deficiency(n_left: usize, adj: &[Vec<usize>]) -> (i32, usize, usize)
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: HALL'S MARRIAGE, KONIG DUALITY & DEFICIENT-SUBSET WALL ===");
+    println!("=== VERIFICATION: HALL'S MARRIAGE, KONIG DUALITY & DEFICIENT-SUBSET WALL ===");
 
     // 1. 3-regular bipartite graph on n=12 (circulant shifts {0, 1, 5}):
     //    Hall's condition holds for all 2^12 - 1 = 4095 nonempty subsets; perfect matching |M| = 12.

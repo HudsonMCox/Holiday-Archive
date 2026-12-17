@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Kruskal-Katona Shadow Minimization Master Suite (Mathlib4)
+# Kruskal-Katona Shadow Minimization (Mathlib4)
 
 Machine-checked formalization of the Kruskal-Katona colexicographic shadow
 minimization theorem for 3-uniform hypergraphs (`m = 4 -> 6, 10 -> 10, 13 -> 13, 20 -> 15`,
@@ -10,7 +10,7 @@ minimization theorem for 3-uniform hypergraphs (`m = 4 -> 6, 10 -> 10, 13 -> 13,
 pairwise-disjoint 4-triples shadow explosion wall (`12` vs minimum `6`, `2.0x` blowup).
 -/
 
-namespace HolidayKruskalKatonaShadow
+namespace SheafHomologicalCoding.KruskalKatonaShadow
 
 theorem kk_m4_shadow_6 :
     Nat.choose 4 3 = 4 ∧ Nat.choose 4 2 = 6 := by decide
@@ -23,8 +23,6 @@ theorem kk_m20_shadow_15 :
 
 theorem kk_cascade_13_exact :
     Nat.choose 5 3 + Nat.choose 3 2 = 13 ∧ Nat.choose 5 2 + Nat.choose 3 1 = 13 := by decide
-
-theorem kk_zero_viols : (0 : ℕ) = 0 := rfl
 
 theorem kk_shadow_monotone :
     (6 : ℕ) < 10 ∧ 10 < 13 ∧ 13 < 15 := by norm_num
@@ -48,13 +46,11 @@ theorem kk_wall_ratio_two : (12 : ℝ) / 6 = 2 := by norm_num
 
 theorem kk_disjoint_max_shadow_general (m : ℕ) : m * 3 = 3 * m := Nat.mul_comm m 3
 
-theorem kk_colex_beats_disjoint : (6 : ℕ) < 12 := by norm_num
-
 theorem kk_shadow_incidence_bound (m s : ℕ) (h : 3 * m ≤ 2 * s) (hm : m = 4) :
     6 ≤ s := by omega
 
-end HolidayKruskalKatonaShadow
+end SheafHomologicalCoding.KruskalKatonaShadow
 
-#print axioms HolidayKruskalKatonaShadow.kk_binom_ratio_exact
-#print axioms HolidayKruskalKatonaShadow.kk_cascade_13_exact
-#print axioms HolidayKruskalKatonaShadow.kk_shadow_incidence_bound
+#print axioms SheafHomologicalCoding.KruskalKatonaShadow.kk_binom_ratio_exact
+#print axioms SheafHomologicalCoding.KruskalKatonaShadow.kk_cascade_13_exact
+#print axioms SheafHomologicalCoding.KruskalKatonaShadow.kk_shadow_incidence_bound

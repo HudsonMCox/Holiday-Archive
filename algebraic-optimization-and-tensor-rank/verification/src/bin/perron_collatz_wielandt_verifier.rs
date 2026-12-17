@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Perron-Frobenius Primitive Matrices, Collatz-Wielandt Min-Max & Imprimitive Cycle Wall
+// Verification Numerical Oracle: Perron-Frobenius Primitive Matrices, Collatz-Wielandt Min-Max & Imprimitive Cycle Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Positive / primitive 4x4 matrix A (all entries > 0, e.g., Leslie / Leontief matrix):
@@ -42,7 +42,7 @@ fn perron_power(a: &[Vec<f64>], iters: usize) -> (f64, Vec<f64>, f64) {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: PERRON-FROBENIUS, COLLATZ-WIELANDT MIN-MAX & IMPRIMITIVE CYCLE WALL ===");
+    println!("=== VERIFICATION: PERRON-FROBENIUS, COLLATZ-WIELANDT MIN-MAX & IMPRIMITIVE CYCLE WALL ===");
 
     // 1. Structured strictly positive 4x4 matrix
     let a = vec![

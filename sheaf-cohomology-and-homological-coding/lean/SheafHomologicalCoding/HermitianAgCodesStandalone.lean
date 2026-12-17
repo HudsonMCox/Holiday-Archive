@@ -1,25 +1,24 @@
 /-
-  HolidayHermitianAgCodeVerified.lean
-  Subagent 5 — Algebraic-Geometric Hermitian Code Architect (Round 4)
-  Consolidated Standalone Zero-Mathlib Lean 4.37.0 Verification Suite
-  (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning)
+ HermitianAgCodeStandalone.lean
+ Algebraic-Geometric Hermitian Code Architect 
+ Consolidated Standalone Zero-Mathlib Lean 4.37.0 Verification Suite
+ (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning)
 
-  Domain: Algebraic-Geometric (Goppa) Codes on Maximal Hermitian Curves
-  (y^q + y = x^{q+1} over F_{q^2}) & Exact Riemann-Roch / Berlekamp-Welch Decoding
-  Beyond the Classical Reed-Solomon Length Wall (Strictly Zero Twistor Theory).
+ Domain: Algebraic-Geometric (Goppa) Codes on Maximal Hermitian Curves
+ (y^q + y = x^{q+1} over F_{q^2}) & Exact Riemann-Roch / Berlekamp-Welch Decoding
+ Beyond the Classical Reed-Solomon Length Wall (Strictly Zero Twistor Theory).
 
-  Live Holiday (:8807, tokens_seen_by_core = 0) Certifications Included:
-  - 3 Exact Integer LDL^T SOS Certificates live-verified with rationalization_error = 0.0:
-      * 10x10 Hermitian Curve Vandermonde-Weierstrass Evaluation Gram (10 SOS terms)
-      *  8x8  Riemann-Roch Syndrome Coercivity Gram on H_2(F_4) (8 SOS terms)
-      *  6x6  AG Erasure-Recovery Normal Operator Gram for genus g=6 (6 SOS terms)
-  - 18 Standalone Zero-Mathlib Kernel Theorems (16 true + 2 disproofs) + 3 SOS certs = 21 theorems.
+ - 3 Exact Integer LDL^T SOS Certificates live-verified with rationalization_error = 0.0:
+ * 10x10 Hermitian Curve Vandermonde-Weierstrass Evaluation Gram (10 SOS terms)
+ * 8x8 Riemann-Roch Syndrome Coercivity Gram on H_2(F_4) (8 SOS terms)
+ * 6x6 AG Erasure-Recovery Normal Operator Gram for genus g=6 (6 SOS terms)
+ - 18 Standalone Zero-Mathlib Kernel Theorems (16 true + 2 disproofs) + 3 SOS certs = 21 theorems.
 -/
 
-namespace HolidayHermitianAgCode
+namespace SheafHomologicalCoding.HermitianAgCodesStandalone
 
 -- ============================================================================
--- Shared Zero-Mathlib Int Helpers (Used by Core Theorems & Holiday SOS Certs)
+-- Shared Zero-Mathlib Int Helpers (Used by Core Theorems & SOS Certs)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -172,13 +171,11 @@ theorem false_rs_reaches_hermitian_length_disproof_int :
   omega
 
 -- ============================================================================
--- PART V: Live Holiday (:8807) DirectAstBridgeV17 Integer LDL^T SOS Certificates
---         (10x10 Weierstrass Eval, 8x8 H_2 Syndrome, 6x6 Genus-6 Erasure Normal)
+-- (10x10 Weierstrass Eval, 8x8 H_2 Syndrome, 6x6 Genus-6 Erasure Normal)
 -- ============================================================================
 
--- Live Holiday (:8807) DirectAstBridgeV17 10x10 SOS Cert (err=0.0, scale_m=12393077171090773080, terms=10)
 -- Hermitian Curve Vandermonde-Weierstrass Evaluation Gram Coercivity (10x10)
-theorem holiday_sos_hermitian_weierstrass_eval_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (5 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_4 + (-1) * x_1 * x_0 + 5 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_5 + (-1) * x_2 * x_1 + 5 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_6 + (-1) * x_3 * x_2 + 5 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_7 + x_4 * x_0 + (-1) * x_4 * x_3 + 5 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_8 + x_5 * x_1 + (-1) * x_5 * x_4 + 5 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_9 + x_6 * x_2 + (-1) * x_6 * x_5 + 5 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_3 + (-1) * x_7 * x_6 + 5 * x_7 * x_7 + (-1) * x_7 * x_8 + x_8 * x_4 + (-1) * x_8 * x_7 + 5 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_5 + (-1) * x_9 * x_8 + 5 * x_9 * x_9) := by
+theorem sos_hermitian_weierstrass_eval_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (5 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_4 + (-1) * x_1 * x_0 + 5 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_5 + (-1) * x_2 * x_1 + 5 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_6 + (-1) * x_3 * x_2 + 5 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_7 + x_4 * x_0 + (-1) * x_4 * x_3 + 5 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_8 + x_5 * x_1 + (-1) * x_5 * x_4 + 5 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_9 + x_6 * x_2 + (-1) * x_6 * x_5 + 5 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_3 + (-1) * x_7 * x_6 + 5 * x_7 * x_7 + (-1) * x_7 * x_8 + x_8 * x_4 + (-1) * x_8 * x_7 + 5 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_5 + (-1) * x_9 * x_8 + 5 * x_9 * x_9) := by
   have h_id : 12393077171090773080 * (5 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_4 + (-1) * x_1 * x_0 + 5 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_5 + (-1) * x_2 * x_1 + 5 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_6 + (-1) * x_3 * x_2 + 5 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_7 + x_4 * x_0 + (-1) * x_4 * x_3 + 5 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_8 + x_5 * x_1 + (-1) * x_5 * x_4 + 5 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_9 + x_6 * x_2 + (-1) * x_6 * x_5 + 5 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_3 + (-1) * x_7 * x_6 + 5 * x_7 * x_7 + (-1) * x_7 * x_8 + x_8 * x_4 + (-1) * x_8 * x_7 + 5 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_5 + (-1) * x_9 * x_8 + 5 * x_9 * x_9) = 2478615434218154616 * ((5 * x_0 + (-1) * x_1 + x_4) * (5 * x_0 + (-1) * x_1 + x_4)) + 103275643092423109 * ((24 * x_1 + (-5) * x_2 + x_4 + 5 * x_5) * (24 * x_1 + (-5) * x_2 + x_4 + 5 * x_5)) + 4490245351844483 * ((115 * x_2 + (-24) * x_3 + x_4 + 5 * x_5 + 24 * x_6) * (115 * x_2 + (-24) * x_3 + x_4 + 5 * x_5 + 24 * x_6)) + 195582374671992 * ((551 * x_3 + (-114) * x_4 + 5 * x_5 + 24 * x_6 + 115 * x_7) * (551 * x_3 + (-114) * x_4 + 5 * x_5 + 24 * x_6 + 115 * x_7)) + 3213139012468440 * ((133 * x_4 + (-30) * x_5 + x_6 + 6 * x_7 + 29 * x_8) * (133 * x_4 + (-30) * x_5 + x_6 + 6 * x_7 + 29 * x_8)) + 154018233655512 * ((605 * x_5 + (-138) * x_6 + 5 * x_7 + 30 * x_8 + 133 * x_9) * (605 * x_5 + (-138) * x_6 + 5 * x_7 + 30 * x_8 + 133 * x_9)) + 20634811583 * ((52248 * x_6 + (-11915) * x_7 + 505 * x_8 + 2622 * x_9) * (52248 * x_6 + (-11915) * x_7 + 505 * x_8 + 2622 * x_9)) + 998804785 * ((237481 * x_7 + (-54179) * x_8 + 2286 * x_9) * (237481 * x_7 + (-54179) * x_8 + 2286 * x_9)) + 10905463800 * ((71779 * x_8 + (-16494) * x_9) * (71779 * x_8 + (-16494) * x_9)) + 56127022203962001600 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 2478615434218154616 * ((5 * x_0 + (-1) * x_1 + x_4) * (5 * x_0 + (-1) * x_1 + x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -196,9 +193,8 @@ theorem holiday_sos_hermitian_weierstrass_eval_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 12393077171090773080 (5 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_4 + (-1) * x_1 * x_0 + 5 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_5 + (-1) * x_2 * x_1 + 5 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_6 + (-1) * x_3 * x_2 + 5 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_7 + x_4 * x_0 + (-1) * x_4 * x_3 + 5 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_8 + x_5 * x_1 + (-1) * x_5 * x_4 + 5 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_9 + x_6 * x_2 + (-1) * x_6 * x_5 + 5 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_3 + (-1) * x_7 * x_6 + 5 * x_7 * x_7 + (-1) * x_7 * x_8 + x_8 * x_4 + (-1) * x_8 * x_7 + 5 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_5 + (-1) * x_9 * x_8 + 5 * x_9 * x_9) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 8x8 SOS Cert (err=0.0, scale_m=535725377880, terms=8)
 -- Riemann-Roch Syndrome Coercivity Gram on H_2(F_4) (8x8)
-theorem holiday_sos_riemann_roch_syndrome_h2_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + x_4 * x_2 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) := by
+theorem sos_riemann_roch_syndrome_h2_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + x_4 * x_2 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) := by
   have h_id : 535725377880 * (4 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + x_4 * x_2 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) = 133931344470 * ((4 * x_0 + (-1) * x_1 + x_2 + x_6) * (4 * x_0 + (-1) * x_1 + x_2 + x_6)) + 8928756298 * ((15 * x_1 + x_2 + x_6) * (15 * x_1 + x_2 + x_6)) + 637768307 * ((56 * x_2 + (-15) * x_3 + 15 * x_4 + (-4) * x_6) * (56 * x_2 + (-15) * x_3 + 15 * x_4 + (-4) * x_6)) + 45772845 * ((209 * x_3 + 15 * x_4 + (-4) * x_6) * (209 * x_3 + 15 * x_4 + (-4) * x_6)) + 3303195 * ((776 * x_4 + (-209) * x_5 + 225 * x_6) * (776 * x_4 + (-209) * x_5 + 225 * x_6)) + 53655525 * ((193 * x_5 + 15 * x_6) * (193 * x_5 + 15 * x_6)) + 4257330 * ((652 * x_6 + (-193) * x_7) * (652 * x_6 + (-193) * x_7)) + 1984320226350 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 133931344470 * ((4 * x_0 + (-1) * x_1 + x_2 + x_6) * (4 * x_0 + (-1) * x_1 + x_2 + x_6)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -214,9 +210,8 @@ theorem holiday_sos_riemann_roch_syndrome_h2_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 535725377880 (4 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + x_0 * x_6 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + x_4 * x_2 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + x_6 * x_0 + x_6 * x_4 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 6x6 SOS Cert (err=0.0, scale_m=10777560, terms=6)
 -- AG Erasure-Recovery Normal Operator Gram for genus g=6 (6x6)
-theorem holiday_sos_ag_erasure_normal_genus6_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (5 * x_0 * x_0 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + 5 * x_1 * x_1 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_2 * x_0 + 5 * x_2 * x_2 + x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + x_3 * x_1 + 5 * x_3 * x_3 + x_3 * x_5 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + 5 * x_4 * x_4 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + 5 * x_5 * x_5) := by
+theorem sos_ag_erasure_normal_genus6_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (5 * x_0 * x_0 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + 5 * x_1 * x_1 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_2 * x_0 + 5 * x_2 * x_2 + x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + x_3 * x_1 + 5 * x_3 * x_3 + x_3 * x_5 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + 5 * x_4 * x_4 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + 5 * x_5 * x_5) := by
   have h_id : 10777560 * (5 * x_0 * x_0 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + 5 * x_1 * x_1 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_2 * x_0 + 5 * x_2 * x_2 + x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + x_3 * x_1 + 5 * x_3 * x_3 + x_3 * x_5 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + 5 * x_4 * x_4 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + 5 * x_5 * x_5) = 2155512 * ((5 * x_0 + x_2 + x_3 + x_4) * (5 * x_0 + x_2 + x_3 + x_4)) + 2155512 * ((5 * x_1 + x_3 + x_4 + x_5) * (5 * x_1 + x_3 + x_4 + x_5)) + 89813 * ((24 * x_2 + (-1) * x_3 + 4 * x_4 + 5 * x_5) * (24 * x_2 + (-1) * x_3 + 4 * x_4 + 5 * x_5)) + 163 * ((551 * x_3 + (-44) * x_4 + 101 * x_5) * (551 * x_3 + (-44) * x_4 + 101 * x_5)) + 1800 * ((163 * x_4 + (-11) * x_5) * (163 * x_4 + (-11) * x_5)) + 47606400 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 2155512 * ((5 * x_0 + x_2 + x_3 + x_4) * (5 * x_0 + x_2 + x_3 + x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -230,26 +225,26 @@ theorem holiday_sos_ag_erasure_normal_genus6_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int)
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 10777560 (5 * x_0 * x_0 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + 5 * x_1 * x_1 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_2 * x_0 + 5 * x_2 * x_2 + x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + x_3 * x_1 + 5 * x_3 * x_3 + x_3 * x_5 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + 5 * x_4 * x_4 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + 5 * x_5 * x_5) (by decide) h_scaled
 
-end HolidayHermitianAgCode
+end SheafHomologicalCoding.HermitianAgCodesStandalone
 
-#print axioms HolidayHermitianAgCode.hermitian_hasse_weil_exact_saturation_int
-#print axioms HolidayHermitianAgCode.hermitian_breaks_rs_length_wall_nat
-#print axioms HolidayHermitianAgCode.weierstrass_frobenius_conductor_int
-#print axioms HolidayHermitianAgCode.hermitian_f4_parameters_exact_nat
-#print axioms HolidayHermitianAgCode.hermitian_f9_parameters_exact_nat
-#print axioms HolidayHermitianAgCode.hermitian_f16_parameters_exact_nat
-#print axioms HolidayHermitianAgCode.riemann_roch_goppa_singleton_minus_genus_nat
-#print axioms HolidayHermitianAgCode.hermitian_positive_genus_mds_gap_nat
-#print axioms HolidayHermitianAgCode.riemann_roch_positive_dimension_threshold_nat
-#print axioms HolidayHermitianAgCode.hermitian_genus_overhead_vanishing_int
-#print axioms HolidayHermitianAgCode.hermitian_char2_trace_additivity_gf2
-#print axioms HolidayHermitianAgCode.hermitian_char3_trace_mod3
-#print axioms HolidayHermitianAgCode.berlekamp_welch_ag_error_radius_bound_nat
-#print axioms HolidayHermitianAgCode.hermitian_f16_bw_and_burst_advantage_nat
-#print axioms HolidayHermitianAgCode.hermitian_f16_pole_order_monotone_nat
-#print axioms HolidayHermitianAgCode.goppa_burst_erasure_survivability_nat
-#print axioms HolidayHermitianAgCode.false_positive_genus_mds_disproof_int
-#print axioms HolidayHermitianAgCode.false_rs_reaches_hermitian_length_disproof_int
-#print axioms HolidayHermitianAgCode.holiday_sos_hermitian_weierstrass_eval_10x10
-#print axioms HolidayHermitianAgCode.holiday_sos_riemann_roch_syndrome_h2_8x8
-#print axioms HolidayHermitianAgCode.holiday_sos_ag_erasure_normal_genus6_6x6
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_hasse_weil_exact_saturation_int
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_breaks_rs_length_wall_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.weierstrass_frobenius_conductor_int
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_f4_parameters_exact_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_f9_parameters_exact_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_f16_parameters_exact_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.riemann_roch_goppa_singleton_minus_genus_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_positive_genus_mds_gap_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.riemann_roch_positive_dimension_threshold_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_genus_overhead_vanishing_int
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_char2_trace_additivity_gf2
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_char3_trace_mod3
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.berlekamp_welch_ag_error_radius_bound_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_f16_bw_and_burst_advantage_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.hermitian_f16_pole_order_monotone_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.goppa_burst_erasure_survivability_nat
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.false_positive_genus_mds_disproof_int
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.false_rs_reaches_hermitian_length_disproof_int
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.sos_hermitian_weierstrass_eval_10x10
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.sos_riemann_roch_syndrome_h2_8x8
+#print axioms SheafHomologicalCoding.HermitianAgCodesStandalone.sos_ag_erasure_normal_genus6_6x6

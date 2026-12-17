@@ -614,7 +614,7 @@ fn main() {
             if e_raw == e_data { unhealed_ok += 1; }
             for i in 0..n_data { if e_raw[i] != e_data[i] { unhealed_ber += 1; } }
 
-            // Holiday Single-Shot H^2 Meta-Check Syndrome Healing: mu_b = H_21 * s_noisy_b = H_21 * eta_b!
+            // formal Single-Shot H^2 Meta-Check Syndrome Healing: mu_b = H_21 * s_noisy_b = H_21 * eta_b!
             let mut s_full_healed = s_full_noisy.clone();
             for b in 0..n_blocks {
                 let blk = &s_full_noisy[b * 21..(b + 1) * 21];

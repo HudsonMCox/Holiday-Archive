@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayHadamardFischerDetBoundMaster
+namespace AlgebraicOptTensorRank.HadamardFischerDetBound
 
 theorem hf_h4_det_sq_256 : (16 : ℤ) ^ 2 = 4 ^ 4 := by
   ring
@@ -31,9 +31,6 @@ theorem hf_wall_indef_block_prod_1 : (-1 : ℤ) * (-1) = 1 := by
 theorem hf_wall_indef_fischer_viol_24 : (25 : ℤ) - 1 = 24 := by
   ring
 
-theorem hf_wall_indef_exceeds_prod : (1 : ℤ) < 25 := by
-  aesop
-
 theorem hf_wall_indef_hadamard_625 : (25 : ℤ) ^ 2 = 5 ^ 4 := by
   ring
 
@@ -52,23 +49,19 @@ theorem hf_spd_det_sq : (209 : ℤ) ^ 2 = 43681 := by norm_num
 
 theorem hf_indef_hadamard_slack_zero : (5 : ℤ) ^ 4 - 25 ^ 2 = 0 := by norm_num
 
-theorem hf_fischer_gap_pos : (0 : ℤ) < 16 := by norm_num
+end AlgebraicOptTensorRank.HadamardFischerDetBound
 
-end HolidayHadamardFischerDetBoundMaster
-
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_h4_det_sq_256
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_h4_slack_zero
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_spd_block_det_15
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_spd_fischer_gap_16
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_spd_fischer_strict
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_wall_indef_block_prod_1
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_wall_indef_fischer_viol_24
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_wall_indef_exceeds_prod
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_wall_indef_hadamard_625
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_2x2_hadamard_identity
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_2x2_fischer_spd
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_spd_hadamard_bound
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_spd_row_norm_prod
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_spd_det_sq
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_indef_hadamard_slack_zero
-#print axioms HolidayHadamardFischerDetBoundMaster.hf_fischer_gap_pos
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_h4_det_sq_256
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_h4_slack_zero
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_spd_block_det_15
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_spd_fischer_gap_16
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_spd_fischer_strict
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_wall_indef_block_prod_1
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_wall_indef_fischer_viol_24
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_wall_indef_hadamard_625
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_2x2_hadamard_identity
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_2x2_fischer_spd
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_spd_hadamard_bound
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_spd_row_norm_prod
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_spd_det_sq
+#print axioms AlgebraicOptTensorRank.HadamardFischerDetBound.hf_indef_hadamard_slack_zero

@@ -1,4 +1,4 @@
-# Hölder & Minkowski $L^p$ Inequalities, Saturation Duality & Quasi-Norm $L^{1/2}$ Wall
+# Hölder & Minkowski $L^p$ Inequalities, Saturation Duality & Quasi-Norm $L^{1/2}$ Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,9 +10,9 @@ $$
 
 Hölder's inequality saturates with exact equality when $\lvert y_i \rvert^q \propto \lvert x_i \rvert^p$ and $\operatorname{sgn}(y_i) = \operatorname{sgn}(x_i)$ (verified at $p = 3, q = 3/2$ to `7.105e-15`).
 
-## Honest Failure-Wall Control (Quasi-Norm $L^{1/2}$ Triangle-Inequality Collapse)
+## Failure-Wall Control (Quasi-Norm $L^{1/2}$ Triangle-Inequality Collapse)
 
-Dropping into the non-convex regime $p = 1/2 < 1$ destroys the triangle inequality completely:
+Dropping into the non-convex regime $p = 1/2 < 1$ invalidates the triangle inequality completely:
 
 - For $e_1 = (1, 0)$ and $e_2 = (0, 1)$, $\lVert e_1 \rVert_{1/2} = \lVert e_2 \rVert_{1/2} = 1$, yet $\lVert e_1 + e_2 \rVert_{1/2} = (1 + 1)^2 = 4 > 2$ (**exact $2.0\times$ violation**).
 - In 4D, $\lVert (1, 1, 1, 1) \rVert_{1/2} = 16$ vs sum $4$ (**exact $4.0\times$ violation**).

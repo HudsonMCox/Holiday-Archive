@@ -1,0 +1,33 @@
+{
+  "suite": "Hausdorff-Young & Babenko-Beckner Sharp Constant (p=4/3, q=4) & Super-Quadratic p=4 Wall",
+  "module": "HausdorffYoungFourier",
+  "verifier": "hausdorff_young_fourier_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 8,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_hausdorff_young_lp_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_babenko_beckner_gauss_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_riesz_thorin_interp_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "HAUSDORFF_YOUNG_ORACLE: A_43=0.9366870744 gauss_ratio=0.9366870744 beckner_err=3.331e-16 sinc_l4=0.903602 gap=0.033085 wall_p4_ratio=3.3951",
+    "HAUSDORFF_YOUNG_FOURIER_ORACLE_PASS"
+  ]
+}

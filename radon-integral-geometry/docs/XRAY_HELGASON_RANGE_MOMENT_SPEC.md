@@ -1,4 +1,4 @@
-# Helgason–Ludwig Radon Range Moment Conditions & Inconsistent Sinogram Wall
+# Helgason–Ludwig Radon Range Moment Conditions & Inconsistent Sinogram Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -26,12 +26,9 @@ Across $64$ angular views with composite GL16 radial integration:
 - Exact $m_2$ harmonics: `m2_h0 = 1.125000000000` (`err = 2.220e-16`), `m2_h2 = 0.125000000000` (`err = 4.163e-17`).
 - Forbidden harmonics ($\lvert n \rvert > k$, $n \le 8$): `max_forbidden_harmonic = 4.414e-16`.
 
-## 3. Honest Failure Wall: Inconsistent Sinogram Outside $\mathrm{Range}(R)$
+## 3. boundary counterexample: Inconsistent Sinogram Outside $\mathrm{Range}(R)$
 
 Multiplying the sinogram by a view-dependent gain drift $g_{\text{bad}}(s, \theta) = (1 + 0.25\cos 3\theta)\,R[f](s, \theta)$ injects a forbidden $n = 3$ angular harmonic directly into $m_0(\theta)$ with amplitude `0.250000000000` (and mass conservation drift `0.250000000000`), exceeding the consistent noise floor by more than $5 \times 10^{14}\times$ and proving $g_{\text{bad}} \notin \mathrm{Range}(R)$.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayXrayHelgasonRangeMomentMaster.lean`)**: Exact center radius, 7-24-25 second-harmonic identity, moment error bounds, and inconsistent sinogram range-violation wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayXrayHelgasonRangeMomentVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`XrayHelgasonRangeMomentMathlib.lean`)**: Exact center radius, 7-24-25 second-harmonic identity, moment error bounds, and inconsistent sinogram range-violation wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`XrayHelgasonRangeMomentStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

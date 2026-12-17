@@ -1,4 +1,4 @@
-# Special Relativity Lorentz Boost $\mathrm{SO}^{+}(1, 1)$, Rapidity Additivity & Galilean Superluminal Wall
+# Special Relativity Lorentz Boost $\mathrm{SO}^{+}(1, 1)$, Rapidity Additivity & Galilean Superluminal Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -16,7 +16,7 @@ $$
 
 For $v_1 = v_2 = 0.8$, $v_{\mathrm{rel}} = 40/41 = 0.97560976 < 1$, and at $v = 0.6$ ($\gamma = 5/4, p = 3/4$) the relativistic mass-shell $E^2 - p^2 = 1$ holds to `0.000e0`.
 
-## Honest Failure-Wall Control (Galilean Superluminal & Light-Cone Destruction Wall)
+## Failure-Wall Control (Galilean Superluminal & Light-Cone Destruction Wall)
 
 Linear Galilean kinematics fails both causality and null-cone geometry:
 

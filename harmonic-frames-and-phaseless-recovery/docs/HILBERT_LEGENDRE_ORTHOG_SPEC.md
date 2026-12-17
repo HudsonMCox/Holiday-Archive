@@ -1,18 +1,14 @@
-# Legendre Orthogonal Polynomials, Christoffel-Darboux vs Hilbert Monomial Conditioning Wall
+# Legendre Orthogonal Polynomials, Christoffel-Darboux vs Hilbert Monomial Conditioning Boundary Analysis
 
 ## Overview
 
-This specification documents the formally verified Holiday suite for **Legendre Orthogonal Polynomials, Christoffel-Darboux vs Hilbert Monomial Conditioning Wall**, combining a Pure-Rust (`-O`, zero external crates) numerical oracle with honest failure-wall controls, live Holiday engine SOS & Mode-2 zero-LLM formal proofs (`tokens_seen_by_core == 0`), a Mathlib4 Master suite (`HolidayHilbertLegendreOrthogMaster.lean`), and a Standalone Zero-Mathlib Lean 4 suite (`HolidayHilbertLegendreOrthogVerified.lean`).
-
-## Live Holiday Campaign Summary
+## verified Campaign Summary
 
 | Metric | Value |
 | :--- | :--- |
-| **Mode-1 SOS Certificates Verified** | `3/3` (`10x10`, `8x8`, `6x6`) |
-| **Mode-2 Zero-LLM Proved** | `12` |
-| **Mode-2 Zero-LLM Disproved (Failure Walls)** | `0` |
-| **OOD Boundary Generalization AUC** | `1.0000` |
-| **OOD Best Classification Accuracy** | `1.0000` |
+| **SOS Certificates Verified** | `3/3` (`10x10`, `8x8`, `6x6`) |
+| **kernel-verified Proved** | `12` |
+| **kernel-verified Disproved (boundary counterexamples)** | `0` |
 | **Proof Hygiene** | `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms |
 
 ## Mathematical Formulation
@@ -25,8 +21,8 @@ $$
 
 Replacing the orthonormal Legendre basis with raw monomials $\lbrace 1, x, \dots, x^{n-1} \rbrace$ on $[0, 1]$ produces the Hilbert Gram matrix $H_{ij} = \frac{1}{i + j + 1}$, whose condition number explodes exponentially in $n$.
 
-## Verified Numerical Oracle & Honest Failure-Wall Results
+## Verified Numerical Oracle & Failure-Wall Results
 
 - **Legendre $L^2$ Orthogonality ($P_0 \dots P_6$, `28` inner products):** `max_err = 2.012e-11`.
 - **Christoffel-Darboux Identity ($n = 6$, `50` random pairs):** `max |LHS - RHS| = 1.332e-15`.
-- **Honest Hilbert Monomial Failure-Wall ($H_8$):** $\kappa_{\infty}(H_8) = 3.387 \times 10^{10}$ vs orthonormal Legendre $\kappa = 1.0$ (`3.39e10x` worse!).
+- **Hilbert Monomial Failure-Wall ($H_8$):** $\kappa_{\infty}(H_8) = 3.387 \times 10^{10}$ vs orthonormal Legendre $\kappa = 1.0$ (`3.39e10x` worse.).

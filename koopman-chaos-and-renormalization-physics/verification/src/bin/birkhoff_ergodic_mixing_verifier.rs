@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-15 Batch 1 (Suite 163):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 163):
 // Birkhoff Ergodic Theorem, Weyl Golden-Ratio Equidistribution & Rational Non-Ergodic Wall
 // Zero external crates; compiles with `rustc -O`.
 

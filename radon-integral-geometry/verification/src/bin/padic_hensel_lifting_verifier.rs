@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-4 #6: p-adic Hensel's Lemma, Quadratic Newton-Hensel Lifting in Z_p (sqrt(2) in Z_7 to 7^8
+// : p-adic Hensel's Lemma, Quadratic Newton-Hensel Lifting in Z_p (sqrt(2) in Z_7 to 7^8
 // precision in 3 steps) & Honest Quadratic Non-Residue Obstruction Wall (sqrt(3) not in Z_7)!
 
 fn mod_inv_u128(a: u128, m: u128) -> u128 {
@@ -37,7 +37,7 @@ fn hensel_lift_sqrt(target: u128, p: u128, x0: u128, doublings: usize) -> (u128,
 }
 
 fn main() {
-    println!("=== WAVE-4 #6 ORACLE: P-ADIC HENSEL'S LEMMA, QUADRATIC LIFTING & NON-RESIDUE WALL ===");
+    println!("=== ORACLE: P-ADIC HENSEL'S LEMMA, QUADRATIC LIFTING & NON-RESIDUE WALL ===");
 
     // 1. Lift sqrt(2) in Z_7 from x0 = 3 (3^2 = 9 == 2 mod 7) across 3 doublings -> mod 7^8 = 5,764,801!
     let (x7, m7) = hensel_lift_sqrt(2, 7, 3, 3);

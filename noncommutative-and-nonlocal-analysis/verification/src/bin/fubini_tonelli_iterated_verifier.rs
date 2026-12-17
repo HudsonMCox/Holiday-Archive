@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-20 Batch 2 Suite 3:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 3:
 // Fubini-Tonelli Iterated Integration on L^1 & Classical Cauchy Non-L^1 Order-Flip Wall (+pi/4 vs -pi/4)
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

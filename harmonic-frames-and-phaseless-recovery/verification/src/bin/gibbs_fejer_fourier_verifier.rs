@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Wilbraham-Gibbs Fourier Overshoot (8.95%) vs Fejer Cesaro Positivity
+// Verification Numerical Oracle: Wilbraham-Gibbs Fourier Overshoot (8.95%) vs Fejer Cesaro Positivity
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Fourier partial sums S_N(x) = (4/pi) sum_{k=0}^{N-1} sin((2k+1) x) / (2k+1) of the unit square wave sgn(sin x):
@@ -12,7 +12,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: WILBRAHAM-GIBBS OVERSHOOT (8.95%) VS FEJER CESARO NON-OVERSHOOT ===");
+    println!("=== VERIFICATION: WILBRAHAM-GIBBS OVERSHOOT (8.95%) VS FEJER CESARO NON-OVERSHOOT ===");
 
     // Exact Wilbraham-Gibbs constant: (2 / pi) * Si(pi), where Si(pi) = int_0^pi sin(t)/t dt = 1.851937051982466
     // Compute Si(pi) to machine precision via Taylor series sum_{k=0}^{25} (-1)^k pi^{2k+1} / ((2k+1) * (2k+1)!)

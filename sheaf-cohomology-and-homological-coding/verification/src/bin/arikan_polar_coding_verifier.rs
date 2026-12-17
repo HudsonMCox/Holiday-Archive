@@ -1,10 +1,10 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-6 #1: Arikan Channel Polarization & Capacity-Achieving Polar Codes on BEC(eps) —
+// : Arikan Channel Polarization & Capacity-Achieving Polar Codes on BEC(eps) —
 // Exact Martingale Capacity Conservation I(W^-) + I(W^+) = 2 I(W), Quadratic Bhattacharyya
 // Polarization Z^+ = Z^2 / Z^- = 2Z - Z^2 & Honest Unpolarized Repetition-Code Rate Wall!
 
 fn main() {
-    println!("=== WAVE-6 #1 ORACLE: ARIKAN CHANNEL POLARIZATION & CAPACITY-ACHIEVING POLAR CODES ===");
+    println!("=== ORACLE: ARIKAN CHANNEL POLARIZATION & CAPACITY-ACHIEVING POLAR CODES ===");
 
     // 1. Exact BEC(eps = 0.40) Channel Polarization across n = 10 levels (N = 1024 synthetic channels):
     // True Shannon BEC capacity C = 1 - eps = 0.600000 bits/channel use!

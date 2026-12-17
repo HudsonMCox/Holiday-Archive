@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-18 Batch 2 Suite 1:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 1:
 // Feigenbaum Period-Doubling Cascade, Superstable Orbits, Schwarzian Derivative & Tent Map Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

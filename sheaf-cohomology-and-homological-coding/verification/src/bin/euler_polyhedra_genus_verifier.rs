@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Euler-Poincare Polyhedral Formula V-E+F = 2-2g, Planar Duality & Torus Genus Wall
+// Verification Numerical Oracle: Euler-Poincare Polyhedral Formula V-E+F = 2-2g, Planar Duality & Torus Genus Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. All 5 Platonic solids (Tet, Cube, Oct, Dodec, Icosa) + 3 Archimedean solids (Truncated Icosahedron C60 soccer ball, Cuboctahedron, Rhombicuboctahedron):
@@ -12,7 +12,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: EULER-POINCARE POLYHEDRA, DESCARTES DEFECT & TORUS GENUS WALL ===");
+    println!("=== VERIFICATION: EULER-POINCARE POLYHEDRA, DESCARTES DEFECT & TORUS GENUS WALL ===");
 
     // 1. Platonic + Archimedean genus-0 polyhedra: (name, V, E, F, vertex_deg, face_sides_if_regular)
     let platonic: [(&str, usize, usize, usize, usize, usize); 5] = [

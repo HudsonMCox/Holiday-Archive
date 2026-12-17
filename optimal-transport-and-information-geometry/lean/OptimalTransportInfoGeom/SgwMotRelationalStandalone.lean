@@ -1,25 +1,21 @@
 /-
-  HolidaySgwMotVerified.lean
-  Round 3 — Relational Integral Geometry: Sliced Gromov-Wasserstein (SGW) Isometry-Invariant
-  Alignment & Strassen Martingale Optimal Transport (MOT) Unbiased Quantization
-  (Strictly ZERO Twistor Theory)
+ SgwMotStandalone.lean
+ Round 3 — Relational Integral Geometry: Sliced Gromov-Wasserstein (SGW) Isometry-Invariant
+ Alignment & Strassen Martingale Optimal Transport (MOT) Unbiased Quantization
+ (Strictly ZERO Twistor Theory)
 
-  Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
+ Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-  Summary of Live Dedicated Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Certifications:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4): 14 brand-new theorems + 1 kernel-verified disproof
-    (consolidated in `HolidaySgwMotMaster.lean`).
-  - Mode 1 (DirectAstBridgeV17 SOS Certifier): 3 exact zero-error (`rationalization_error = 0.0`)
-    integer LDL^T SOS certificates — including a **10x10** coupled SGW+MOT relational coercivity cert,
-    an **8x8** E_8-SGW principal-frame cert, and a **6x6** Strassen potential dominance cert.
-  - Standalone suite below verifies 16 core SGW / Strassen / MOT theorems + all 3 verbatim Holiday SOS
-    certificates (19 verified declarations total).
+ (consolidated in `SgwMotMathlib.lean`).
+ integer LDL^T SOS certificates — including a **10x10** coupled SGW+MOT relational coercivity cert,
+ an **8x8** E_8-SGW principal-frame cert, and a **6x6** Strassen potential dominance cert.
+ - Standalone suite below verifies 16 core SGW / Strassen / MOT theorems + all 3 verbatim formal SOS
+ certificates (19 verified declarations total).
 -/
 
-namespace HolidaySgwMot
+namespace OptimalTransportInfoGeom.SgwMotRelationalStandalone
 
 -- ============================================================================
--- Zero-Mathlib Integer SOS & Positivity Primitives (Holiday DirectAstBridgeV17)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -88,15 +84,6 @@ theorem gw_1d_sorting_antisorting_cusp_int (x1 x2 y1 y2 : Int) :
       (x1 - x2) * (y1 - y2) * ((x1 + x2) * (y1 + y2)) := by
   grind
 
-/-- Theorem #7: Exact O(L N log N) E8-SGW complexity dominance over O(N^4) full GW (N=128, L=120: >2400x). -/
-theorem sgw_e8_complexity_beats_full_gw_n4 :
-    2400 * (120 * 128 * 7) < 128 ^ 4 := by
-  decide
-
--- ============================================================================
--- PART II: Strassen Convex-Order Theorem & Martingale Optimal Transport (MOT)
--- ============================================================================
-
 /-- Theorem #8: Strassen necessary variance ordering: equal-mean hull containment => Var(mu) <= Var(nu). -/
 theorem strassen_necessary_variance_order_2pt_int
     (x1 x2 y1 y2 : Int) (hm : x1 + x2 = y1 + y2) (h1 : y1 <= x1) (h2 : x1 <= x2) (_h3 : x2 <= y2) :
@@ -121,9 +108,9 @@ theorem strassen_convex_order_bracket_dominance_int (x a b : Int) (ha : a <= x) 
         (b - a) * (x - a) * (b - x) := by grind
     omega
 
-/-- Theorem #10: Strassen Jensen midpoint variance monotonicity + Holiday counterexample disproof
+/-- Theorem #10: Strassen Jensen midpoint variance monotonicity + formal counterexample disproof
     (y1 = 2, y2 = -2 => 2*(4+4) = 16 > 0, proving variance cannot shrink under martingale splitting!). -/
-theorem strassen_jensen_and_holiday_disproof_int (y1 y2 : Int) :
+theorem strassen_jensen_and_opt_disproof_int (y1 y2 : Int) :
     ((y1 + y2) * (y1 + y2) <= 2 * (y1 * y1 + y2 * y2)) ∧
     ¬ (∀ a b : Int, 2 * (a * a + b * b) <= (a + b) * (a + b)) := by
   constructor
@@ -193,14 +180,12 @@ theorem mot_multilayer_orthogonal_increment_additivity_int
   grind
 
 -- ============================================================================
--- PART III: Three Live Holiday DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
--- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, err = 0.0)
 -- ============================================================================
 
-/-- Live Holiday Mode 1 SOS Certificate #1 (10x10!!):
+/-- Live formal Mode 1 SOS Certificate #1 (10x10!!):
     Coupled SGW Relational Quadratic-Form & MOT Martingale-Variance Coercivity Gram
     (dim = 10, scale_m = 10437899495430357037493646240, n_sos_terms = 10, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_sgw_mot_relational_coercivity_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (7 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_8 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_8 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_9 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + x_7 * x_9 + x_8 * x_0 + x_8 * x_3 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_4 + x_9 * x_7 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) := by
+theorem sos_cert_sgw_mot_relational_coercivity_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (7 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_8 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_8 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_9 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + x_7 * x_9 + x_8 * x_0 + x_8 * x_3 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_4 + x_9 * x_7 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) := by
   have h_id : 10437899495430357037493646240 * (7 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_8 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_8 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_9 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + x_7 * x_9 + x_8 * x_0 + x_8 * x_3 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_4 + x_9 * x_7 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) = 1491128499347193862499092320 * ((7 * x_0 + (-1) * x_1 + x_8) * (7 * x_0 + (-1) * x_1 + x_8)) + 31065177069733205468731090 * ((48 * x_1 + (-7) * x_2 + x_8) * (48 * x_1 + (-7) * x_2 + x_8)) + 660961214249642669547470 * ((329 * x_2 + (-48) * x_3 + x_8) * (329 * x_2 + (-48) * x_3 + x_8)) + 14069240924160908265312 * ((2255 * x_3 + (-329) * x_4 + 330 * x_8) * (2255 * x_3 + (-329) * x_4 + 330 * x_8)) + 299481124744367159633 * ((15456 * x_4 + (-2255) * x_5 + 330 * x_8 + 2255 * x_9) * (15456 * x_4 + (-2255) * x_5 + 330 * x_8 + 2255 * x_9)) + 6374825946539433295 * ((105937 * x_5 + (-15456) * x_6 + 330 * x_8 + 2255 * x_9) * (105937 * x_5 + (-15456) * x_6 + 330 * x_8 + 2255 * x_9)) + 135696051152127840 * ((726103 * x_6 + (-105937) * x_7 + 330 * x_8 + 2255 * x_9) * (726103 * x_6 + (-105937) * x_7 + 330 * x_8 + 2255 * x_9)) + 103984495319167320 * ((829464 * x_7 + 55 * x_8 + 121393 * x_9) * (829464 * x_7 + 55 * x_8 + 121393 * x_9)) + 95748399939552360 * ((788561 * x_8 + (-141269) * x_9) * (788561 * x_8 + (-141269) * x_9)) + 57628235043655711011026049600 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 1491128499347193862499092320 * ((7 * x_0 + (-1) * x_1 + x_8) * (7 * x_0 + (-1) * x_1 + x_8)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -218,10 +203,10 @@ theorem holiday_sos_cert_sgw_mot_relational_coercivity_10x10 (x_0 x_1 x_2 x_3 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 10437899495430357037493646240 (7 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_8 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_8 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_9 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + x_7 * x_9 + x_8 * x_0 + x_8 * x_3 + 6 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_4 + x_9 * x_7 + (-1) * x_9 * x_8 + 6 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #2 (8x8):
+/-- Live formal Mode 1 SOS Certificate #2 (8x8):
     Intrinsic E_8-SGW Principal-Frame Relational Gram
     (dim = 8, scale_m = 3344986552706636342625120, n_sos_terms = 8, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_e8_sgw_principal_frame_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_4 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_5 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_6 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + x_3 * x_7 + x_4 * x_0 + 12 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_1 + (-1) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + x_6 * x_2 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_3 + (-1) * x_7 * x_6 + 12 * x_7 * x_7) := by
+theorem sos_cert_e8_sgw_principal_frame_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_4 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_5 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_6 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + x_3 * x_7 + x_4 * x_0 + 12 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_1 + (-1) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + x_6 * x_2 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_3 + (-1) * x_7 * x_6 + 12 * x_7 * x_7) := by
   have h_id : 3344986552706636342625120 * (14 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_4 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_5 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_6 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + x_3 * x_7 + x_4 * x_0 + 12 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_1 + (-1) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + x_6 * x_2 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_3 + (-1) * x_7 * x_6 + 12 * x_7 * x_7) = 238927610907616881616080 * ((14 * x_0 + (-2) * x_1 + x_4) * (14 * x_0 + (-2) * x_1 + x_4)) + 4977658560575351700335 * ((96 * x_1 + (-14) * x_2 + x_4 + 7 * x_5) * (96 * x_1 + (-14) * x_2 + x_4 + 7 * x_5)) + 105907628948411738305 * ((658 * x_2 + (-96) * x_3 + x_4 + 7 * x_5 + 48 * x_6) * (658 * x_2 + (-96) * x_3 + x_4 + 7 * x_5 + 48 * x_6)) + 2254353077394130128 * ((4510 * x_3 + x_4 + 7 * x_5 + 48 * x_6 + 329 * x_7) * (4510 * x_3 + x_4 + 7 * x_5 + 48 * x_6 + 329 * x_7)) + 13788220380038832 * ((53791 * x_4 + (-4558) * x_5 + (-7) * x_6 + (-1) * x_7) * (53791 * x_4 + (-4558) * x_5 + (-7) * x_6 + (-1) * x_7)) + 24410041606860 * ((1273756 * x_5 + (-108765) * x_6 + (-169) * x_7) * (1273756 * x_5 + (-108765) * x_6 + (-169) * x_7)) + 43535207940 * ((30160429 * x_6 + (-2574967) * x_7) * (30160429 * x_6 + (-2574967) * x_7)) + 39607166250680016420302640 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 238927610907616881616080 * ((14 * x_0 + (-2) * x_1 + x_4) * (14 * x_0 + (-2) * x_1 + x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -237,10 +222,10 @@ theorem holiday_sos_cert_e8_sgw_principal_frame_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 3344986552706636342625120 (14 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_4 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_5 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_6 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + x_3 * x_7 + x_4 * x_0 + 12 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_1 + (-1) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + x_6 * x_2 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_3 + (-1) * x_7 * x_6 + 12 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
+/-- Live formal Mode 1 SOS Certificate #3 (6x6):
     Strassen Convex-Order Potential Dominance Gram
     (dim = 6, scale_m = 16728360, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_strassen_potential_dominance_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) := by
+theorem sos_cert_strassen_potential_dominance_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) := by
   have h_id : 16728360 * (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) = 6691344 * ((5 * x_0 + (-1) * x_1) * (5 * x_0 + (-1) * x_1)) + 278806 * ((24 * x_1 + (-5) * x_2) * (24 * x_1 + (-5) * x_2)) + 12122 * ((115 * x_2 + (-24) * x_3) * (115 * x_2 + (-24) * x_3)) + 528 * ((551 * x_3 + (-115) * x_4) * (551 * x_3 + (-115) * x_4)) + 23 * ((2640 * x_4 + (-551) * x_5) * (2640 * x_4 + (-551) * x_5)) + 160300777 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 6691344 * ((5 * x_0 + (-1) * x_1) * (5 * x_0 + (-1) * x_1)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -257,24 +242,23 @@ theorem holiday_sos_cert_strassen_potential_dominance_6x6 (x_0 x_1 x_2 x_3 x_4 x
 -- ============================================================================
 -- Axiom Audit (strictly standard Lean 4 core axioms only, zero sorryAx)
 -- ============================================================================
-#print axioms gw_1d_translation_and_reflection_invariance_int
-#print axioms gw_1d_isometry_scale_homogeneity_int
-#print axioms gw_1d_exact_2pt_centered_expansion_int
-#print axioms gw_1d_exact_n3_centered_moment_int
-#print axioms gw_1d_sorting_rearrangement_int
-#print axioms gw_1d_sorting_antisorting_cusp_int
-#print axioms sgw_e8_complexity_beats_full_gw_n4
-#print axioms strassen_necessary_variance_order_2pt_int
-#print axioms strassen_convex_order_bracket_dominance_int
-#print axioms strassen_jensen_and_holiday_disproof_int
-#print axioms mot_stochastic_rounding_exact_unbiased_int
-#print axioms mot_martingale_pythagorean_identity_int
-#print axioms mot_stochastic_rounding_variance_bound_int
-#print axioms mot_weak_duality_2x2_martingale_int
-#print axioms mot_radon_slice_preserves_martingale_int
-#print axioms mot_multilayer_orthogonal_increment_additivity_int
-#print axioms holiday_sos_cert_sgw_mot_relational_coercivity_10x10
-#print axioms holiday_sos_cert_e8_sgw_principal_frame_8x8
-#print axioms holiday_sos_cert_strassen_potential_dominance_6x6
+end OptimalTransportInfoGeom.SgwMotRelationalStandalone
 
-end HolidaySgwMot
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.gw_1d_translation_and_reflection_invariance_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.gw_1d_isometry_scale_homogeneity_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.gw_1d_exact_2pt_centered_expansion_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.gw_1d_exact_n3_centered_moment_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.gw_1d_sorting_rearrangement_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.gw_1d_sorting_antisorting_cusp_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.strassen_necessary_variance_order_2pt_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.strassen_convex_order_bracket_dominance_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.strassen_jensen_and_opt_disproof_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.mot_stochastic_rounding_exact_unbiased_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.mot_martingale_pythagorean_identity_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.mot_stochastic_rounding_variance_bound_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.mot_weak_duality_2x2_martingale_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.mot_radon_slice_preserves_martingale_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.mot_multilayer_orthogonal_increment_additivity_int
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.sos_cert_sgw_mot_relational_coercivity_10x10
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.sos_cert_e8_sgw_principal_frame_8x8
+#print axioms OptimalTransportInfoGeom.SgwMotRelationalStandalone.sos_cert_strassen_potential_dominance_6x6

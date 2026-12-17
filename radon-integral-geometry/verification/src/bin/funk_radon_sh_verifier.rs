@@ -461,7 +461,7 @@ fn benchmark_sh_vs_latlong_dct() -> (f64, f64, f64, f64) {
     )
 }
 
-/// Live 4D query for Holiday /v2/unified/epistemic (d_in = 4):
+/// Live 4D query for formal /v2/unified/epistemic (d_in = 4):
 /// [degree_L, odd_energy_frac, noise_sigma, hemi_weight_alpha] -> sh_recovery_psnr_norm
 fn run_query_4d(deg_l: f64, odd_frac: f64, noise_sig: f64, alpha_h: f64, seed: u64) {
     let l_max = (deg_l.round() as usize).max(2).min(10);
@@ -560,7 +560,7 @@ fn emit_tikhonov_traj() {
     println!("]}}");
 }
 
-/// Emit exact 10x10 and 8x8 integer SPD Gram certificates for Holiday Mode-1 SOS!
+/// Emit exact 10x10 and 8x8 integer SPD Gram certificates for formal Mode-1 SOS!
 fn emit_sos_grams() {
     // 1. 10x10 Parity-Complete Funk + Hemisphere Normal Operator Coercivity Matrix (degrees l=0..9)
     //    Scaled exact rationalized eigenvalues: (lambda_Funk^2 + 4*H_hemi^2) + small band coupling

@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-4 #1: Korteweg-de Vries (KdV) Integrable PDE u_t + 6 u u_x + u_xxx = 0,
+// : Korteweg-de Vries (KdV) Integrable PDE u_t + 6 u u_x + u_xxx = 0,
 // Exact Hirota Two-Soliton Elastic Collision (Zero Radiation + Exact Phase Shift) &
 // Gardner-Kruskal-Miura Infinite Conservation Hierarchy (I_1 mass, I_2 momentum, I_3 Hamiltonian)!
 
@@ -84,7 +84,7 @@ fn kdv_invariants(u: &[f64], l_dom: f64) -> (f64, f64, f64) {
 }
 
 fn main() {
-    println!("=== WAVE-4 #1 ORACLE: KDV INTEGRABLE SOLITONS, HIROTA 2-SOLITON COLLISION & INVARIANTS ===");
+    println!("=== ORACLE: KDV INTEGRABLE SOLITONS, HIROTA 2-SOLITON COLLISION & INVARIANTS ===");
     let n = 512usize;
     let l_dom = 60.0f64;
     let dx = l_dom / (n as f64);

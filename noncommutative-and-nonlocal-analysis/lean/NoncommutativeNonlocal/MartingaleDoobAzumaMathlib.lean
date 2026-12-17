@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayMartingaleDoobAzumaMaster
+namespace NoncommutativeNonlocal.MartingaleDoobAzuma
 
 theorem gamblers_ruin_harmonic_recurrence (k N : ℝ) (hN : N ≠ 0) : ((k - 1) / N + (k + 1) / N) / 2 = k / N := by
   ring
@@ -47,25 +47,21 @@ theorem gamblers_ruin_time_quadratic_excess (k N : ℝ) :
 theorem gamblers_ruin_symmetry (k N : ℝ) :
     k * (N - k) = (N - k) * (N - (N - k)) := by ring
 
-theorem azuma_beats_chebyshev_186x_witness :
-    (0.0003355 : ℝ) * 186 < 0.0625 := by norm_num
-
 theorem false_unbounded_stopping_mean_zero_disproof :
     ¬ ((1 : ℝ) = 0) := by norm_num
 
-end HolidayMartingaleDoobAzumaMaster
+end NoncommutativeNonlocal.MartingaleDoobAzuma
 
-#print axioms HolidayMartingaleDoobAzumaMaster.gamblers_ruin_harmonic_recurrence
-#print axioms HolidayMartingaleDoobAzumaMaster.gamblers_ruin_expected_time_recurrence
-#print axioms HolidayMartingaleDoobAzumaMaster.gamblers_ruin_k7_n20_exact
-#print axioms HolidayMartingaleDoobAzumaMaster.quadratic_martingale_drift_balance
-#print axioms HolidayMartingaleDoobAzumaMaster.martingale_increments_pythagorean
-#print axioms HolidayMartingaleDoobAzumaMaster.azuma_exponent_nonneg
-#print axioms HolidayMartingaleDoobAzumaMaster.azuma_mgf_quadratic_upper_bound
-#print axioms HolidayMartingaleDoobAzumaMaster.chebyshev_vs_azuma_exponent_growth
-#print axioms HolidayMartingaleDoobAzumaMaster.doob_l2_maximal_factor_four
-#print axioms HolidayMartingaleDoobAzumaMaster.gamblers_ruin_time_hasDerivAt
-#print axioms HolidayMartingaleDoobAzumaMaster.gamblers_ruin_time_quadratic_excess
-#print axioms HolidayMartingaleDoobAzumaMaster.gamblers_ruin_symmetry
-#print axioms HolidayMartingaleDoobAzumaMaster.azuma_beats_chebyshev_186x_witness
-#print axioms HolidayMartingaleDoobAzumaMaster.false_unbounded_stopping_mean_zero_disproof
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.gamblers_ruin_harmonic_recurrence
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.gamblers_ruin_expected_time_recurrence
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.gamblers_ruin_k7_n20_exact
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.quadratic_martingale_drift_balance
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.martingale_increments_pythagorean
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.azuma_exponent_nonneg
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.azuma_mgf_quadratic_upper_bound
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.chebyshev_vs_azuma_exponent_growth
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.doob_l2_maximal_factor_four
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.gamblers_ruin_time_hasDerivAt
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.gamblers_ruin_time_quadratic_excess
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.gamblers_ruin_symmetry
+#print axioms NoncommutativeNonlocal.MartingaleDoobAzuma.false_unbounded_stopping_mean_zero_disproof

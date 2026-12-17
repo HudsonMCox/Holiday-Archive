@@ -1,4 +1,4 @@
-// Pure-Rust exact rational/integer oracle for Wave-20 Batch 1 Suite 4:
+// Pure-Rust exact rational/integer oracle for Batch 1 Suite 4:
 // Farkas Lemma Exact Alternative, Minkowski-Weyl Polytope Duality & Infeasible Certificate Wall
 // Zero external crates; exact i64 integer arithmetic.
 

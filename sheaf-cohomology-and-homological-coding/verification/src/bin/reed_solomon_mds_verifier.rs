@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Reed-Solomon MDS Codes over GF(257), Singleton Bound & Erasure-Threshold Wall
+// Verification Numerical Oracle: Reed-Solomon MDS Codes over GF(257), Singleton Bound & Erasure-Threshold Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Reed-Solomon RS(n=16, k=10) over prime field GF(257): minimum distance d = n - k + 1 = 7 attains Singleton Bound with equality (MDS!).
@@ -67,7 +67,7 @@ fn lagrange_interpolate(xs: &[i64], ys: &[i64]) -> Vec<i64> {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: REED-SOLOMON MDS CODES GF(257), SINGLETON BOUND & ERASURE WALL ===");
+    println!("=== VERIFICATION: REED-SOLOMON MDS CODES GF(257), SINGLETON BOUND & ERASURE WALL ===");
 
     let n = 16usize;
     let k = 10usize;

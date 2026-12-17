@@ -455,7 +455,7 @@ fn run_dvfs_simulation(d: usize, mode: &str) -> SimMetrics {
                         .collect()
                 }
                 "hopf_lax_hjb" => {
-                    // Holiday Grid-Free O(d) Cubic-CMOS Hopf-Lax HJB Optimal Governor!
+                    // formal Grid-Free O(d) Cubic-CMOS Hopf-Lax HJB Optimal Governor!
                     // Uses exact remaining frame horizon t_rem, coupled thermal-aware Q, and
                     // exact closed-form cubic-CMOS proximal splitting!
                     let mut x_eff = vec![0.0; d];

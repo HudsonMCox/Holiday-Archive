@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Schur Complement Determinant, PSD Equivalence & Singular-Pivot Wall
+// Verification Numerical Oracle: Schur Complement Determinant, PSD Equivalence & Singular-Pivot Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact Schur determinant identity det(M) = det(A) * det(D - B^T A^{-1} B) across 50 random 6x6 block matrices (3x3 A, 3x3 D):
@@ -97,7 +97,7 @@ fn mat_mul(a: &[Vec<f64>], b: &[Vec<f64>]) -> Vec<Vec<f64>> {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: SCHUR COMPLEMENT DETERMINANT, SPD CRITERION & INDEFINITE WALL ===");
+    println!("=== VERIFICATION: SCHUR COMPLEMENT DETERMINANT, SPD CRITERION & INDEFINITE WALL ===");
 
     let mut seed: u64 = 0x9988776655443322;
     let mut next_f64 = || -> f64 {

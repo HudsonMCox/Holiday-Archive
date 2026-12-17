@@ -1,4 +1,4 @@
-# 3D Frenet–Serret Moving Frame $(T, N, B)$, Helix Curvature/Torsion & Singular Cusp Wall
+# 3D Frenet–Serret Moving Frame $(T, N, B)$, Helix Curvature/Torsion & Singular Cusp Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 Across 40 arc-length stations, orthonormality (`1.110e-16`), $\det([T, N, B]) = 1$ (`2.220e-16`), and all 9 Frenet–Serret equations (`2.776e-17`) hold to machine epsilon.
 
-## Honest Failure-Wall Control (Neil's Semicubical Cusp Singularity)
+## Failure-Wall Control (Neil's Semicubical Cusp Singularity)
 
 On the singular cusp curve $\gamma(t) = (t^3, t^2, 0)$, the tangent speed $\lVert \gamma'(t) \rVert = \lvert t \rvert \sqrt{9 t^2 + 4}$ vanishes at $t = 0$, destroying the Frenet frame and driving curvature $\kappa(t) = 6 / \bigl(\lvert t \rvert (9 t^2 + 4)^{3/2}\bigr)$ to explode by $1{,}033.94\times$ from $7.2538$ at $t = 10^{-1}$ to $7{,}500.00$ at $t = 10^{-4}$.
 

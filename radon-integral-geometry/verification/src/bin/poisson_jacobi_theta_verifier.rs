@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Poisson Summation Formula, Jacobi Theta Modular Inversion & Truncation Wall
+// Verification Numerical Oracle: Poisson Summation Formula, Jacobi Theta Modular Inversion & Truncation Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact Jacobi Theta Modular Inversion theta(t) = sum_{n=-inf}^inf exp(-pi n^2 t) obeys
@@ -24,7 +24,7 @@ fn jacobi_theta(t: f64, n_max: i64) -> f64 {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: POISSON SUMMATION, JACOBI THETA MODULARITY & TAIL TRUNCATION WALL ===");
+    println!("=== VERIFICATION: POISSON SUMMATION, JACOBI THETA MODULARITY & TAIL TRUNCATION WALL ===");
 
     // 1. Jacobi theta modular inversion theta(t) = t^{-1/2} theta(1/t) across 10 scales
     let ts = [0.05f64, 0.1, 0.25, 0.5, 0.8, 1.0, 1.5, 2.5, 5.0, 10.0];

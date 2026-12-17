@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-14 Batch 1 (Suite 158):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 158):
 // Legendre-Gauss-Lobatto Spectral Quadrature, Summation-by-Parts & Runge Equispaced Explosion Wall
 // Zero external crates; compiles with `rustc -O`.
 

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayOptimisticMirrorGameMaster
+namespace AlgebraicOptTensorRank.OptimisticMirrorGame
 
 theorem vanilla_gda_bilinear_radius_expansion (x y eta : ℝ) : (x - eta * y) ^ 2 + (y + eta * x) ^ 2 = (1 + eta ^ 2) * (x ^ 2 + y ^ 2) := by
   ring
@@ -64,18 +64,18 @@ theorem false_vanilla_gda_converges_bilinear_disproof :
     ¬ (∀ eta : ℝ, eta ≠ 0 → 1 + eta ^ 2 < 1) := by
   intro h; have h1 := h 1 (by norm_num); norm_num at h1
 
-end HolidayOptimisticMirrorGameMaster
+end AlgebraicOptTensorRank.OptimisticMirrorGame
 
-#print axioms HolidayOptimisticMirrorGameMaster.vanilla_gda_bilinear_radius_expansion
-#print axioms HolidayOptimisticMirrorGameMaster.extragradient_bilinear_exact_radius
-#print axioms HolidayOptimisticMirrorGameMaster.zero_sum_skew_bilinear_value_zero
-#print axioms HolidayOptimisticMirrorGameMaster.minimax_duality_gap_nonneg
-#print axioms HolidayOptimisticMirrorGameMaster.bregman_three_point_quadratic
-#print axioms HolidayOptimisticMirrorGameMaster.extragradient_telescoping_energy_drop
-#print axioms HolidayOptimisticMirrorGameMaster.extragradient_contraction_hasDerivAt
-#print axioms HolidayOptimisticMirrorGameMaster.false_extragradient_contracts_all_stepsizes
-#print axioms HolidayOptimisticMirrorGameMaster.extragradient_optimal_step_sqrt_half
-#print axioms HolidayOptimisticMirrorGameMaster.extragradient_strictly_beats_gda
-#print axioms HolidayOptimisticMirrorGameMaster.extragradient_lyapunov_drop_positive
-#print axioms HolidayOptimisticMirrorGameMaster.rps_uniform_nash_zero_payoff
-#print axioms HolidayOptimisticMirrorGameMaster.false_vanilla_gda_converges_bilinear_disproof
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.vanilla_gda_bilinear_radius_expansion
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.extragradient_bilinear_exact_radius
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.zero_sum_skew_bilinear_value_zero
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.minimax_duality_gap_nonneg
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.bregman_three_point_quadratic
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.extragradient_telescoping_energy_drop
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.extragradient_contraction_hasDerivAt
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.false_extragradient_contracts_all_stepsizes
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.extragradient_optimal_step_sqrt_half
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.extragradient_strictly_beats_gda
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.extragradient_lyapunov_drop_positive
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.rps_uniform_nash_zero_payoff
+#print axioms AlgebraicOptTensorRank.OptimisticMirrorGame.false_vanilla_gda_converges_bilinear_disproof

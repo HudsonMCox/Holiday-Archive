@@ -1,4 +1,4 @@
-# Classical vs Modified vs Reorthogonalized Gram–Schmidt (CGS2) & Hilbert Collapse Wall
+# Classical vs Modified vs Reorthogonalized Gram–Schmidt (CGS2) & Hilbert Collapse Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -8,7 +8,7 @@ Given a full-rank matrix $A \in \mathbb{R}^{m \times n}$ with condition number $
 - **Modified Gram–Schmidt (MGS):** $\mathcal{O}(\kappa_2(A)\, u)$ — linear degradation in condition number.
 - **Reorthogonalized CGS2 (Kahan–Parlett "Twice is Enough"):** $\mathcal{O}(u)$ — unconditional machine-precision orthogonality whenever $\kappa_2(A)\, u \ll 1$, while keeping BLAS-2 vectorization.
 
-## Honest Failure-Wall Control (Hilbert $H_8$ Total Orthogonality Collapse)
+## Failure-Wall Control (Hilbert $H_8$ Total Orthogonality Collapse)
 
 On the $6 \times 6$ Hilbert matrix $H_6$ ($\kappa_2 \approx 1.50 \times 10^7$), CGS loses $11+$ digits (`7.131e-5`), MGS loses $6+$ digits (`2.724e-10`), while CGS2 achieves `5.672e-16` (**$1.257 \times 10^{11}\times$ tighter than CGS**). Pushing to $H_8$ ($\kappa_2 \approx 1.53 \times 10^{10}$):
 

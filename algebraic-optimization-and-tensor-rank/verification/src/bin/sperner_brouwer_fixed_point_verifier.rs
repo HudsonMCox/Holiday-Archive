@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Sperner's Lemma Odd-Parity, Brouwer 2D Fixed Point & Discontinuous Jump Wall
+// Verification Numerical Oracle: Sperner's Lemma Odd-Parity, Brouwer 2D Fixed Point & Discontinuous Jump Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. 2D Sperner's Lemma on subdivided triangle T_N (N = 16 -> 256 small triangles, 153 vertices):
@@ -9,7 +9,7 @@
 // 3. Honest Failure-Wall Control: Discontinuous map on [0, 1] g(x) = 1 if x < 0.5 else 0 has NO fixed point anywhere (min |g(x) - x| = 0.500000 across 10,001 grid points; continuity hypothesis is strictly necessary!).
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: SPERNER'S LEMMA ODD PARITY, BROUWER FIXED POINT & DISCONTINUOUS WALL ===");
+    println!("=== VERIFICATION: SPERNER'S LEMMA ODD PARITY, BROUWER FIXED POINT & DISCONTINUOUS WALL ===");
 
     let mut seed: u64 = 0xA5A5A5A55A5A5A5A;
     let mut next_u64 = || -> u64 {

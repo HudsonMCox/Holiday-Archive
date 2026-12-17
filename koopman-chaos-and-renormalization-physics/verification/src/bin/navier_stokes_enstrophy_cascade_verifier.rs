@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-20 Batch 2 Suite 2:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 2:
 // 2D Navier-Stokes Taylor-Green Energy/Enstrophy Dissipation & 3D Vortex-Stretching Blowup Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

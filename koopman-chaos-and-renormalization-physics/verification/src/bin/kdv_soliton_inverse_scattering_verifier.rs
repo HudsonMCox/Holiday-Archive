@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-16 Batch 1 (Suite 173):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 173):
 // Korteweg-de Vries (KdV) Soliton Exact PDE Solution, Miura-Gardner Invariants & Linear Dispersion Wall
 // Zero external crates; compiles with `rustc -O`.
 

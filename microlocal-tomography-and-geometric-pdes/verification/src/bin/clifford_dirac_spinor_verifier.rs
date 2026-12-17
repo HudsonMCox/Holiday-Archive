@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-5 #3: Clifford Algebra Cl(1,3) Dirac Gamma Matrices ({gamma^mu, gamma^nu} = 2 eta^{mu nu} I_4),
+// : Clifford Algebra Cl(1,3) Dirac Gamma Matrices ({gamma^mu, gamma^nu} = 2 eta^{mu nu} I_4),
 // Feynman Slash Identity (p_slash)^2 = p^2 I_4, Chirality gamma^5 Anticommutation &
 // Honest Tachyonic Spacelike Mass-Shell Violation Wall!
 
@@ -63,7 +63,7 @@ fn dirac_gammas() -> [M4; 4] {
 }
 
 fn main() {
-    println!("=== WAVE-5 #3 ORACLE: CLIFFORD Cl(1,3) DIRAC GAMMA ALGEBRA, FEYNMAN SLASH & CHIRALITY ===");
+    println!("=== ORACLE: CLIFFORD Cl(1,3) DIRAC GAMMA ALGEBRA, FEYNMAN SLASH & CHIRALITY ===");
     let g = dirac_gammas();
     let eta = [1.0f64, -1.0, -1.0, -1.0];
 

@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-15 Batch 1 (Suite 164):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 164):
 // Logistic Map Ulam-von Neumann Invariant Density, Exact Lyapunov ln(2) & Period-3 Window Collapse Wall
 // Zero external crates; compiles with `rustc -O`.
 

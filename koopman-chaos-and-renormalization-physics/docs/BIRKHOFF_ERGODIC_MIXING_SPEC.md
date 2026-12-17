@@ -1,4 +1,4 @@
-# Birkhoff Ergodic Theorem, Weyl Golden-Ratio Equidistribution & Rational Non-Ergodic Wall
+# Birkhoff Ergodic Theorem, Weyl Golden-Ratio Equidistribution & Rational Non-Ergodic Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,9 +10,9 @@ $$
 
 Because $\alpha = [0; 1, 1, 1, \ldots]$ has bounded partial quotients, the Koksma–Hlawka discrepancy decays at the optimal $\mathcal{O}((\log N)/N)$ rate (`birkhoff_err = 6.096e-6`, `max_bin_err = 2.000e-5` at $N = 50{,}000$).
 
-## Honest Failure-Wall Control (Rational Non-Ergodic Rotation)
+## Failure-Wall Control (Rational Non-Ergodic Rotation)
 
-Replacing $\alpha$ by the rational rotation $\alpha = 1/5$ destroys ergodicity: the orbit of $x_0 = 0$ traps on the 5-point cycle $\lbrace 0, 0.2, 0.4, 0.6, 0.8 \rbrace$. For $g(x) = \cos(10\pi x)$, the space average is $\int_0^1 g(x)\,dx = 0$, yet the time average along the orbit equals $+1.000000$ identically — a permanent **ergodic discrepancy of $1.000000$** ($>160{,}000\times$ worse than golden-ratio rotation).
+Replacing $\alpha$ by the rational rotation $\alpha = 1/5$ invalidates ergodicity: the orbit of $x_0 = 0$ traps on the 5-point cycle $\lbrace 0, 0.2, 0.4, 0.6, 0.8 \rbrace$. For $g(x) = \cos(10\pi x)$, the space average is $\int_0^1 g(x)\,dx = 0$, yet the time average along the orbit equals $+1.000000$ identically — a permanent **ergodic discrepancy of $1.000000$** ($>160{,}000\times$ worse than golden-ratio rotation).
 
 ## Verification Summary
 

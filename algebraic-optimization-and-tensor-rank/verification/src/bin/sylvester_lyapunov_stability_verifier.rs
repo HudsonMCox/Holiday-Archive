@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-15 Batch 1 (Suite 166):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 166):
 // Continuous-Time Lyapunov Equation A^T P + P A = -Q, Hurwitz Stability & Unstable RHP Pole Wall
 // Zero external crates; compiles with `rustc -O`.
 

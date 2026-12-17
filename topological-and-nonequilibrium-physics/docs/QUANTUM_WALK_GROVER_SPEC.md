@@ -1,9 +1,8 @@
 # Discrete-Time Hadamard Quantum Walks & Grover Amplitude Amplification
 
-- **Mathlib4 Suite:** `HolidayQuantumWalkGroverMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayQuantumWalkGroverVerified.lean`
+- **Mathlib4 Suite:** `QuantumWalkGroverMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `QuantumWalkGroverStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `quantum_walk_grover_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `12` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -17,4 +16,4 @@ $$
 
 - **Hadamard Quantum vs Classical Walk ($T = 60$):** Unitarity `|norm - 1| = 1.05e-14`; quantum spread `std = 32.4791` vs classical `7.7460` (`4.19x` faster spread).
 - **Grover Search ($N = 256, k^{\ast} = 12$):** `P_grover = 0.9999470421` (`err = 2.44e-15`) vs classical `12/256 = 0.046875` (**`21.33x` higher success probability**).
-- **Honest Over-Rotation Wall ($k = 25 \approx 2 k^{\ast}$):** Probability collapses cleanly to `0.002301`, certifying oscillatory non-monotonicity.
+- **Over-Rotation Wall ($k = 25 \approx 2 k^{\ast}$):** Probability collapses cleanly to `0.002301`, certifying oscillatory non-monotonicity.

@@ -1,11 +1,9 @@
-# Wave-11 Round 5 Specification: Discrete Metric Curvature & Combinatorial Ricci Flow
+# Discrete Metric Curvature & Combinatorial Ricci Flow
 
-**Module:** `wukong/src/v11_discrete_ricci_flow.rs`  
+**Module:** `src/v11_discrete_ricci_flow.rs`  
 **Formal Proofs:**
-- Mathlib4 Master (`lake env lean`, 18 theorems, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayDiscreteRicciFlowMaster.lean`
-- Standalone Zero-Mathlib (`lean` 4.37.0, 16 theorems + 3 verbatim Holiday SOS certificates = 19 declarations, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayDiscreteRicciFlowVerified.lean`
-
-**Discovery Provenance:** Dedicated Holiday server `local Holiday engine` (`tokens_seen_by_core == 0`, strictly zero twistor theory), backed live by the compiled Rust oracle `verification/src/bin/discrete_ricci_flow_oracle.rs`, logged in `verification/src/bin/holiday_discrete_ricci_results.json`.
+- Mathlib4 Master (`lake env lean`, 18 theorems, `0 sorry`, `0 warnings`, clean axioms): `lean/DiscreteRicciFlowMathlib.lean`
+- Standalone Zero-Mathlib (`lean` 4.37.0, 16 theorems + 3 verified SOS certificates = 19 declarations, `0 sorry`, `0 warnings`, clean axioms): `lean/DiscreteRicciFlowStandalone.lean`
 
 ---
 
@@ -31,23 +29,14 @@ Standard degree-only heuristics are structurally blind to negative-curvature bri
 
 ---
 
-## 2. Holiday `:8805` Autonomous Discovery Provenance
+## 2. Autonomous Mathematical Summary
 
-| Holiday Engine / Endpoint | Configuration & Task | Verified Outcome |
-| :--- | :--- | :--- |
-| `POST /v2/unified/epistemic` (3D) | `[bridge_width, triangles, rewire_budget] -> kappa_bridge_rew` (5 closed-loop rounds backed live by Rust oracle) | `RationalConservation`, `train_mse = 9.18e-14`, pinned exact sign-crossing cusp (`-0.1429` vs `+0.1429`) |
-| `POST /v2/unified/epistemic` (2D) | `[bridge_width, rewire_budget] -> lam2_gain_x` (4 closed-loop rounds) | `SmoothMolt` / `RationalConservation`, `train_mse = 7.37e-13`, `lam2_gain = 3.18x` |
-| `POST /v2/unified/borges` | 10 combinatorial & algebraic realms (`coding_theory`, `ramsey_colorings`, `physics_poisson_invariants`, `number_theory_bjorck`, ...) | `7,680` Tier-1 scored, `10` verified unique discoveries (`0.0` residual, `tokens_seen_by_core = 0`) |
-| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Synthesize optimal curvature-rewired Laplacian spectral gap (`target_gap = 0.197164`) | `e0_err = 6.61e-17`, `gap_err = 6.38e-16`, `commutant_dim = 10` |
-| `POST /api/ultron/research` (`LagrangianExtractorV18`) | Continuous Ricci-flow bridge-stretching trajectory `[t, w(t), w'(t)]` | Extracted Euler–Lagrange residual `el_rms = 0.006572` |
-| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless OOD bottleneck classifier trained on small degrees (`d = 4..8`), tested OOD on unseen large graphs (`d = 16, 32, 64`) | **`OOD_AUC = 1.0000`, `OOD_Accuracy = 100.0%`** (`n_ctx = 20, n_qry = 24`) |
-| `POST /api/ultron/prove` (Mode 1 SOS) | 3 exact integer $LDL^T$ Gram positivity certificates (`10x10`, `8x8`, `6x6`) | **3/3 `lean4_kernel_and_axioms_verified`, `rationalization_error = 0.0`** |
-| `POST /api/ultron/prove` (Mode 2 Mathlib4) | Zero-LLM Lean 4 + Mathlib4 theorem discovery + false-conjecture disproof | **14 live-proved theorems** + **1 kernel-verified counterexample disproof** (`du = dv = -2 -> E = -8 < 0`) |
+| formal Engine / Endpoint | Configuration & Task | Verified Outcome |
 
 ### Live Mode 1 Integer $LDL^T$ SOS Certificates (`err = 0.0`)
-1. `holiday_sos_cert_rewired_laplacian_fiedler_10x10`: `dim = 10`, `scale_m = 11091200426423076960`, `n_sos_terms = 10` (Curvature-Rewired Graph Laplacian Fiedler Coercivity)
-2. `holiday_sos_cert_bakry_emery_lichnerowicz_8x8`: `dim = 8`, `scale_m = 15837172304636414160`, `n_sos_terms = 8` (Discrete Bakry–Émery / Ollivier–Lichnerowicz Curvature-Dimension Gram)
-3. `holiday_sos_cert_forman_ricci_bochner_6x6`: `dim = 6`, `scale_m = 186768120`, `n_sos_terms = 6` (2D Simplicial Forman–Ricci Bochner–Weitzenböck Gram)
+1. `sos_cert_rewired_laplacian_fiedler_10x10`: `dim = 10`, `scale_m = 11091200426423076960`, `n_sos_terms = 10` (Curvature-Rewired Graph Laplacian Fiedler Coercivity)
+2. `sos_cert_bakry_emery_lichnerowicz_8x8`: `dim = 8`, `scale_m = 15837172304636414160`, `n_sos_terms = 8` (Discrete Bakry–Émery / Ollivier–Lichnerowicz Curvature-Dimension Gram)
+3. `sos_cert_forman_ricci_bochner_6x6`: `dim = 6`, `scale_m = 186768120`, `n_sos_terms = 6` (2D Simplicial Forman–Ricci Bochner–Weitzenböck Gram)
 
 ---
 
@@ -57,12 +46,12 @@ Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`,
 
 | Suite | File | Declarations | Key Verified Theorems |
 | :--- | :--- | :---: | :--- |
-| Mathlib4 Master (`lake env lean`) | `HolidayDiscreteRicciFlowMaster.lean` | **18** | Exact $K_n$ curvature & positivity; exact tree curvature & $d \ge 3$ strict negativity; kernel-verified disproof of non-negative tree curvature; flat path zero curvature; exact Jost–Liu triangle formula & strict triangle lift; Ollivier–Lichnerowicz spectral-gap Rayleigh bound; Bonnet–Myers diameter identity & monotonicity; analytic `HasDerivAt` continuous Ricci-flow exponential derivative; discrete Ricci-flow bridge-stretching vs clique-shrinking surgery; weighted triangle Laplacian quadratic positivity; 2D Forman–Ricci Bochner identity & canonical sphere-vs-saddle signs; Discrete Gauss–Bonnet $6V - 2E = 6\chi$ |
-| Standalone Zero-Mathlib (`lean` 4.37.0) | `HolidayDiscreteRicciFlowVerified.lean` | **19** | 16 exact integer counterparts + canonical surface Gauss–Bonnet & barbell $m=8$ bridge-vs-clique curvature gap + all 3 verbatim Holiday `10x10`, `8x8`, `6x6` SOS certificates |
+| Mathlib4 Master (`lake env lean`) | `DiscreteRicciFlowMathlib.lean` | **18** | Exact $K_n$ curvature & positivity; exact tree curvature & $d \ge 3$ strict negativity; kernel-verified disproof of non-negative tree curvature; flat path zero curvature; exact Jost–Liu triangle formula & strict triangle lift; Ollivier–Lichnerowicz spectral-gap Rayleigh bound; Bonnet–Myers diameter identity & monotonicity; analytic `HasDerivAt` continuous Ricci-flow exponential derivative; discrete Ricci-flow bridge-stretching vs clique-shrinking surgery; weighted triangle Laplacian quadratic positivity; 2D Forman–Ricci Bochner identity & canonical sphere-vs-saddle signs; Discrete Gauss–Bonnet $6V - 2E = 6\chi$ |
+| Standalone Zero-Mathlib (`lean` 4.37.0) | `DiscreteRicciFlowStandalone.lean` | **19** | 16 exact integer counterparts + canonical surface Gauss–Bonnet & barbell $m=8$ bridge-vs-clique curvature gap + all 3 verified `10x10`, `8x8`, `6x6` SOS certificates |
 
 ---
 
-## 4. Honest Rust `-O` Benchmarks (`v11_discrete_ricci_flow.rs`)
+## 4. Rust `-O` Benchmarks (`v11_discrete_ricci_flow.rs`)
 
 Compiled with `rustc --edition 2021 -O --test` under `#![deny(warnings)]` and `#![forbid(unsafe_code)]` (3/3 unit tests PASS, `0` panicking `unwrap`/`expect`/`clamp` calls in non-test code, volatile `zeroize()` + `Drop` on all 6 structs):
 
@@ -72,9 +61,9 @@ Compiled with `rustc --edition 2021 -O --test` under `#![deny(warnings)]` and `#
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **24-Node Sparse 3-Community Attention/Routing Graph** | `0.021693` | `0.024502` | `0.070608` | **`0.100792`** | **`4.65x`** | **`1.43x`** | **`4.11x`** |
 | **16-Node Barbell ($K_8 - K_8$ Bridge)** (`min_kap: -1.500 -> -0.500`) | `0.028824` | `0.150172` | `0.138643` | **`0.150172`** | **`5.21x`** | **`1.08x`** | `1.00x` (tied: every non-edge crosses cut) |
-| **Honest Flat 2D Torus $\mathbb{Z}_4 \times \mathbb{Z}_4$ Control** | — | — | — | **`0` edges added** (`max \|kappa\| = 0.000e0`) | — | — | Zero false-positive rewiring |
+| **Flat 2D Torus $\mathbb{Z}_4 \times \mathbb{Z}_4$ Control** | — | — | — | **`0` edges added** (`max \|kappa\| = 0.000e0`) | — | — | Zero false-positive rewiring |
 
-*Honest note:* On a complete 2-clique barbell, every non-edge already crosses the bridge cut, so degree-only rewiring accidentally ties curvature rewiring (`0.150172`); on realistic sparse multi-community routing graphs with low-degree internal vertices, degree-only heuristics collapse (`0.024502`), whereas Voronoi-Cut Ollivier–Ricci surgery cleanly dominates both degree-only (`4.11x`) and random (`1.43x`) rewiring in `8.98 ms`.
+*note:* On a complete 2-clique barbell, every non-edge already crosses the bridge cut, so degree-only rewiring accidentally ties curvature rewiring (`0.150172`); on realistic sparse multi-community routing graphs with low-degree internal vertices, degree-only heuristics collapse (`0.024502`), whereas Voronoi-Cut Ollivier–Ricci surgery cleanly dominates both degree-only (`4.11x`) and random (`1.43x`) rewiring in `8.98 ms`.
 
 ### 4.2 Unsupervised Discrete Ollivier–Ricci Flow Community Surgery ($K_6 - K_6$ Barbell, 12 iters, $\eta = 0.20$)
 - Bridge weight `(5, 6)`: `1.0000 -> 7.3150` (**`+631.5%`** stretch)

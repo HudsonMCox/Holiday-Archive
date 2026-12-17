@@ -1,4 +1,4 @@
-# Duffing Homoclinic Separatrix, Melnikov Chaos Threshold & Sub-Threshold Damping Wall
+# Duffing Homoclinic Separatrix, Melnikov Chaos Threshold & Sub-Threshold Damping Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -19,12 +19,9 @@ which admits simple transverse zeros (triggering Smale horseshoe chaos) if and o
 - **Melnikov Forcing Integral ($\omega = 1$)**: $\sqrt{2}\pi\,\mathrm{sech}(\pi/2) = 1.770652417095$ (`err = 4.441e-16`).
 - **Super-Critical Regime ($\delta = 0.5, \gamma = 0.5 > \gamma_c = 0.376509$)**: $M(t_0) \in [-1.551993, +0.218660]$ changes sign transversely.
 
-## 3. Honest Failure Wall: Sub-Threshold Damping Prevents Homoclinic Tangling
+## 3. boundary counterexample: Sub-Threshold Damping Prevents Homoclinic Tangling
 
 At $\delta = 0.5, \omega = 1.0$, taking $\gamma = 0.2 < \gamma_c = 0.376509$ keeps the Melnikov function strictly negative across all $360$ phase angles: $\max_{t_0} M(t_0) = -0.312536 < 0$, forbidding transverse homoclinic intersection and Smale horseshoe onset.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayDuffingHomoclinicMelnikovMaster.lean`)**: Exact double-well `HasDerivAt`, saddle & well energies, machine-precision Melnikov integral bounds, and sub-threshold negativity wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayDuffingHomoclinicMelnikovVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`DuffingHomoclinicMelnikovMathlib.lean`)**: Exact double-well `HasDerivAt`, saddle & well energies, machine-precision Melnikov integral bounds, and sub-threshold negativity wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`DuffingHomoclinicMelnikovStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

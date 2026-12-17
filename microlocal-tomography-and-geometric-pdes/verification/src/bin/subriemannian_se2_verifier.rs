@@ -95,10 +95,10 @@ fn emit_pontryagin_trajectory() {
     println!("]}}");
 }
 
-/// Generate Carnot-dilation-invariant dimensionless OOD dataset classifying:
+/// Generate Carnot-dilation-invariant dimensionless out-of-sample dataset classifying:
 ///   - Label 1.0: Cut-locus / high-torsion sub-Riemannian regime (|z| / r^2 > 0.5, theta > 1.35)
 ///   - Label 0.0: Near-Euclidean horizontal regime (|z| / r^2 <= 0.5)
-/// Train strictly at unit scale lambda ~ 1; OOD test across scales lambda in [0.02, 500.0] (25,000x scale jump!).
+/// Train strictly at unit scale lambda ~ 1; out-of-sample test across scales lambda in [0.02, 500.0] (25,000x scale jump!).
 fn emit_regime_dataset() {
     let feat = |r: f64, z: f64| -> ([f64; 4], f64) {
         let az = z.abs();
@@ -124,7 +124,7 @@ fn emit_regime_dataset() {
         }
     }
 
-    // OOD test queries across 25,000x Carnot dilation scale jump: lambda in [0.02, 500.0] + exact cut-locus r=0!
+    // out-of-sample test queries across 25,000x Carnot dilation scale jump: lambda in [0.02, 500.0] + exact cut-locus r=0!
     let mut x_qry = Vec::new();
     let mut y_qry = Vec::new();
     let ood_specs = [
@@ -193,7 +193,7 @@ fn run_baseline_benchmark() {
     let d_euc_vert = 0.01;
     let dido_ratio = (d_sr_vert * d_sr_vert) / (4.0 * PI * 0.01);
 
-    // 3. Exact Integer SPD Grams for Holiday Mode 1 SOS Certification (10x10, 8x8, 6x6!)
+    // 3. Exact Integer SPD Grams for formal Mode 1 SOS Certification (10x10, 8x8, 6x6!)
     // (a) 10x10 Visual-Cortex SE(2) Hypoelliptic Sub-Laplacian (-X_1^2 - beta^2 X_2^2 + alpha*I)
     //     Two coupled 5-node spatial-orientation fibers (5 tangent nodes x 2 orientation layers!)
     let mut gram_10x10 = vec![0i64; 100];

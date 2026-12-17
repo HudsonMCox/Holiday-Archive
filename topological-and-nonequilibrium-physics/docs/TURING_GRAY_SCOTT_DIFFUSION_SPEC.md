@@ -1,4 +1,4 @@
-# Turing Diffusion-Driven Instability (Schnakenberg Morphogenesis) & Equal-Diffusion Wall
+# Turing Diffusion-Driven Instability (Schnakenberg Morphogenesis) & Equal-Diffusion Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -16,7 +16,7 @@ $$
 
 which achieves a strictly negative minimum $-409/120 = -3.408333 < 0$ at $q_{\ast} = 23/60$, driving a Turing spatial mode with positive exponential growth rate $\operatorname{Re}\lambda(q_{\ast}) = +0.275775 > 0$.
 
-## Honest Failure-Wall Control (Equal-Diffusion Stability Wall)
+## Failure-Wall Control (Equal-Diffusion Stability Wall)
 
 Setting $D_u = D_v = 1$ forces $J(q) = J - q I$, shifting all eigenvalues strictly leftward by $-q$: $\operatorname{tr} J(q) = -0.2 - 2q < 0$ and $\det J(q) = q^2 + 0.2 q + 1 > 0$ for every $q \ge 0$, locking $\max_{q \ge 0} \operatorname{Re}\lambda(q) = -0.1000 < 0$ and proving that equal diffusion can **never** generate Turing patterns.
 

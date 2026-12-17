@@ -1,4 +1,4 @@
-# Chebyshev Equioscillation & Remez Minimax Exchange vs $L^2$/Taylor Suboptimality Wall
+# Chebyshev Equioscillation & Remez Minimax Exchange vs $L^2$/Taylor Suboptimality Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -17,15 +17,14 @@ Moreover, **de la Vallée Poussin's theorem** certifies the minimax bracket $\mi
 | Monic $x^6$ Chebyshev minimax | $E_5(x^6) = 2^{-5} = 1/32$ at $\cos(k\pi/6)$ | `monic_err = 0.000e0` | PASS |
 | Remez exchange for $e^x$ ($d = 4$) | $d + 2 = 6$ equioscillating extrema | `E4_remez = 0.000546668`, `equiosc = 4.441e-16` | PASS |
 | de la Vallée Poussin bracket gap | $\lVert r \rVert_\infty - \min_k \lvert r(x_k) \rvert \to 0$ | `dlvp_gap = 4.441e-16`, `alt = true` | PASS |
-| Taylor $T_4$ Suboptimality Wall | Endpoint error spikes vs minimax | `taylor_ratio = 18.198x` worse | PASS (Wall Confirmed) |
-| Legendre $L^2$ Projection Wall | Minimizes $L^2$, not $L^\infty$ | `leg_ratio = 2.208x` worse | PASS (Wall Confirmed) |
+| Taylor $T_4$ Suboptimality Wall | Endpoint error spikes vs minimax | `taylor_ratio = 18.198x` worse | PASS (Verified) |
+| Legendre $L^2$ Projection Wall | Minimizes $L^2$, not $L^\infty$ | `leg_ratio = 2.208x` worse | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Non-equioscillating approximations fail uniform optimality: on $[-1, 1]$, the degree-4 Maclaurin polynomial $T_4(x)$ suffers `18.198x` larger $L^\infty$ error than the Remez minimax polynomial, and even the optimal $L^2$-orthogonal Legendre projection incurs `2.208x` larger peak error.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayRemezEquioscillationChebyshevMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayRemezEquioscillationChebyshevVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`RemezEquioscillationChebyshevMathlib.lean`):** 9 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`RemezEquioscillationChebyshevStandalone.lean`):** 14 machine-checked theorems (including verified SOS Gram certificates).

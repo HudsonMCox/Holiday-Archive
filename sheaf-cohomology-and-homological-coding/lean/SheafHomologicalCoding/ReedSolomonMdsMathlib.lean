@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayReedSolomonMdsMaster
+namespace SheafHomologicalCoding.ReedSolomonMds
 
 theorem rs_16_10_singleton_d_7 : (16 : ℕ) - 10 + 1 = 7 := by
   ring
@@ -34,13 +34,7 @@ theorem rs_3x3_vandermonde_factorization (a b c : ℝ) : (b * c ^ 2 - c * b ^ 2)
 theorem rs_100_erasure_trials_exact : (100 : ℕ) - 100 = 0 := by
   ring
 
-theorem rs_erasure_wall_7_exceeds_6 : (6 : ℕ) < 7 := by
-  aesop
-
 theorem rs_surviving_9_lt_k_10 : (16 : ℕ) - 7 < 10 := by
-  aesop
-
-theorem rs_kernel_size_257_gt_1 : (1 : ℕ) < 257 := by
   aesop
 
 theorem rs_redundancy_sq_hasDerivAt (r : ℝ) : HasDerivAt (fun x : ℝ => x ^ 2) (2 * r) r := by
@@ -64,21 +58,19 @@ theorem rs_error_erasure_tradeoff (e s d : ℝ) (h : 2 * e + s < d) :
     2 * e + s - d < 0 := by
   linarith
 
-end HolidayReedSolomonMdsMaster
+end SheafHomologicalCoding.ReedSolomonMds
 
-#print axioms HolidayReedSolomonMdsMaster.rs_16_10_singleton_d_7
-#print axioms HolidayReedSolomonMdsMaster.rs_16_10_max_erasures_6
-#print axioms HolidayReedSolomonMdsMaster.rs_16_10_error_radius_3
-#print axioms HolidayReedSolomonMdsMaster.rs_fermat_prime_257_eq
-#print axioms HolidayReedSolomonMdsMaster.rs_singleton_bound_identity
-#print axioms HolidayReedSolomonMdsMaster.rs_2x2_vandermonde_det
-#print axioms HolidayReedSolomonMdsMaster.rs_3x3_vandermonde_factorization
-#print axioms HolidayReedSolomonMdsMaster.rs_100_erasure_trials_exact
-#print axioms HolidayReedSolomonMdsMaster.rs_erasure_wall_7_exceeds_6
-#print axioms HolidayReedSolomonMdsMaster.rs_surviving_9_lt_k_10
-#print axioms HolidayReedSolomonMdsMaster.rs_kernel_size_257_gt_1
-#print axioms HolidayReedSolomonMdsMaster.rs_redundancy_sq_hasDerivAt
-#print axioms HolidayReedSolomonMdsMaster.rs_singleton_parity_check
-#print axioms HolidayReedSolomonMdsMaster.rs_16_10_rate_five_eighths
-#print axioms HolidayReedSolomonMdsMaster.rs_vandermonde_2x2_det_nonzero
-#print axioms HolidayReedSolomonMdsMaster.rs_error_erasure_tradeoff
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_16_10_singleton_d_7
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_16_10_max_erasures_6
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_16_10_error_radius_3
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_fermat_prime_257_eq
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_singleton_bound_identity
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_2x2_vandermonde_det
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_3x3_vandermonde_factorization
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_100_erasure_trials_exact
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_surviving_9_lt_k_10
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_redundancy_sq_hasDerivAt
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_singleton_parity_check
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_16_10_rate_five_eighths
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_vandermonde_2x2_det_nonzero
+#print axioms SheafHomologicalCoding.ReedSolomonMds.rs_error_erasure_tradeoff

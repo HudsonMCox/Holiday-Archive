@@ -1,4 +1,4 @@
-# Circular Drumhead Bessel Eigenmodes, Sturm–Liouville Orthogonality & Inharmonic Wall
+# Circular Drumhead Bessel Eigenmodes, Sturm–Liouville Orthogonality & Inharmonic Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -11,7 +11,7 @@ Small transverse vibrations of a clamped unit circular membrane satisfy the 2D H
    $$
 3. **McMahon Asymptotic Spacing:** $j_{0,k+1} - j_{0,k} \to \pi$ (`j_{0,5} - j_{0,4} = 3.139383`, within `2.209e-3` of $\pi$).
 
-## Honest Failure-Wall Control (Circular Drumhead Inharmonic Overtone Wall)
+## Failure-Wall Control (Circular Drumhead Inharmonic Overtone Wall)
 
 Unlike a 1D vibrating string whose eigenfrequencies are exact integer multiples $1 : 2 : 3 : \cdots$, circular membrane eigenfrequencies are incommensurable:
 

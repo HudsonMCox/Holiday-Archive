@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-15 Batch 2 (Suite 170):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 170):
 // Turing Diffusion-Driven Instability (Schnakenberg Morphogenesis) & Equal-Diffusion Stability Wall
 // Zero external crates; compiles with `rustc -O`.
 

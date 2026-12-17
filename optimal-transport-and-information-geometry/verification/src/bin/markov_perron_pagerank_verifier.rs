@@ -31,7 +31,7 @@ fn dobrushin_coeff(p: &[Vec<f64>]) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-7 #7 ORACLE: PERRON-FROBENIUS MARKOV MIXING, DOBRUSHIN & PERIODIC WALL ===");
+    println!("=== ORACLE: PERRON-FROBENIUS MARKOV MIXING, DOBRUSHIN & PERIODIC WALL ===");
     // 1. Google PageRank damping matrix G = alpha * P + (1 - alpha) * (1/N) * 11^T on 6-node directed web graph
     // Exact Dobrushin contraction theorem: tau_1(G) <= alpha = 0.85, guaranteeing geometric convergence <= 0.85^k!
     let n = 6usize;

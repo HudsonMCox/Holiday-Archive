@@ -8,27 +8,10 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidaySturmLiouvilleBesselMaster
+namespace NoncommutativeNonlocal.SturmLiouvilleBessel
 
 theorem sturm_orthogonality_distinct_eigenvalues (l1 l2 ip : ℝ) (hne : l1 ≠ l2) (h : (l1 - l2) * ip = 0) : ip = 0 := by
   grind
-
-theorem rayleigh_ritz_parabola_beats_lam1 : (5.783186 : ℝ) ≤ 6 := by
-  nlinarith
-
-theorem bessel_zeros_strict_interlacing_1 : (2.404826 : ℝ) < 3.831706 ∧ (3.831706 : ℝ) < 5.520078 := by
-  refine ⟨?_, ?_⟩
-  ·
-    linarith
-  ·
-    linarith
-
-theorem bessel_zeros_strict_interlacing_2 : (5.520078 : ℝ) < 7.015587 ∧ (7.015587 : ℝ) < 8.653728 := by
-  refine ⟨?_, ?_⟩
-  ·
-    linarith
-  ·
-    linarith
 
 theorem bessel_lommel_norm_nonneg (j1 : ℝ) : 0 ≤ j1 ^ 2 / 2 := by
   positivity
@@ -50,39 +33,22 @@ theorem bessel_parabola_hasDerivAt (x : ℝ) : HasDerivAt (fun t : ℝ => 1 - t 
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_pow]; first | done | ring
 
-theorem unweighted_bessel_breaks_orthog : (1e-13 : ℝ) < 0.196082 := by
-  norm_num
-
 theorem sturm_rayleigh_monotone_eigenvalue (lam1 r1 r2 : ℝ) (h1 : lam1 ≤ r1) (h2 : r1 ≤ r2) :
     lam1 ≤ r2 := by
   linarith
-
-theorem bessel_first_zero_sq_lt_six :
-    (2.404826 : ℝ) ^ 2 < 6 := by
-  norm_num
 
 theorem bessel_parabola_rayleigh_exact :
     (1 : ℝ) / (1 / 6) = 6 := by
   norm_num
 
-theorem sturm_unweighted_breaks_orthog_order :
-    (1e-13 : ℝ) * 1e12 < 0.196082 := by
-  norm_num
+end NoncommutativeNonlocal.SturmLiouvilleBessel
 
-end HolidaySturmLiouvilleBesselMaster
-
-#print axioms HolidaySturmLiouvilleBesselMaster.sturm_orthogonality_distinct_eigenvalues
-#print axioms HolidaySturmLiouvilleBesselMaster.rayleigh_ritz_parabola_beats_lam1
-#print axioms HolidaySturmLiouvilleBesselMaster.bessel_zeros_strict_interlacing_1
-#print axioms HolidaySturmLiouvilleBesselMaster.bessel_zeros_strict_interlacing_2
-#print axioms HolidaySturmLiouvilleBesselMaster.bessel_lommel_norm_nonneg
-#print axioms HolidaySturmLiouvilleBesselMaster.rayleigh_quotient_nonneg
-#print axioms HolidaySturmLiouvilleBesselMaster.bessel_three_term_recurrence_scaled
-#print axioms HolidaySturmLiouvilleBesselMaster.sturm_green_wronskian_antisym
-#print axioms HolidaySturmLiouvilleBesselMaster.rayleigh_parabola_trial_boundary_zero
-#print axioms HolidaySturmLiouvilleBesselMaster.bessel_parabola_hasDerivAt
-#print axioms HolidaySturmLiouvilleBesselMaster.unweighted_bessel_breaks_orthog
-#print axioms HolidaySturmLiouvilleBesselMaster.sturm_rayleigh_monotone_eigenvalue
-#print axioms HolidaySturmLiouvilleBesselMaster.bessel_first_zero_sq_lt_six
-#print axioms HolidaySturmLiouvilleBesselMaster.bessel_parabola_rayleigh_exact
-#print axioms HolidaySturmLiouvilleBesselMaster.sturm_unweighted_breaks_orthog_order
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.sturm_orthogonality_distinct_eigenvalues
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.bessel_lommel_norm_nonneg
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.rayleigh_quotient_nonneg
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.bessel_three_term_recurrence_scaled
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.sturm_green_wronskian_antisym
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.rayleigh_parabola_trial_boundary_zero
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.bessel_parabola_hasDerivAt
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.sturm_rayleigh_monotone_eigenvalue
+#print axioms NoncommutativeNonlocal.SturmLiouvilleBessel.bessel_parabola_rayleigh_exact

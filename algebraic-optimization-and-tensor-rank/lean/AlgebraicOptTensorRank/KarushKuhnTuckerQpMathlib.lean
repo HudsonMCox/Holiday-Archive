@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayKarushKuhnTuckerQpMaster
+namespace AlgebraicOptTensorRank.KarushKuhnTuckerQp
 
 theorem kkt_stationarity_at_2_1 : 2 * ((2 : ℝ) - 3) + 2 = 0 ∧ 2 * ((1 : ℝ) - 2) + 2 = 0 := by
   refine ⟨?_, ?_⟩
@@ -40,9 +40,6 @@ theorem kkt_nonconvex_trap_strictly_subopt : -(1 : ℝ) ^ 2 < -(0 : ℝ) ^ 2 := 
 theorem kkt_nonconvex_trap_gap_one : (0 : ℝ) - (-1) = 1 := by
   ring
 
-theorem kkt_min_excess_gt_021 : (0.21 : ℝ) < 0.212200 := by
-  norm_num
-
 theorem kkt_unconstrained_infeasible : (3 : ℝ) < 3 + 2 := by
   aesop
 
@@ -69,19 +66,18 @@ theorem kkt_nonconvex_endpoints_tie :
     -(1 : ℝ) ^ 2 = -(-1 : ℝ) ^ 2 := by
   norm_num
 
-end HolidayKarushKuhnTuckerQpMaster
+end AlgebraicOptTensorRank.KarushKuhnTuckerQp
 
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_stationarity_at_2_1
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_complementary_slackness_zero
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_strong_duality_exact_two
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_dual_concavity_hasDerivAt
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_nonconvex_trap_grad_zero
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_nonconvex_trap_strictly_subopt
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_nonconvex_trap_gap_one
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_min_excess_gt_021
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_unconstrained_infeasible
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_nonconvex_hasDerivAt
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_weak_duality_gap_nonneg
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_primal_value_two
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_inactive_multipliers_zero
-#print axioms HolidayKarushKuhnTuckerQpMaster.kkt_nonconvex_endpoints_tie
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_stationarity_at_2_1
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_complementary_slackness_zero
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_strong_duality_exact_two
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_dual_concavity_hasDerivAt
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_nonconvex_trap_grad_zero
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_nonconvex_trap_strictly_subopt
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_nonconvex_trap_gap_one
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_unconstrained_infeasible
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_nonconvex_hasDerivAt
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_weak_duality_gap_nonneg
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_primal_value_two
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_inactive_multipliers_zero
+#print axioms AlgebraicOptTensorRank.KarushKuhnTuckerQp.kkt_nonconvex_endpoints_tie

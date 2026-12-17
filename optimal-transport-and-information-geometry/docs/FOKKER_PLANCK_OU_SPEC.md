@@ -1,4 +1,4 @@
-# Ornstein–Uhlenbeck Fokker–Planck Propagator, Bakry–Émery Log-Sobolev & Repulsive Wall
+# Ornstein–Uhlenbeck Fokker–Planck Propagator, Bakry–Émery Log-Sobolev & Repulsive Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -14,9 +14,9 @@ $$
 D_{\mathrm{KL}}(p_t \,\|\, p_\infty) \le e^{-2\theta t}\, D_{\mathrm{KL}}(p_0 \,\|\, p_\infty).
 $$
 
-## Honest Failure-Wall Control (Repulsive Inverted Potential $\theta = -1 < 0$)
+## Failure-Wall Control (Repulsive Inverted Potential $\theta = -1 < 0$)
 
-Inverting the potential to $\theta = -1 < 0$ destroys both stationarity and LSI contraction: the variance explodes exponentially via $v_{\mathrm{rep}}(t) = (v_0 + D) e^{2t} - D$, reaching $v_{\mathrm{rep}}(4) = 2831.1601$ ($5{,}662.32\times$ the confining stationary variance $v_\infty = 0.5$).
+Inverting the potential to $\theta = -1 < 0$ invalidates both stationarity and LSI contraction: the variance explodes exponentially via $v_{\mathrm{rep}}(t) = (v_0 + D) e^{2t} - D$, reaching $v_{\mathrm{rep}}(4) = 2831.1601$ ($5{,}662.32\times$ the confining stationary variance $v_\infty = 0.5$).
 
 ## Verification Summary
 

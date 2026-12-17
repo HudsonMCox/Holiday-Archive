@@ -1,4 +1,4 @@
-# Courant–Fischer Min–Max Variational Principle, Cauchy Eigenvalue Interlacing & Non-Normal Shear Wall
+# Courant–Fischer Min–Max Variational Principle, Cauchy Eigenvalue Interlacing & Non-Normal Shear Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -16,7 +16,7 @@ Two immediate geometric corollaries follow:
    $$
 2. **Weyl Rank-1 Monotonicity:** Adding a positive semidefinite rank-1 update $A' = A + u u^T$ shifts every eigenvalue upward within the next bracket ($\lambda_i(A) \le \lambda_i(A') \le \lambda_{i+1}(A)$) while increasing the trace by exactly $\lVert u \rVert_2^2$.
 
-## Honest Failure-Wall Control (Non-Normal / Defective Shear Catastrophe)
+## Failure-Wall Control (Non-Normal / Defective Shear Catastrophe)
 
 When symmetry is broken, both Rayleigh enclosure and Weyl Lipschitz stability collapse:
 

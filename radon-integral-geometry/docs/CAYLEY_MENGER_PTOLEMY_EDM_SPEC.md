@@ -1,4 +1,4 @@
-# Cayley-Menger Determinant, Ptolemy Cyclic Inequality & Non-Euclidean Wall
+# Cayley-Menger Determinant, Ptolemy Cyclic Inequality & Non-Euclidean Boundary Analysis
 
 ## Overview
 
@@ -23,5 +23,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`CayleyMengerPtolemyEdmMathlib.lean`)**: 16 theorems (general Heron-Cayley-Menger algebraic identity, right-triangle reduction, Ptolemy equality & strict kite gap, derivative identity, and non-Euclidean disproofs).
-- **Standalone Zero-Mathlib (`CayleyMengerPtolemyEdmStandalone.lean`)**: 18 theorems (15 core exact integer theorems + 3 live Holiday SOS certificates: `10x10` Cayley-Menger EDM Gram, `8x8` Ptolemy cyclic inversion, `6x6` Heron simplex volume).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`CayleyMengerPtolemyEdmStandalone.lean`)**: 18 theorems (15 core exact integer theorems + 3 live SOS certificates: `10x10` Cayley-Menger EDM Gram, `8x8` Ptolemy cyclic inversion, `6x6` Heron simplex volume).

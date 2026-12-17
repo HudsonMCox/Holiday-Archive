@@ -1,7 +1,6 @@
 # Combinatorial Hodge Theory for Matroids, Hodge–Riemann Relations, Mason Ultra-Log-Concavity & ALOV Basis-Exchange Sampling
 
 **Domain:** Adiprasito–Huh–Katz Combinatorial Hodge–Riemann $(1, n-1)$ Lorentzian Signature, Mason's Ultra-Log-Concavity, and Anari–Liu–Oveis Gharan–Vinzant (ALOV) $\lambda_2 \le 1 - 1/r$ Matroid Basis-Exchange Walks *(strictly zero twistor theory)*.
-**Holiday Discovery Server:** `local Holiday engine` (`tokens_seen_by_core = 0`).
 
 ---
 
@@ -19,6 +18,4 @@ On every matroid of rank $r$, the basis-generating polynomial is Lorentzian with
 | **Graphic $M(K_4)$ (skew 16)** | `(6, 3, 16)` | `true` | `1.0000` | `0.6452 <= 0.6667` | **`0.0001`** vs `0.0034` (**`34.0×` better**) |
 | **Graphic $M(W_5)$ (skew 15)** | `(8, 4, 45)` | `true` | `1.0000` | `0.7373 <= 0.7500` | **`0.0020`** vs `0.0487` (**`24.4×` better**) |
 | **Graphic $M(K_5)$ (skew 12)** | `(10, 4, 125)` | `true` | `1.0000` | `0.7293 <= 0.7500` | **`0.0010`** vs `0.0298` (**`29.8×` better**) |
-| **Non-Matroid Disjoint $U_{3,4}+U_{3,4}$** | `(8, 3, 8)` | `Exch=false` | `1.2857` | `1.0000` (fails!) | `0.5000` (disconnected fail-closed) |
-
-- **Holiday Engine Telemetry:** **`16/16` (`100%`) live Mode-2 proofs**, **`4/4` `err = 0.0` SOS certs** (`10×10`, `8×8`, two `6×6`), `OOD AUC = 0.8000`.
+| **Non-Matroid Disjoint $U_{3,4}+U_{3,4}$** | `(8, 3, 8)` | `Exch=false` | `1.2857` | `1.0000` (fails.) | `0.5000` (disconnected fail-closed) |

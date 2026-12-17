@@ -1,4 +1,4 @@
-# Continuous-Time Lyapunov Equation $A^T P + P A = -Q$, Hurwitz Stability & Unstable RHP Wall
+# Continuous-Time Lyapunov Equation $A^T P + P A = -Q$, Hurwitz Stability & Unstable RHP Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -16,7 +16,7 @@ $$
 
 giving exact energy dissipation $\frac{d}{dt} V(x(t)) = -\lVert x(t) \rVert_2^2 < 0$ along every non-zero trajectory.
 
-## Honest Failure-Wall Control (Unstable Right-Half-Plane Pole)
+## Failure-Wall Control (Unstable Right-Half-Plane Pole)
 
 Flipping the dynamics to $`A_u = \begin{pmatrix} 0 & 1 \\ 2 & 1 \end{pmatrix}`$ introduces an unstable RHP pole $\lambda_1 = +2 > 0$ ($\lambda_2 = -1$). Although $A_u^T P_u + P_u A_u = -I_2$ still has a unique symmetric solution $`P_u = \frac{1}{4}\begin{pmatrix} 3 & -1 \\ -1 & -1 \end{pmatrix}`$, its determinant is $\det(P_u) = -\frac{1}{4} < 0$ (**indefinite**), and the trajectory blows up from $\lVert x(0) \rVert = 1$ to $\lVert x(3) \rVert = 300.6832$.
 

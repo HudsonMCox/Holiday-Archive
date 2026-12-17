@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Spherical Geodesic Great Circles on S^2, Clairaut's Relation & Rhumb-Line Wall
+// Verification Numerical Oracle: Spherical Geodesic Great Circles on S^2, Clairaut's Relation & Rhumb-Line Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact great-circle geodesic distance vs constant-latitude parallel (rhumb line) at latitude phi = 60 deg (pi/3) spanning longitude Delta_lambda = 180 deg (pi):
@@ -14,7 +14,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: SPHERICAL GEODESICS S^2, CLAIRAUT RELATION & RHUMB-LINE WALL ===");
+    println!("=== VERIFICATION: SPHERICAL GEODESICS S^2, CLAIRAUT RELATION & RHUMB-LINE WALL ===");
 
     // 1. Antipodal-longitude points at latitude 60 deg (phi = pi/3): p1 = (cos(pi/3), 0, sin(pi/3)), p2 = (-cos(pi/3), 0, sin(pi/3))
     let phi = PI / 3.0;

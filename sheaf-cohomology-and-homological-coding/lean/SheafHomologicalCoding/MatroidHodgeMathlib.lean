@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayMatroidHodgeMaster
+namespace SheafHomologicalCoding.MatroidHodge
 
 theorem matroid_hr_2x2_reverse_cs_identity (u1 u2 v1 v2 : ℝ) : (u1 * v2 + u2 * v1) ^ 2 - 4 * (u1 * u2) * (v1 * v2) = (u1 * v2 - u2 * v1) ^ 2 := by
   ring
@@ -80,24 +80,24 @@ theorem false_nonmatroid_alov_bound_disproof :
     ¬ (∀ lam r : ℝ, 1 ≤ r → lam ≤ 1 - 1 / r) := by
   intro h; have h1 := h 1 3 (by norm_num); norm_num at h1
 
-end HolidayMatroidHodgeMaster
+end SheafHomologicalCoding.MatroidHodge
 
-#print axioms HolidayMatroidHodgeMaster.matroid_hr_2x2_reverse_cs_identity
-#print axioms HolidayMatroidHodgeMaster.matroid_hr_2x2_reverse_cs_nonneg
-#print axioms HolidayMatroidHodgeMaster.matroid_hr_3var_primitive_neg_identity
-#print axioms HolidayMatroidHodgeMaster.matroid_hr_3var_reverse_cs_identity
-#print axioms HolidayMatroidHodgeMaster.matroid_hr_3var_reverse_cs_nonneg
-#print axioms HolidayMatroidHodgeMaster.matroid_mason_ulc_strict_strengthening_over_m2
-#print axioms HolidayMatroidHodgeMaster.matroid_mason_ulc_strict_strengthening_over_m1
-#print axioms HolidayMatroidHodgeMaster.matroid_alov_uniform_exact_margin_identity
-#print axioms HolidayMatroidHodgeMaster.matroid_alov_cleared_spectral_gap
-#print axioms HolidayMatroidHodgeMaster.matroid_split_clique_hr_boundary_identity
-#print axioms HolidayMatroidHodgeMaster.matroid_double_phase_transition_separation
-#print axioms HolidayMatroidHodgeMaster.matroid_rayleigh_variance_reduction_2edge
-#print axioms HolidayMatroidHodgeMaster.matroid_rayleigh_k4_weighted_zero_card_var
-#print axioms HolidayMatroidHodgeMaster.matroid_rank_submodularity_marginal_identity
-#print axioms HolidayMatroidHodgeMaster.matroid_basis_du_trace_isospectral_2x3
-#print axioms HolidayMatroidHodgeMaster.matroid_kirchhoff_transfer_current_sq_nonneg
-#print axioms HolidayMatroidHodgeMaster.matroid_false_split_clique_always_lorentzian
-#print axioms HolidayMatroidHodgeMaster.alov_expansion_envelope_hasDerivAt
-#print axioms HolidayMatroidHodgeMaster.false_nonmatroid_alov_bound_disproof
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_hr_2x2_reverse_cs_identity
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_hr_2x2_reverse_cs_nonneg
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_hr_3var_primitive_neg_identity
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_hr_3var_reverse_cs_identity
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_hr_3var_reverse_cs_nonneg
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_mason_ulc_strict_strengthening_over_m2
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_mason_ulc_strict_strengthening_over_m1
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_alov_uniform_exact_margin_identity
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_alov_cleared_spectral_gap
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_split_clique_hr_boundary_identity
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_double_phase_transition_separation
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_rayleigh_variance_reduction_2edge
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_rayleigh_k4_weighted_zero_card_var
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_rank_submodularity_marginal_identity
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_basis_du_trace_isospectral_2x3
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_kirchhoff_transfer_current_sq_nonneg
+#print axioms SheafHomologicalCoding.MatroidHodge.matroid_false_split_clique_always_lorentzian
+#print axioms SheafHomologicalCoding.MatroidHodge.alov_expansion_envelope_hasDerivAt
+#print axioms SheafHomologicalCoding.MatroidHodge.false_nonmatroid_alov_bound_disproof

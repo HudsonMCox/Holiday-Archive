@@ -1,4 +1,4 @@
-# Arnold Cat Map $SL(2, \mathbb{Z})$ Mixing, Lucas Periodic Orbits & Discrete Pixel-Torus Recurrence Wall
+# Arnold Cat Map $SL(2, \mathbb{Z})$ Mixing, Lucas Periodic Orbits & Discrete Pixel-Torus Recurrence Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -24,15 +24,12 @@ Because every nonzero Fourier mode $k \in \mathbb{Z}^2 \setminus \lbrace 0 \rbra
 - **Exact Periodic Orbit Counts ($n = 1, \dots, 6$)**: `[1, 5, 16, 45, 121, 320]`, matching $L_{2n} - 2$ with zero error.
 - **Exact Fourier Mixing**: For $f(x, y) = \cos(2\pi x)$ and $g(x, y) = \cos(2\pi(2x + y))$, $\langle f \circ T^1, g \rangle = 0.500000000000$ (`err = 1.110e-16`), and $\max_{2 \le n \le 6} \lvert \langle f \circ T^n, g \rangle \rvert = 1.649 \times 10^{-16}$.
 
-## 3. Honest Failure Wall: Discrete Pixel-Torus Poincaré Recurrence (Dyson–Falk)
+## 3. boundary counterexample: Discrete Pixel-Torus Poincaré Recurrence (Dyson–Falk)
 
-Restricting Arnold's Cat Map to any finite rational pixel lattice $(\mathbb{Z} / N\mathbb{Z})^2$ completely destroys continuous-torus mixing: the map becomes a strictly periodic bijection with exact Dyson–Falk period $\Pi(N) \le 6N$:
+Restricting Arnold's Cat Map to any finite rational pixel lattice $(\mathbb{Z} / N\mathbb{Z})^2$ completely invalidates continuous-torus mixing: the map becomes a strictly periodic bijection with exact Dyson–Falk period $\Pi(N) \le 6N$:
 
 - $\Pi(10) = 30$, $\Pi(12) = 12$, $\Pi(100) = 150$.
 - Iterating $A^{30} \bmod 10$ across all $100$ points of $(\mathbb{Z}/10\mathbb{Z})^2$ restores every single state identically (`exact_10x10_mismatch = 0`).
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayArnoldCatErgodicMixingMaster.lean`)**: Exact $SL(2, \mathbb{Z})$ determinant & trace, characteristic polynomial square completion, exact Lucas periodic-orbit counts $N_1, \dots, N_6$, mixing decay, and discrete-period bounds (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayArnoldCatErgodicMixingVerified.lean`)**: 15 integer core theorems (including $\det(A^n - I) = 2 - \mathrm{tr}(A^n)$ for all $SL(2)$ matrices) + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`ArnoldCatErgodicMixingMathlib.lean`)**: Exact $SL(2, \mathbb{Z})$ determinant & trace, characteristic polynomial square completion, exact Lucas periodic-orbit counts $N_1, \dots, N_6$, mixing decay, and discrete-period bounds (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`ArnoldCatErgodicMixingStandalone.lean`)**: 15 integer core theorems (including $\det(A^n - I) = 2 - \mathrm{tr}(A^n)$ for all $SL(2)$ matrices) + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

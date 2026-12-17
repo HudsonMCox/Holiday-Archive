@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-18 Batch 1 Suite 1:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 1:
 // Oseledets Multiplicative Ergodic Theorem & Benettin QR Lyapunov Exponents
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

@@ -1,4 +1,4 @@
-# Fejér–Cesàro Fourier Summability & Wilbraham–Gibbs Overshoot Wall
+# Fejér–Cesàro Fourier Summability & Wilbraham–Gibbs Overshoot Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -16,14 +16,13 @@ Kernel positivity enforces a strict discrete maximum principle ($\sup \lvert F_N
 | :--- | :--- | :--- | :--- |
 | Fejér kernel $K_{32}$ positivity & unit integral | $K_{32} \ge 0$, $\frac{1}{2\pi}\int K_{32} = 1$ | `fejer_min = 1.979e-8`, `norm_err = 0.000e0` | PASS |
 | Square-wave Fejér sum $F_{32}$ | Zero Gibbs overshoot ($\max \le 1$) | `max_fejer = 0.981212`, `ov_fejer = 0.000e0` | PASS |
-| Wilbraham–Gibbs Wall (Dirichlet $S_{32}$) | Negative lobes, $L_{32} > 2.6$, `+17.90%` overshoot | `dirich_min = -14.131`, `L32 = 2.6813`, `gibbs_ov = 0.179305` | PASS (Wall Confirmed) |
+| Wilbraham–Gibbs Wall (Dirichlet $S_{32}$) | Negative lobes, $L_{32} > 2.6$, `+17.90%` overshoot | `dirich_min = -14.131`, `L32 = 2.6813`, `gibbs_ov = 0.179305` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Raw Fourier truncation $S_{32}$ violates kernel positivity (`min D_32 = -14.131`, $L^1$ norm `2.6813`) and permanently overshoots the square wave by `+17.93%` (`max = 1.179305`), matching the exact Wilbraham–Gibbs constant `0.178980`.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayCesaroFejerSummabilityMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayCesaroFejerSummabilityVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`CesaroFejerSummabilityMathlib.lean`):** 5 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`CesaroFejerSummabilityStandalone.lean`):** 8 machine-checked theorems (including verified SOS Gram certificates).

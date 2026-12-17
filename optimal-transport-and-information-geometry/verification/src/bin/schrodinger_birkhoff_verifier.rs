@@ -4,7 +4,7 @@
 //    Log-Domain Epsilon-Annealed + Anderson-Accelerated Schrodinger Bridge Solver
 // 3. Exact Bregman-KL Pythagorean Identity: KL(pi || P) = KL(pi || pi*) + KL(pi* || P) (< 1e-14)
 // 4. Doubly-Stochastic Attention / MoE Routing (exact load balance + Perron-Frobenius ||Px||_2 <= ||x||_2)
-// 5. Log-Sinkhorn Hilbert-Metric Decay Trajectory for Holiday LagrangianExtractorV18!
+// 5. Log-Sinkhorn Hilbert-Metric Decay Trajectory for formal LagrangianExtractorV18!
 //
 // Compile: rustc -O verification/src/bin/schrodinger_birkhoff_oracle.rs -o verification/src/bin/schrodinger_birkhoff_oracle
 

@@ -14,7 +14,7 @@ $$
 
 1. **Barbier's Theorem (Reuleaux Triangle, $w \equiv 1$)**: every body of constant width $w = 1$ has exact perimeter $\pi$, verified numerically to $3.589 \times 10^{-8}$ via both boundary arc length and 4096-angle Crofton integration.
 2. **Blaschke-Lebesgue Theorem**: among all constant-width bodies of width $1$, the Reuleaux triangle minimizes area at $\frac{\pi - \sqrt{3}}{2} \approx 0.704770923$, strictly below the unit-diameter disk area $\frac{\pi}{4} \approx 0.785398163$ (gap $> 0.080627$).
-3. **Honest Failure Wall (Non-Convex Greek Cross)**: a 12-edge unit-side Greek cross has true perimeter $12$, but Cauchy support-width integration measures only its octagonal convex hull $4 + 4\sqrt{2} \approx 9.656854$, strictly underestimating true perimeter by $2.343146$.
+3. **boundary counterexample (Non-Convex Greek Cross)**: a 12-edge unit-side Greek cross has true perimeter $12$, but Cauchy support-width integration measures only its octagonal convex hull $4 + 4\sqrt{2} \approx 9.656854$, strictly underestimating true perimeter by $2.343146$.
 
 ## Pure-Rust (`-O`) Oracle Verification Summary
 
@@ -29,5 +29,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`BuffonBarbierCroftonMathlib.lean`)**: 16 theorems (Barbier scaling invariance, width/perimeter/area bounds, Blaschke-Lebesgue strict inequality, derivative identity, and non-convex hull disproofs).
-- **Standalone Zero-Mathlib (`BuffonBarbierCroftonStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` Crofton support function, `8x8` Barbier constant width, `6x6` Blaschke-Lebesgue area).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`BuffonBarbierCroftonStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` Crofton support function, `8x8` Barbier constant width, `6x6` Blaschke-Lebesgue area).

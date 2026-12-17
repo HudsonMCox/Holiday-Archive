@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-4 #7: Elliptic Curves over Finite Fields E(F_p): Exact Chord-and-Tangent Group Law
+// : Elliptic Curves over Finite Fields E(F_p): Exact Chord-and-Tangent Group Law
 // Associativity (P+Q)+R = P+(Q+R), Hasse-Weil Bound |#E(F_p) - (p+1)| <= 2 sqrt(p) &
 // Honest Singular Discriminant Wall (4 a^3 + 27 b^2 == 0 mod p)!
 
@@ -64,7 +64,7 @@ fn ec_points(a: i64, b: i64, p: i64) -> Vec<Pt> {
 }
 
 fn main() {
-    println!("=== WAVE-4 #7 ORACLE: ELLIPTIC CURVE GROUP LAW E(F_p), HASSE-WEIL BOUND & SINGULAR WALL ===");
+    println!("=== ORACLE: ELLIPTIC CURVE GROUP LAW E(F_p), HASSE-WEIL BOUND & SINGULAR WALL ===");
 
     // 1. Exhaustive Associativity & Closure Verification on Smooth Curve E: y^2 = x^3 + 2x + 3 over F_29 (Delta != 0)
     let (a, b, p) = (2i64, 3i64, 29i64);

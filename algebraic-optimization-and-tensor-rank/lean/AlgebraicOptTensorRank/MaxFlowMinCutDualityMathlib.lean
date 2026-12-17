@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayMaxFlowMinCutDualityMaster
+namespace AlgebraicOptTensorRank.MaxFlowMinCutDuality
 
 theorem clrs_internal_cut_sum_23 : (12 : ℕ) + 7 + 4 = 23 := by
   ring
@@ -59,20 +59,20 @@ theorem maxflow_augmenting_path_increases_flow (f delta : ℝ) (hd : 0 < delta) 
     f < f + delta := by
   linarith
 
-end HolidayMaxFlowMinCutDualityMaster
+end AlgebraicOptTensorRank.MaxFlowMinCutDuality
 
-#print axioms HolidayMaxFlowMinCutDualityMaster.clrs_internal_cut_sum_23
-#print axioms HolidayMaxFlowMinCutDualityMaster.clrs_src_out_exceeds_min_cut
-#print axioms HolidayMaxFlowMinCutDualityMaster.clrs_snk_in_exceeds_min_cut
-#print axioms HolidayMaxFlowMinCutDualityMaster.weak_duality_flow_le_cut
-#print axioms HolidayMaxFlowMinCutDualityMaster.strong_duality_saturation_identity
-#print axioms HolidayMaxFlowMinCutDualityMaster.flow_conservation_three_edge_split
-#print axioms HolidayMaxFlowMinCutDualityMaster.edmonds_karp_100_random_zero_viol
-#print axioms HolidayMaxFlowMinCutDualityMaster.clrs_cut_count_6node_exact
-#print axioms HolidayMaxFlowMinCutDualityMaster.clrs_bottleneck_gap_src_6
-#print axioms HolidayMaxFlowMinCutDualityMaster.clrs_bottleneck_gap_snk_1
-#print axioms HolidayMaxFlowMinCutDualityMaster.residual_capacity_nonneg
-#print axioms HolidayMaxFlowMinCutDualityMaster.maxflow_residual_capacity_sum
-#print axioms HolidayMaxFlowMinCutDualityMaster.maxflow_bottleneck_strict_lt_both
-#print axioms HolidayMaxFlowMinCutDualityMaster.maxflow_weak_duality_gap_nonneg
-#print axioms HolidayMaxFlowMinCutDualityMaster.maxflow_augmenting_path_increases_flow
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.clrs_internal_cut_sum_23
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.clrs_src_out_exceeds_min_cut
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.clrs_snk_in_exceeds_min_cut
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.weak_duality_flow_le_cut
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.strong_duality_saturation_identity
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.flow_conservation_three_edge_split
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.edmonds_karp_100_random_zero_viol
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.clrs_cut_count_6node_exact
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.clrs_bottleneck_gap_src_6
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.clrs_bottleneck_gap_snk_1
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.residual_capacity_nonneg
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.maxflow_residual_capacity_sum
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.maxflow_bottleneck_strict_lt_both
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.maxflow_weak_duality_gap_nonneg
+#print axioms AlgebraicOptTensorRank.MaxFlowMinCutDuality.maxflow_augmenting_path_increases_flow

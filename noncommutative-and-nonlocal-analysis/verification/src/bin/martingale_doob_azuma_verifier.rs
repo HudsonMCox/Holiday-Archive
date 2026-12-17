@@ -1,10 +1,10 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-4 #2: Martingale Theory — Exact Doob Optional Stopping Theorem (Gambler's Ruin),
+// : Martingale Theory — Exact Doob Optional Stopping Theorem (Gambler's Ruin),
 // Exact Azuma-Hoeffding Sub-Gaussian Tail Concentration vs Markov/Chebyshev &
 // Honest Unbounded Stopping-Time Martingale Failure Wall (Doubling Strategy / St. Petersburg)!
 
 fn main() {
-    println!("=== WAVE-4 #2 ORACLE: DOOB OPTIONAL STOPPING, AZUMA-HOEFFDING & UNBOUNDED STOPPING WALL ===");
+    println!("=== ORACLE: DOOB OPTIONAL STOPPING, AZUMA-HOEFFDING & UNBOUNDED STOPPING WALL ===");
 
     // 1. Exact Doob Optional Stopping Theorem on Asymmetric & Fair Gambler's Ruin (state 0..=N, start k=7, N=20):
     // Fair random walk (p = 0.5): M_t = X_t is a martingale => E[X_tau] = k => P(hit N) = k/N = 7/20 = 0.35!

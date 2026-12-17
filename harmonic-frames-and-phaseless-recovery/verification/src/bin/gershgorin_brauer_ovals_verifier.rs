@@ -49,7 +49,7 @@ fn jacobi_eigs(mut a: Vec<Vec<f64>>) -> Vec<f64> {
 }
 
 fn main() {
-    println!("=== WAVE-9 #2 ORACLE: GERSHGORIN CIRCLES, BRAUER CASSINI OVALS & SINGULARITY WALL ===");
+    println!("=== ORACLE: GERSHGORIN CIRCLES, BRAUER CASSINI OVALS & SINGULARITY WALL ===");
     // 1. Strictly diagonally dominant 6x6 symmetric matrix: verify ALL 6 eigenvalues lie inside Gershgorin union,
     // inside tighter Brauer Cassini ovals |lam - a_ii||lam - a_jj| <= R_i R_j, and strictly > 0 (Levy-Desplanques)!
     let a: Vec<Vec<f64>> = vec![

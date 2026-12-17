@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayMeanFieldGameHjbMaster
+namespace OptimalTransportInfoGeom.MeanFieldGameHjb
 
 theorem lasry_lions_monotone_inner_nonneg (gamma m1 m2 : ℝ) (hg : 0 ≤ gamma) : 0 ≤ (gamma * m1 - gamma * m2) * (m1 - m2) := by
   nlinarith [sq_nonneg (gamma - m1), sq_nonneg (m1 - m2), sq_nonneg (m2 - gamma)]
@@ -44,35 +44,23 @@ theorem false_antimonotone_mfg_always_unique : ¬ (∀ (gamma : ℝ), 0 ≤ 1 + 
   have hcex := h (-2 : ℝ)
   norm_num at hcex
 
-theorem lasry_lions_anti_monotone_witness :
-    (1 : ℝ) + (-2.5) / (2 * 0.5) = -1.5 ∧ (-1.5 : ℝ) < 0 := by norm_num
-
 theorem mfg_congestion_excess_exact (gamma p : ℝ) :
     gamma * (p ^ 2 + (1 - p) ^ 2) - gamma / 2 = gamma / 2 * (2 * p - 1) ^ 2 := by ring
-
-theorem mfg_social_vs_nash_gap_witness :
-    (1.476773 : ℝ) < 1.490151 := by norm_num
 
 theorem mfg_bernoulli_variance_nonneg (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) :
     0 ≤ p * (1 - p) := by nlinarith
 
-theorem false_antimonotone_mfg_unique_disproof :
-    ¬ ((1 : ℝ) + (-2.5) / (2 * 0.5) ≥ 0) := by norm_num
+end OptimalTransportInfoGeom.MeanFieldGameHjb
 
-end HolidayMeanFieldGameHjbMaster
-
-#print axioms HolidayMeanFieldGameHjbMaster.lasry_lions_monotone_inner_nonneg
-#print axioms HolidayMeanFieldGameHjbMaster.lasry_lions_jacobian_ge_one
-#print axioms HolidayMeanFieldGameHjbMaster.lasry_lions_strict_uniqueness_gap
-#print axioms HolidayMeanFieldGameHjbMaster.mfg_gibbs_mass_conservation
-#print axioms HolidayMeanFieldGameHjbMaster.congestion_social_cost_quadratic_convex
-#print axioms HolidayMeanFieldGameHjbMaster.price_of_anarchy_excess_nonneg
-#print axioms HolidayMeanFieldGameHjbMaster.marginal_externality_twice_private_cost
-#print axioms HolidayMeanFieldGameHjbMaster.mfg_potential_difference_identity
-#print axioms HolidayMeanFieldGameHjbMaster.congestion_social_cost_hasDerivAt
-#print axioms HolidayMeanFieldGameHjbMaster.false_antimonotone_mfg_always_unique
-#print axioms HolidayMeanFieldGameHjbMaster.lasry_lions_anti_monotone_witness
-#print axioms HolidayMeanFieldGameHjbMaster.mfg_congestion_excess_exact
-#print axioms HolidayMeanFieldGameHjbMaster.mfg_social_vs_nash_gap_witness
-#print axioms HolidayMeanFieldGameHjbMaster.mfg_bernoulli_variance_nonneg
-#print axioms HolidayMeanFieldGameHjbMaster.false_antimonotone_mfg_unique_disproof
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.lasry_lions_monotone_inner_nonneg
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.lasry_lions_jacobian_ge_one
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.lasry_lions_strict_uniqueness_gap
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.mfg_gibbs_mass_conservation
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.congestion_social_cost_quadratic_convex
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.price_of_anarchy_excess_nonneg
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.marginal_externality_twice_private_cost
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.mfg_potential_difference_identity
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.congestion_social_cost_hasDerivAt
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.false_antimonotone_mfg_always_unique
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.mfg_congestion_excess_exact
+#print axioms OptimalTransportInfoGeom.MeanFieldGameHjb.mfg_bernoulli_variance_nonneg

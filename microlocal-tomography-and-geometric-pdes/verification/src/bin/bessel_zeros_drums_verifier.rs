@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-14 Batch 2 (Suite 159):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 159):
 // Circular Drumhead Bessel Eigenmodes, Sturm-Liouville Orthogonality & Inharmonic Overtone Wall
 // Zero external crates; compiles with `rustc -O`.
 

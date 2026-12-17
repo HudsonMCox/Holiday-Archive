@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayTutteChromaticPlanarMaster
+namespace AlgebraicOptTensorRank.TutteChromaticPlanar
 
 theorem chromatic_k4_expanded_identity (k : ℝ) : k * (k - 1) * (k - 2) * (k - 3) = k ^ 4 - 6 * k ^ 3 + 11 * k ^ 2 - 6 * k := by
   ring
@@ -64,21 +64,21 @@ theorem euler_planar_min_degree_le_five (V E : ℤ) (hV : 3 ≤ V) (hE : E ≤ 3
     2 * E < 6 * V := by
   linarith
 
-end HolidayTutteChromaticPlanarMaster
+end AlgebraicOptTensorRank.TutteChromaticPlanar
 
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_k4_expanded_identity
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_c5_expanded_identity
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_k4_at_4_equals_24
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_c5_odd_cycle_no_2color
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_c5_at_3_equals_30
-#print axioms HolidayTutteChromaticPlanarMaster.euler_planar_edge_bound_from_triangulation
-#print axioms HolidayTutteChromaticPlanarMaster.euler_triangle_free_edge_bound
-#print axioms HolidayTutteChromaticPlanarMaster.kuratowski_k5_violates_planar_bound
-#print axioms HolidayTutteChromaticPlanarMaster.kuratowski_k33_violates_tri_free_bound
-#print axioms HolidayTutteChromaticPlanarMaster.platonic_icosahedron_euler_exact
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_k4_hasDerivAt
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_k5_at_4_vanishes
-#print axioms HolidayTutteChromaticPlanarMaster.platonic_all_five_euler_two
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_k4_three_colors_zero
-#print axioms HolidayTutteChromaticPlanarMaster.chromatic_c5_at_4_equals_240
-#print axioms HolidayTutteChromaticPlanarMaster.euler_planar_min_degree_le_five
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_k4_expanded_identity
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_c5_expanded_identity
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_k4_at_4_equals_24
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_c5_odd_cycle_no_2color
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_c5_at_3_equals_30
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.euler_planar_edge_bound_from_triangulation
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.euler_triangle_free_edge_bound
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.kuratowski_k5_violates_planar_bound
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.kuratowski_k33_violates_tri_free_bound
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.platonic_icosahedron_euler_exact
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_k4_hasDerivAt
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_k5_at_4_vanishes
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.platonic_all_five_euler_two
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_k4_three_colors_zero
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.chromatic_c5_at_4_equals_240
+#print axioms AlgebraicOptTensorRank.TutteChromaticPlanar.euler_planar_min_degree_le_five

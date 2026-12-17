@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-21 Batch 1 Suite 3:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 3:
 // Gronwall-Bellman Differential Inequality, Lipschitz Uniqueness & Non-Lipschitz Peano Bifurcation Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

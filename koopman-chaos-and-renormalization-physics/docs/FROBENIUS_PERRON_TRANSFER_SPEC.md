@@ -1,4 +1,4 @@
-# Logistic Map Ulam–von Neumann Invariant Density, Lyapunov $\ln 2$ & Period-3 Collapse Wall
+# Logistic Map Ulam–von Neumann Invariant Density, Lyapunov $\ln 2$ & Period-3 Collapse Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 with exact middle-half probability $\mathbb{P}(x \in [1/4, 3/4]) = 1/3$ and exact Lyapunov exponent $\lambda = \ln 2 = 0.69314718\ldots$
 
-## Honest Failure-Wall Control (Period-3 Stability Window Collapse)
+## Failure-Wall Control (Period-3 Stability Window Collapse)
 
 Decreasing the parameter slightly into the Sarkovskii period-3 window ($r = 3.835$) collapses the smooth invariant density into three contracting Dirac spikes: the 3-step return error hits `0.000e0` and the Lyapunov exponent plunges by more than $1.002$ to $\lambda = -0.309647 < 0$, refuting naive assumptions that chaotic ACIMs persist monotonically for all $r > r_\infty$.
 

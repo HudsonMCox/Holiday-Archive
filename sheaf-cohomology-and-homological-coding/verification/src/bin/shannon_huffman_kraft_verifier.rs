@@ -21,7 +21,7 @@ fn build_huffman_lengths(probs: &[f64]) -> Vec<usize> {
 }
 
 fn main() {
-    println!("=== WAVE-8 #2 ORACLE: SHANNON ENTROPY, KRAFT-MCMILLAN, HUFFMAN & SUB-ENTROPY WALL ===");
+    println!("=== ORACLE: SHANNON ENTROPY, KRAFT-MCMILLAN, HUFFMAN & SUB-ENTROPY WALL ===");
     // 1. Dyadic distribution p = [1/2, 1/4, 1/8, 1/16, 1/16]:
     // H(p) = 1.875 bits EXACT, Huffman lengths = [1, 2, 3, 4, 4], avg length L = 1.875 == H(p) (0.00e0 gap!), Kraft sum = 1.0000 exact!
     let p_dyadic: [f64; 5] = [0.5, 0.25, 0.125, 0.0625, 0.0625];

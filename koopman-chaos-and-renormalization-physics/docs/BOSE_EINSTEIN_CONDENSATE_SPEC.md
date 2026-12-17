@@ -1,9 +1,8 @@
-# 3D Bose–Einstein Condensation, Polylogarithm Criticality & 2D No-BEC Wall
+# 3D Bose–Einstein Condensation, Polylogarithm Criticality & 2D No-BEC Boundary Analysis
 
-- **Mathlib4 Suite:** `HolidayBoseEinsteinCondensateMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayBoseEinsteinCondensateVerified.lean`
+- **Mathlib4 Suite:** `BoseEinsteinCondensateMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `BoseEinsteinCondensateStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `bose_einstein_fugacity_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `10` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -19,4 +18,4 @@ In uniform 2D, the logarithmic divergence of $\mathrm{Li}_1(z)$ accommodates arb
 
 - **3D Critical Polylogarithm $\zeta(3/2)$:** Euler–Maclaurin matches exact `2.612375348685` to `8.88e-16`.
 - **Macroscopic Condensate Curve:** $T/T_c = 0.25 \Rightarrow N_0/N = 7/8 = 0.875000$; above $T_c$ ($1.5 T_c$), fugacity settles strictly below 1 at $z = 0.851169$ ($N_0 = 0$).
-- **Honest 2D Non-Condensation Wall:** $\mathrm{Li}_1(0.99) = 4.605170$ (`err = 3.20e-14`) climbs to `9.2103` at $z = 0.9999 \to +\infty$.
+- **2D Non-Condensation Wall:** $\mathrm{Li}_1(0.99) = 4.605170$ (`err = 3.20e-14`) climbs to `9.2103` at $z = 0.9999 \to +\infty$.

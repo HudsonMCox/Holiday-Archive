@@ -2,7 +2,7 @@
 // Zero external crates.
 
 fn main() {
-    println!("=== WAVE-8 #4 ORACLE: DISCRETE HARMONIC MEAN-VALUE, DIRICHLET ENERGY & SUBHARMONIC WALL ===");
+    println!("=== ORACLE: DISCRETE HARMONIC MEAN-VALUE, DIRICHLET ENERGY & SUBHARMONIC WALL ===");
     // 1. Solve discrete Laplace equation Delta_h u = 0 on 17x17 grid [0,1]^2 with harmonic boundary u(x,y) = x^2 - y^2
     // Exact analytic solution u*(x,y) = x^2 - y^2 is ALSO discretely harmonic (5-point stencil error = 0 identically)!
     let n = 17usize;

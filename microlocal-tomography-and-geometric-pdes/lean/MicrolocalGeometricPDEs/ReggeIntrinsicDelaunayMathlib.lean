@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayReggeIntrinsicDelaunayMaster
+namespace MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay
 
 theorem euler_polyhedron_closed_triangulated_edge_face (V E F : ℤ) (h : 2 * E = 3 * F) : 2 * (V - E + F) = 2 * V - F := by
   linear_combination -h
@@ -68,29 +68,25 @@ theorem delaunay_harmonic_average_in_unit_interval (w1 w2 w3 u1 u2 u3 : ℝ)
   · exact div_nonneg (by nlinarith) hs.le
   · rw [div_le_one hs]; nlinarith
 
-theorem negative_cotan_violates_max_principle_witness :
-    (-3.6833 : ℝ) / (44.1996 + (-3.6833)) < 0 := by norm_num
-
 theorem false_all_meshes_satisfy_dmp_disproof :
     ¬ (∀ w : ℝ, 0 ≤ w) := by
   intro h; have h1 := h (-1); norm_num at h1
 
-end HolidayReggeIntrinsicDelaunayMaster
+end MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay
 
-#print axioms HolidayReggeIntrinsicDelaunayMaster.euler_polyhedron_closed_triangulated_edge_face
-#print axioms HolidayReggeIntrinsicDelaunayMaster.regge_discrete_gauss_bonnet_algebraic
-#print axioms HolidayReggeIntrinsicDelaunayMaster.euler_tetrahedron_chi_two
-#print axioms HolidayReggeIntrinsicDelaunayMaster.euler_octahedron_chi_two
-#print axioms HolidayReggeIntrinsicDelaunayMaster.euler_torus_grid_chi_zero
-#print axioms HolidayReggeIntrinsicDelaunayMaster.euler_genus_formula
-#print axioms HolidayReggeIntrinsicDelaunayMaster.delaunay_positive_cotan_lower_bound
-#print axioms HolidayReggeIntrinsicDelaunayMaster.cotan_dirichlet_edge_energy_nonneg
-#print axioms HolidayReggeIntrinsicDelaunayMaster.delaunay_edge_flip_preserves_euler
-#print axioms HolidayReggeIntrinsicDelaunayMaster.heron_squared_area_identity
-#print axioms HolidayReggeIntrinsicDelaunayMaster.cotan_dirichlet_hasDerivAt
-#print axioms HolidayReggeIntrinsicDelaunayMaster.false_obtuse_cotan_always_nonneg
-#print axioms HolidayReggeIntrinsicDelaunayMaster.regge_gauss_bonnet_sphere_chi2
-#print axioms HolidayReggeIntrinsicDelaunayMaster.regge_gauss_bonnet_torus_chi0
-#print axioms HolidayReggeIntrinsicDelaunayMaster.delaunay_harmonic_average_in_unit_interval
-#print axioms HolidayReggeIntrinsicDelaunayMaster.negative_cotan_violates_max_principle_witness
-#print axioms HolidayReggeIntrinsicDelaunayMaster.false_all_meshes_satisfy_dmp_disproof
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.euler_polyhedron_closed_triangulated_edge_face
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.regge_discrete_gauss_bonnet_algebraic
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.euler_tetrahedron_chi_two
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.euler_octahedron_chi_two
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.euler_torus_grid_chi_zero
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.euler_genus_formula
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.delaunay_positive_cotan_lower_bound
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.cotan_dirichlet_edge_energy_nonneg
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.delaunay_edge_flip_preserves_euler
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.heron_squared_area_identity
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.cotan_dirichlet_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.false_obtuse_cotan_always_nonneg
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.regge_gauss_bonnet_sphere_chi2
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.regge_gauss_bonnet_torus_chi0
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.delaunay_harmonic_average_in_unit_interval
+#print axioms MicrolocalGeometricPDEs.ReggeIntrinsicDelaunay.false_all_meshes_satisfy_dmp_disproof

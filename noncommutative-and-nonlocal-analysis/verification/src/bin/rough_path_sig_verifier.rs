@@ -395,11 +395,11 @@ fn main() {
             println!("{{\"dim\": {}, \"gram\": [{}]}}", dim, g.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(", "));
         }
         "chiral_ood" => {
-            // Dimensionless Lyndon-Signature OOD classification of:
+            // Dimensionless Lyndon-Signature out-of-sample classification of:
             //   Class 1: Non-trivial Chiral Levy-Area Paths (nonzero signed area, under arbitrary unseen nonlinear time-warps!)
             //   Class 0: Tree-Like Backtracking Paths (X * X^{-1} with arbitrary unseen lengths & warps -> zero Levy area!)
             // Train on short paths (len = 32, warp in [0.8, 1.3], 24 samples)
-            // Test OOD on unseen long paths (len = 96, 160, 256) under extreme unseen warps (t^0.3..t^4.0, 60 samples!)
+            // Test out-of-sample on unseen long paths (len = 96, 160, 256) under extreme unseen warps (t^0.3..t^4.0, 60 samples!)
             let mut rng = SplitMix64(0xC418_A100_2026_7777u64);
             let make_feat = |len: usize, warp: f64, is_chiral: bool, rng: &mut SplitMix64| -> Vec<f64> {
                 let amp = 0.5 + 1.5 * rng.next_f64();

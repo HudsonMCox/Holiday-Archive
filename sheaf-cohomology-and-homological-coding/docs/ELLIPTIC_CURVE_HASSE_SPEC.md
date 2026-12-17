@@ -1,9 +1,8 @@
 # Elliptic Curves over Finite Fields E(F_p), Group Law & Hasse–Weil Bound
 
-- **Mathlib4 Suite:** `HolidayEllipticCurveHasseMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayEllipticCurveHasseVerified.lean`
+- **Mathlib4 Suite:** `EllipticCurveHasseMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `EllipticCurveHasseStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `birch_bsd_elliptic_ecdh_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `11` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -17,4 +16,4 @@ $$
 
 - **Exhaustive $E(\mathbb{F}_{29})$ Group-Law Audit (`y^2 = x^3 + 2x + 3`, `#E = 36`):** Checked all `46,656` triples with `0` associativity violations and `0` commutativity violations; $\lvert a_{29} \rvert = 6 \le 2\sqrt{29} = 10.770$.
 - **`secp256k1` Family (`y^2 = x^3 + 7`, $p = 31..509$):** `0` Hasse–Weil violations (`max |a_p|/(2 sqrt(p)) = 0.9878 <= 1.0`).
-- **Honest Singular Curve Wall ($y^2 = x^3$):** $\Delta = 0$ breaks the tangent law at $(0, 0)$.
+- **Singular Curve Wall ($y^2 = x^3$):** $\Delta = 0$ breaks the tangent law at $(0, 0)$.

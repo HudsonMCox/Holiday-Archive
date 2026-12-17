@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-17 Batch 2 (Suite 186):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 186):
 // Birkhoff-von Neumann Doubly Stochastic Polytope Decomposition & Non-Bistochastic Wall
 // Zero external crates; compiles with `rustc -O`.
 

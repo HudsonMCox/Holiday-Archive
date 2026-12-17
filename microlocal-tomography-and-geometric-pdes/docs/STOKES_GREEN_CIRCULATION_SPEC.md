@@ -1,4 +1,4 @@
-# Green–Stokes Circulation Theorem, Conservative Path Independence & Aharonov–Bohm Wall
+# Green–Stokes Circulation Theorem, Conservative Path Independence & Aharonov–Bohm Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -12,7 +12,7 @@ $$
 - For any conservative gradient field $\mathbf{G} = \nabla \phi$, mixed partials cancel ($\partial_x \partial_y \phi - \partial_y \partial_x \phi = 0$) and closed-loop circulation vanishes identically.
 - On the annulus $R_{\mathrm{in}} \le r \le R_{\mathrm{out}}$, outer minus inner circulation equals the exact annular curl integral $\frac{7\pi}{4}(R_{\mathrm{out}}^4 - R_{\mathrm{in}}^4)$.
 
-## Honest Topological Failure-Wall Control (Aharonov–Bohm / Punctured-Plane $H^1_{\mathrm{dR}}$ Wall)
+## Topological Failure-Wall Control (Aharonov–Bohm / Punctured-Plane $H^1_{\mathrm{dR}}$ Wall)
 
 On the punctured plane $\mathbb{R}^2 \setminus \lbrace 0 \rbrace$, the vortex 1-form
 

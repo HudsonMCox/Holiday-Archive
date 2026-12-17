@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-14 Batch 2 (Suite 162):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 162):
 // Exact Number-Theoretic Transform (NTT) over F_998244353, Finite-Field Parseval & Non-NTT Prime Wall
 // Zero external crates; compiles with `rustc -O`.
 

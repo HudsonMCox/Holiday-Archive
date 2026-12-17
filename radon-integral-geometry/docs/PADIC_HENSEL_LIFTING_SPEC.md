@@ -1,9 +1,8 @@
 # p-adic Hensel's Lemma, Quadratic Newton–Hensel Lifting in Z_p & Non-Residue Walls
 
-- **Mathlib4 Suite:** `HolidayPadicHenselLiftingMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayPadicHenselLiftingVerified.lean`
+- **Mathlib4 Suite:** `PadicHenselLiftingMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `PadicHenselLiftingStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `padic_hensel_newton_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `9` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -17,4 +16,4 @@ $$
 
 - **3-Step Quadratic Lifting to $p^8$ Precision:** $\sqrt{2} \in \mathbb{Z}_7$ lifts to `1802916 mod 7^8` (`x^2 mod 7^8 = 2` exact); $\sqrt{-1} \in \mathbb{Z}_5$ lifts to `280182 mod 5^8` (`(x^2 + 1) mod 5^8 = 0` exact).
 - **7-adic Ultrametric & Isosceles-Triangle Law (`1,024` pairs):** `0` ultrametric violations, `0` strict-isosceles violations.
-- **Honest Non-Residue Wall:** Formally proves $\forall x \in \mathbb{Z}/7\mathbb{Z},\ x^2 \neq 3$ and $\forall x \in \mathbb{Z}/5\mathbb{Z},\ x^2 \neq 2$, certifying zero liftable roots.
+- **Non-Residue Wall:** Formally proves $\forall x \in \mathbb{Z}/7\mathbb{Z},\ x^2 \neq 3$ and $\forall x \in \mathbb{Z}/5\mathbb{Z},\ x^2 \neq 2$, certifying zero liftable roots.

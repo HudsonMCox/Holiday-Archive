@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-18 Batch 2 Suite 2:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 2:
 // Classical Planar Isoperimetric Inequality, Bonnesen Deficit, Steiner Symmetrization & Figure-8 Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

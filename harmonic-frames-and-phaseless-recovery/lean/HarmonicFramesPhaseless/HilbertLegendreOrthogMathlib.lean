@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayHilbertLegendreOrthogMaster
+namespace HarmonicFramesPhaseless.HilbertLegendreOrthog
 
 theorem legendre_p2_eval_at_one : (3 * (1 : ℝ) ^ 2 - 1) / 2 = 1 := by
   ring
@@ -31,15 +31,6 @@ theorem hilbert_2x2_det_exact_1_12 : (1 : ℝ) * (1 / 3) - (1 / 2) * (1 / 2) = 1
 theorem hilbert_3x3_det_exact_1_2160 : (1 : ℝ) * ((1 / 3) * (1 / 5) - (1 / 4) * (1 / 4)) - (1 / 2) * ((1 / 2) * (1 / 5) - (1 / 4) * (1 / 3)) + (1 / 3) * ((1 / 2) * (1 / 4) - (1 / 3) * (1 / 3)) = 1 / 2160 := by
   ring
 
-theorem hilbert_h8_kappa_gt_3e10 : (3e10 : ℝ) < 3.387e10 := by
-  linarith
-
-theorem legendre_cd_err_lt_1e14 : (1.332e-15 : ℝ) < 1e-14 := by
-  norm_num
-
-theorem legendre_orth_err_lt_1e10 : (2.012e-11 : ℝ) < 1e-10 := by
-  norm_num
-
 theorem legendre_p2_hasDerivAt (x : ℝ) : HasDerivAt (fun t : ℝ => (3 * t ^ 2 - 1) / 2) (3 * x) x := by
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_pow]; first | done | ring
@@ -59,25 +50,17 @@ theorem legendre_bonnet_n1_coeff_identity (x : ℝ) :
     ((3 * x * x - 1) / 2) * 2 = 3 * x ^ 2 - 1 := by
   ring
 
-theorem hilbert_h8_beats_legendre_3e10x :
-    (1 : ℝ) * 3e10 < 3.387e10 := by
-  norm_num
+end HarmonicFramesPhaseless.HilbertLegendreOrthog
 
-end HolidayHilbertLegendreOrthogMaster
-
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_p2_eval_at_one
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_p3_eval_at_one
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_cd_n1_identity
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_cd_n1_cleared
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_norm_sq_pos
-#print axioms HolidayHilbertLegendreOrthogMaster.hilbert_2x2_det_exact_1_12
-#print axioms HolidayHilbertLegendreOrthogMaster.hilbert_3x3_det_exact_1_2160
-#print axioms HolidayHilbertLegendreOrthogMaster.hilbert_h8_kappa_gt_3e10
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_cd_err_lt_1e14
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_orth_err_lt_1e10
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_p2_hasDerivAt
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_28_inner_products
-#print axioms HolidayHilbertLegendreOrthogMaster.hilbert_2x2_det_pos
-#print axioms HolidayHilbertLegendreOrthogMaster.hilbert_3x3_det_collapse_180x
-#print axioms HolidayHilbertLegendreOrthogMaster.legendre_bonnet_n1_coeff_identity
-#print axioms HolidayHilbertLegendreOrthogMaster.hilbert_h8_beats_legendre_3e10x
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.legendre_p2_eval_at_one
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.legendre_p3_eval_at_one
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.legendre_cd_n1_identity
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.legendre_cd_n1_cleared
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.legendre_norm_sq_pos
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.hilbert_2x2_det_exact_1_12
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.hilbert_3x3_det_exact_1_2160
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.legendre_p2_hasDerivAt
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.legendre_28_inner_products
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.hilbert_2x2_det_pos
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.hilbert_3x3_det_collapse_180x
+#print axioms HarmonicFramesPhaseless.HilbertLegendreOrthog.legendre_bonnet_n1_coeff_identity

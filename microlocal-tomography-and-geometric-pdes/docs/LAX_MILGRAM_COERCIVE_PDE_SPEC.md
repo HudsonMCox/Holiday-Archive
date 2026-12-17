@@ -1,4 +1,4 @@
-# Lax–Milgram Coercive Non-Symmetric FEM & Indefinite Helmholtz Wall
+# Lax–Milgram Coercive Non-Symmetric FEM & Indefinite Helmholtz Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -9,14 +9,13 @@ The **Lax–Milgram Theorem** guarantees existence and uniqueness of weak soluti
 | Check | Exact / Analytic Target | Observed Output | Status |
 | :--- | :--- | :--- | :--- |
 | Non-symmetric P1 FEM ($\nu=1, b=3, c=2$) | Galerkin orthogonality & $O(h^2)$ $L^2$ convergence ($4.00\times$) | `res64 = 5.81e-14`, `err32 = 1.69e-4 -> err64 = 4.24e-5` (`ratio = 3.9981`) | PASS |
-| Indefinite Helmholtz Resonance Wall ($c = -\pi^2$) | Coercivity collapses ($\alpha = 0$); $O(N^2)$ divergence on mesh refinement | `wall_helm32 = 126.2 -> wall_helm64 = 504.7` (`3.999x` blowup) | PASS (Wall Confirmed) |
+| Indefinite Helmholtz Resonance Wall ($c = -\pi^2$) | Coercivity collapses ($\alpha = 0$); $O(N^2)$ divergence on mesh refinement | `wall_helm32 = 126.2 -> wall_helm64 = 504.7` (`3.999x` blowup) | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
-Shifting reaction to the first Dirichlet eigenvalue $c = -\pi^2$ destroys coercivity ($\alpha = \pi^2 - \pi^2 = 0$): refining the mesh from $N = 32$ to $N = 64$ does not converge — instead the discrete FEM solution blows up by `3.999x` (`126.2 -> 504.7`) along the resonant kernel $\sin(\pi x)$.
+Shifting reaction to the first Dirichlet eigenvalue $c = -\pi^2$ invalidates coercivity ($\alpha = \pi^2 - \pi^2 = 0$): refining the mesh from $N = 32$ to $N = 64$ does not converge — instead the discrete FEM solution blows up by `3.999x` (`126.2 -> 504.7`) along the resonant kernel $\sin(\pi x)$.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayLaxMilgramCoercivePdeMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayLaxMilgramCoercivePdeVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`LaxMilgramCoercivePdeMathlib.lean`):** 8 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`LaxMilgramCoercivePdeStandalone.lean`):** 11 machine-checked theorems (including verified SOS Gram certificates).

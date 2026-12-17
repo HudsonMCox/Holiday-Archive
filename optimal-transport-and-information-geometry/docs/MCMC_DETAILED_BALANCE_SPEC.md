@@ -1,4 +1,4 @@
-# Metropolis–Hastings Detailed Balance, Spectral Gap Mixing & Metastable Barrier Wall
+# Metropolis–Hastings Detailed Balance, Spectral Gap Mixing & Metastable Barrier Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -14,7 +14,7 @@ $$
 \chi^2(\mu_t \,\|\, \pi) \le \lambda_{\ast}^{2t} \, \chi^2(\mu_0 \,\|\, \pi), \qquad \operatorname{TV}(\mu_t, \pi) \le \frac{1}{2}\sqrt{\chi^2(\mu_t \,\|\, \pi)}.
 $$
 
-## Honest Failure-Wall Controls
+## Failure-Wall Controls
 
 1. **Metastable Double-Well Barrier Wall:** Introducing a barrier $E = (0, 2, 5, 8, 5, 2, 0)$ at inverse temperature $\beta = 1.5$ collapses the spectral gap by $>66{,}000\times$ from $\gamma = 0.192785$ (harmonic well) to $\gamma_{\mathrm{dw}} = 2.892 \times 10^{-6}$. Starting in the left well, after $200$ steps $99.9715\%$ of the probability mass remains trapped on the left ($\operatorname{TV} = 0.499716$).
 2. **Broken Detailed Balance (Kolmogorov Cycle Criterion Wall):** An asymmetric 3-state transition matrix violates Kolmogorov's cycle criterion with $\lvert P_{12}P_{23}P_{31} - P_{13}P_{32}P_{21} \rvert = 0.2865 \neq 0$, biasing its stationary distribution away from uniform by $\operatorname{TV} = 0.037787$.

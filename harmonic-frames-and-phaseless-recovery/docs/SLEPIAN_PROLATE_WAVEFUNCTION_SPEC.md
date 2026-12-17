@@ -1,4 +1,4 @@
-# Slepian–Landau–Pollak DPSS Time–Bandwidth Concentration & $2 W N$ Wall
+# Slepian–Landau–Pollak DPSS Time–Bandwidth Concentration & $2 W N$ Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -10,14 +10,13 @@
 | :--- | :--- | :--- | :--- |
 | Grünbaum–Slepian commutation ($N = 24, W = 1/6$) | $\lVert K T - T K \rVert_F = 0$, $\operatorname{Tr}(K) = 2 W N = 8$ | `comm_err = 3.187e-14`, `tr_err = 2.842e-14` | PASS |
 | In-band DPSS concentration ($k < 8$) | $\lambda_0 \approx 1$, step plunge at $k = 7 \to 8$ | `lam0 = 1.000000000`, `lam7 = 0.7052 -> lam8 = 0.2937`, `top8 = 95.52%` | PASS |
-| Shannon $2 W N$ Leakage Wall ($k = 13$, 14th mode) | Cannot pack $> 2 W N$ concentrated orthogonal modes | `lam13 = 1.339e-6`, `leak = 99.9999%`, `ratio = 746,992.3x` | PASS (Wall Confirmed) |
+| Shannon $2 W N$ Leakage Wall ($k = 13$, 14th mode) | Cannot pack $> 2 W N$ concentrated orthogonal modes | `lam13 = 1.339e-6`, `leak = 99.9999%`, `ratio = 746,992.3x` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Attempting to pack $14 > 2 W N = 8$ mutually orthogonal time-limited signals into bandwidth $[-W, W]$ hits the Landau–Pollak dimension wall: the 14th optimal DPSS retains only `1.339e-6` in-band energy (`99.9999%` out-of-band leakage, a `746,992.3x` concentration collapse from $\lambda_0$).
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidaySlepianProlateWavefunctionMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidaySlepianProlateWavefunctionVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`SlepianProlateWavefunctionMathlib.lean`):** 6 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`SlepianProlateWavefunctionStandalone.lean`):** 8 machine-checked theorems (including verified SOS Gram certificates).

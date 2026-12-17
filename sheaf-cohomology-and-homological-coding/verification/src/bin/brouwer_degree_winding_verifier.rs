@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-16 Batch 1 (Suite 171):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 171):
 // Topological Winding Number, Rouche Fundamental Theorem of Algebra & Origin-Crossing Jump Wall
 // Zero external crates; compiles with `rustc -O`.
 

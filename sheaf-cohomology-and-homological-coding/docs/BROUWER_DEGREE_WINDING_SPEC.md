@@ -1,4 +1,4 @@
-# Topological Winding Number, Rouché Fundamental Theorem of Algebra & Origin-Crossing Wall
+# Topological Winding Number, Rouché Fundamental Theorem of Algebra & Origin-Crossing Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -11,7 +11,7 @@ $$
 - For $z \mapsto z^n$ ($n \in \lbrace 1, 2, 3, -2 \rbrace$), $W = n$ to `2.515e-10`, remaining invariant (`err = 1.870e-10`) under large non-circular elliptic + harmonic homotopy deformations.
 - **Fundamental Theorem of Algebra (Rouché Jump):** For $p(z) = z^3 - 1$, $W(p(\lvert z \rvert = 0.5), 0) = 0$ while $W(p(\lvert z \rvert = 1.5), 0) = 3$, certifying exactly $3$ roots in the annulus $0.5 < \lvert z \rvert < 1.5$.
 
-## Honest Topological Failure-Wall Control (Singular Origin-Crossing Jump)
+## Topological Failure-Wall Control (Singular Origin-Crossing Jump)
 
 Translating the unit circle $\gamma_c(t) = (c + \cos t, \sin t)$ across the punctured origin at $c = 1$ triggers an unavoidable discontinuous jump: at $c = 0.99$, $W = 1.000000$; at $c = 1.01$ ($\Delta c = 0.02$), $W = 0$ (`-2.631e-11`), jumping by $\lvert \Delta W \rvert = 1.000000$.
 

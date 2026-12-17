@@ -1,0 +1,33 @@
+{
+  "suite": "Azuma-Hoeffding Martingale Concentration (2^12 Exact) & Heavy-Jump 4294x Wall",
+  "module": "AzumaHoeffdingMartingale",
+  "verifier": "azuma_hoeffding_martingale_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_azuma_hoeffding_mgf_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_bounded_diff_subgauss_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_martingale_tail_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "AZUMA_HOEFFDING_ORACLE: sum_c2=34.1000 ah_viols=0 max_ratio=0.317645 mgf=44.1359 mgf_b=70.9872 wall_mean=-1.110e-16 wall_tail=0.364208 wall_ah=8.482e-5 wall_ratio=4293.98x",
+    "AZUMA_HOEFFDING_MARTINGALE_ORACLE_PASS"
+  ]
+}

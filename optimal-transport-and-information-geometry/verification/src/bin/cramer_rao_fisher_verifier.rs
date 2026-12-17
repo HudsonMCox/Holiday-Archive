@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Cramer-Rao Lower Bound (CRLB), Fisher Information & Biased-Estimator Wall
+// Verification Numerical Oracle: Cramer-Rao Lower Bound (CRLB), Fisher Information & Biased-Estimator Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact Gaussian mean estimation N(mu, sigma^2=4.0, n=25):
@@ -14,7 +14,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: CRAMER-RAO LOWER BOUND, FISHER INFORMATION & BIASED ESTIMATOR WALL ===");
+    println!("=== VERIFICATION: CRAMER-RAO LOWER BOUND, FISHER INFORMATION & BIASED ESTIMATOR WALL ===");
 
     // 1. Exact analytical & algebraic verification across 50 unbiased weighted linear estimators sum(w_i) = 1
     //    For iid X_i ~ (mu, sigma^2), Var(sum w_i X_i) = sigma^2 * sum(w_i^2) >= sigma^2 / n (Cauchy-Schwarz!)

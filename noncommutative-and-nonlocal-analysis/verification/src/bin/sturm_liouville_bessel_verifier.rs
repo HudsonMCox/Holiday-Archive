@@ -37,7 +37,7 @@ fn bisect_root<F: Fn(f64) -> f64>(f: F, mut lo: f64, mut hi: f64) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-7 #1 ORACLE: STURM-LIOUVILLE BESSEL ZEROS INTERLACING & ORTHOGONALITY ===");
+    println!("=== ORACLE: STURM-LIOUVILLE BESSEL ZEROS INTERLACING & ORTHOGONALITY ===");
     // 1. First 4 zeros of J0 and J1 via bisection: verify strict Sturm interlacing z_{0,1} < z_{1,1} < z_{0,2} < z_{1,2} < z_{0,3} < z_{1,3}
     let j0_brackets = [(2.0, 3.0), (5.0, 6.0), (8.0, 9.0), (11.0, 12.5)];
     let j1_brackets = [(3.0, 4.5), (6.5, 7.5), (9.5, 11.0), (12.8, 14.0)];

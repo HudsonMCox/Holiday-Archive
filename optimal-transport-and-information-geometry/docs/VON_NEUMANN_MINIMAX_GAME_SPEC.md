@@ -1,4 +1,4 @@
-# von Neumann Minimax Theorem, Zero-Sum Mixed Nash Equilibrium & Pure-Strategy Wall
+# von Neumann Minimax Theorem, Zero-Sum Mixed Nash Equilibrium & Pure-Strategy Boundary Analysis
 
 ## Overview
 
@@ -26,5 +26,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`VonNeumannMinimaxGameMathlib.lean`)**: 16 theorems (exact bilinear saddle factorization, indifference equations, simplex bounds, derivative identity, and pure-strategy gap disproofs).
-- **Standalone Zero-Mathlib (`VonNeumannMinimaxGameStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` von Neumann minimax saddle, `8x8` zero-sum Nash simplex, `6x6` bilinear payoff duality).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`VonNeumannMinimaxGameStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` von Neumann minimax saddle, `8x8` zero-sum Nash simplex, `6x6` bilinear payoff duality).

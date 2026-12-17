@@ -1,20 +1,20 @@
 /-!
-# HolidayMinPlusNetCalcVerified.lean
+# AlgebraicOptTensorRank.MinPlusNetCalcStandalone.lean
 Standalone Zero-Mathlib Lean 4 Verification Suite for Round 10:
 Min-Plus Dioids & Deterministic Network Calculus — Inf-Convolution Service Concatenation,
 Pay-Bursts-Only-Once (PBOO) Theorem & Certified Real-Time Multi-Fabric Queueing Bounds.
 
 Total Verified Theorems: 20
 - 16 Core Standalone Min-Plus Dioid / Inf-Convolution / PBOO / Lindley / Backlog Theorems
-- 2 Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (rms = 4.37e-09)
-- 2 Live Holiday Mode 1 SOS Certificates (10x10 Multi-Hop Stability + 8x8 Token-Bucket Backlog Coercivity)
+- 2 Live formal LagrangianExtractorV18 Symplectic Conservation Theorems (rms = 4.37e-09)
+- 2 Live formal Mode 1 SOS Certificates (10x10 Multi-Hop Stability + 8x8 Token-Bucket Backlog Coercivity)
 
 Zero Mathlib, zero sorry, zero admit, zero native_decide, zero warnings.
 -/
 
-namespace HolidayMinPlusNetCalcVerified
+namespace AlgebraicOptTensorRank.MinPlusNetCalcStandalone
 
-private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
+private theorem sos_sq_nonneg (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
   | inl h => exact Int.mul_nonneg h h
   | inr h =>
@@ -22,7 +22,7 @@ private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
     have hm : 0 <= (-a) * (-a) := Int.mul_nonneg hn hn
     simpa [Int.neg_mul_neg] using hm
 
-private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m * q) : 0 <= q := by
+private theorem sos_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m * q) : 0 <= q := by
   cases Int.le_total 0 q with
   | inl hq => exact hq
   | inr hq =>
@@ -151,8 +151,8 @@ theorem pboo_deadline_certification_sound (d_sim d_pboo D_max : Int)
     (hsound : d_sim <= d_pboo) (hcert : d_pboo <= D_max) : d_sim <= D_max := by
   omega
 
--- === Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (17 & 18) ===
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- === Live formal LagrangianExtractorV18 Symplectic Conservation Theorems (17 & 18) ===
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -202,60 +202,59 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
 
--- === Live Holiday Mode 1 SOS Certificates (19 & 20: 10x10 & 8x8) ===
-theorem holiday_sos_multihop_minplus_stability_10x10_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_2 * x_0 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-1) * x_6 * x_4 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) := by
+-- === Live formal Mode 1 SOS Certificates (19 & 20: 10x10 & 8x8) ===
+theorem sos_multihop_minplus_stability_10x10_gram (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_2 * x_0 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-1) * x_6 * x_4 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) := by
   have h_id : 13167 * (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_2 * x_0 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-1) * x_6 * x_4 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) = 1463 * ((9 * x_0 + (-2) * x_1 + (-1) * x_2) * (9 * x_0 + (-2) * x_1 + (-1) * x_2)) + 19 * ((77 * x_1 + (-2) * x_2) * (77 * x_1 + (-2) * x_2)) + 1 * ((342 * x_2 + (-77) * x_3) * (342 * x_2 + (-77) * x_3)) + 112574 * ((x_3) * (x_3)) + 1463 * ((9 * x_4 + (-2) * x_5 + (-1) * x_6) * (9 * x_4 + (-2) * x_5 + (-1) * x_6)) + 19 * ((77 * x_5 + (-2) * x_6) * (77 * x_5 + (-2) * x_6)) + 1 * ((342 * x_6 + (-77) * x_7) * (342 * x_6 + (-77) * x_7)) + 112574 * ((x_7) * (x_7)) + 1463 * ((9 * x_8 + (-2) * x_9) * (9 * x_8 + (-2) * x_9)) + 112651 * ((x_9) * (x_9)) := by
     grind
-  have ht_0 : 0 <= 1463 * ((9 * x_0 + (-2) * x_1 + (-1) * x_2) * (9 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_1 : 0 <= 19 * ((77 * x_1 + (-2) * x_2) * (77 * x_1 + (-2) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_2 : 0 <= 1 * ((342 * x_2 + (-77) * x_3) * (342 * x_2 + (-77) * x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_3 : 0 <= 112574 * ((x_3) * (x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_4 : 0 <= 1463 * ((9 * x_4 + (-2) * x_5 + (-1) * x_6) * (9 * x_4 + (-2) * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_5 : 0 <= 19 * ((77 * x_5 + (-2) * x_6) * (77 * x_5 + (-2) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_6 : 0 <= 1 * ((342 * x_6 + (-77) * x_7) * (342 * x_6 + (-77) * x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_7 : 0 <= 112574 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_8 : 0 <= 1463 * ((9 * x_8 + (-2) * x_9) * (9 * x_8 + (-2) * x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_9 : 0 <= 112651 * ((x_9) * (x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
+  have ht_0 : 0 <= 1463 * ((9 * x_0 + (-2) * x_1 + (-1) * x_2) * (9 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_1 : 0 <= 19 * ((77 * x_1 + (-2) * x_2) * (77 * x_1 + (-2) * x_2)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_2 : 0 <= 1 * ((342 * x_2 + (-77) * x_3) * (342 * x_2 + (-77) * x_3)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_3 : 0 <= 112574 * ((x_3) * (x_3)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_4 : 0 <= 1463 * ((9 * x_4 + (-2) * x_5 + (-1) * x_6) * (9 * x_4 + (-2) * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_5 : 0 <= 19 * ((77 * x_5 + (-2) * x_6) * (77 * x_5 + (-2) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_6 : 0 <= 1 * ((342 * x_6 + (-77) * x_7) * (342 * x_6 + (-77) * x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_7 : 0 <= 112574 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_8 : 0 <= 1463 * ((9 * x_8 + (-2) * x_9) * (9 * x_8 + (-2) * x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_9 : 0 <= 112651 * ((x_9) * (x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
   have h_scaled : 0 <= 13167 * (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_2 * x_0 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-1) * x_6 * x_4 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) := by
     rw [h_id]
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
-  exact ultron_sos_cert_pos_of_mul 13167 (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_2 * x_0 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-1) * x_6 * x_4 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) (by decide) h_scaled
+  exact sos_pos_of_mul 13167 (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_2 * x_0 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-1) * x_6 * x_4 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) (by decide) h_scaled
 
-theorem holiday_sos_token_bucket_backlog_8x8_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 12 * x_7 * x_7) := by
+theorem sos_token_bucket_backlog_8x8_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 12 * x_7 * x_7) := by
   have h_id : 58380 * (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 12 * x_7 * x_7) = 4865 * ((12 * x_0 + (-2) * x_1 + (-1) * x_2) * (12 * x_0 + (-2) * x_1 + (-1) * x_2)) + 139 * ((70 * x_1 + (-1) * x_2) * (70 * x_1 + (-1) * x_2)) + 4 * ((417 * x_2 + (-70) * x_3) * (417 * x_2 + (-70) * x_3)) + 680960 * ((x_3) * (x_3)) + 4865 * ((12 * x_4 + (-2) * x_5 + (-1) * x_6) * (12 * x_4 + (-2) * x_5 + (-1) * x_6)) + 139 * ((70 * x_5 + (-1) * x_6) * (70 * x_5 + (-1) * x_6)) + 4 * ((417 * x_6 + (-70) * x_7) * (417 * x_6 + (-70) * x_7)) + 680960 * ((x_7) * (x_7)) := by
     grind
-  have ht_0 : 0 <= 4865 * ((12 * x_0 + (-2) * x_1 + (-1) * x_2) * (12 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_1 : 0 <= 139 * ((70 * x_1 + (-1) * x_2) * (70 * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_2 : 0 <= 4 * ((417 * x_2 + (-70) * x_3) * (417 * x_2 + (-70) * x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_3 : 0 <= 680960 * ((x_3) * (x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_4 : 0 <= 4865 * ((12 * x_4 + (-2) * x_5 + (-1) * x_6) * (12 * x_4 + (-2) * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_5 : 0 <= 139 * ((70 * x_5 + (-1) * x_6) * (70 * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_6 : 0 <= 4 * ((417 * x_6 + (-70) * x_7) * (417 * x_6 + (-70) * x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_7 : 0 <= 680960 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
+  have ht_0 : 0 <= 4865 * ((12 * x_0 + (-2) * x_1 + (-1) * x_2) * (12 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_1 : 0 <= 139 * ((70 * x_1 + (-1) * x_2) * (70 * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_2 : 0 <= 4 * ((417 * x_2 + (-70) * x_3) * (417 * x_2 + (-70) * x_3)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_3 : 0 <= 680960 * ((x_3) * (x_3)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_4 : 0 <= 4865 * ((12 * x_4 + (-2) * x_5 + (-1) * x_6) * (12 * x_4 + (-2) * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_5 : 0 <= 139 * ((70 * x_5 + (-1) * x_6) * (70 * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_6 : 0 <= 4 * ((417 * x_6 + (-70) * x_7) * (417 * x_6 + (-70) * x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_7 : 0 <= 680960 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
   have h_scaled : 0 <= 58380 * (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 12 * x_7 * x_7) := by
     rw [h_id]
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
-  exact ultron_sos_cert_pos_of_mul 58380 (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 12 * x_7 * x_7) (by decide) h_scaled
+  exact sos_pos_of_mul 58380 (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 12 * x_7 * x_7) (by decide) h_scaled
 
-end HolidayMinPlusNetCalcVerified
+end AlgebraicOptTensorRank.MinPlusNetCalcStandalone
 
-#print axioms HolidayMinPlusNetCalcVerified.minplus_dioid_comm_assoc
-#print axioms HolidayMinPlusNetCalcVerified.minplus_dioid_distributivity_idempotency
-#print axioms HolidayMinPlusNetCalcVerified.rate_latency_inf_conv_bottleneck_bound
-#print axioms HolidayMinPlusNetCalcVerified.rate_latency_inf_conv_latency_additivity
-#print axioms HolidayMinPlusNetCalcVerified.pay_bursts_only_once_2hop_cleared
-#print axioms HolidayMinPlusNetCalcVerified.pay_bursts_only_once_3hop_cleared
-#print axioms HolidayMinPlusNetCalcVerified.horizontal_deviation_delay_overtake_exact
-#print axioms HolidayMinPlusNetCalcVerified.vertical_deviation_backlog_bound
-#print axioms HolidayMinPlusNetCalcVerified.lindley_queue_recursion_nonneg_and_drain
-#print axioms HolidayMinPlusNetCalcVerified.lindley_queue_strict_stability_margin
-#print axioms HolidayMinPlusNetCalcVerified.output_burstiness_tandem_accumulation
-#print axioms HolidayMinPlusNetCalcVerified.token_bucket_subadditivity_closure
-#print axioms HolidayMinPlusNetCalcVerified.pboo_monotone_bottleneck_rate_cleared
-#print axioms HolidayMinPlusNetCalcVerified.pboo_5hop_strict_savings
-#print axioms HolidayMinPlusNetCalcVerified.false_overloaded_queue_bounded_backlog_disproof
-#print axioms HolidayMinPlusNetCalcVerified.pboo_deadline_certification_sound
-#print axioms HolidayMinPlusNetCalcVerified.recovered_hamiltonian_symplectic_conservation
-#print axioms HolidayMinPlusNetCalcVerified.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms HolidayMinPlusNetCalcVerified.holiday_sos_multihop_minplus_stability_10x10_gram
-#print axioms HolidayMinPlusNetCalcVerified.holiday_sos_token_bucket_backlog_8x8_coercivity
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.minplus_dioid_comm_assoc
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.minplus_dioid_distributivity_idempotency
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.rate_latency_inf_conv_bottleneck_bound
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.rate_latency_inf_conv_latency_additivity
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.pay_bursts_only_once_2hop_cleared
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.pay_bursts_only_once_3hop_cleared
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.horizontal_deviation_delay_overtake_exact
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.vertical_deviation_backlog_bound
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.lindley_queue_recursion_nonneg_and_drain
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.lindley_queue_strict_stability_margin
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.output_burstiness_tandem_accumulation
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.token_bucket_subadditivity_closure
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.pboo_monotone_bottleneck_rate_cleared
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.pboo_5hop_strict_savings
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.false_overloaded_queue_bounded_backlog_disproof
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.pboo_deadline_certification_sound
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.recovered_hamiltonian_symplectic_conservation
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.sos_multihop_minplus_stability_10x10_gram
+#print axioms AlgebraicOptTensorRank.MinPlusNetCalcStandalone.sos_token_bucket_backlog_8x8_coercivity

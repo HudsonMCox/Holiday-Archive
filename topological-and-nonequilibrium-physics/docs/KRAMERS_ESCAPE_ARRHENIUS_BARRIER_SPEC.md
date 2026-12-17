@@ -1,4 +1,4 @@
-# Kramers–Arrhenius Double-Well Barrier Escape, Pontryagin MFPT & Low-Barrier High-T Wall
+# Kramers–Arrhenius Double-Well Barrier Escape, Pontryagin MFPT & Low-Barrier High-T Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -31,12 +31,9 @@ $$
 
 The Arrhenius activation slope $-\Delta \ln k / \Delta (1/T)$ reproduces $\Delta U = 0.25$ to `5.551e-17` (Kramers) and `5.671e-4` (exact Pontryagin MFPT).
 
-## 3. Honest Failure Wall: Low-Barrier High-Temperature Breakdown ($T = 5.0$)
+## 3. boundary counterexample: Low-Barrier High-Temperature Breakdown ($T = 5.0$)
 
 At $T = 5.0$ ($\Delta U / T = 1/20 \ll 1$), thermal diffusion dominates and the harmonic saddle-point Laplace approximation saturates at the fixed prefactor $\sqrt{2}/(2\pi) \approx 0.225$, predicting $k_{\mathrm{Kramers}} = 0.214101843$ versus exact $k_{\mathrm{exact}} = 1.130714052$ — an **81.06% breakdown**.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayKramersEscapeArrheniusBarrierMaster.lean`)**: Exact potential nonnegativity, even symmetry, first & second `HasDerivAt` curvature proofs, Arrhenius slope bounds, and low-barrier breakdown wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayKramersEscapeArrheniusBarrierVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`KramersEscapeArrheniusBarrierMathlib.lean`)**: Exact potential nonnegativity, even symmetry, first & second `HasDerivAt` curvature proofs, Arrhenius slope bounds, and low-barrier breakdown wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`KramersEscapeArrheniusBarrierStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

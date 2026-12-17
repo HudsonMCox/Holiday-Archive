@@ -1,4 +1,4 @@
-# Sanov Large Deviations, Csiszár I-Projection Pythagorean Law & Reverse-KL / CLT Tail Wall
+# Sanov Large Deviations, Csiszár I-Projection Pythagorean Law & Reverse-KL / CLT Tail Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -23,13 +23,10 @@ with exact equality on the boundary hyperplane $\mathbb{E}_p[X] = 1.4$.
 - **Interior Pythagorean Inequality**: `0` violations across the dense 5,151-point simplex grid.
 - **Exact Multinomial Convergence ($n = 80$)**: $-\frac{1}{80}\ln \mathbb{P}_q(\bar{X}_{80} \ge 1.4) = 0.405157084$ (`gap_to_I* = 0.030215`).
 
-## 3. Honest Failure Walls
+## 3. Boundary Conditions and Counterexamples
 
 1. **KL Asymmetry / Reverse-KL Failure**: $D_{\mathrm{KL}}(p^{\ast} \Vert q) = 0.374941588 \neq 0.386212556 = D_{\mathrm{KL}}(q \Vert p^{\ast})$ (`gap = 0.011271`), showing that reverse KL is not the Sanov rate function.
 2. **Naive Gaussian CLT Far-Tail Breakdown**: At the extreme boundary $\mu = 2.0$, the exact Sanov exponent is $-\ln(0.2) = \ln 5 = 1.609437912$, whereas the quadratic Gaussian CLT approximation predicts $(2.0 - 0.7)^2 / (2 \cdot 0.61) = \frac{169}{122} = 1.385245902$ — an exponential rate underestimation of **13.93%**.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayKullbackLeiblerSanovExponentMaster.lean`)**: Exact simplex/moment/variance identities, boundary affine parametrization, `HasDerivAt`, and both KL asymmetry and CLT tail underestimation walls (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayKullbackLeiblerSanovExponentVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`KullbackLeiblerSanovExponentMathlib.lean`)**: Exact simplex/moment/variance identities, boundary affine parametrization, `HasDerivAt`, and both KL asymmetry and CLT tail underestimation walls (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`KullbackLeiblerSanovExponentStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

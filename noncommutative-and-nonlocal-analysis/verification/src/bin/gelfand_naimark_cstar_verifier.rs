@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-18 Batch 1 Suite 3:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 3:
 // Gelfand-Naimark C*-Algebra Norm Identity, Spectral Radius Formula & Normal Functional Calculus
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

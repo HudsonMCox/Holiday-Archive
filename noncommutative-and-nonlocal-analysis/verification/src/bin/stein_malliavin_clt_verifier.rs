@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-3 #5: Stein's Method, Malliavin-Stein Fourth-Moment Normal Approximation (d_W1, Berry-Esseen)
+// : Stein's Method, Malliavin-Stein Fourth-Moment Normal Approximation (d_W1, Berry-Esseen)
 // & Honest Heavy-Tailed Cauchy Non-CLT Failure Wall!
 
 use std::f64::consts::PI;
@@ -18,7 +18,7 @@ fn std_norm_cdf(x: f64) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-3 #5 ORACLE: STEIN'S METHOD, MALLIAVIN 4TH-MOMENT CLT & CAUCHY WALL ===");
+    println!("=== ORACLE: STEIN'S METHOD, MALLIAVIN 4TH-MOMENT CLT & CAUCHY WALL ===");
 
     // 1. Exact Stein Characterization E[f'(Z) - Z f(Z)] = 0 via 40-point Gauss-Hermite / fine trap quadrature on [-8, 8]
     // Test polynomial & smooth test functions f(z) = z^3 + sin(z)

@@ -560,8 +560,8 @@ fn run_epistemic_2d(supermod: f64, cut_w: f64) {
     run_epistemic_4d(10.0, supermod, cut_w, 1.0);
 }
 
-/// Dimensionless OOD classification dataset: valid submodular (label=1) vs non-submodular/supermodular (label=0),
-/// trained on n=8 ground sets and tested on OOD n=14, 20, 28 ground sets!
+/// Dimensionless out-of-sample classification dataset: valid submodular (label=1) vs non-submodular/supermodular (label=0),
+/// trained on n=8 ground sets and tested on out-of-sample n=14, 20, 28 ground sets!
 fn run_ood_batch() {
     let mut rng = DetRng::new(1111_2026);
     println!("[");
@@ -618,7 +618,7 @@ fn run_ood_batch() {
         first = false;
         print!(
             "  {{\"split\": \"{}\", \"n\": {}, \"x\": [{:.6}, {:.6}, {:.6}, {:.6}], \"y\": {}}}",
-            if is_train { "train" } else { "ood" },
+            if is_train { "train" } else { "out_of_sample" },
             n, f0, f1, f2, f3, if is_submod { 1 } else { 0 }
         );
     }

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayRamseyTuranExtremalMaster
+namespace AlgebraicOptTensorRank.RamseyTuranExtremal
 
 theorem mantel_bipartite_amgm_bound (a b : ℝ) : a * b ≤ (a + b) ^ 2 / 4 := by
   nlinarith [sq_nonneg (a - b)]
@@ -34,9 +34,6 @@ theorem turan_density_r3_two_thirds : (1 : ℝ) - 1 / 3 = 2 / 3 := by
 theorem ramsey_k5_edge_count_10 : (5 : ℕ) * 4 / 2 = 10 := by
   ring
 
-theorem mantel_excess_edge_26_gt_25 : (25 : ℕ) < 26 := by
-  aesop
-
 theorem mantel_quad_hasDerivAt (n : ℝ) : HasDerivAt (fun x : ℝ => x ^ 2 / 4) (n / 2) n := by
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_pow]; first | done | ring
@@ -60,25 +57,19 @@ theorem ramsey_k5_c5_color_split :
     (5 : ℕ) + 5 = 10 := by
   norm_num
 
-theorem ramsey_r33_strictly_gt_5 :
-    (5 : ℕ) < 6 := by
-  norm_num
+end AlgebraicOptTensorRank.RamseyTuranExtremal
 
-end HolidayRamseyTuranExtremalMaster
-
-#print axioms HolidayRamseyTuranExtremalMaster.mantel_bipartite_amgm_bound
-#print axioms HolidayRamseyTuranExtremalMaster.mantel_t10_2_exact_25
-#print axioms HolidayRamseyTuranExtremalMaster.turan_t12_3_exact_48
-#print axioms HolidayRamseyTuranExtremalMaster.ramsey_k6_edge_count_15
-#print axioms HolidayRamseyTuranExtremalMaster.ramsey_k6_colorings_32768
-#print axioms HolidayRamseyTuranExtremalMaster.ramsey_pigeonhole_5_edges_forces_3
-#print axioms HolidayRamseyTuranExtremalMaster.turan_density_r3_two_thirds
-#print axioms HolidayRamseyTuranExtremalMaster.ramsey_k5_edge_count_10
-#print axioms HolidayRamseyTuranExtremalMaster.mantel_excess_edge_26_gt_25
-#print axioms HolidayRamseyTuranExtremalMaster.mantel_quad_hasDerivAt
-#print axioms HolidayRamseyTuranExtremalMaster.turan_three_part_sum_identity
-#print axioms HolidayRamseyTuranExtremalMaster.turan_three_part_le_third_sq
-#print axioms HolidayRamseyTuranExtremalMaster.turan_four_part_bound
-#print axioms HolidayRamseyTuranExtremalMaster.mantel_strict_equality_balanced
-#print axioms HolidayRamseyTuranExtremalMaster.ramsey_k5_c5_color_split
-#print axioms HolidayRamseyTuranExtremalMaster.ramsey_r33_strictly_gt_5
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.mantel_bipartite_amgm_bound
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.mantel_t10_2_exact_25
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.turan_t12_3_exact_48
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.ramsey_k6_edge_count_15
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.ramsey_k6_colorings_32768
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.ramsey_pigeonhole_5_edges_forces_3
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.turan_density_r3_two_thirds
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.ramsey_k5_edge_count_10
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.mantel_quad_hasDerivAt
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.turan_three_part_sum_identity
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.turan_three_part_le_third_sq
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.turan_four_part_bound
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.mantel_strict_equality_balanced
+#print axioms AlgebraicOptTensorRank.RamseyTuranExtremal.ramsey_k5_c5_color_split

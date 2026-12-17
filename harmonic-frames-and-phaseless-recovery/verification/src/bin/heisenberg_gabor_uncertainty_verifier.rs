@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Heisenberg-Gabor Uncertainty Principle (sigma_x * sigma_k >= 1/2), Gaussian Saturation & Boxcar Wall
+// Verification Numerical Oracle: Heisenberg-Gabor Uncertainty Principle (sigma_x * sigma_k >= 1/2), Gaussian Saturation & Boxcar Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact Gaussian wavepacket psi(x) = (2 alpha / pi)^{1/4} e^{-alpha x^2} across 6 scales alpha in {0.25, 0.5, 1.0, 2.0, 4.0, 8.0}:
@@ -12,7 +12,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: HEISENBERG-GABOR UNCERTAINTY, GAUSSIAN SATURATION & BOXCAR WALL ===");
+    println!("=== VERIFICATION: HEISENBERG-GABOR UNCERTAINTY, GAUSSIAN SATURATION & BOXCAR WALL ===");
 
     let n = 2048usize;
     let l = 24.0f64; // domain [-12, 12]

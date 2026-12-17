@@ -1,9 +1,8 @@
-# 2D Staggered Yee FDTD Maxwell Equations, Exact div(B)=0 & CFL Stability Wall
+# 2D Staggered Yee FDTD Maxwell Equations, Exact div(B)=0 & CFL Stability Boundary Analysis
 
-- **Mathlib4 Suite:** `HolidayMaxwellYeeFdtdCflMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayMaxwellYeeFdtdCflVerified.lean`
+- **Mathlib4 Suite:** `MaxwellYeeFdtdCflMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `MaxwellYeeFdtdCflStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `maxwell_yee_fdtd_cfl_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `12` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -17,4 +16,4 @@ $$
 ## 2. Verified Formal & Numerical Results
 
 - **Sub-CFL & Near-CFL Stability ($S = 0.50, 0.70 < 0.7071$, `400` steps):** `max|div_h(B)| = 1.94e-15`–`2.10e-15` (exact zero) with bounded Poynting energy (`E0 = 84.96 -> E400 = 84.65..87.26`).
-- **Honest Super-CFL Blowup Wall ($S = 0.78 > 1/\sqrt{2}$, `120` steps):** Energy explodes exponentially from `84.96` to **`1.286e62`** (`max|Ez| = 6.692e29`).
+- **Super-CFL Blowup Wall ($S = 0.78 > 1/\sqrt{2}$, `120` steps):** Energy explodes exponentially from `84.96` to **`1.286e62`** (`max|Ez| = 6.692e29`).

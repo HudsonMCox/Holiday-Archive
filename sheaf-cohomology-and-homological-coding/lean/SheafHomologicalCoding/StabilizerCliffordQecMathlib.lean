@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayStabilizerCliffordQecMaster
+namespace SheafHomologicalCoding.StabilizerCliffordQec
 
 theorem quantum_hamming_513_exact_saturation : (1 : ℕ) + 3 * 5 = 2 ^ (5 - 1) := by
   ring
@@ -30,9 +30,6 @@ theorem phase_s_preserves_symplectic_form_mod2 (x1 z1 x2 z2 : ℤ) : (x1 * (z2 +
 
 theorem cnot_preserves_symplectic_form (xc1 zc1 xt1 zt1 xc2 zc2 xt2 zt2 : ℤ) : (xc1 * (zc2 + zt2) + (zc1 + zt1) * xc2 + (xt1 + xc1) * zt2 + zt1 * (xt2 + xc2)) - (xc1 * zc2 + zc1 * xc2 + xt1 * zt2 + zt1 * xt2) = 2 * (xc1 * zt2 + zt1 * xc2) := by
   ring
-
-theorem gottesman_knill_poly_beats_exp_n16 : (16 : ℕ) * 16 < 2 ^ 16 := by
-  aesop
 
 theorem quantum_singleton_rate_bound (n k d : ℤ) (h : n - k ≥ 2 * (d - 1)) : k + 2 * d ≤ n + 2 := by
   nlinarith
@@ -76,26 +73,25 @@ theorem clifford_cnot_preserves_zmod2_symplectic (xc1 zc1 xt1 zt1 xc2 zc2 xt2 zt
 
 theorem steane_css_rate_margin : (7 : ℕ) - 1 ≥ 2 * (3 - 1) := by norm_num
 
-end HolidayStabilizerCliffordQecMaster
+end SheafHomologicalCoding.StabilizerCliffordQec
 
-#print axioms HolidayStabilizerCliffordQecMaster.quantum_hamming_513_exact_saturation
-#print axioms HolidayStabilizerCliffordQecMaster.quantum_hamming_713_slack
-#print axioms HolidayStabilizerCliffordQecMaster.quantum_singleton_513_exact
-#print axioms HolidayStabilizerCliffordQecMaster.symplectic_pauli_bilinear_sym
-#print axioms HolidayStabilizerCliffordQecMaster.hadamard_preserves_symplectic_form
-#print axioms HolidayStabilizerCliffordQecMaster.phase_s_preserves_symplectic_form_mod2
-#print axioms HolidayStabilizerCliffordQecMaster.cnot_preserves_symplectic_form
-#print axioms HolidayStabilizerCliffordQecMaster.gottesman_knill_poly_beats_exp_n16
-#print axioms HolidayStabilizerCliffordQecMaster.quantum_singleton_rate_bound
-#print axioms HolidayStabilizerCliffordQecMaster.pauli_error_count_3n
-#print axioms HolidayStabilizerCliffordQecMaster.clifford_tableau_dim_identity
-#print axioms HolidayStabilizerCliffordQecMaster.false_3qubit_code_saturates_hamming_d3
-#print axioms HolidayStabilizerCliffordQecMaster.false_quantum_singleton_allows_k_gt_n
-#print axioms HolidayStabilizerCliffordQecMaster.quantum_hamming_exact_513_perfect
-#print axioms HolidayStabilizerCliffordQecMaster.quantum_hamming_steane_713_nondegenerate
-#print axioms HolidayStabilizerCliffordQecMaster.quantum_hamming_4qubit_d3_impossible
-#print axioms HolidayStabilizerCliffordQecMaster.pauli_symplectic_commutator_zmod2
-#print axioms HolidayStabilizerCliffordQecMaster.clifford_hadamard_preserves_zmod2_symplectic
-#print axioms HolidayStabilizerCliffordQecMaster.clifford_phase_s_preserves_zmod2_symplectic
-#print axioms HolidayStabilizerCliffordQecMaster.clifford_cnot_preserves_zmod2_symplectic
-#print axioms HolidayStabilizerCliffordQecMaster.steane_css_rate_margin
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.quantum_hamming_513_exact_saturation
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.quantum_hamming_713_slack
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.quantum_singleton_513_exact
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.symplectic_pauli_bilinear_sym
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.hadamard_preserves_symplectic_form
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.phase_s_preserves_symplectic_form_mod2
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.cnot_preserves_symplectic_form
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.quantum_singleton_rate_bound
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.pauli_error_count_3n
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.clifford_tableau_dim_identity
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.false_3qubit_code_saturates_hamming_d3
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.false_quantum_singleton_allows_k_gt_n
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.quantum_hamming_exact_513_perfect
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.quantum_hamming_steane_713_nondegenerate
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.quantum_hamming_4qubit_d3_impossible
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.pauli_symplectic_commutator_zmod2
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.clifford_hadamard_preserves_zmod2_symplectic
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.clifford_phase_s_preserves_zmod2_symplectic
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.clifford_cnot_preserves_zmod2_symplectic
+#print axioms SheafHomologicalCoding.StabilizerCliffordQec.steane_css_rate_margin

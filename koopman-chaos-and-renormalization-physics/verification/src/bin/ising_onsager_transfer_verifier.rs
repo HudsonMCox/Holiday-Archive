@@ -2,7 +2,7 @@
 // Zero external crates.
 
 fn main() {
-    println!("=== WAVE-9 #5 ORACLE: ISING TRANSFER MATRIX, ONSAGER 2D CRITICALITY & 1D WALL ===");
+    println!("=== ORACLE: ISING TRANSFER MATRIX, ONSAGER 2D CRITICALITY & 1D WALL ===");
     // 1. 1D Ising ring of N = 16 spins with zero external field (J = 1, beta = 0.8 -> K = 0.8):
     // Exact brute-force partition function over ALL 2^16 = 65,536 spin states vs exact 2x2 transfer matrix
     // Z_N = lam_+^N + lam_-^N = (2 cosh K)^N + (2 sinh K)^N!

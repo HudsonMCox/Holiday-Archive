@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-2 #2: Gottesman-Knill Clifford Stabilizer Algebra, Symplectic F_2^{2n} Pauli Commutation,
+// : Gottesman-Knill Clifford Stabilizer Algebra, Symplectic F_2^{2n} Pauli Commutation,
 // Exact [5,1,3] Laflamme Perfect QEC & [7,1,3] Steane Codes, and O(n^2) Tableau vs 2^n Statevector.
 
 use std::time::Instant;
@@ -206,7 +206,7 @@ fn check_qec_code(name: &str, gens: &[&str], n: usize) {
 }
 
 fn main() {
-    println!("=== WAVE-2 #2 ORACLE: GOTTESMAN-KNILL CLIFFORD STABILIZERS & EXACT QEC CODES ===");
+    println!("=== ORACLE: GOTTESMAN-KNILL CLIFFORD STABILIZERS & EXACT QEC CODES ===");
 
     // 1. Exact [5,1,3] Laflamme Perfect Code (saturates Quantum Hamming bound: 1 + 3*5 = 16 = 2^4!)
     //    and [7,1,3] Steane CSS Code

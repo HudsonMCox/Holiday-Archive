@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayBchBerlekampMasseyMaster
+namespace SheafHomologicalCoding.BchBerlekampMassey
 
 theorem singleton_mds_rs15_9_exact : (15 : ℕ) - 9 + 1 = 7 := by
   ring
@@ -60,20 +60,20 @@ theorem rs15_9_four_errors_not_unique :
     ¬ (2 * (4 : ℕ) + 1 ≤ 7) := by
   norm_num
 
-end HolidayBchBerlekampMasseyMaster
+end SheafHomologicalCoding.BchBerlekampMassey
 
-#print axioms HolidayBchBerlekampMasseyMaster.singleton_mds_rs15_9_exact
-#print axioms HolidayBchBerlekampMasseyMaster.rs15_9_decoding_radius_three
-#print axioms HolidayBchBerlekampMasseyMaster.rs15_9_all_455_triples_count
-#print axioms HolidayBchBerlekampMasseyMaster.rs15_9_redundancy_equals_2t
-#print axioms HolidayBchBerlekampMasseyMaster.singleton_bound_tradeoff_sum
-#print axioms HolidayBchBerlekampMasseyMaster.unique_decoding_radius_sphere_disjoint
-#print axioms HolidayBchBerlekampMasseyMaster.beyond_radius_e4_exceeds_t3
-#print axioms HolidayBchBerlekampMasseyMaster.gf16_multiplicative_order_15
-#print axioms HolidayBchBerlekampMasseyMaster.bch_syndrome_count_exact_6
-#print axioms HolidayBchBerlekampMasseyMaster.rs_mds_code_rate_three_fifths
-#print axioms HolidayBchBerlekampMasseyMaster.rs15_9_codeword_count_pow
-#print axioms HolidayBchBerlekampMasseyMaster.singleton_mds_rate_distance_sum
-#print axioms HolidayBchBerlekampMasseyMaster.rs15_9_decoding_ball_disjoint
-#print axioms HolidayBchBerlekampMasseyMaster.rs15_9_redundancy_six
-#print axioms HolidayBchBerlekampMasseyMaster.rs15_9_four_errors_not_unique
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.singleton_mds_rs15_9_exact
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.rs15_9_decoding_radius_three
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.rs15_9_all_455_triples_count
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.rs15_9_redundancy_equals_2t
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.singleton_bound_tradeoff_sum
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.unique_decoding_radius_sphere_disjoint
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.beyond_radius_e4_exceeds_t3
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.gf16_multiplicative_order_15
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.bch_syndrome_count_exact_6
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.rs_mds_code_rate_three_fifths
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.rs15_9_codeword_count_pow
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.singleton_mds_rate_distance_sum
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.rs15_9_decoding_ball_disjoint
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.rs15_9_redundancy_six
+#print axioms SheafHomologicalCoding.BchBerlekampMassey.rs15_9_four_errors_not_unique

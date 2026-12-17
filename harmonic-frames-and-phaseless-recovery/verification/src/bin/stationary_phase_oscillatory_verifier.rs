@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-21 Batch 1 Suite 1:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 1:
 // Riemann-Lebesgue Oscillatory Decay, Kelvin Stationary Phase & Degenerate Cubic Airy Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

@@ -458,7 +458,7 @@ fn optimize_mera_disentangler_1d(x: &[f64]) -> (f64, f64, Vec<(usize, f64, f64, 
     (tu, PI / 4.0 - tu, traj)
 }
 
-/// Exact analytical/numerical oracle for Holiday-free Holiday `:8812` 4D/3D epistemic discovery:
+/// Exact analytical/numerical oracle for formal-free Verification `:8812` 4D/3D epistemic discovery:
 /// Evaluates relative correlation/compression error of:
 ///   - Binary MERA (disentangler_on >= 0.5): captures algebraic power-law C(r) ~ r^{-2*Delta}
 ///     with O(log N) depth and disentangled 2-vanishing-moment boundary cancellation!
@@ -484,7 +484,7 @@ fn exact_mera_epistemic_oracle(depth_l: f64, chi: f64, delta: f64, dis_on: f64) 
     }
 }
 
-/// Dimensionless OOD features separating Critical Power-Law Scale-Invariant states (label = 1,
+/// Dimensionless out-of-sample features separating Critical Power-Law Scale-Invariant states (label = 1,
 /// C(r) ~ r^{-2*Delta}) from Short-Range Gapped Exponential states (label = 0, C(r) ~ e^{-r/xi})
 /// across unseen system sizes N = 2^L!
 /// Features (all strictly dimensionless & scale-invariant!):
@@ -578,7 +578,7 @@ fn main() {
         return;
     }
 
-    if args.len() >= 2 && args[1] == "--ood-data" {
+    if args.len() >= 2 && args[1] == "--out_of_sample-data" {
         println!("split,N,label,f0,f1,f2,f3");
         for (idx, &n) in [32usize, 64, 128].iter().enumerate() {
             for rep in 0..4 {

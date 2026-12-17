@@ -101,7 +101,7 @@ fn combos(n: usize, k: usize) -> Vec<Vec<usize>> {
 }
 
 fn main() {
-    println!("=== WAVE-7 #4 ORACLE: 3D SIMPLICIAL DEC, EXACT d^2=0 CHAIN COMPLEX & HODGE BETTI ===");
+    println!("=== ORACLE: 3D SIMPLICIAL DEC, EXACT d^2=0 CHAIN COMPLEX & HODGE BETTI ===");
     // 1. Boundary of 4-simplex Delta^4 = triangulated 3-sphere S^3:
     // V=5, E=10, F=10, T=5 => chi(S^3) = 5 - 10 + 10 - 5 = 0; Betti(S^3) = (1, 0, 0, 1)!
     let s0 = combos(5, 1);

@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-3 #1: Non-Abelian Fibonacci Anyons, Temperley-Lieb Algebra, Exact Pentagon/Hexagon
+// : Non-Abelian Fibonacci Anyons, Temperley-Lieb Algebra, Exact Pentagon/Hexagon
 // Unitarity & Yang-Baxter Braid Representation (sigma_1 sigma_2 sigma_1 = sigma_2 sigma_1 sigma_2)!
 
 use std::f64::consts::PI;
@@ -40,7 +40,7 @@ fn md2(a: [[C; 2]; 2], b: [[C; 2]; 2]) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-3 #1 ORACLE: FIBONACCI ANYONS, TEMPERLEY-LIEB & YANG-BAXTER BRAIDING ===");
+    println!("=== ORACLE: FIBONACCI ANYONS, TEMPERLEY-LIEB & YANG-BAXTER BRAIDING ===");
     let phi = 0.5 * (1.0 + 5.0f64.sqrt());
     let inv_phi = 1.0 / phi;
     let inv_sqrt_phi = inv_phi.sqrt();

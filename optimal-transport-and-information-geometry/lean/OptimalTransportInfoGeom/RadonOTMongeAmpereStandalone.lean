@@ -1,22 +1,18 @@
 /-
-  HolidayRadonOTMongeAmpereVerified.lean
-  Subagent 3 — Radon-OT Monge-Ampere Architect (STRICTLY ZERO TWISTOR THEORY)
-  Standalone Zero-Mathlib Lean 4 Verification Suite (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
+ RadonOTMongeAmpereStandalone.lean
+ Radon-OT Monge-Ampere Architect (STRICTLY ZERO TWISTOR THEORY)
+ Standalone Zero-Mathlib Lean 4 Verification Suite (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-  Summary of Live Dedicated Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Certifications:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4 Prover): 15 brand-new theorems + 1 kernel-verified
-    counterexample disproof live-verified (consolidated in `HolidayRadonOTMongeAmpereMaster.lean`).
-  - Mode 1 (DirectAstBridgeV17 SOS Certifier): 3 exact zero-error (`rationalization_error = 0.0`)
-    integer LDL^T SOS certificates — including an 8x8 MTW Cross-Curvature + Monge-Ampere Hessian
-    certificate (`dim = 8`, `scale_m = 940799990239223280`) and two 6x6 frame/kinetic certificates.
-  - Standalone Zero-Mathlib Lean 4 suite below verifies 16 core Radon-OT / Spherical 5-Design /
-    MTW Curvature / Monge-Ampere theorems + all 3 verbatim Holiday SOS certificates (19 total).
+ counterexample disproof live-verified (consolidated in `RadonOTMongeAmpereMathlib.lean`).
+ integer LDL^T SOS certificates — including an 8x8 MTW Cross-Curvature + Monge-Ampere Hessian
+ certificate (`dim = 8`, `scale_m = 940799990239223280`) and two 6x6 frame/kinetic certificates.
+ - Standalone Zero-Mathlib Lean 4 suite below verifies 16 core Radon-OT / Spherical 5-Design /
+ MTW Curvature / Monge-Ampere theorems + all 3 verbatim formal SOS certificates (19 total).
 -/
 
-namespace HolidayRadonOTMongeAmpere
+namespace OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone
 
 -- ============================================================================
--- Zero-Mathlib Integer SOS & Positivity Primitives (Holiday DirectAstBridgeV17)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -216,8 +212,8 @@ theorem mtw_power_law_loeper_obstruction_int (p : Int) (hp1 : 1 < p) (hp2 : p �
   omega
 
 /-- Theorem #13: Exact Log-Cauchy Legendre cusp obstruction (g * r > 1 => 1 - g^2 r^2 < 0)
-    plus Holiday counterexample disproof (g = -2, r = -2 => 1 - 16 = -15 < 0). -/
-theorem mtw_log_cauchy_cusp_and_holiday_disproof (g r : Int) (hgr : 1 < g * r) :
+    plus formal counterexample disproof (g = -2, r = -2 => 1 - 16 = -15 < 0). -/
+theorem mtw_log_cauchy_cusp_and_opt_disproof (g r : Int) (hgr : 1 < g * r) :
     (1 - g * g * (r * r) < 0) ∧ ¬ (∀ a b : Int, 0 <= 1 - a * a * (b * b)) := by
   constructor
   · have hm : 0 < (g * r - 1) * (g * r + 1) := Int.mul_pos (by omega) (by omega)
@@ -266,14 +262,12 @@ theorem tdesign_4d_slice_variance_nonneg_int (e1 e2 e3 e4 m : Int) :
     (sq_nonneg_int _)) (sq_nonneg_int _)
 
 -- ============================================================================
--- PART IV: Three Live Holiday DirectAstBridgeV17 SOS Positivity Certificates
--- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, err = 0.0)
 -- ============================================================================
 
-/-- Live Holiday Mode 1 SOS Certificate #1 (8x8!):
+/-- Live formal Mode 1 SOS Certificate #1 (8x8!):
     MTW Cross-Curvature & Monge-Ampere Hessian Coercivity Gram
     (dim = 8, scale_m = 940799990239223280, n_sos_terms = 8, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_mtw_monge_ampere_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_4 + 2 * x_1 * x_0 + 10 * x_1 * x_1 + 2 * x_1 * x_2 + x_1 * x_5 + 2 * x_2 * x_1 + 10 * x_2 * x_2 + 2 * x_2 * x_3 + x_2 * x_6 + 2 * x_3 * x_2 + 10 * x_3 * x_3 + x_3 * x_7 + x_4 * x_0 + 10 * x_4 * x_4 + 2 * x_4 * x_5 + x_5 * x_1 + 2 * x_5 * x_4 + 10 * x_5 * x_5 + 2 * x_5 * x_6 + x_6 * x_2 + 2 * x_6 * x_5 + 10 * x_6 * x_6 + 2 * x_6 * x_7 + x_7 * x_3 + 2 * x_7 * x_6 + 10 * x_7 * x_7) := by
+theorem sos_cert_mtw_monge_ampere_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_4 + 2 * x_1 * x_0 + 10 * x_1 * x_1 + 2 * x_1 * x_2 + x_1 * x_5 + 2 * x_2 * x_1 + 10 * x_2 * x_2 + 2 * x_2 * x_3 + x_2 * x_6 + 2 * x_3 * x_2 + 10 * x_3 * x_3 + x_3 * x_7 + x_4 * x_0 + 10 * x_4 * x_4 + 2 * x_4 * x_5 + x_5 * x_1 + 2 * x_5 * x_4 + 10 * x_5 * x_5 + 2 * x_5 * x_6 + x_6 * x_2 + 2 * x_6 * x_5 + 10 * x_6 * x_6 + 2 * x_6 * x_7 + x_7 * x_3 + 2 * x_7 * x_6 + 10 * x_7 * x_7) := by
   have h_id : 940799990239223280 * (10 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_4 + 2 * x_1 * x_0 + 10 * x_1 * x_1 + 2 * x_1 * x_2 + x_1 * x_5 + 2 * x_2 * x_1 + 10 * x_2 * x_2 + 2 * x_2 * x_3 + x_2 * x_6 + 2 * x_3 * x_2 + 10 * x_3 * x_3 + x_3 * x_7 + x_4 * x_0 + 10 * x_4 * x_4 + 2 * x_4 * x_5 + x_5 * x_1 + 2 * x_5 * x_4 + 10 * x_5 * x_5 + 2 * x_5 * x_6 + x_6 * x_2 + 2 * x_6 * x_5 + 10 * x_6 * x_6 + 2 * x_6 * x_7 + x_7 * x_3 + 2 * x_7 * x_6 + 10 * x_7 * x_7) = 94079999023922328 * ((10 * x_0 + 2 * x_1 + x_4) * (10 * x_0 + 2 * x_1 + x_4)) + 3919999959330097 * ((48 * x_1 + 10 * x_2 + (-1) * x_4 + 5 * x_5) * (48 * x_1 + 10 * x_2 + (-1) * x_4 + 5 * x_5)) + 170434780840439 * ((230 * x_2 + 48 * x_3 + x_4 + (-5) * x_5 + 24 * x_6) * (230 * x_2 + 48 * x_3 + x_4 + (-5) * x_5 + 24 * x_6)) + 7423656515736 * ((1102 * x_3 + (-1) * x_4 + 5 * x_5 + (-24) * x_6 + 115 * x_7) * (1102 * x_3 + (-1) * x_4 + 5 * x_5 + (-24) * x_6 + 115 * x_7)) + 78287070088 * ((10905 * x_4 + 2228 * x_5 + (-5) * x_6 + x_7) * (10905 * x_4 + 2228 * x_5 + (-5) * x_6 + x_7)) + 208673618 * ((206716 * x_5 + 44135 * x_6 + (-103) * x_7) * (206716 * x_5 + 44135 * x_6 + (-103) * x_7)) + 5251564470 * ((41165 * x_6 + 8803 * x_7) * (41165 * x_6 + 8803 * x_7)) + 8902861270441244520 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 94079999023922328 * ((10 * x_0 + 2 * x_1 + x_4) * (10 * x_0 + 2 * x_1 + x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -289,10 +283,10 @@ theorem holiday_sos_cert_mtw_monge_ampere_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 :
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 940799990239223280 (10 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_4 + 2 * x_1 * x_0 + 10 * x_1 * x_1 + 2 * x_1 * x_2 + x_1 * x_5 + 2 * x_2 * x_1 + 10 * x_2 * x_2 + 2 * x_2 * x_3 + x_2 * x_6 + 2 * x_3 * x_2 + 10 * x_3 * x_3 + x_3 * x_7 + x_4 * x_0 + 10 * x_4 * x_4 + 2 * x_4 * x_5 + x_5 * x_1 + 2 * x_5 * x_4 + 10 * x_5 * x_5 + 2 * x_5 * x_6 + x_6 * x_2 + 2 * x_6 * x_5 + 10 * x_6 * x_6 + 2 * x_6 * x_7 + x_7 * x_3 + 2 * x_7 * x_6 + 10 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #2 (6x6):
+/-- Live formal Mode 1 SOS Certificate #2 (6x6):
     24-Cell Spherical 5-Design 4th-Moment Covariance Frame Stability Gram
     (dim = 6, scale_m = 504, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_tdesign_24cell_frame_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + 2 * x_1 * x_2 + 2 * x_2 * x_0 + 2 * x_2 * x_1 + 12 * x_2 * x_2 + 8 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_3 + 8 * x_4 * x_4 + x_4 * x_5 + x_5 * x_3 + x_5 * x_4 + 8 * x_5 * x_5) := by
+theorem sos_cert_tdesign_24cell_frame_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + 2 * x_1 * x_2 + 2 * x_2 * x_0 + 2 * x_2 * x_1 + 12 * x_2 * x_2 + 8 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_3 + 8 * x_4 * x_4 + x_4 * x_5 + x_5 * x_3 + x_5 * x_4 + 8 * x_5 * x_5) := by
   have h_id : 504 * (12 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + 2 * x_1 * x_2 + 2 * x_2 * x_0 + 2 * x_2 * x_1 + 12 * x_2 * x_2 + 8 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_3 + 8 * x_4 * x_4 + x_4 * x_5 + x_5 * x_3 + x_5 * x_4 + 8 * x_5 * x_5) = 168 * ((6 * x_0 + x_1 + x_2) * (6 * x_0 + x_1 + x_2)) + 120 * ((7 * x_1 + x_2) * (7 * x_1 + x_2)) + 5760 * ((x_2) * (x_2)) + 63 * ((8 * x_3 + x_4 + x_5) * (8 * x_3 + x_4 + x_5)) + 49 * ((9 * x_4 + x_5) * (9 * x_4 + x_5)) + 3920 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 168 * ((6 * x_0 + x_1 + x_2) * (6 * x_0 + x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -306,10 +300,10 @@ theorem holiday_sos_cert_tdesign_24cell_frame_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 504 (12 * x_0 * x_0 + 2 * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + 2 * x_1 * x_2 + 2 * x_2 * x_0 + 2 * x_2 * x_1 + 12 * x_2 * x_2 + 8 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_3 + 8 * x_4 * x_4 + x_4 * x_5 + x_5 * x_3 + x_5 * x_4 + 8 * x_5 * x_5) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
+/-- Live formal Mode 1 SOS Certificate #3 (6x6):
     Warped Benamou-Brenier Radon-OT Kinetic Metric Positivity Gram
     (dim = 6, scale_m = 1410567956785680, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_benamou_brenier_radon_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (16 * x_0 * x_0 + (-3) * x_0 * x_1 + x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 11 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_3 + (-1) * x_5 * x_4 + 9 * x_5 * x_5) := by
+theorem sos_cert_benamou_brenier_radon_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (16 * x_0 * x_0 + (-3) * x_0 * x_1 + x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 11 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_3 + (-1) * x_5 * x_4 + 9 * x_5 * x_5) := by
   have h_id : 1410567956785680 * (16 * x_0 * x_0 + (-3) * x_0 * x_1 + x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 11 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_3 + (-1) * x_5 * x_4 + 9 * x_5 * x_5) = 88160497299105 * ((16 * x_0 + (-3) * x_1 + x_2) * (16 * x_0 + (-3) * x_1 + x_2)) + 410048824647 * ((215 * x_1 + (-29) * x_2 + 16 * x_3) * (215 * x_1 + (-29) * x_2 + 16 * x_3)) + 2609698168 * ((2514 * x_2 + (-401) * x_3 + 215 * x_4) * (2514 * x_2 + (-401) * x_3 + 215 * x_4)) + 20999480 * ((26719 * x_3 + (-4627) * x_4 + 2514 * x_5) * (26719 * x_3 + (-4627) * x_4 + 2514 * x_5)) + 90805680 * ((12209 * x_4 + (-1052) * x_5) * (12209 * x_4 + (-1052) * x_5)) + 12461895772294320 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 88160497299105 * ((16 * x_0 + (-3) * x_1 + x_2) * (16 * x_0 + (-3) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -326,24 +320,24 @@ theorem holiday_sos_cert_benamou_brenier_radon_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : In
 -- ============================================================================
 -- Axiom Audit (strictly standard Lean 4 core axioms only, zero sorryAx)
 -- ============================================================================
-#print axioms radon_ot_1d_monotone_rearrangement_optimal
-#print axioms kantorovich_radon_weak_duality_2x2
-#print axioms radon_ot_iterative_step_contraction_int
-#print axioms sliced_ot_4d_cauchy_schwarz_projection
-#print axioms design_24cell_r4_exact_2design_isotropy_int
-#print axioms design_24cell_r4_exact_4design_kurtosis_int
-#print axioms icosahedron_r3_exact_2design_isotropy_int
-#print axioms icosahedron_r3_exact_4design_kurtosis_mod_golden
-#print axioms delsarte_goethals_seidel_design_bounds
-#print axioms mtw_relativistic_huber_bessel_strict_positivity_int
-#print axioms mtw_relativistic_huber_schur_eigenvalue_identities
-#print axioms mtw_power_law_loeper_obstruction_int
-#print axioms mtw_log_cauchy_cusp_and_holiday_disproof
-#print axioms monge_ampere_2d_det_am_gm_int
-#print axioms monge_ampere_2d_cholesky_minkowski_int
-#print axioms tdesign_4d_slice_variance_nonneg_int
-#print axioms holiday_sos_cert_mtw_monge_ampere_8x8
-#print axioms holiday_sos_cert_tdesign_24cell_frame_6x6
-#print axioms holiday_sos_cert_benamou_brenier_radon_6x6
+end OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone
 
-end HolidayRadonOTMongeAmpere
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.radon_ot_1d_monotone_rearrangement_optimal
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.kantorovich_radon_weak_duality_2x2
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.radon_ot_iterative_step_contraction_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.sliced_ot_4d_cauchy_schwarz_projection
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.design_24cell_r4_exact_2design_isotropy_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.design_24cell_r4_exact_4design_kurtosis_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.icosahedron_r3_exact_2design_isotropy_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.icosahedron_r3_exact_4design_kurtosis_mod_golden
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.delsarte_goethals_seidel_design_bounds
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.mtw_relativistic_huber_bessel_strict_positivity_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.mtw_relativistic_huber_schur_eigenvalue_identities
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.mtw_power_law_loeper_obstruction_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.mtw_log_cauchy_cusp_and_opt_disproof
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.monge_ampere_2d_det_am_gm_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.monge_ampere_2d_cholesky_minkowski_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.tdesign_4d_slice_variance_nonneg_int
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.sos_cert_mtw_monge_ampere_8x8
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.sos_cert_tdesign_24cell_frame_6x6
+#print axioms OptimalTransportInfoGeom.RadonOTMongeAmpereStandalone.sos_cert_benamou_brenier_radon_6x6

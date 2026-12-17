@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-19 Batch 1 Suite 1:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 1:
 // Gauss-Lucas Convex Hull Theorem, Marden Steiner Inellipse Foci & Complex Rolle Failure Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

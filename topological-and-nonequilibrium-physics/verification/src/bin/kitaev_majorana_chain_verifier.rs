@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-4 #8: 1D Kitaev p-Wave Topological Superconductor Chain — Exact Bogoliubov-de Gennes (BdG)
+// : 1D Kitaev p-Wave Topological Superconductor Chain — Exact Bogoliubov-de Gennes (BdG)
 // Majorana Edge Zero Modes (|mu| < 2t, Exponential Splitting e^{-L/xi}) vs Trivial Gapped Phase (|mu| > 2t)!
 
 fn jacobi_sym_min_abs_eig(mat: &[Vec<f64>], max_sweeps: usize) -> Vec<f64> {
@@ -68,7 +68,7 @@ fn kitaev_bdg_spectrum(l: usize, t: f64, delta: f64, mu: f64) -> (f64, f64) {
 }
 
 fn main() {
-    println!("=== WAVE-4 #8 ORACLE: KITAEV P-WAVE MAJORANA ZERO MODES & TOPOLOGICAL PHASE WALL ===");
+    println!("=== ORACLE: KITAEV P-WAVE MAJORANA ZERO MODES & TOPOLOGICAL PHASE WALL ===");
 
     // 1. Exact Sweet Spot (t = delta = 1.0, mu = 0.0): Unpaired edge Majoranas have EXACT ZERO energy E_0 = 0!
     let (e0_sweet, gap_sweet) = kitaev_bdg_spectrum(10, 1.0, 1.0, 0.0);

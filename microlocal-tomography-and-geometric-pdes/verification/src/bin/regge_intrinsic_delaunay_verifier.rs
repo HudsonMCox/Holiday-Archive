@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-2 #6: Discrete Differential Geometry — Regge Angle-Defect Curvature, Exact Discrete
+// : Discrete Differential Geometry — Regge Angle-Defect Curvature, Exact Discrete
 // Gauss-Bonnet Theorem (sum kappa_v = 2 pi chi(M)), and Intrinsic Delaunay Edge Flipping (iDT)
 // Eliminating Negative Cotangent Weights & Restoring the Discrete Maximum Principle!
 
@@ -54,7 +54,7 @@ fn check_gauss_bonnet(name: &str, verts: &[[f64; 3]], faces: &[[usize; 3]], expe
 }
 
 fn main() {
-    println!("=== WAVE-2 #6 ORACLE: REGGE GAUSS-BONNET & INTRINSIC DELAUNAY COTANGENT LAPLACIAN ===");
+    println!("=== ORACLE: REGGE GAUSS-BONNET & INTRINSIC DELAUNAY COTANGENT LAPLACIAN ===");
 
     // 1. Exact Discrete Gauss-Bonnet across deformed Tetrahedron (chi=2), deformed Octahedron (chi=2), and Flat Torus Grid (chi=0)!
     let tet_v = [[0.0, 0.0, 0.0], [1.3, 0.2, 0.0], [0.4, 1.7, 0.1], [0.6, 0.5, 1.4]];

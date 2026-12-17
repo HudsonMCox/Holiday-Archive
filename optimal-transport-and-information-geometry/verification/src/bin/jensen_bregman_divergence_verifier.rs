@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-14 Batch 2 (Suite 161):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 161):
 // Jensen-Bregman Gap Identity, Generalized Pythagorean Theorem & Concave/Asymmetry Failure Wall
 // Zero external crates; compiles with `rustc -O`.
 

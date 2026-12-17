@@ -1,4 +1,4 @@
-# Mellin Integral Transform, Scale Invariance, Mellin–Parseval Isometry & Strip-Pole Wall
+# Mellin Integral Transform, Scale Invariance, Mellin–Parseval Isometry & Strip-Pole Boundary Analysis
 
 ## 1. Domain & Frontier Problem
 The Mellin transform is the multiplicative Fourier transform on $(\mathbb{R}_+, dx/x)$, central to radial Radon analysis and scale-invariant tomography:
@@ -19,8 +19,8 @@ Outside the fundamental strip ($\operatorname{Re}(s) \le 0$ for $f(x) = e^{-x}$)
 - **Exact Gamma Values:** $\mathcal{M}[e^{-x}](s)$ matches $\Gamma(1)=1, \Gamma(2)=1, \Gamma(3)=2, \Gamma(4)=6, \Gamma(1/2)=\sqrt{\pi}$ to `max_err = 6.661e-16` via doubly-exponential log-coordinate quadrature.
 - **Scale Invariance:** $\mathcal{M}[e^{-3x}](2) = 1/9$ to `err = 4.163e-17`.
 - **Mellin–Parseval Isometry ($c = 1$):** $\mathrm{LHS} = \int_0^\infty x e^{-2x}\,dx = 1/4$ matches $\mathrm{RHS} = \frac{1}{2\pi}\int_{-\infty}^\infty \frac{\pi t}{\sinh(\pi t)}\,dt = 1/4$ to `err = 1.249e-15`.
-- **Honest Failure Wall (Strip-of-Holomorphicity Pole at $s = 0$):** Truncated $\int_\varepsilon^\infty x^{-1} e^{-x}\,dx$ grows from `13.238296` ($\varepsilon = 10^{-6}$) to `27.053805` ($\varepsilon = 10^{-12}$), matching the exact logarithmic pole growth $6\ln 10 = 13.815510$.
+- **boundary counterexample (Strip-of-Holomorphicity Pole at $s = 0$):** Truncated $\int_\varepsilon^\infty x^{-1} e^{-x}\,dx$ grows from `13.238296` ($\varepsilon = 10^{-6}$) to `27.053805` ($\varepsilon = 10^{-12}$), matching the exact logarithmic pole growth $6\ln 10 = 13.815510$.
 
 ## 3. Formal Lean 4 Verification
-- **Mathlib4 Master (`HolidayMellinTransformParsevalMaster.lean`):** 16 machine-checked theorems covering Gamma factorials, scale composition, Parseval quarter energy, and the logarithmic strip-pole divergence wall (`0 sorry`, clean `#print axioms`).
-- **Standalone Zero-Mathlib (`HolidayMellinTransformParsevalVerified.lean`):** 18+ theorems (15 algebraic invariants + 3 Holiday Mode-1 SOS PSD certificates).
+- **Mathlib4 Master (`MellinTransformParsevalMathlib.lean`):** 7 machine-checked theorems covering Gamma factorials, scale composition, Parseval quarter energy, and the logarithmic strip-pole divergence wall (`0 sorry`, clean `#print axioms`).
+- **Standalone Zero-Mathlib (`MellinTransformParsevalStandalone.lean`):** 18+ theorems (15 algebraic invariants + 3 SOS PSD certificates).

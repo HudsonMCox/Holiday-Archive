@@ -1,9 +1,8 @@
 # Positive Grassmannian Gr_+(2, n), 3-Term Plücker Positroids & Type A_2 Cluster Algebras
 
-- **Mathlib4 Suite:** `HolidayPositroidPluckerClusterMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayPositroidPluckerClusterVerified.lean`
+- **Mathlib4 Suite:** `PositroidPluckerClusterMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `PositroidPluckerClusterStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `positroid_plucker_cluster_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `10` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -19,4 +18,4 @@ Because the cluster exchange map is strictly subtraction-free, positivity is pre
 
 - **Positive $\mathrm{Gr}_{+}(2, 5)$ Plücker Atlas (`500` random matrices $\times 10$ minors $\times 5$ relations):** `0` positivity violations, `0` mutation violations, `max_rel_err = 2.023e-15`.
 - **Type-$A_2$ Pentagonal Periodicity:** $(x_6, x_7) = (x_1, x_2)$ verified to `4.441e-16` with exact Laurent polynomial denominators.
-- **Honest Non-Positroid Sign-Flip Control:** Swapping columns 2 and 3 yields $\Delta_{23} = -1.0000 < 0$, exiting $\mathrm{Gr}_{+}(2, 5)$.
+- **Non-Positroid Sign-Flip Control:** Swapping columns 2 and 3 yields $\Delta_{23} = -1.0000 < 0$, exiting $\mathrm{Gr}_{+}(2, 5)$.

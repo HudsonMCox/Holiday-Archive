@@ -147,10 +147,10 @@ fn emit_symplectic_trajectory() {
     println!("]}}");
 }
 
-/// Generate dimensionless OOD classification dataset for /api/ultron/predict (ttt: true):
+/// Generate dimensionless out-of-sample classification dataset:
 /// Classifies EXACT symplectic area-preserving 2x2 maps (det(M) == 1, label 1.0) vs
 /// Non-symplectic area-drifting maps (Explicit Euler / RK4 / dissipative, det(M) != 1, label 0.0).
-/// Train on small h in [0.05, 0.3], w in [0.5, 2.0]; OOD test on unseen huge/tiny h, w!
+/// Train on small h in [0.05, 0.3], w in [0.5, 2.0]; out-of-sample test on unseen huge/tiny h, w!
 fn emit_stability_dataset() {
     let mat_feat = |m: [[f64; 2]; 2]| -> [f64; 4] {
         let det = m[0][0] * m[1][1] - m[0][1] * m[1][0];
@@ -204,10 +204,10 @@ fn emit_stability_dataset() {
 
     let mut x_qry = Vec::new();
     let mut y_qry = Vec::new();
-    let ood = [
+    let out_of_sample = [
         (0.05, 5.0), (0.4, 3.5), (0.6, 2.5), (0.15, 8.0),
     ];
-    for &(h, w) in &ood {
+    for &(h, w) in &out_of_sample {
         x_qry.push(mat_feat(verlet_mat(h, w)));
         y_qry.push(1.0);
         x_qry.push(mat_feat(cayley_mat(h, w)));
@@ -274,7 +274,7 @@ fn run_baseline_benchmark() {
     let ai0 = airy_ai(-k_wave.powf(2.0 / 3.0) * x_near);
     let maslov_finite = 4.0 * k_wave.powf(1.0 / 3.0) * ai0 * ai0;
 
-    // 3. Exact Integer SPD Grams for Holiday Mode 1 SOS Certification (10x10 + 8x8 + 6x6!)
+    // 3. Exact Integer SPD Grams for formal Mode 1 SOS Certification (10x10 + 8x8 + 6x6!)
     // (a) 10x10 Multisymplectic Wave-Box Energy Gram (5 spatial cells x 2 canonical fields (v, w))
     let mut gram_10x10 = vec![0i64; 100];
     for blk in [0usize, 5] {

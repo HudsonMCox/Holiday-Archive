@@ -1,4 +1,4 @@
-# Exact Number-Theoretic Transform (NTT) over $\mathbb{F}_{998244353}$ & Non-NTT Prime Wall
+# Exact Number-Theoretic Transform (NTT) over $\mathbb{F}_{998244353}$ & Non-NTT Prime Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -8,7 +8,7 @@ $$
 \sum_{k=0}^{N-1} \widehat{a}_k\,\widehat{a}_{(N-k)\bmod N} \equiv N \sum_{j=0}^{N-1} a_j^2 \pmod{p}.
 $$
 
-## Honest Failure-Wall Controls
+## Failure-Wall Controls
 
 1. **Non-NTT-Friendly Prime Wall ($q = 10^9 + 7$):** Since $q - 1 = 2 \cdot 500{,}000{,}003$, the 2-adic valuation is $v_2(q - 1) = 1$ ($q \equiv 3 \pmod 4$) and $(-1)^{(q-1)/2} \equiv -1 \pmod q$. Therefore $\mathbb{F}_q$ contains **no 4th, 8th, or 256th root of unity**, obstructing radix-2 NTT completely.
 2. **Cyclic Wrap-Around Aliasing Wall:** Multiplying two degree-$255$ polynomials with an unpadded length-$256$ NTT wraps $x^{256} \equiv 1$, corrupting the constant term from $c_0^{\mathrm{lin}} = 13 \cdot 19 = 247$ to $c_0^{\mathrm{cyc}} = 56{,}332{,}224$.

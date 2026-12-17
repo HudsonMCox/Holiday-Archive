@@ -60,7 +60,7 @@ fn yoshida4_kepler(mut r: [f64; 3], mut v: [f64; 3], mu: f64, dt: f64, steps: us
 }
 
 fn main() {
-    println!("=== WAVE-8 #6 ORACLE: KEPLER LAPLACE-RUNGE-LENZ, VIS-VIVA & HYPERBOLIC ESCAPE WALL ===");
+    println!("=== ORACLE: KEPLER LAPLACE-RUNGE-LENZ, VIS-VIVA & HYPERBOLIC ESCAPE WALL ===");
     // 1. Eccentric bound orbit (mu = 1, a = 1, e = 0.6): periapsis r_p = 1 - e = 0.4, v_p = sqrt((1+e)/(1-e)) = 2.0
     // Exact Vis-Viva energy E = -mu/(2a) = -0.5; exact LRL eccentricity |A| = 0.6; exact Kepler 3rd Law T = 2 pi a^(3/2) = 2 pi!
     let mu = 1.0f64;

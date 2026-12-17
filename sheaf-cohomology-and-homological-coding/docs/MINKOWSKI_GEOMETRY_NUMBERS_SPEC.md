@@ -1,4 +1,4 @@
-# Minkowski Convex Body Theorem, Gauss 2D Lattice Reduction & Sharp Boundary Wall
+# Minkowski Convex Body Theorem, Gauss 2D Lattice Reduction & Sharp Boundary Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 with exact equality attained by the hexagonal $A_2$ lattice (`a2_hermite_err = 0.000e0`) and `0/25` violations across heavily sheared lattices.
 
-## Honest Failure-Wall Control (Sharpness of Minkowski's $2^n$ Threshold)
+## Failure-Wall Control (Sharpness of Minkowski's $2^n$ Threshold)
 
 On $\mathbb{Z}^2$ ($\det = 1$), the open square $K = (-1, 1)^2$ has volume **exactly** $2^2 \det(\mathbb{Z}^2) = 4.0$, yet contains **zero** non-zero integer lattice points (proved algebraically in Lean 4: $-1 < x < 1 \land -1 < y < 1 \implies x = 0 \land y = 0$). Enlarging by $\varepsilon = 0.01$ to $(-1.01, 1.01)^2$ ($\operatorname{vol} = 4.0804 > 4$) immediately captures $8$ non-zero lattice points.
 

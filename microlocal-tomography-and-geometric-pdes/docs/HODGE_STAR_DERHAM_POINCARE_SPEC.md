@@ -1,4 +1,4 @@
-# Hodge Star Involution, Exact Simplicial $S^3 = \partial \Delta^4$ Homology & Non-Closed $B^3$ Wall
+# Hodge Star Involution, Exact Simplicial $S^3 = \partial \Delta^4$ Homology & Non-Closed $B^3$ Boundary Analysis
 
 ## Overview
 
@@ -16,7 +16,7 @@ $$
 
 1. **Hodge Star Involution**: in 3D Euclidean space, $k(3 - k)$ is always even so $\star^2 = +1$ for all $k \in \lbrace 0, 1, 2, 3 \rbrace$; in 4D, $\star^2$ alternates $(+1, -1, +1, -1, +1)$.
 2. **Closed 3-Sphere $S^3 = \partial \Delta^4$**: $f$-vector $(5, 10, 10, 5)$ with boundary ranks $(4, 6, 4)$ yields exact $\partial_1 \partial_2 = 0$, $\partial_2 \partial_3 = 0$, Betti vector $(1, 0, 0, 1)$, Poincaré duality $\beta_0 = \beta_3 = 1$, $\beta_1 = \beta_2 = 0$, and $\chi(S^3) = 0$.
-3. **Honest Failure Wall (3-Ball $B^3 = \Delta^3$ with Boundary)**: $f$-vector $(4, 6, 4, 1)$ with boundary ranks $(3, 3, 1)$ yields Betti vector $(1, 0, 0, 0)$, breaking closed Poincaré duality by $\beta_0 - \beta_3 = 1$ and giving $\chi(B^3) = 1 \ne 0$.
+3. **boundary counterexample (3-Ball $B^3 = \Delta^3$ with Boundary)**: $f$-vector $(4, 6, 4, 1)$ with boundary ranks $(3, 3, 1)$ yields Betti vector $(1, 0, 0, 0)$, breaking closed Poincaré duality by $\beta_0 - \beta_3 = 1$ and giving $\chi(B^3) = 1 \ne 0$.
 
 ## Pure-Rust (`-O`) Exact Integer Oracle Summary
 
@@ -29,5 +29,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`HodgeStarDeRhamPoincareMathlib.lean`)**: 16 theorems (Euler-Poincaré identities, $S^3$ vs $B^3$ Betti equations, Hodge sign parities, derivative identity, and non-closed Poincaré disproofs).
-- **Standalone Zero-Mathlib (`HodgeStarDeRhamPoincareStandalone.lean`)**: 18 theorems (15 core exact integer theorems + 3 live Holiday SOS certificates: `10x10` Hodge Laplacian $d\delta+\delta d$, `8x8` de Rham Poincaré duality, `6x6` simplicial boundary kernel).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`HodgeStarDeRhamPoincareStandalone.lean`)**: 18 theorems (15 core exact integer theorems + 3 live SOS certificates: `10x10` Hodge Laplacian $d\delta+\delta d$, `8x8` de Rham Poincaré duality, `6x6` simplicial boundary kernel).

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayDeRhamMayerVietorisCohomologyMaster
+namespace SheafHomologicalCoding.DeRhamMayerVietorisCohomology
 
 theorem mv_s2_euler_octa_two : (6 : ℤ) - 12 + 8 = 2 := by
   ring
@@ -54,21 +54,21 @@ theorem mv_s2_genus_zero_euler : (2 : ℤ) - 2 * 0 = 2 := by norm_num
 
 theorem mv_t2_b1_equals_two : (1 : ℤ) + 1 = 2 := by norm_num
 
-end HolidayDeRhamMayerVietorisCohomologyMaster
+end SheafHomologicalCoding.DeRhamMayerVietorisCohomology
 
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_s2_euler_octa_two
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_s2_betti_euler_two
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_s2_inclusion_exclusion
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_t2_euler_grid_zero
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_t2_betti_euler_zero
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_t2_inclusion_exclusion
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_hemisphere_euler_one
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_equator_s1_euler_zero
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_wall_naive_b2_s2_misses_one
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_wall_wedge_chi_err_one
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_exact_seq_alt_sum_zero
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_torus_overlap_two_circles
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_s2_connecting_rank_one
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_t2_genus_one_euler
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_s2_genus_zero_euler
-#print axioms HolidayDeRhamMayerVietorisCohomologyMaster.mv_t2_b1_equals_two
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_s2_euler_octa_two
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_s2_betti_euler_two
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_s2_inclusion_exclusion
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_t2_euler_grid_zero
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_t2_betti_euler_zero
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_t2_inclusion_exclusion
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_hemisphere_euler_one
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_equator_s1_euler_zero
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_wall_naive_b2_s2_misses_one
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_wall_wedge_chi_err_one
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_exact_seq_alt_sum_zero
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_torus_overlap_two_circles
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_s2_connecting_rank_one
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_t2_genus_one_euler
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_s2_genus_zero_euler
+#print axioms SheafHomologicalCoding.DeRhamMayerVietorisCohomology.mv_t2_b1_equals_two

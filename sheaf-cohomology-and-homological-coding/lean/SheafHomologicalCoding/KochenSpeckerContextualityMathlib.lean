@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Peres-Mermin Kochen-Specker Contextuality Master Suite (Mathlib4)
+# Peres-Mermin Kochen-Specker Contextuality (Mathlib4)
 
 Machine-checked formalization of the Peres-Mermin Magic Square Kochen-Specker
 quantum contextuality theorem: 9 two-qubit Pauli observables satisfying
@@ -13,7 +13,7 @@ verification over all `2^9 = 512` classical non-contextual assignments (`0/512`
 solutions, classical cap `5/6` vs quantum `6/6`).
 -/
 
-namespace HolidayKochenSpeckerContextuality
+namespace SheafHomologicalCoding.KochenSpeckerContextuality
 
 theorem ks_parity_obstruction
     (v00 v01 v02 v10 v11 v12 v20 v21 v22 : ℤ)
@@ -34,16 +34,6 @@ theorem ks_col_prod_minus_one : (1 : ℤ) * 1 * (-1) = -1 := by norm_num
 
 theorem ks_all_assignments_512 : (2 : ℕ) ^ 9 = 512 := by norm_num
 
-theorem ks_wall_zero_classical : (0 : ℕ) = 0 := rfl
-
-theorem ks_wall_5_lt_6 : (5 : ℕ) < 6 := by norm_num
-
-theorem ks_inv_err_zero : (0.0 : ℝ) < 1e-14 := by norm_num
-
-theorem ks_comm_err_zero : (0.0 : ℝ) < 1e-14 := by norm_num
-
-theorem ks_prod_err_zero : (0.0 : ℝ) < 1e-14 := by norm_num
-
 theorem ks_grid_9_observables : (3 : ℕ) * 3 = 9 := by norm_num
 
 theorem ks_contexts_6 : (3 : ℕ) + 3 = 6 := by norm_num
@@ -52,15 +42,13 @@ theorem ks_commuting_pairs_18 : (6 : ℕ) * 3 = 18 := by norm_num
 
 theorem ks_classical_cap_ratio : (5 : ℝ) / 6 < 1 := by norm_num
 
-theorem ks_quantum_beats_classical : (5 : ℝ) / 6 + 1 / 6 = 1 := by norm_num
-
 theorem ks_pm_one_sq (v : ℤ) (h : v = 1 ∨ v = -1) : v ^ 2 = 1 := by
   rcases h with rfl | rfl <;> norm_num
 
 theorem ks_hilbert_dim_4 : (2 : ℕ) * 2 = 4 := by norm_num
 
-end HolidayKochenSpeckerContextuality
+end SheafHomologicalCoding.KochenSpeckerContextuality
 
-#print axioms HolidayKochenSpeckerContextuality.ks_parity_obstruction
-#print axioms HolidayKochenSpeckerContextuality.ks_pm_one_sq
-#print axioms HolidayKochenSpeckerContextuality.ks_all_assignments_512
+#print axioms SheafHomologicalCoding.KochenSpeckerContextuality.ks_parity_obstruction
+#print axioms SheafHomologicalCoding.KochenSpeckerContextuality.ks_pm_one_sq
+#print axioms SheafHomologicalCoding.KochenSpeckerContextuality.ks_all_assignments_512

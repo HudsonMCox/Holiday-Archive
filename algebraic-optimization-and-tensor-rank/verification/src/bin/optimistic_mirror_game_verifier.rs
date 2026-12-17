@@ -1,10 +1,10 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-2 #8: Algorithmic Game Theory — Bilinear Saddle-Point Games, Optimistic Mirror Descent
+// : Algorithmic Game Theory — Bilinear Saddle-Point Games, Optimistic Mirror Descent
 // (OMD / Extragradient) Monotonic Lyapunov Contraction & O(1/T) Last-Iterate Convergence vs
 // Vanilla Gradient Descent-Ascent (GDA) Divergence & Vanilla MWU/Hedge Cycling!
 
 fn main() {
-    println!("=== WAVE-2 #8 ORACLE: OPTIMISTIC MIRROR DESCENT (OMD) LAST-ITERATE NASH CONVERGENCE ===");
+    println!("=== ORACLE: OPTIMISTIC MIRROR DESCENT (OMD) LAST-ITERATE NASH CONVERGENCE ===");
 
     // 1. Bilinear Zero-Sum Game min_x max_y x^T A y on R^2 x R^2 (A = [[1, 0], [0, 1]], Nash = (0, 0)):
     // Vanilla GDA expands squared radius r^2_{t+1} = (1 + eta^2) r^2_t (STRICTLY DIVERGES for ALL eta > 0!).

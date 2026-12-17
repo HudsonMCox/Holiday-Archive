@@ -1,19 +1,16 @@
 /-
-  HolidayIntegrableLaxTodaVerified.lean
-  Subagent 9 — Integrable Lax-Toda Architect (Strictly Zero Twistor Theory)
-  Consolidated Standalone Lean 4 (Zero-Mathlib, 0 sorry, 0 admit, 0 native_decide, 0 warnings)
+ IntegrableLaxTodaStandalone.lean
+ Integrable Lax-Toda Architect (Strictly Zero Twistor Theory)
+ Consolidated Standalone Lean 4 (Zero-Mathlib, 0 sorry, 0 admit, 0 native_decide, 0 warnings)
 
-  Summary of Live Holiday (local Holiday engine, tokens_seen_by_core == 0) Certifications:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4 Prover): 20/20 positive theorems + 1/1 formal
-    counterexample disproof live-verified (see HolidayIntegrableLaxTodaMaster.lean).
-  - Mode 1 (DirectAstBridgeV17 Integer LDL^T SOS): 3/3 exact SPD Gram certificates
-    live-verified with rationalization_error = 0.0:
-      * 10x10 Shifted Toda Jacobi-Lax Matrix L + mu*I (10 SOS terms, err = 0.0)
-      * 8x8 Flaschka Toda Energy Hessian (8 SOS terms, err = 0.0)
-      * 6x6 Soliton Orbital Lyapunov Stability Gram (6 SOS terms, err = 0.0)
+ counterexample disproof live-verified (see IntegrableLaxTodaMathlib.lean).
+ live-verified with rationalization_error = 0.0:
+ * 10x10 Shifted Toda Jacobi-Lax Matrix L + mu*I (10 SOS terms, err = 0.0)
+ * 8x8 Flaschka Toda Energy Hessian (8 SOS terms, err = 0.0)
+ * 6x6 Soliton Orbital Lyapunov Stability Gram (6 SOS terms, err = 0.0)
 -/
 
-namespace HolidayIntegrableLaxToda
+namespace TopologicalNoneqPhysics.IntegrableLaxTodaStandalone
 
 -- ============================================================================
 -- Helper Primitives (Zero-Mathlib Lean 4 Core)
@@ -170,7 +167,7 @@ theorem soliton_sech_sq_plus_tanh_sq_cleared (c s : Int) (h : c * c - s * s = 1)
     1 + s * s = c * c := by
   omega
 
-/-- Theorem #19: Holiday Formal Counterexample Disproof (E(-2,-2,-2,-2) = -48 < 0):
+/-- Theorem #19: formal Formal Counterexample Disproof (E(-2,-2,-2,-2) = -48 < 0):
     Non-isospectral diagonal perturbation dL/dt = [B, L] + diag(eps, 0) BREAKS Tr(L^3) >= 0. -/
 theorem non_isospectral_perturbation_breaks_tr_l3_disproof :
     ¬ (∀ (a1 a2 b1 eps : Int),
@@ -182,13 +179,12 @@ theorem non_isospectral_perturbation_breaks_tr_l3_disproof :
   omega
 
 -- ============================================================================
--- PART IV: Live Holiday DirectAstBridgeV17 Integer LDL^T SOS Certificates (#20-#22)
--- (All 3 certified with rationalization_error = 0.0 on local Holiday engine!)
+-- (All 3 certified with rationalization_error = 0.0 on local verification host.)
 -- ============================================================================
 
-/-- Theorem #20 (Holiday 10x10 SOS, 10 terms, err = 0.0):
+/-- Theorem #20 (formal 10x10 SOS, 10 terms, err = 0.0):
     Shifted Toda Jacobi-Lax Matrix L + 4*I is globally positive semidefinite over Z^10. -/
-theorem holiday_sos_toda_jacobi_lax_shifted_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (4 * x_0 * x_0 + x_0 * x_1 + x_1 * x_0 + 4 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 4 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 4 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 4 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 4 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 4 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 4 * x_9 * x_9) := by
+theorem sos_toda_jacobi_lax_shifted_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (4 * x_0 * x_0 + x_0 * x_1 + x_1 * x_0 + 4 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 4 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 4 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 4 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 4 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 4 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 4 * x_9 * x_9) := by
   have h_id : 630576062621865360 * (4 * x_0 * x_0 + x_0 * x_1 + x_1 * x_0 + 4 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 4 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 4 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 4 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 4 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 4 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 4 * x_9 * x_9) = 157644015655466340 * ((4 * x_0 + x_1) * (4 * x_0 + x_1)) + 10509601043697756 * ((15 * x_1 + 4 * x_2) * (15 * x_1 + 4 * x_2)) + 750685788835554 * ((56 * x_2 + 15 * x_3) * (56 * x_2 + 15 * x_3)) + 53876970490590 * ((209 * x_3 + 56 * x_4) * (209 * x_3 + 56 * x_4)) + 3868090189068 * ((780 * x_4 + 209 * x_5) * (780 * x_4 + 209 * x_5)) + 277715853492 * ((2911 * x_5 + 780 * x_6) * (2911 * x_5 + 780 * x_6)) + 19939098465 * ((10864 * x_6 + 2911 * x_7) * (10864 * x_6 + 2911 * x_7)) + 1431562847 * ((40545 * x_7 + 10864 * x_8) * (40545 * x_7 + 10864 * x_8)) + 102781588 * ((151316 * x_8 + 40545 * x_9) * (151316 * x_8 + 40545 * x_9)) + 2353341903749485740 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 157644015655466340 * ((4 * x_0 + x_1) * (4 * x_0 + x_1)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -206,9 +202,9 @@ theorem holiday_sos_toda_jacobi_lax_shifted_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 630576062621865360 (4 * x_0 * x_0 + x_0 * x_1 + x_1 * x_0 + 4 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 4 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 4 * x_3 * x_3 + x_3 * x_4 + x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 4 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 4 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 4 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 4 * x_8 * x_8 + x_8 * x_9 + x_9 * x_8 + 4 * x_9 * x_9) (by decide) h_scaled
 
-/-- Theorem #21 (Holiday 8x8 SOS, 8 terms, err = 0.0):
+/-- Theorem #21 (formal 8x8 SOS, 8 terms, err = 0.0):
     Flaschka Toda Energy Hessian I_8 + D^T W D is globally positive semidefinite over Z^8. -/
-theorem holiday_sos_flaschka_toda_energy_hessian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (3 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-3) * x_1 * x_2 + (-3) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-3) * x_3 * x_4 + (-3) * x_4 * x_3 + 6 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 6 * x_5 * x_5 + (-3) * x_5 * x_6 + (-3) * x_6 * x_5 + 6 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 3 * x_7 * x_7) := by
+theorem sos_flaschka_toda_energy_hessian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (3 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-3) * x_1 * x_2 + (-3) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-3) * x_3 * x_4 + (-3) * x_4 * x_3 + 6 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 6 * x_5 * x_5 + (-3) * x_5 * x_6 + (-3) * x_6 * x_5 + 6 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 3 * x_7 * x_7) := by
   have h_id : 1186684054858302 * (3 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-3) * x_1 * x_2 + (-3) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-3) * x_3 * x_4 + (-3) * x_4 * x_3 + 6 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 6 * x_5 * x_5 + (-3) * x_5 * x_6 + (-3) * x_6 * x_5 + 6 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 3 * x_7 * x_7) = 395561351619434 * ((3 * x_0 + (-2) * x_1) * (3 * x_0 + (-2) * x_1)) + 28254382258531 * ((14 * x_1 + (-9) * x_2) * (14 * x_1 + (-9) * x_2)) + 1487072750449 * ((57 * x_2 + (-28) * x_3) * (57 * x_2 + (-28) * x_3)) + 72793771001 * ((286 * x_3 + (-171) * x_4) * (286 * x_3 + (-171) * x_4)) + 3449081419 * ((1203 * x_4 + (-572) * x_5) * (1203 * x_4 + (-572) * x_5)) + 162403241 * ((6074 * x_5 + (-3609) * x_6) * (6074 * x_5 + (-3609) * x_6)) + 7626619 * ((25617 * x_6 + (-12148) * x_7) * (25617 * x_6 + (-12148) * x_7)) + 2434562224424330 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 395561351619434 * ((3 * x_0 + (-2) * x_1) * (3 * x_0 + (-2) * x_1)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -224,9 +220,9 @@ theorem holiday_sos_flaschka_toda_energy_hessian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 1186684054858302 (3 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-3) * x_1 * x_2 + (-3) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-3) * x_3 * x_4 + (-3) * x_4 * x_3 + 6 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 6 * x_5 * x_5 + (-3) * x_5 * x_6 + (-3) * x_6 * x_5 + 6 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 3 * x_7 * x_7) (by decide) h_scaled
 
-/-- Theorem #22 (Holiday 6x6 SOS, 6 terms, err = 0.0):
+/-- Theorem #22 (formal 6x6 SOS, 6 terms, err = 0.0):
     Soliton Orbital Lyapunov Stability Gram is globally positive semidefinite over Z^6. -/
-theorem holiday_sos_soliton_lyapunov_stability_gram_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 6 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 6 * x_5 * x_5) := by
+theorem sos_soliton_lyapunov_stability_gram_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 6 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 6 * x_5 * x_5) := by
   have h_id : 8539440 * (6 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 6 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 6 * x_5 * x_5) = 1423240 * ((6 * x_0 + (-2) * x_1 + x_2) * (6 * x_0 + (-2) * x_1 + x_2)) + 177905 * ((16 * x_1 + (-5) * x_2 + 3 * x_3) * (16 * x_1 + (-5) * x_2 + 3 * x_3)) + 6279 * ((85 * x_2 + (-27) * x_3 + 16 * x_4) * (85 * x_2 + (-27) * x_3 + 16 * x_4)) + 56 * ((897 * x_3 + (-286) * x_4 + 170 * x_5) * (897 * x_3 + (-286) * x_4 + 170 * x_5)) + 5440 * ((91 * x_4 + (-29) * x_5) * (91 * x_4 + (-29) * x_5)) + 45043200 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 1423240 * ((6 * x_0 + (-2) * x_1 + x_2) * (6 * x_0 + (-2) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -240,16 +236,18 @@ theorem holiday_sos_soliton_lyapunov_stability_gram_6x6 (x_0 x_1 x_2 x_3 x_4 x_5
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 8539440 (6 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 6 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 6 * x_5 * x_5) (by decide) h_scaled
 
-end HolidayIntegrableLaxToda
+end TopologicalNoneqPhysics.IntegrableLaxTodaStandalone
 
-#print axioms HolidayIntegrableLaxToda.lax_commutator_trace_zero_2x2
-#print axioms HolidayIntegrableLaxToda.lax_cubic_invariant_annihilation_3x3
-#print axioms HolidayIntegrableLaxToda.qr_swap_det_isospectrality_2x2
-#print axioms HolidayIntegrableLaxToda.rutishauser_qd_det_conservation_2x2
-#print axioms HolidayIntegrableLaxToda.tridiagonal_2x2_givens_qr_isospectral_frobenius
-#print axioms HolidayIntegrableLaxToda.wilkinson_shift_exact_2x2_deflation
-#print axioms HolidayIntegrableLaxToda.hirota_toda_1soliton_bilinear_cleared
-#print axioms HolidayIntegrableLaxToda.non_isospectral_perturbation_breaks_tr_l3_disproof
-#print axioms HolidayIntegrableLaxToda.holiday_sos_toda_jacobi_lax_shifted_10x10
-#print axioms HolidayIntegrableLaxToda.holiday_sos_flaschka_toda_energy_hessian_8x8
-#print axioms HolidayIntegrableLaxToda.holiday_sos_soliton_lyapunov_stability_gram_6x6
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.lax_commutator_trace_zero_2x2
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.lax_cubic_invariant_annihilation_3x3
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.qr_swap_det_isospectrality_2x2
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.rutishauser_qd_det_conservation_2x2
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.tridiagonal_2x2_givens_qr_isospectral_frobenius
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.wilkinson_shift_exact_2x2_deflation
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.hirota_toda_1soliton_bilinear_cleared
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.non_isospectral_perturbation_breaks_tr_l3_disproof
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.sos_toda_jacobi_lax_shifted_10x10
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.sos_flaschka_toda_energy_hessian_8x8
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.sos_soliton_lyapunov_stability_gram_6x6
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.qr_swap_trace_isospectrality_2x2
+#print axioms TopologicalNoneqPhysics.IntegrableLaxTodaStandalone.qr_swap_trace_isospectrality_3x3

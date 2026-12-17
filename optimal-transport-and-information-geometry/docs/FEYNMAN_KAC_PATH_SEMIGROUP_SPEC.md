@@ -1,4 +1,4 @@
-# Feynman–Kac Path Integral, Mehler Semigroup & Unbounded Quartic Blowup Wall
+# Feynman–Kac Path Integral, Mehler Semigroup & Unbounded Quartic Blowup Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -17,14 +17,13 @@ For the harmonic oscillator $V(x) = \tfrac{1}{2}x^2$, this yields the exact **Me
 | Mehler semigroup composition ($t_1 = 0.4, t_2 = 0.6$) | $\int K(t_1; x, z) K(t_2; z, y)\,dz = K(t_1 + t_2; x, y)$ | `semi_err = 8.33e-17` | PASS |
 | Hermite eigenfunction decay ($n = 0, 1$) | $e^{-tH}\psi_n = e^{-(n+1/2)t}\psi_n$ | `eig0_err = 1.67e-16`, `eig1_err = 1.11e-16` | PASS |
 | Feynman–Kac trace & ground-state energy | $\operatorname{Tr}(e^{-tH}) = (2\sinh(t/2))^{-1}$, $E_0 = \frac{1}{2}$ | `trace_err = 0.000e0`, `e0_err = 3.16e-15` | PASS |
-| Unbounded-Below Wall ($V(x) = -x^4$) | Localized packet Rayleigh energy diverges as $-(L - \frac{1}{2})^4$ | `E(L=2) = -8.125`, `E(L=3) = -48.125`, `E(L=4) = -168.125` (`20.69x`) | PASS (Wall Confirmed) |
+| Unbounded-Below Wall ($V(x) = -x^4$) | Localized packet Rayleigh energy diverges as $-(L - \frac{1}{2})^4$ | `E(L=2) = -8.125`, `E(L=3) = -48.125`, `E(L=4) = -168.125` (`20.69x`) | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Replacing $V(x) = \tfrac{1}{2}x^2$ by the unbounded-below potential $V(x) = -x^4$ violates Kato's semiboundedness hypothesis: the Feynman–Kac expectation $\mathbb{E}[e^{+\int_0^t B_s^4\,ds}]$ diverges immediately, and the Rayleigh energy plunges from `-8.125` ($L = 2$) to `-168.125` ($L = 4$, a `20.69x` collapse) with no finite ground state.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayFeynmanKacPathSemigroupMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayFeynmanKacPathSemigroupVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`FeynmanKacPathSemigroupMathlib.lean`):** 13 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`FeynmanKacPathSemigroupStandalone.lean`):** 10 machine-checked theorems (including verified SOS Gram certificates).

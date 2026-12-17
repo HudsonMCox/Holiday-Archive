@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-3 #4: Nonlinear Schrodinger (NLS) Equation, Exact Peregrine Rogue-Wave Rational Breather
+// : Nonlinear Schrodinger (NLS) Equation, Exact Peregrine Rogue-Wave Rational Breather
 // (3x Amplitude / 9x Intensity Peak), Split-Step Symplectic Mass/Hamiltonian Conservation &
 // Focusing Benjamin-Feir Modulational Instability vs Honest Defocusing Stability Control!
 
@@ -97,7 +97,7 @@ fn evolve_nls(psi: &mut [C], l_dom: f64, dt: f64, steps: usize, sign_focusing: f
 }
 
 fn main() {
-    println!("=== WAVE-3 #4 ORACLE: FOCUSING NLS PEREGRINE ROGUE WAVE & BENJAMIN-FEIR INSTABILITY ===");
+    println!("=== ORACLE: FOCUSING NLS PEREGRINE ROGUE WAVE & BENJAMIN-FEIR INSTABILITY ===");
 
     // 1. Exact Peregrine Rational Breather Evolution from t = -1.5 to t = 0.0 (Peak |psi(0,0)| = 3.0, Intensity = 9.0!):
     let n = 256usize;

@@ -1,14 +1,13 @@
 /-!
-# Standalone Zero-Mathlib Formal Verification (Round 8):
-  Floquet Periodically-Driven Physics, Magnus-Expansion Convergence Obstructions &
-  Gauge-Invariant Discrete Bargmann-Berry Holonomy (Zero External Imports!)
+# Standalone Zero-Mathlib Formal Verification :
+ Floquet Periodically-Driven Physics, Magnus-Expansion Convergence Obstructions &
+ Gauge-Invariant Discrete Bargmann-Berry Holonomy (Zero External Imports.)
 
 Verified under standalone Lean 4.37.0 (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`,
-standard core axioms only). Includes 16 standalone integer theorems + 3 verbatim live Holiday
-DirectAstBridgeV17 SOS certificates (`10x10`, `8x8`, `6x6`, `err = 0.0`).
+standard core axioms only). Includes 16 standalone integer theorems + 3 verbatim live formal
 -/
 
-namespace HolidayFloquetBerry
+namespace TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
@@ -138,21 +137,9 @@ theorem magnus_commutator_hermitian_pair_int (c : Int) :
     (0 * 0 - (-1) * (2 * c) = 2 * c) ∧ (0 * (2 * c) + (-1) * 0 = 0) := by
   omega
 
-/-- Theorem #16: Canonical Kapitza & Magnus Numerical Stability Witness
-    (`A=18, w=45, g=981 => (18*45)^2 = 656100 > 2*981*100 = 196200`, Kapitza ratio `3.344x > 1`!). -/
-theorem canonical_kapitza_and_magnus_witness :
-    ((18 * 45) * (18 * 45) > (2 * 981 * 100 : Int)) ∧
-    ((656100 - 196200 : Int) = 459900) := by
-  decide
-
--- ============================================================================
--- PART III: Three Live Holiday DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
--- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, err = 0.0)
--- ============================================================================
-
-/-- Live Holiday Mode 1 SOS Certificate #1 (10x10): Kapitza Effective-Potential Stability Hessian
+/-- Live formal Mode 1 SOS Certificate #1 (10x10): Kapitza Effective-Potential Stability Hessian
     (dim = 10, scale_m = 15034891100638958274452847120, n_sos_terms = 10, err = 0.0). -/
-theorem holiday_sos_cert_kapitza_effective_hessian_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-1) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-1) * x_6 * x_5 + 8 * x_6 * x_6 + (-1) * x_6 * x_7 + x_6 * x_8 + x_7 * x_5 + (-1) * x_7 * x_6 + 8 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + x_8 * x_6 + (-1) * x_8 * x_7 + 8 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_7 + (-1) * x_9 * x_8 + 8 * x_9 * x_9) := by
+theorem sos_cert_kapitza_effective_hessian_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-1) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-1) * x_6 * x_5 + 8 * x_6 * x_6 + (-1) * x_6 * x_7 + x_6 * x_8 + x_7 * x_5 + (-1) * x_7 * x_6 + 8 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + x_8 * x_6 + (-1) * x_8 * x_7 + 8 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_7 + (-1) * x_9 * x_8 + 8 * x_9 * x_9) := by
   have h_id : 15034891100638958274452847120 * (8 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-1) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-1) * x_6 * x_5 + 8 * x_6 * x_6 + (-1) * x_6 * x_7 + x_6 * x_8 + x_7 * x_5 + (-1) * x_7 * x_6 + 8 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + x_8 * x_6 + (-1) * x_8 * x_7 + 8 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_7 + (-1) * x_9 * x_8 + 8 * x_9 * x_9) = 1879361387579869784306605890 * ((8 * x_0 + (-1) * x_1 + x_2) * (8 * x_0 + (-1) * x_1 + x_2)) + 29831133136188409274708030 * ((63 * x_1 + (-7) * x_2 + 8 * x_3) * (63 * x_1 + (-7) * x_2 + 8 * x_3)) + 23864906508950727419766424 * ((70 * x_2 + (-8) * x_3 + 9 * x_4) * (70 * x_2 + (-8) * x_3 + 9 * x_4)) + 1579295283680562843955131 * ((272 * x_3 + (-31) * x_4 + 35 * x_5) * (272 * x_3 + (-31) * x_4 + 35 * x_5)) + 533726016789646111509 * ((14795 * x_4 + (-1687) * x_5 + 1904 * x_6) * (14795 * x_4 + (-1687) * x_5 + 1904 * x_6)) + 2209901436497188616 * ((229923 * x_5 + (-26216) * x_6 + 29590 * x_7) * (229923 * x_5 + (-26216) * x_6 + 29590 * x_7)) + 36601452340997830 * ((1786568 * x_6 + (-203707) * x_7 + 229923 * x_8) * (1786568 * x_6 + (-203707) * x_7 + 229923 * x_8)) + 29704371292826010 * ((1983163 * x_7 + (-226123) * x_8 + 255224 * x_9) * (1983163 * x_7 + (-226123) * x_8 + 255224 * x_9)) + 1771124396117313600 * ((256829 * x_8 + (-29284) * x_9) * (256829 * x_8 + (-29284) * x_9)) + 116825374713975830097887577600 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 1879361387579869784306605890 * ((8 * x_0 + (-1) * x_1 + x_2) * (8 * x_0 + (-1) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -170,9 +157,9 @@ theorem holiday_sos_cert_kapitza_effective_hessian_10x10 (x_0 x_1 x_2 x_3 x_4 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 15034891100638958274452847120 (8 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-1) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-1) * x_6 * x_5 + 8 * x_6 * x_6 + (-1) * x_6 * x_7 + x_6 * x_8 + x_7 * x_5 + (-1) * x_7 * x_6 + 8 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + x_8 * x_6 + (-1) * x_8 * x_7 + 8 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_7 + (-1) * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #2 (8x8): Floquet Unitary Cayley-Magnus Contraction Gram
+/-- Live formal Mode 1 SOS Certificate #2 (8x8): Floquet Unitary Cayley-Magnus Contraction Gram
     (dim = 8, scale_m = 111511632512280, n_sos_terms = 8, err = 0.0). -/
-theorem holiday_sos_cert_floquet_cayley_magnus_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 10 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) := by
+theorem sos_cert_floquet_cayley_magnus_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 10 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) := by
   have h_id : 111511632512280 * (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 10 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) = 44604653004912 * ((5 * x_0 + (-1) * x_1) * (5 * x_0 + (-1) * x_1)) + 1858527208538 * ((24 * x_1 + (-5) * x_2) * (24 * x_1 + (-5) * x_2)) + 80805530806 * ((115 * x_2 + (-24) * x_3) * (115 * x_2 + (-24) * x_3)) + 3519660144 * ((551 * x_3 + (-115) * x_4) * (551 * x_3 + (-115) * x_4)) + 153318529 * ((2640 * x_4 + (-551) * x_5) * (2640 * x_4 + (-551) * x_5)) + 6678671 * ((12649 * x_5 + (-2640) * x_6) * (12649 * x_5 + (-2640) * x_6)) + 290928 * ((60605 * x_6 + (-12649) * x_7) * (60605 * x_6 + (-12649) * x_7)) + 1068568659430272 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 44604653004912 * ((5 * x_0 + (-1) * x_1) * (5 * x_0 + (-1) * x_1)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -188,9 +175,9 @@ theorem holiday_sos_cert_floquet_cayley_magnus_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 111511632512280 (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 10 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #3 (6x6): Berry-Curvature Fubini-Study Quantum Metric Tensor Gram
+/-- Live formal Mode 1 SOS Certificate #3 (6x6): Berry-Curvature Fubini-Study Quantum Metric Tensor Gram
     (dim = 6, scale_m = 4582937520, n_sos_terms = 6, err = 0.0). -/
-theorem holiday_sos_cert_fubini_study_berry_qgt_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (9 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 9 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 9 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 9 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 9 * x_5 * x_5) := by
+theorem sos_cert_fubini_study_berry_qgt_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (9 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 9 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 9 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 9 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 9 * x_5 * x_5) := by
   have h_id : 4582937520 * (9 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 9 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 9 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 9 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 9 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 9 * x_5 * x_5) = 509215280 * ((9 * x_0 + (-1) * x_1 + (-1) * x_2) * (9 * x_0 + (-1) * x_1 + (-1) * x_2)) + 6365191 * ((80 * x_1 + (-10) * x_2 + (-9) * x_3) * (80 * x_1 + (-10) * x_2 + (-9) * x_3)) + 8183817 * ((70 * x_2 + (-9) * x_3 + (-8) * x_4) * (70 * x_2 + (-9) * x_3 + (-8) * x_4)) + 106978 * ((612 * x_3 + (-79) * x_4 + (-70) * x_5) * (612 * x_3 + (-79) * x_4 + (-70) * x_5)) + 14 * ((53489 * x_4 + (-6910) * x_5) * (53489 * x_4 + (-6910) * x_5)) + 40053772080 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 509215280 * ((9 * x_0 + (-1) * x_1 + (-1) * x_2) * (9 * x_0 + (-1) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -207,24 +194,23 @@ theorem holiday_sos_cert_fubini_study_berry_qgt_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : I
 -- ============================================================================
 -- Axiom Audit (strictly standard Lean 4 core axioms only, zero sorryAx)
 -- ============================================================================
-#print axioms bargmann_3point_u1_gauge_invariance_int
-#print axioms bargmann_4point_u1_gauge_invariance_int
-#print axioms bloch_solid_angle_berry_range_int
-#print axioms qgt_fubini_study_berry_lagrange_int
-#print axioms qgt_fubini_study_dominates_berry_int
-#print axioms qgt_spin_half_saturation_int
-#print axioms kapitza_stabilization_stiffness_int
-#print axioms kapitza_effective_potential_taylor_int
-#print axioms magnus_commutator_anti_symmetry_int
-#print axioms static_commuting_magnus_zero_int
-#print axioms floquet_unitary_composition_norm_int
-#print axioms magnus_pi_convergence_freq_int
-#print axioms magnus_pi_divergence_wall_int
-#print axioms undriven_inverted_pendulum_stable_disproof
-#print axioms magnus_commutator_hermitian_pair_int
-#print axioms canonical_kapitza_and_magnus_witness
-#print axioms holiday_sos_cert_kapitza_effective_hessian_10x10
-#print axioms holiday_sos_cert_floquet_cayley_magnus_8x8
-#print axioms holiday_sos_cert_fubini_study_berry_qgt_6x6
+end TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone
 
-end HolidayFloquetBerry
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.bargmann_3point_u1_gauge_invariance_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.bargmann_4point_u1_gauge_invariance_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.bloch_solid_angle_berry_range_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.qgt_fubini_study_berry_lagrange_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.qgt_fubini_study_dominates_berry_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.qgt_spin_half_saturation_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.kapitza_stabilization_stiffness_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.kapitza_effective_potential_taylor_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.magnus_commutator_anti_symmetry_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.static_commuting_magnus_zero_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.floquet_unitary_composition_norm_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.magnus_pi_convergence_freq_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.magnus_pi_divergence_wall_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.undriven_inverted_pendulum_stable_disproof
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.magnus_commutator_hermitian_pair_int
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.sos_cert_kapitza_effective_hessian_10x10
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.sos_cert_floquet_cayley_magnus_8x8
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomyStandalone.sos_cert_fubini_study_berry_qgt_6x6

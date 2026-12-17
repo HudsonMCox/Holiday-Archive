@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-17 Batch 2 (Suite 183):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 183):
 // Convex QP Karush-Kuhn-Tucker (KKT) Complementary Slackness & Non-Convex KKT Saddle Trap Wall
 // Zero external crates; compiles with `rustc -O`.
 

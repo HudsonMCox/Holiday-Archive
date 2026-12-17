@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-20 Batch 1 Suite 1:
+// Pure-Rust exact numerical oracle for Batch 1 Suite 1:
 // Moreau Envelope, Proximal Operator, Moreau Decomposition & Non-Convex Duality Gap Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

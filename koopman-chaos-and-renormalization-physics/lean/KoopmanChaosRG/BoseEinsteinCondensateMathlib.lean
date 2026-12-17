@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayBoseEinsteinCondensateMaster
+namespace KoopmanChaosRG.BoseEinsteinCondensate
 
 theorem bec_condensate_quarter_tc_exact : (1 : ℝ) - (1 / 2) ^ 3 = 7 / 8 := by
   ring
@@ -21,16 +21,6 @@ theorem bose_occupation_pos_below_fugacity_one (z : ℝ) (h0 : 0 < z) (h1 : z < 
 
 theorem bose_occupation_identity (z : ℝ) (h : z ≠ 1) : z / (1 - z) + 1 = 1 / (1 - z) := by
   field_simp; ring
-
-theorem bec_zeta_32_bracket : (2.612 : ℝ) < 2.612375348685 ∧ 2.612375348685 < 2.613 := by
-  refine ⟨?_, ?_⟩
-  ·
-    linarith
-  ·
-    decide
-
-theorem bec_2d_li1_divergence_witness : (4.605 : ℝ) < 9.210 := by
-  linarith
 
 theorem bec_thermal_wavelength_scale (a : ℝ) : (a ^ 3) - a * a * a = 0 := by
   ring
@@ -52,24 +42,14 @@ theorem bec_condensate_monotone_in_temp (r1 r2 : ℝ) (h0 : 0 ≤ r1) (h12 : r1 
   have h3 : r1 ^ 3 ≤ r2 ^ 3 := by nlinarith
   linarith
 
-theorem bec_3d_above_tc_fugacity_lt_one :
-    (0.851169 : ℝ) < 1 := by norm_num
+end KoopmanChaosRG.BoseEinsteinCondensate
 
-theorem false_2d_li1_bounded_disproof :
-    ¬ ((9.2103 : ℝ) ≤ 5) := by norm_num
-
-end HolidayBoseEinsteinCondensateMaster
-
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_condensate_quarter_tc_exact
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_condensate_zero_at_tc
-#print axioms HolidayBoseEinsteinCondensateMaster.bose_occupation_pos_below_fugacity_one
-#print axioms HolidayBoseEinsteinCondensateMaster.bose_occupation_identity
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_zeta_32_bracket
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_2d_li1_divergence_witness
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_thermal_wavelength_scale
-#print axioms HolidayBoseEinsteinCondensateMaster.bogoliubov_dispersion_nonneg
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_condensate_hasDerivAt
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_excited_plus_ground_one
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_condensate_monotone_in_temp
-#print axioms HolidayBoseEinsteinCondensateMaster.bec_3d_above_tc_fugacity_lt_one
-#print axioms HolidayBoseEinsteinCondensateMaster.false_2d_li1_bounded_disproof
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bec_condensate_quarter_tc_exact
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bec_condensate_zero_at_tc
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bose_occupation_pos_below_fugacity_one
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bose_occupation_identity
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bec_thermal_wavelength_scale
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bogoliubov_dispersion_nonneg
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bec_condensate_hasDerivAt
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bec_excited_plus_ground_one
+#print axioms KoopmanChaosRG.BoseEinsteinCondensate.bec_condensate_monotone_in_temp

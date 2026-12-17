@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: 2D Taylor-Green Vortex Viscous Enstrophy Decay, Incompressibility & Inviscid Wall
+// Verification Numerical Oracle: 2D Taylor-Green Vortex Viscous Enstrophy Decay, Incompressibility & Inviscid Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact 2D Taylor-Green solution u(x,y,t) = (sin x cos y, -cos x sin y) e^{-2 nu t},
@@ -11,7 +11,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: 2D NAVIER-STOKES TAYLOR-GREEN ENSTROPHY DECAY & BACKWARD WALL ===");
+    println!("=== VERIFICATION: 2D NAVIER-STOKES TAYLOR-GREEN ENSTROPHY DECAY & BACKWARD WALL ===");
 
     let n = 64usize;
     let dx = 2.0 * PI / (n as f64);

@@ -1,18 +1,15 @@
 /-
-  HolidayChordalLasserreVerified.lean
-  Subagent 8 ("Sparse Lasserre SOS Architect") — Strictly Zero Twistor Theory
-  Consolidated Lean 4.37.0 (Zero-Mathlib, Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning) Suite
+ ChordalLasserreStandalone.lean
+ Strictly Zero Twistor Theory
+ Consolidated Lean 4.37.0 (Zero-Mathlib, Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning) Suite
 
-  Summary of Live Holiday (local Holiday engine, tokens_seen_by_core = 0) Formal Certifications:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4 Prover): 15 live theorems + 2 kernel-verified disproofs
-    (also compiled in ygg_secure/lean_mathlib/HolidayChordalLasserreMaster.lean, 22 Mathlib4 theorems)
-  - Mode 1 (DirectAstBridgeV17 Integer LDL^T SOS): 3 exact zero-error certificates embedded below:
-      * 10x10 Chordal-Clique Chain Quartic Control-Barrier Gram (scale_m = 18698099112, 10 terms, err = 0.0)
-      * 8x8 SDSOS Neural-Layer Quadratic-Constraint Lipschitz Gram (scale_m = 44309625, 8 terms, err = 0.0)
-      * 6x6 Coupled Nonlinear Lyapunov Stability Clique Gram (scale_m = 840, 6 terms, err = 0.0)
+ (also compiled in verifier/lean_mathlib/ChordalLasserreMathlib.lean, 22 Mathlib4 theorems)
+ * 10x10 Chordal-Clique Chain Quartic Control-Barrier Gram (scale_m = 18698099112, 10 terms, err = 0.0)
+ * 8x8 SDSOS Neural-Layer Quadratic-Constraint Lipschitz Gram (scale_m = 44309625, 8 terms, err = 0.0)
+ * 6x6 Coupled Nonlinear Lyapunov Stability Clique Gram (scale_m = 840, 6 terms, err = 0.0)
 -/
 
-namespace HolidayChordalLasserre
+namespace AlgebraicOptTensorRank.ChordalLasserreStandalone
 
 -- ============================================================================
 -- Helper Primitives (Zero-Mathlib, Zero-Axiom Integer SOS)
@@ -246,17 +243,17 @@ theorem neural_layer_qc_exact_lipschitz_bound_int (L w du dphi lam : Int)
   omega
 
 -- ============================================================================
--- PART IV: Kernel-Verified Disproofs (Brutal Scientific Honesty, Holiday Witnesses)
+-- PART IV: Kernel-Verified Disproofs (Brutal Scientific Honesty, formal Witnesses)
 -- ============================================================================
 
-/-- Theorem #18: Holiday Counterexample Disproof `(-2, -2) -> -32 < 0` for indefinite quartic. -/
+/-- Theorem #18: formal Counterexample Disproof `(-2, -2) -> -32 < 0` for indefinite quartic. -/
 theorem disproof_indefinite_quartic_is_sos_int :
     ¬ (∀ (x y : Int), 0 <= x * x * x * x - 4 * x * x * y * y + y * y * y * y) := by
   intro h
   have hcex := h (-2) (-2)
   omega
 
-/-- Theorem #19: Holiday Counterexample Disproof `(2, -2) -> -8 < 0` for indefinite coupled form. -/
+/-- Theorem #19: formal Counterexample Disproof `(2, -2) -> -8 < 0` for indefinite coupled form. -/
 theorem disproof_indefinite_coupled_is_psd_int :
     ¬ (∀ (x y : Int), 0 <= x * x + 4 * x * y + y * y) := by
   intro h
@@ -264,12 +261,11 @@ theorem disproof_indefinite_coupled_is_psd_int :
   omega
 
 -- ============================================================================
--- PART V: Live Holiday DirectAstBridgeV17 Integer LDL^T SOS Certificates (err = 0.0)
 -- ============================================================================
 
-/-- Theorem #20: Live Holiday 10x10 Chordal-Clique Chain Quartic Control-Barrier Gram SOS Cert
+/-- Theorem #20: Live formal 10x10 Chordal-Clique Chain Quartic Control-Barrier Gram SOS Cert
     (c=3 degree-2 monomial basis, coherent 3-mode block strictly beyond DSOS/SDSOS, err = 0.0). -/
-theorem holiday_sos_10x10_chordal_clique_quartic_barrier (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-1) * x_0 * x_4 + (-1) * x_0 * x_7 + (-1) * x_0 * x_9 + 4 * x_1 * x_1 + 3 * x_1 * x_2 + 3 * x_1 * x_3 + 3 * x_2 * x_1 + 4 * x_2 * x_2 + 3 * x_2 * x_3 + 3 * x_3 * x_1 + 3 * x_3 * x_2 + 4 * x_3 * x_3 + (-1) * x_4 * x_0 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_7 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_0 + x_7 * x_4 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + x_7 * x_9 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_0 + x_9 * x_7 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
+theorem sos_10x10_chordal_clique_quartic_barrier (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-1) * x_0 * x_4 + (-1) * x_0 * x_7 + (-1) * x_0 * x_9 + 4 * x_1 * x_1 + 3 * x_1 * x_2 + 3 * x_1 * x_3 + 3 * x_2 * x_1 + 4 * x_2 * x_2 + 3 * x_2 * x_3 + 3 * x_3 * x_1 + 3 * x_3 * x_2 + 4 * x_3 * x_3 + (-1) * x_4 * x_0 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_7 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_0 + x_7 * x_4 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + x_7 * x_9 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_0 + x_9 * x_7 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
   have h_id : 18698099112 * (6 * x_0 * x_0 + (-1) * x_0 * x_4 + (-1) * x_0 * x_7 + (-1) * x_0 * x_9 + 4 * x_1 * x_1 + 3 * x_1 * x_2 + 3 * x_1 * x_3 + 3 * x_2 * x_1 + 4 * x_2 * x_2 + 3 * x_2 * x_3 + 3 * x_3 * x_1 + 3 * x_3 * x_2 + 4 * x_3 * x_3 + (-1) * x_4 * x_0 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_7 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_0 + x_7 * x_4 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + x_7 * x_9 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_0 + x_9 * x_7 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) = 3116349852 * ((6 * x_0 + (-1) * x_4 + (-1) * x_7 + (-1) * x_9) * (6 * x_0 + (-1) * x_4 + (-1) * x_7 + (-1) * x_9)) + 4674524778 * ((4 * x_1 + 3 * x_2 + 3 * x_3) * (4 * x_1 + 3 * x_2 + 3 * x_3)) + 667789254 * ((7 * x_2 + 3 * x_3) * (7 * x_2 + 3 * x_3)) + 26711570160 * ((x_3) * (x_3)) + 66305316 * ((47 * x_4 + (-12) * x_5 + 5 * x_7 + (-1) * x_9) * (47 * x_4 + (-12) * x_5 + 5 * x_7 + (-1) * x_9)) + 4520817 * ((176 * x_5 + (-47) * x_6 + 5 * x_7 + (-1) * x_9) * (176 * x_5 + (-47) * x_6 + 5 * x_7 + (-1) * x_9)) + 323407 * ((657 * x_6 + (-171) * x_7 + (-1) * x_9) * (657 * x_6 + (-171) * x_7 + (-1) * x_9)) + 1940442 * ((264 * x_7 + (-73) * x_8 + 31 * x_9) * (264 * x_7 + (-73) * x_8 + 31 * x_9)) + 144102 * ((983 * x_8 + (-233) * x_9) * (983 * x_8 + (-233) * x_9)) + 136709375264 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 3116349852 * ((6 * x_0 + (-1) * x_4 + (-1) * x_7 + (-1) * x_9) * (6 * x_0 + (-1) * x_4 + (-1) * x_7 + (-1) * x_9)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -287,9 +283,9 @@ theorem holiday_sos_10x10_chordal_clique_quartic_barrier (x_0 x_1 x_2 x_3 x_4 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 18698099112 (6 * x_0 * x_0 + (-1) * x_0 * x_4 + (-1) * x_0 * x_7 + (-1) * x_0 * x_9 + 4 * x_1 * x_1 + 3 * x_1 * x_2 + 3 * x_1 * x_3 + 3 * x_2 * x_1 + 4 * x_2 * x_2 + 3 * x_2 * x_3 + 3 * x_3 * x_1 + 3 * x_3 * x_2 + 4 * x_3 * x_3 + (-1) * x_4 * x_0 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_7 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_0 + x_7 * x_4 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + x_7 * x_9 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_0 + x_9 * x_7 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
 
-/-- Theorem #21: Live Holiday 8x8 SDSOS Neural-Layer Quadratic-Constraint Lipschitz Gram SOS Cert
+/-- Theorem #21: Live formal 8x8 SDSOS Neural-Layer Quadratic-Constraint Lipschitz Gram SOS Cert
     (4-input/4-output slope-restricted layer QC matrix, err = 0.0). -/
-theorem holiday_sos_8x8_sdsos_neural_qc_lipschitz (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (20 * x_0 * x_0 + (-4) * x_0 * x_4 + (-2) * x_0 * x_5 + 20 * x_1 * x_1 + (-2) * x_1 * x_4 + (-4) * x_1 * x_5 + (-2) * x_1 * x_6 + 20 * x_2 * x_2 + (-2) * x_2 * x_5 + (-4) * x_2 * x_6 + (-2) * x_2 * x_7 + 20 * x_3 * x_3 + (-2) * x_3 * x_6 + (-4) * x_3 * x_7 + (-4) * x_4 * x_0 + (-2) * x_4 * x_1 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-2) * x_5 * x_0 + (-4) * x_5 * x_1 + (-2) * x_5 * x_2 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-2) * x_6 * x_1 + (-4) * x_6 * x_2 + (-2) * x_6 * x_3 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-2) * x_7 * x_2 + (-4) * x_7 * x_3 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
+theorem sos_8x8_sdsos_neural_qc_lipschitz (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (20 * x_0 * x_0 + (-4) * x_0 * x_4 + (-2) * x_0 * x_5 + 20 * x_1 * x_1 + (-2) * x_1 * x_4 + (-4) * x_1 * x_5 + (-2) * x_1 * x_6 + 20 * x_2 * x_2 + (-2) * x_2 * x_5 + (-4) * x_2 * x_6 + (-2) * x_2 * x_7 + 20 * x_3 * x_3 + (-2) * x_3 * x_6 + (-4) * x_3 * x_7 + (-4) * x_4 * x_0 + (-2) * x_4 * x_1 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-2) * x_5 * x_0 + (-4) * x_5 * x_1 + (-2) * x_5 * x_2 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-2) * x_6 * x_1 + (-4) * x_6 * x_2 + (-2) * x_6 * x_3 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-2) * x_7 * x_2 + (-4) * x_7 * x_3 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
   have h_id : 44309625 * (20 * x_0 * x_0 + (-4) * x_0 * x_4 + (-2) * x_0 * x_5 + 20 * x_1 * x_1 + (-2) * x_1 * x_4 + (-4) * x_1 * x_5 + (-2) * x_1 * x_6 + 20 * x_2 * x_2 + (-2) * x_2 * x_5 + (-4) * x_2 * x_6 + (-2) * x_2 * x_7 + 20 * x_3 * x_3 + (-2) * x_3 * x_6 + (-4) * x_3 * x_7 + (-4) * x_4 * x_0 + (-2) * x_4 * x_1 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-2) * x_5 * x_0 + (-4) * x_5 * x_1 + (-2) * x_5 * x_2 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-2) * x_6 * x_1 + (-4) * x_6 * x_2 + (-2) * x_6 * x_3 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-2) * x_7 * x_2 + (-4) * x_7 * x_3 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) = 8861925 * ((10 * x_0 + (-2) * x_4 + (-1) * x_5) * (10 * x_0 + (-2) * x_4 + (-1) * x_5)) + 8861925 * ((10 * x_1 + (-1) * x_4 + (-2) * x_5 + (-1) * x_6) * (10 * x_1 + (-1) * x_4 + (-2) * x_5 + (-1) * x_6)) + 8861925 * ((10 * x_2 + (-1) * x_5 + (-2) * x_6 + (-1) * x_7) * (10 * x_2 + (-1) * x_5 + (-2) * x_6 + (-1) * x_7)) + 8861925 * ((10 * x_3 + (-1) * x_6 + (-2) * x_7) * (10 * x_3 + (-1) * x_6 + (-2) * x_7)) + 354477 * ((25 * x_4 + (-9) * x_5 + (-1) * x_6) * (25 * x_4 + (-9) * x_5 + (-1) * x_6)) + 683 * ((519 * x_5 + (-234) * x_6 + (-25) * x_7) * (519 * x_5 + (-234) * x_6 + (-25) * x_7)) + 375 * ((683 * x_6 + (-327) * x_7) * (683 * x_6 + (-327) * x_7)) + 181022875 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 8861925 * ((10 * x_0 + (-2) * x_4 + (-1) * x_5) * (10 * x_0 + (-2) * x_4 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -305,9 +301,9 @@ theorem holiday_sos_8x8_sdsos_neural_qc_lipschitz (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 44309625 (20 * x_0 * x_0 + (-4) * x_0 * x_4 + (-2) * x_0 * x_5 + 20 * x_1 * x_1 + (-2) * x_1 * x_4 + (-4) * x_1 * x_5 + (-2) * x_1 * x_6 + 20 * x_2 * x_2 + (-2) * x_2 * x_5 + (-4) * x_2 * x_6 + (-2) * x_2 * x_7 + 20 * x_3 * x_3 + (-2) * x_3 * x_6 + (-4) * x_3 * x_7 + (-4) * x_4 * x_0 + (-2) * x_4 * x_1 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-2) * x_5 * x_0 + (-4) * x_5 * x_1 + (-2) * x_5 * x_2 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-2) * x_6 * x_1 + (-4) * x_6 * x_2 + (-2) * x_6 * x_3 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-2) * x_7 * x_2 + (-4) * x_7 * x_3 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) (by decide) h_scaled
 
-/-- Theorem #22: Live Holiday 6x6 Coupled Nonlinear Lyapunov Stability Clique Gram SOS Cert
+/-- Theorem #22: Live formal 6x6 Coupled Nonlinear Lyapunov Stability Clique Gram SOS Cert
     (c=2 degree-2 monomial basis, coherent quadratic block strictly beyond DSOS/SDSOS, err = 0.0). -/
-theorem holiday_sos_6x6_lyapunov_coupled_clique (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (5 * x_0 * x_0 + (-1) * x_0 * x_3 + (-1) * x_0 * x_5 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_4 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + x_2 * x_4 + (-1) * x_3 * x_0 + 5 * x_3 * x_3 + 3 * x_3 * x_4 + 3 * x_3 * x_5 + x_4 * x_1 + x_4 * x_2 + 3 * x_4 * x_3 + 5 * x_4 * x_4 + 3 * x_4 * x_5 + (-1) * x_5 * x_0 + 3 * x_5 * x_3 + 3 * x_5 * x_4 + 5 * x_5 * x_5) := by
+theorem sos_6x6_lyapunov_coupled_clique (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (5 * x_0 * x_0 + (-1) * x_0 * x_3 + (-1) * x_0 * x_5 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_4 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + x_2 * x_4 + (-1) * x_3 * x_0 + 5 * x_3 * x_3 + 3 * x_3 * x_4 + 3 * x_3 * x_5 + x_4 * x_1 + x_4 * x_2 + 3 * x_4 * x_3 + 5 * x_4 * x_4 + 3 * x_4 * x_5 + (-1) * x_5 * x_0 + 3 * x_5 * x_3 + 3 * x_5 * x_4 + 5 * x_5 * x_5) := by
   have h_id : 840 * (5 * x_0 * x_0 + (-1) * x_0 * x_3 + (-1) * x_0 * x_5 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_4 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + x_2 * x_4 + (-1) * x_3 * x_0 + 5 * x_3 * x_3 + 3 * x_3 * x_4 + 3 * x_3 * x_5 + x_4 * x_1 + x_4 * x_2 + 3 * x_4 * x_3 + 5 * x_4 * x_4 + 3 * x_4 * x_5 + (-1) * x_5 * x_0 + 3 * x_5 * x_3 + 3 * x_5 * x_4 + 5 * x_5 * x_5) = 168 * ((5 * x_0 + (-1) * x_3 + (-1) * x_5) * (5 * x_0 + (-1) * x_3 + (-1) * x_5)) + 140 * ((6 * x_1 + (-2) * x_2 + x_4) * (6 * x_1 + (-2) * x_2 + x_4)) + 280 * ((4 * x_2 + x_4) * (4 * x_2 + x_4)) + 7 * ((24 * x_3 + 15 * x_4 + 14 * x_5) * (24 * x_3 + 15 * x_4 + 14 * x_5)) + 5 * ((21 * x_4 + 10 * x_5) * (21 * x_4 + 10 * x_5)) + 2160 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 168 * ((5 * x_0 + (-1) * x_3 + (-1) * x_5) * (5 * x_0 + (-1) * x_3 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -321,23 +317,26 @@ theorem holiday_sos_6x6_lyapunov_coupled_clique (x_0 x_1 x_2 x_3 x_4 x_5 : Int) 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 840 (5 * x_0 * x_0 + (-1) * x_0 * x_3 + (-1) * x_0 * x_5 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_4 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + x_2 * x_4 + (-1) * x_3 * x_0 + 5 * x_3 * x_3 + 3 * x_3 * x_4 + 3 * x_3 * x_5 + x_4 * x_1 + x_4 * x_2 + 3 * x_4 * x_3 + 5 * x_4 * x_4 + 3 * x_4 * x_5 + (-1) * x_5 * x_0 + 3 * x_5 * x_3 + 3 * x_5 * x_4 + 5 * x_5 * x_5) (by decide) h_scaled
 
-end HolidayChordalLasserre
+end AlgebraicOptTensorRank.ChordalLasserreStandalone
 
-#print axioms HolidayChordalLasserre.motzkin_exact_multiplier_sos_identity_int
-#print axioms HolidayChordalLasserre.motzkin_global_nonneg_int
-#print axioms HolidayChordalLasserre.am_gm_cubic_motzkin_nonneg_int
-#print axioms HolidayChordalLasserre.dsos_gershgorin_2x2_full_sufficiency_int
-#print axioms HolidayChordalLasserre.sdsos_2x2_factorized_sufficiency_int
-#print axioms HolidayChordalLasserre.sdsos_strictly_stronger_than_dsos_int
-#print axioms HolidayChordalLasserre.chordal_sos_strictly_stronger_than_sdsos_int
-#print axioms HolidayChordalLasserre.chordal_two_clique_overlap_positivity_int
-#print axioms HolidayChordalLasserre.chordal_junction_schur_identity_int
-#print axioms HolidayChordalLasserre.putinar_ball_positivstellensatz_cert_int
-#print axioms HolidayChordalLasserre.lasserre_global_lower_bound_soundness_int
-#print axioms HolidayChordalLasserre.cbf_nagumo_forward_invariance_int
-#print axioms HolidayChordalLasserre.neural_layer_qc_exact_lipschitz_bound_int
-#print axioms HolidayChordalLasserre.disproof_indefinite_quartic_is_sos_int
-#print axioms HolidayChordalLasserre.disproof_indefinite_coupled_is_psd_int
-#print axioms HolidayChordalLasserre.holiday_sos_10x10_chordal_clique_quartic_barrier
-#print axioms HolidayChordalLasserre.holiday_sos_8x8_sdsos_neural_qc_lipschitz
-#print axioms HolidayChordalLasserre.holiday_sos_6x6_lyapunov_coupled_clique
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.motzkin_exact_multiplier_sos_identity_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.motzkin_global_nonneg_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.am_gm_cubic_motzkin_nonneg_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.dsos_gershgorin_2x2_full_sufficiency_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.sdsos_2x2_factorized_sufficiency_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.sdsos_strictly_stronger_than_dsos_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.chordal_sos_strictly_stronger_than_sdsos_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.chordal_two_clique_overlap_positivity_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.chordal_junction_schur_identity_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.putinar_ball_positivstellensatz_cert_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.lasserre_global_lower_bound_soundness_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.cbf_nagumo_forward_invariance_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.neural_layer_qc_exact_lipschitz_bound_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.disproof_indefinite_quartic_is_sos_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.disproof_indefinite_coupled_is_psd_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.sos_10x10_chordal_clique_quartic_barrier
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.sos_8x8_sdsos_neural_qc_lipschitz
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.sos_6x6_lyapunov_coupled_clique
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.dsos_gershgorin_2x2_pos_sufficiency_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.dsos_gershgorin_2x2_neg_sufficiency_int
+#print axioms AlgebraicOptTensorRank.ChordalLasserreStandalone.sdsos_2x2_completion_identity_int

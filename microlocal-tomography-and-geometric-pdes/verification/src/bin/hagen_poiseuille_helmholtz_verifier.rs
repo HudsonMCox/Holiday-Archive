@@ -2,7 +2,7 @@
 // Zero external crates.
 
 fn main() {
-    println!("=== WAVE-7 #6 ORACLE: HAGEN-POISEUILLE R^4 FLOW, HELMHOLTZ DISSIPATION & REYNOLDS WALL ===");
+    println!("=== ORACLE: HAGEN-POISEUILLE R^4 FLOW, HELMHOLTZ DISSIPATION & REYNOLDS WALL ===");
     let pi = std::f64::consts::PI;
 
     // 1. Exact Hagen-Poiseuille laminar flow u(r) = (G / 4 mu)(R^2 - r^2), Q = pi G R^4 / (8 mu)

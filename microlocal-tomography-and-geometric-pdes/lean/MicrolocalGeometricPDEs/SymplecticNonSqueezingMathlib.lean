@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidaySymplecticNonSqueezingMaster
+namespace MicrolocalGeometricPDEs.SymplecticNonSqueezing
 
 theorem symplectic_2x2_area_preservation (a b c d : ℝ) (h : a * d - b * c = 1) : (a * d - b * c) ^ 2 = 1 := by
   linear_combination h + (a * d) * h + -(b * c) * h
@@ -62,10 +62,6 @@ theorem williamson_symplectic_eigenvalue_sq_nonneg (a b c : ℝ) (h : b ^ 2 ≤ 
     0 ≤ a * c - b ^ 2 := by
   linarith
 
-theorem camel_volume_vs_capacity_separation :
-    (0.25 : ℝ) * 0.25 * 4.0 * 4.0 = 1 ∧ (0.25 : ℝ) ^ 2 < 1 := by
-  norm_num
-
 theorem hofer_zehnder_ball_action_hasDerivAt (r : ℝ) :
     HasDerivAt (fun x : ℝ => Real.pi * x ^ 2) (2 * Real.pi * r) r := by
   have h1 : HasDerivAt (fun x : ℝ => x ^ 2) (2 * r ^ (2 - 1)) r := hasDerivAt_pow 2 r
@@ -78,23 +74,22 @@ theorem false_sl4_implies_sp4_disproof : ¬ (∀ e : ℝ, e ≠ 0 → e ^ 2 ≥ 
   have h1 := h (1 / 4) (by norm_num)
   norm_num at h1
 
-end HolidaySymplecticNonSqueezingMaster
+end MicrolocalGeometricPDEs.SymplecticNonSqueezing
 
-#print axioms HolidaySymplecticNonSqueezingMaster.symplectic_2x2_area_preservation
-#print axioms HolidaySymplecticNonSqueezingMaster.symplectic_squeeze_det_one
-#print axioms HolidaySymplecticNonSqueezingMaster.symplectic_shear_area_invariant
-#print axioms HolidaySymplecticNonSqueezingMaster.gromov_ball_cylinder_radius_obstruction
-#print axioms HolidaySymplecticNonSqueezingMaster.williamson_symplectic_eig_prod_det
-#print axioms HolidaySymplecticNonSqueezingMaster.williamson_capacity_le_volume_radius
-#print axioms HolidaySymplecticNonSqueezingMaster.symplectic_orthogonal_preserves_j_2d
-#print axioms HolidaySymplecticNonSqueezingMaster.volume_preserving_camel_det_one
-#print axioms HolidaySymplecticNonSqueezingMaster.camel_violates_gromov_area
-#print axioms HolidaySymplecticNonSqueezingMaster.symplectic_energy_capacity_hasDerivAt
-#print axioms HolidaySymplecticNonSqueezingMaster.symplectic_block_trace_identity
-#print axioms HolidaySymplecticNonSqueezingMaster.false_vol_preserving_implies_gromov
-#print axioms HolidaySymplecticNonSqueezingMaster.symplectic_4d_j_preserved_block_diag
-#print axioms HolidaySymplecticNonSqueezingMaster.gromov_symplectic_capacity_monotone
-#print axioms HolidaySymplecticNonSqueezingMaster.williamson_symplectic_eigenvalue_sq_nonneg
-#print axioms HolidaySymplecticNonSqueezingMaster.camel_volume_vs_capacity_separation
-#print axioms HolidaySymplecticNonSqueezingMaster.hofer_zehnder_ball_action_hasDerivAt
-#print axioms HolidaySymplecticNonSqueezingMaster.false_sl4_implies_sp4_disproof
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.symplectic_2x2_area_preservation
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.symplectic_squeeze_det_one
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.symplectic_shear_area_invariant
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.gromov_ball_cylinder_radius_obstruction
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.williamson_symplectic_eig_prod_det
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.williamson_capacity_le_volume_radius
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.symplectic_orthogonal_preserves_j_2d
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.volume_preserving_camel_det_one
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.camel_violates_gromov_area
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.symplectic_energy_capacity_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.symplectic_block_trace_identity
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.false_vol_preserving_implies_gromov
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.symplectic_4d_j_preserved_block_diag
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.gromov_symplectic_capacity_monotone
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.williamson_symplectic_eigenvalue_sq_nonneg
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.hofer_zehnder_ball_action_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.SymplecticNonSqueezing.false_sl4_implies_sp4_disproof

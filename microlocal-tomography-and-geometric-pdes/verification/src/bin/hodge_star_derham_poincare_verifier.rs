@@ -1,4 +1,4 @@
-// Pure-Rust exact integer & combinatorial oracle for Wave-19 Batch 2 Suite 2:
+// Pure-Rust exact integer & combinatorial oracle for Batch 2 Suite 2:
 // Hodge Star Involution, Exact Simplicial S^3 = d(Delta^4) Homology & Non-Closed B^3 Poincare Wall
 // Zero external crates; exact i64 integer arithmetic.
 

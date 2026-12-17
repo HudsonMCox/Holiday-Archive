@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayKunnethProductCohomologyMaster
+namespace SheafHomologicalCoding.KunnethProductCohomology
 
 theorem ku_t2_poincare_poly (t : ℤ) : (1 + t) * (1 + t) = 1 + 2 * t + t ^ 2 := by
   ring
@@ -52,23 +52,20 @@ theorem ku_rp2_q_euler_one : (1 : ℤ) * 1 = 1 := by norm_num
 
 theorem ku_t2_euler_zero : (1 : ℤ) - 2 + 1 = 0 := by norm_num
 
-theorem ku_tor_order_exceeds_trivial : (1 : ℤ) < 2 := by norm_num
+end SheafHomologicalCoding.KunnethProductCohomology
 
-end HolidayKunnethProductCohomologyMaster
-
-#print axioms HolidayKunnethProductCohomologyMaster.ku_t2_poincare_poly
-#print axioms HolidayKunnethProductCohomologyMaster.ku_t3_poincare_poly
-#print axioms HolidayKunnethProductCohomologyMaster.ku_s2xs1_poincare_poly
-#print axioms HolidayKunnethProductCohomologyMaster.ku_s2xs2_poincare_poly
-#print axioms HolidayKunnethProductCohomologyMaster.ku_t2xs2_poincare_poly
-#print axioms HolidayKunnethProductCohomologyMaster.ku_s2xs2_euler_four
-#print axioms HolidayKunnethProductCohomologyMaster.ku_t3_euler_zero
-#print axioms HolidayKunnethProductCohomologyMaster.ku_s2xs1_euler_zero
-#print axioms HolidayKunnethProductCohomologyMaster.ku_wall_tor_gcd_two
-#print axioms HolidayKunnethProductCohomologyMaster.ku_wall_naive_vs_tor_gap
-#print axioms HolidayKunnethProductCohomologyMaster.ku_rp2_sq_h1_order_four
-#print axioms HolidayKunnethProductCohomologyMaster.ku_euler_mult_eval_neg1
-#print axioms HolidayKunnethProductCohomologyMaster.ku_t2xs2_euler_zero
-#print axioms HolidayKunnethProductCohomologyMaster.ku_rp2_q_euler_one
-#print axioms HolidayKunnethProductCohomologyMaster.ku_t2_euler_zero
-#print axioms HolidayKunnethProductCohomologyMaster.ku_tor_order_exceeds_trivial
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_t2_poincare_poly
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_t3_poincare_poly
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_s2xs1_poincare_poly
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_s2xs2_poincare_poly
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_t2xs2_poincare_poly
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_s2xs2_euler_four
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_t3_euler_zero
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_s2xs1_euler_zero
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_wall_tor_gcd_two
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_wall_naive_vs_tor_gap
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_rp2_sq_h1_order_four
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_euler_mult_eval_neg1
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_t2xs2_euler_zero
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_rp2_q_euler_one
+#print axioms SheafHomologicalCoding.KunnethProductCohomology.ku_t2_euler_zero

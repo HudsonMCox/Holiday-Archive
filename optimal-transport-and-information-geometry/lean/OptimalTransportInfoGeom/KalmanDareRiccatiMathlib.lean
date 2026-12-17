@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayKalmanDareRiccatiMaster
+namespace OptimalTransportInfoGeom.KalmanDareRiccati
 
 theorem joseph_form_scalar_nonneg (p r k c : ℝ) (hp : 0 ≤ p) (hr : 0 ≤ r) : 0 ≤ (1 - k * c) ^ 2 * p + k ^ 2 * r := by
   positivity
@@ -70,19 +70,19 @@ theorem false_unobservable_cov_bounded_disproof :
   have h1 := h 1 (by norm_num) 0
   norm_num at h1
 
-end HolidayKalmanDareRiccatiMaster
+end OptimalTransportInfoGeom.KalmanDareRiccati
 
-#print axioms HolidayKalmanDareRiccatiMaster.joseph_form_scalar_nonneg
-#print axioms HolidayKalmanDareRiccatiMaster.joseph_form_equals_optimal_posterior
-#print axioms HolidayKalmanDareRiccatiMaster.riccati_harmonic_precision_additivity
-#print axioms HolidayKalmanDareRiccatiMaster.dare_scalar_fixed_point_quadratic
-#print axioms HolidayKalmanDareRiccatiMaster.observability_det_double_integrator
-#print axioms HolidayKalmanDareRiccatiMaster.unobservable_mode_det_zero
-#print axioms HolidayKalmanDareRiccatiMaster.joseph_posterior_hasDerivAt
-#print axioms HolidayKalmanDareRiccatiMaster.false_unobservable_riccati_bounded
-#print axioms HolidayKalmanDareRiccatiMaster.false_naive_update_beats_kalman_gain
-#print axioms HolidayKalmanDareRiccatiMaster.joseph_update_quadratic_excess
-#print axioms HolidayKalmanDareRiccatiMaster.dare_steady_state_positive_root
-#print axioms HolidayKalmanDareRiccatiMaster.kalman_gain_unit_interval
-#print axioms HolidayKalmanDareRiccatiMaster.dare_innovation_variance_pos
-#print axioms HolidayKalmanDareRiccatiMaster.false_unobservable_cov_bounded_disproof
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.joseph_form_scalar_nonneg
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.joseph_form_equals_optimal_posterior
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.riccati_harmonic_precision_additivity
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.dare_scalar_fixed_point_quadratic
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.observability_det_double_integrator
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.unobservable_mode_det_zero
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.joseph_posterior_hasDerivAt
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.false_unobservable_riccati_bounded
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.false_naive_update_beats_kalman_gain
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.joseph_update_quadratic_excess
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.dare_steady_state_positive_root
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.kalman_gain_unit_interval
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.dare_innovation_variance_pos
+#print axioms OptimalTransportInfoGeom.KalmanDareRiccati.false_unobservable_cov_bounded_disproof

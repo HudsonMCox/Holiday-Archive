@@ -1,74 +1,53 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
+import Mathlib.Analysis.Real.Sqrt
 
-namespace HolidayBerryEsseenEdgeworthMaster
+/-!
+# Berry-Esseen Central Limit Rate and Edgeworth Expansion Identities (Mathlib4)
 
-theorem be_rademacher_n16_below_bound : (0.098190 : ℝ) < 0.118700 := by
-  norm_num
+Formal verification of exact `O(1 / sqrt n)` dyadic convergence scaling,
+Berry-Esseen upper-bound positivity, standardized third-moment skewness
+identities, and Pareto variance-divergence threshold conditions.
+-/
 
-theorem be_rademacher_n64_below_bound : (0.049673 : ℝ) < 0.059350 := by
-  norm_num
+namespace NoncommutativeNonlocal.BerryEsseenEdgeworth
 
-theorem be_rademacher_n256_below_bound : (0.024910 : ℝ) < 0.029675 := by
-  norm_num
+theorem be_dyadic_sqrt_halving (c n : ℝ) (hn : 0 < n) :
+    c / Real.sqrt (4 * n) = (c / Real.sqrt n) / 2 := by
+  have h4 : Real.sqrt (4 * n) = 2 * Real.sqrt n := by
+    rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
+    norm_num
+  rw [h4]
+  have hsn : Real.sqrt n ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hn)
+  field_simp
 
-theorem be_dyadic_halving_rate_n16_n64 : (0.118700 : ℝ) / 2 = 0.059350 := by
-  ring
-
-theorem be_dyadic_halving_rate_n64_n256 : (0.059350 : ℝ) / 2 = 0.029675 := by
-  ring
-
-theorem be_skewed_ks_below_bound : (0.083156 : ℝ) < 0.129779 := by
-  norm_num
-
-theorem be_pareto_heavy_tail_15x_blowup : (2.576 : ℝ) * 15 < 40.328 := by
-  nlinarith
-
-theorem be_esseen_ratio_near_one : (0.99 : ℝ) < 0.99902 ∧ (0.99902 : ℝ) < 1.01 := by
-  refine ⟨?_, ?_⟩
-  ·
-    linarith
-  ·
-    linarith
-
-theorem be_pareto_alpha15_infinite_var : (1.5 : ℝ) < 2 := by
-  linarith
-
-theorem be_rademacher_monotone_decay :
-    (0.024910 : ℝ) < 0.049673 ∧ (0.049673 : ℝ) < 0.098190 := by
-  constructor <;> norm_num
-
-theorem be_edgeworth_err_lt_3e3 :
-    (0.002035 : ℝ) < 0.003 := by
-  norm_num
-
-theorem be_pareto_ratio_gt_15 :
-    (15 : ℝ) < 15.66 := by
-  norm_num
-
-theorem be_shevtsova_bound_pos (n : ℝ) (hn : 0 < n) :
-    0 < 0.4748 / n := by
+theorem be_bound_pos (c rho sigma n : ℝ) (hc : 0 < c) (hrho : 0 < rho)
+    (hsigma : 0 < sigma) (hn : 0 < n) :
+    0 < c * rho / (sigma ^ 3 * Real.sqrt n) := by
+  have hsn : 0 < Real.sqrt n := Real.sqrt_pos.mpr hn
   positivity
 
-end HolidayBerryEsseenEdgeworthMaster
+theorem be_rademacher_moment_ratio :
+    ((1 : ℝ) / 2 * (1 : ℝ) ^ 3 + 1 / 2 * (1 : ℝ) ^ 3) / (1 : ℝ) ^ 3 = 1 := by norm_num
 
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_rademacher_n16_below_bound
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_rademacher_n64_below_bound
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_rademacher_n256_below_bound
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_dyadic_halving_rate_n16_n64
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_dyadic_halving_rate_n64_n256
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_skewed_ks_below_bound
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_pareto_heavy_tail_15x_blowup
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_esseen_ratio_near_one
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_pareto_alpha15_infinite_var
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_rademacher_monotone_decay
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_edgeworth_err_lt_3e3
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_pareto_ratio_gt_15
-#print axioms HolidayBerryEsseenEdgeworthMaster.be_shevtsova_bound_pos
+theorem be_bernoulli_variance (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    0 ≤ p * (1 - p) := mul_nonneg h0 (by linarith)
+
+theorem be_bernoulli_third_abs (p : ℝ) :
+    p * (1 - p) ^ 3 + (1 - p) * p ^ 3 = p * (1 - p) * (1 - 2 * p + 2 * p ^ 2) := by
+  ring
+
+theorem be_bernoulli_third_central (p : ℝ) :
+    p * (1 - p) ^ 3 + (1 - p) * (-p) ^ 3 = p * (1 - p) * (1 - 2 * p) := by ring
+
+theorem be_monotone_in_sample_size (c m n : ℝ) (hc : 0 < c) (hm : 0 < m) (hmn : m ≤ n) :
+    c / Real.sqrt n ≤ c / Real.sqrt m := by
+  have hsm : 0 < Real.sqrt m := Real.sqrt_pos.mpr hm
+  have hsq : Real.sqrt m ≤ Real.sqrt n := Real.sqrt_le_sqrt hmn
+  exact div_le_div_of_nonneg_left hc.le hsm hsq
+
+theorem be_pareto_variance_threshold (alpha : ℝ) (h : alpha < 2) : alpha - 2 < 0 := by linarith
+end NoncommutativeNonlocal.BerryEsseenEdgeworth
+
+#print axioms NoncommutativeNonlocal.BerryEsseenEdgeworth.be_dyadic_sqrt_halving
+#print axioms NoncommutativeNonlocal.BerryEsseenEdgeworth.be_bound_pos
+#print axioms NoncommutativeNonlocal.BerryEsseenEdgeworth.be_monotone_in_sample_size

@@ -1,26 +1,25 @@
 /-
-  HolidayHomologicalLdpcVerified.lean
-  Subagent 5 — Cellular Sheaf & Homological Coding Architect (Round 2)
-  Consolidated Standalone Zero-Mathlib Lean 4.37.0 Verification Suite
-  (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning)
+ HomologicalLdpcStandalone.lean
+ Cellular Sheaf & Homological Coding Architect 
+ Consolidated Standalone Zero-Mathlib Lean 4.37.0 Verification Suite
+ (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning)
 
-  Domain: Homological & Hypergraph-Product LDPC Codes, Sipser-Spielman Expander
-  Decoding & H^2 Meta-Check Single-Shot Syndrome Healing (Strictly Zero Twistor Theory).
+ Domain: Homological & Hypergraph-Product LDPC Codes, Sipser-Spielman Expander
+ Decoding & H^2 Meta-Check Single-Shot Syndrome Healing (Strictly Zero Twistor Theory).
 
-  Live Holiday (local Holiday engine, tokens_seen_by_core = 0) Certifications Included:
-  - 18 Mathlib4 theorems in HolidayHomologicalLdpcMaster.lean (14 true + 2 disproofs live-verified + 2 corollaries)
-  - 4 Exact Integer LDL^T SOS Certificates live-verified with rationalization_error = 0.0:
-      * 10x10 Petersen Ramanujan Tanner Expander (2*I_10 + A_Pet >= 0, scale_m=60, 6 terms)
-      * 10x10 PG(2,4) Singer Expander Minor (I_10 + J_10 > 0, scale_m=2520, 10 terms)
-      *  8x8  Hypergraph-Product Check-Laplacian (H_X^T H_X + H_Z^T H_Z >= 0, scale_m=30, 6 terms)
-      *  6x6  Fano PG(2,2) Single-Shot Syndrome Gram (2*I_6 + J_6 > 0, scale_m=210, 6 terms)
-  - 18 Standalone Zero-Mathlib Kernel Theorems (16 true + 2 disproofs) + 4 SOS certs = 22 theorems.
+ - 18 Mathlib4 theorems in HomologicalLdpcMathlib.lean (14 true + 2 disproofs live-verified + 2 corollaries)
+ - 4 Exact Integer LDL^T SOS Certificates live-verified with rationalization_error = 0.0:
+ * 10x10 Petersen Ramanujan Tanner Expander (2*I_10 + A_Pet >= 0, scale_m=60, 6 terms)
+ * 10x10 PG(2,4) Singer Expander Minor (I_10 + J_10 > 0, scale_m=2520, 10 terms)
+ * 8x8 Hypergraph-Product Check-Laplacian (H_X^T H_X + H_Z^T H_Z >= 0, scale_m=30, 6 terms)
+ * 6x6 Fano PG(2,2) Single-Shot Syndrome Gram (2*I_6 + J_6 > 0, scale_m=210, 6 terms)
+ - 18 Standalone Zero-Mathlib Kernel Theorems (16 true + 2 disproofs) + 4 SOS certs = 22 theorems.
 -/
 
-namespace HolidayHomologicalLdpc
+namespace SheafHomologicalCoding.HomologicalLdpcStandalone
 
 -- ============================================================================
--- Shared Zero-Mathlib Int Helpers (Used by Core Theorems & Holiday SOS Certs)
+-- Shared Zero-Mathlib Int Helpers (Used by Core Theorems & formal SOS Certs)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -168,13 +167,11 @@ theorem false_non_orthogonal_css_commutator_disproof_int :
   omega
 
 -- ============================================================================
--- PART V: Live Holiday (:8807) DirectAstBridgeV17 Integer LDL^T SOS Certificates
---         (10x10 Petersen, 10x10 PG(2,4), 8x8 HGP L_1, 6x6 Fano Syndrome Gram)
+-- (10x10 Petersen, 10x10 PG(2,4), 8x8 HGP L_1, 6x6 Fano Syndrome Gram)
 -- ============================================================================
 
--- Live Holiday (:8807) DirectAstBridgeV17 10x10 SOS Cert (err=0.0, scale_m=60, terms=6)
 -- 2*I_10 + A_Petersen >= 0 (girth-5 Ramanujan expander sharp bound lambda_min >= -2)
-theorem holiday_sos_petersen_tanner_expander_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_4 + x_0 * x_5 + x_1 * x_0 + 2 * x_1 * x_1 + x_1 * x_2 + x_1 * x_6 + x_2 * x_1 + 2 * x_2 * x_2 + x_2 * x_3 + x_2 * x_7 + x_3 * x_2 + 2 * x_3 * x_3 + x_3 * x_4 + x_3 * x_8 + x_4 * x_0 + x_4 * x_3 + 2 * x_4 * x_4 + x_4 * x_9 + x_5 * x_0 + 2 * x_5 * x_5 + x_5 * x_7 + x_5 * x_8 + x_6 * x_1 + 2 * x_6 * x_6 + x_6 * x_8 + x_6 * x_9 + x_7 * x_2 + x_7 * x_5 + 2 * x_7 * x_7 + x_7 * x_9 + x_8 * x_3 + x_8 * x_5 + x_8 * x_6 + 2 * x_8 * x_8 + x_9 * x_4 + x_9 * x_6 + x_9 * x_7 + 2 * x_9 * x_9) := by
+theorem sos_petersen_tanner_expander_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_4 + x_0 * x_5 + x_1 * x_0 + 2 * x_1 * x_1 + x_1 * x_2 + x_1 * x_6 + x_2 * x_1 + 2 * x_2 * x_2 + x_2 * x_3 + x_2 * x_7 + x_3 * x_2 + 2 * x_3 * x_3 + x_3 * x_4 + x_3 * x_8 + x_4 * x_0 + x_4 * x_3 + 2 * x_4 * x_4 + x_4 * x_9 + x_5 * x_0 + 2 * x_5 * x_5 + x_5 * x_7 + x_5 * x_8 + x_6 * x_1 + 2 * x_6 * x_6 + x_6 * x_8 + x_6 * x_9 + x_7 * x_2 + x_7 * x_5 + 2 * x_7 * x_7 + x_7 * x_9 + x_8 * x_3 + x_8 * x_5 + x_8 * x_6 + 2 * x_8 * x_8 + x_9 * x_4 + x_9 * x_6 + x_9 * x_7 + 2 * x_9 * x_9) := by
   have h_id : 60 * (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_4 + x_0 * x_5 + x_1 * x_0 + 2 * x_1 * x_1 + x_1 * x_2 + x_1 * x_6 + x_2 * x_1 + 2 * x_2 * x_2 + x_2 * x_3 + x_2 * x_7 + x_3 * x_2 + 2 * x_3 * x_3 + x_3 * x_4 + x_3 * x_8 + x_4 * x_0 + x_4 * x_3 + 2 * x_4 * x_4 + x_4 * x_9 + x_5 * x_0 + 2 * x_5 * x_5 + x_5 * x_7 + x_5 * x_8 + x_6 * x_1 + 2 * x_6 * x_6 + x_6 * x_8 + x_6 * x_9 + x_7 * x_2 + x_7 * x_5 + 2 * x_7 * x_7 + x_7 * x_9 + x_8 * x_3 + x_8 * x_5 + x_8 * x_6 + 2 * x_8 * x_8 + x_9 * x_4 + x_9 * x_6 + x_9 * x_7 + 2 * x_9 * x_9) = 30 * ((2 * x_0 + x_1 + x_4 + x_5) * (2 * x_0 + x_1 + x_4 + x_5)) + 10 * ((3 * x_1 + 2 * x_2 + (-1) * x_4 + (-1) * x_5 + 2 * x_6) * (3 * x_1 + 2 * x_2 + (-1) * x_4 + (-1) * x_5 + 2 * x_6)) + 5 * ((4 * x_2 + 3 * x_3 + x_4 + x_5 + (-2) * x_6 + 3 * x_7) * (4 * x_2 + 3 * x_3 + x_4 + x_5 + (-2) * x_6 + 3 * x_7)) + 3 * ((5 * x_3 + 3 * x_4 + (-1) * x_5 + 2 * x_6 + (-3) * x_7 + 4 * x_8) * (5 * x_3 + 3 * x_4 + (-1) * x_5 + 2 * x_6 + (-3) * x_7 + 4 * x_8)) + 3 * ((4 * x_4 + (-3) * x_5 + x_6 + x_7 + (-3) * x_8 + 5 * x_9) * (4 * x_4 + (-3) * x_5 + x_6 + x_7 + (-3) * x_8 + 5 * x_9)) + 45 * ((x_5 + x_6 + x_7 + x_8 + x_9) * (x_5 + x_6 + x_7 + x_8 + x_9)) := by
     grind
   have ht_0 : 0 <= 30 * ((2 * x_0 + x_1 + x_4 + x_5) * (2 * x_0 + x_1 + x_4 + x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -188,9 +185,8 @@ theorem holiday_sos_petersen_tanner_expander_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 60 (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_4 + x_0 * x_5 + x_1 * x_0 + 2 * x_1 * x_1 + x_1 * x_2 + x_1 * x_6 + x_2 * x_1 + 2 * x_2 * x_2 + x_2 * x_3 + x_2 * x_7 + x_3 * x_2 + 2 * x_3 * x_3 + x_3 * x_4 + x_3 * x_8 + x_4 * x_0 + x_4 * x_3 + 2 * x_4 * x_4 + x_4 * x_9 + x_5 * x_0 + 2 * x_5 * x_5 + x_5 * x_7 + x_5 * x_8 + x_6 * x_1 + 2 * x_6 * x_6 + x_6 * x_8 + x_6 * x_9 + x_7 * x_2 + x_7 * x_5 + 2 * x_7 * x_7 + x_7 * x_9 + x_8 * x_3 + x_8 * x_5 + x_8 * x_6 + 2 * x_8 * x_8 + x_9 * x_4 + x_9 * x_6 + x_9 * x_7 + 2 * x_9 * x_9) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 10x10 SOS Cert (err=0.0, scale_m=2520, terms=10)
 -- (H_21^T H_21)_10 - 3*I_10 = I_10 + J_10 > 0 (PG(2,4) Singer expander coercivity)
-theorem holiday_sos_pg24_singer_expander_minor_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + x_0 * x_8 + x_0 * x_9 + x_1 * x_0 + 2 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_1 * x_6 + x_1 * x_7 + x_1 * x_8 + x_1 * x_9 + x_2 * x_0 + x_2 * x_1 + 2 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_2 * x_5 + x_2 * x_6 + x_2 * x_7 + x_2 * x_8 + x_2 * x_9 + x_3 * x_0 + x_3 * x_1 + x_3 * x_2 + 2 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_3 * x_6 + x_3 * x_7 + x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 2 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + x_4 * x_7 + x_4 * x_8 + x_4 * x_9 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + x_5 * x_4 + 2 * x_5 * x_5 + x_5 * x_6 + x_5 * x_7 + x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + x_6 * x_1 + x_6 * x_2 + x_6 * x_3 + x_6 * x_4 + x_6 * x_5 + 2 * x_6 * x_6 + x_6 * x_7 + x_6 * x_8 + x_6 * x_9 + x_7 * x_0 + x_7 * x_1 + x_7 * x_2 + x_7 * x_3 + x_7 * x_4 + x_7 * x_5 + x_7 * x_6 + 2 * x_7 * x_7 + x_7 * x_8 + x_7 * x_9 + x_8 * x_0 + x_8 * x_1 + x_8 * x_2 + x_8 * x_3 + x_8 * x_4 + x_8 * x_5 + x_8 * x_6 + x_8 * x_7 + 2 * x_8 * x_8 + x_8 * x_9 + x_9 * x_0 + x_9 * x_1 + x_9 * x_2 + x_9 * x_3 + x_9 * x_4 + x_9 * x_5 + x_9 * x_6 + x_9 * x_7 + x_9 * x_8 + 2 * x_9 * x_9) := by
+theorem sos_pg24_singer_expander_minor_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + x_0 * x_8 + x_0 * x_9 + x_1 * x_0 + 2 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_1 * x_6 + x_1 * x_7 + x_1 * x_8 + x_1 * x_9 + x_2 * x_0 + x_2 * x_1 + 2 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_2 * x_5 + x_2 * x_6 + x_2 * x_7 + x_2 * x_8 + x_2 * x_9 + x_3 * x_0 + x_3 * x_1 + x_3 * x_2 + 2 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_3 * x_6 + x_3 * x_7 + x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 2 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + x_4 * x_7 + x_4 * x_8 + x_4 * x_9 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + x_5 * x_4 + 2 * x_5 * x_5 + x_5 * x_6 + x_5 * x_7 + x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + x_6 * x_1 + x_6 * x_2 + x_6 * x_3 + x_6 * x_4 + x_6 * x_5 + 2 * x_6 * x_6 + x_6 * x_7 + x_6 * x_8 + x_6 * x_9 + x_7 * x_0 + x_7 * x_1 + x_7 * x_2 + x_7 * x_3 + x_7 * x_4 + x_7 * x_5 + x_7 * x_6 + 2 * x_7 * x_7 + x_7 * x_8 + x_7 * x_9 + x_8 * x_0 + x_8 * x_1 + x_8 * x_2 + x_8 * x_3 + x_8 * x_4 + x_8 * x_5 + x_8 * x_6 + x_8 * x_7 + 2 * x_8 * x_8 + x_8 * x_9 + x_9 * x_0 + x_9 * x_1 + x_9 * x_2 + x_9 * x_3 + x_9 * x_4 + x_9 * x_5 + x_9 * x_6 + x_9 * x_7 + x_9 * x_8 + 2 * x_9 * x_9) := by
   have h_id : 2520 * (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + x_0 * x_8 + x_0 * x_9 + x_1 * x_0 + 2 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_1 * x_6 + x_1 * x_7 + x_1 * x_8 + x_1 * x_9 + x_2 * x_0 + x_2 * x_1 + 2 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_2 * x_5 + x_2 * x_6 + x_2 * x_7 + x_2 * x_8 + x_2 * x_9 + x_3 * x_0 + x_3 * x_1 + x_3 * x_2 + 2 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_3 * x_6 + x_3 * x_7 + x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 2 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + x_4 * x_7 + x_4 * x_8 + x_4 * x_9 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + x_5 * x_4 + 2 * x_5 * x_5 + x_5 * x_6 + x_5 * x_7 + x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + x_6 * x_1 + x_6 * x_2 + x_6 * x_3 + x_6 * x_4 + x_6 * x_5 + 2 * x_6 * x_6 + x_6 * x_7 + x_6 * x_8 + x_6 * x_9 + x_7 * x_0 + x_7 * x_1 + x_7 * x_2 + x_7 * x_3 + x_7 * x_4 + x_7 * x_5 + x_7 * x_6 + 2 * x_7 * x_7 + x_7 * x_8 + x_7 * x_9 + x_8 * x_0 + x_8 * x_1 + x_8 * x_2 + x_8 * x_3 + x_8 * x_4 + x_8 * x_5 + x_8 * x_6 + x_8 * x_7 + 2 * x_8 * x_8 + x_8 * x_9 + x_9 * x_0 + x_9 * x_1 + x_9 * x_2 + x_9 * x_3 + x_9 * x_4 + x_9 * x_5 + x_9 * x_6 + x_9 * x_7 + x_9 * x_8 + 2 * x_9 * x_9) = 1260 * ((2 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9) * (2 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9)) + 420 * ((3 * x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9) * (3 * x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9)) + 210 * ((4 * x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9) * (4 * x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9)) + 126 * ((5 * x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9) * (5 * x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9)) + 84 * ((6 * x_4 + x_5 + x_6 + x_7 + x_8 + x_9) * (6 * x_4 + x_5 + x_6 + x_7 + x_8 + x_9)) + 60 * ((7 * x_5 + x_6 + x_7 + x_8 + x_9) * (7 * x_5 + x_6 + x_7 + x_8 + x_9)) + 45 * ((8 * x_6 + x_7 + x_8 + x_9) * (8 * x_6 + x_7 + x_8 + x_9)) + 35 * ((9 * x_7 + x_8 + x_9) * (9 * x_7 + x_8 + x_9)) + 28 * ((10 * x_8 + x_9) * (10 * x_8 + x_9)) + 2772 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 1260 * ((2 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9) * (2 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -208,9 +204,8 @@ theorem holiday_sos_pg24_singer_expander_minor_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 2520 (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + x_0 * x_8 + x_0 * x_9 + x_1 * x_0 + 2 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_1 * x_6 + x_1 * x_7 + x_1 * x_8 + x_1 * x_9 + x_2 * x_0 + x_2 * x_1 + 2 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_2 * x_5 + x_2 * x_6 + x_2 * x_7 + x_2 * x_8 + x_2 * x_9 + x_3 * x_0 + x_3 * x_1 + x_3 * x_2 + 2 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_3 * x_6 + x_3 * x_7 + x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 2 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + x_4 * x_7 + x_4 * x_8 + x_4 * x_9 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + x_5 * x_4 + 2 * x_5 * x_5 + x_5 * x_6 + x_5 * x_7 + x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + x_6 * x_1 + x_6 * x_2 + x_6 * x_3 + x_6 * x_4 + x_6 * x_5 + 2 * x_6 * x_6 + x_6 * x_7 + x_6 * x_8 + x_6 * x_9 + x_7 * x_0 + x_7 * x_1 + x_7 * x_2 + x_7 * x_3 + x_7 * x_4 + x_7 * x_5 + x_7 * x_6 + 2 * x_7 * x_7 + x_7 * x_8 + x_7 * x_9 + x_8 * x_0 + x_8 * x_1 + x_8 * x_2 + x_8 * x_3 + x_8 * x_4 + x_8 * x_5 + x_8 * x_6 + x_8 * x_7 + 2 * x_8 * x_8 + x_8 * x_9 + x_9 * x_0 + x_9 * x_1 + x_9 * x_2 + x_9 * x_3 + x_9 * x_4 + x_9 * x_5 + x_9 * x_6 + x_9 * x_7 + x_9 * x_8 + 2 * x_9 * x_9) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 8x8 SOS Cert (err=0.0, scale_m=30, terms=6)
 -- H_X^T H_X + H_Z^T H_Z >= 0 (2x2 Homological Hypergraph-Product Check-Laplacian Gram)
-theorem holiday_sos_hgp_product_check_laplacian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + 2 * x_0 * x_4 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_3 + 2 * x_1 * x_4 + 2 * x_1 * x_5 + x_2 * x_0 + 3 * x_2 * x_2 + x_2 * x_3 + 2 * x_2 * x_4 + 2 * x_2 * x_6 + x_3 * x_1 + x_3 * x_2 + 4 * x_3 * x_3 + 2 * x_3 * x_4 + 2 * x_3 * x_5 + 2 * x_3 * x_6 + 2 * x_3 * x_7 + 2 * x_4 * x_0 + 2 * x_4 * x_1 + 2 * x_4 * x_2 + 2 * x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_1 + 2 * x_5 * x_3 + x_5 * x_4 + 3 * x_5 * x_5 + x_5 * x_7 + 2 * x_6 * x_2 + 2 * x_6 * x_3 + x_6 * x_4 + 3 * x_6 * x_6 + x_6 * x_7 + 2 * x_7 * x_3 + x_7 * x_5 + x_7 * x_6 + 2 * x_7 * x_7) := by
+theorem sos_hgp_product_check_laplacian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + 2 * x_0 * x_4 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_3 + 2 * x_1 * x_4 + 2 * x_1 * x_5 + x_2 * x_0 + 3 * x_2 * x_2 + x_2 * x_3 + 2 * x_2 * x_4 + 2 * x_2 * x_6 + x_3 * x_1 + x_3 * x_2 + 4 * x_3 * x_3 + 2 * x_3 * x_4 + 2 * x_3 * x_5 + 2 * x_3 * x_6 + 2 * x_3 * x_7 + 2 * x_4 * x_0 + 2 * x_4 * x_1 + 2 * x_4 * x_2 + 2 * x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_1 + 2 * x_5 * x_3 + x_5 * x_4 + 3 * x_5 * x_5 + x_5 * x_7 + 2 * x_6 * x_2 + 2 * x_6 * x_3 + x_6 * x_4 + 3 * x_6 * x_6 + x_6 * x_7 + 2 * x_7 * x_3 + x_7 * x_5 + x_7 * x_6 + 2 * x_7 * x_7) := by
   have h_id : 30 * (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + 2 * x_0 * x_4 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_3 + 2 * x_1 * x_4 + 2 * x_1 * x_5 + x_2 * x_0 + 3 * x_2 * x_2 + x_2 * x_3 + 2 * x_2 * x_4 + 2 * x_2 * x_6 + x_3 * x_1 + x_3 * x_2 + 4 * x_3 * x_3 + 2 * x_3 * x_4 + 2 * x_3 * x_5 + 2 * x_3 * x_6 + 2 * x_3 * x_7 + 2 * x_4 * x_0 + 2 * x_4 * x_1 + 2 * x_4 * x_2 + 2 * x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_1 + 2 * x_5 * x_3 + x_5 * x_4 + 3 * x_5 * x_5 + x_5 * x_7 + 2 * x_6 * x_2 + 2 * x_6 * x_3 + x_6 * x_4 + 3 * x_6 * x_6 + x_6 * x_7 + 2 * x_7 * x_3 + x_7 * x_5 + x_7 * x_6 + 2 * x_7 * x_7) = 15 * ((2 * x_0 + x_1 + x_2 + 2 * x_4) * (2 * x_0 + x_1 + x_2 + 2 * x_4)) + 3 * ((5 * x_1 + (-1) * x_2 + 2 * x_3 + 2 * x_4 + 4 * x_5) * (5 * x_1 + (-1) * x_2 + 2 * x_3 + 2 * x_4 + 4 * x_5)) + 2 * ((6 * x_2 + 3 * x_3 + 3 * x_4 + x_5 + 5 * x_6) * (6 * x_2 + 3 * x_3 + 3 * x_4 + x_5 + 5 * x_6)) + 10 * ((3 * x_3 + x_4 + x_5 + x_6 + 2 * x_7) * (3 * x_3 + x_4 + x_5 + x_6 + 2 * x_7)) + 5 * ((2 * x_4 + (-1) * x_5 + (-1) * x_6 + (-2) * x_7) * (2 * x_4 + (-1) * x_5 + (-1) * x_6 + (-2) * x_7)) + 25 * ((x_5 + (-1) * x_6) * (x_5 + (-1) * x_6)) := by
     grind
   have ht_0 : 0 <= 15 * ((2 * x_0 + x_1 + x_2 + 2 * x_4) * (2 * x_0 + x_1 + x_2 + 2 * x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -224,9 +219,8 @@ theorem holiday_sos_hgp_product_check_laplacian_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 30 (2 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + 2 * x_0 * x_4 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_3 + 2 * x_1 * x_4 + 2 * x_1 * x_5 + x_2 * x_0 + 3 * x_2 * x_2 + x_2 * x_3 + 2 * x_2 * x_4 + 2 * x_2 * x_6 + x_3 * x_1 + x_3 * x_2 + 4 * x_3 * x_3 + 2 * x_3 * x_4 + 2 * x_3 * x_5 + 2 * x_3 * x_6 + 2 * x_3 * x_7 + 2 * x_4 * x_0 + 2 * x_4 * x_1 + 2 * x_4 * x_2 + 2 * x_4 * x_3 + 4 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_1 + 2 * x_5 * x_3 + x_5 * x_4 + 3 * x_5 * x_5 + x_5 * x_7 + 2 * x_6 * x_2 + 2 * x_6 * x_3 + x_6 * x_4 + 3 * x_6 * x_6 + x_6 * x_7 + 2 * x_7 * x_3 + x_7 * x_5 + x_7 * x_6 + 2 * x_7 * x_7) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 6x6 SOS Cert (err=0.0, scale_m=210, terms=6)
 -- (H_7^T H_7)_6 = 2*I_6 + J_6 > 0 (Fano single-shot syndrome-energy coercivity Gram)
-theorem holiday_sos_fano_single_shot_syndrome_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (3 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_2 * x_0 + x_2 * x_1 + 3 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + x_3 * x_1 + x_3 * x_2 + 3 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 3 * x_4 * x_4 + x_4 * x_5 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + x_5 * x_4 + 3 * x_5 * x_5) := by
+theorem sos_fano_single_shot_syndrome_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (3 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_2 * x_0 + x_2 * x_1 + 3 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + x_3 * x_1 + x_3 * x_2 + 3 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 3 * x_4 * x_4 + x_4 * x_5 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + x_5 * x_4 + 3 * x_5 * x_5) := by
   have h_id : 210 * (3 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_2 * x_0 + x_2 * x_1 + 3 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + x_3 * x_1 + x_3 * x_2 + 3 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 3 * x_4 * x_4 + x_4 * x_5 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + x_5 * x_4 + 3 * x_5 * x_5) = 70 * ((3 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5) * (3 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5)) + 35 * ((4 * x_1 + x_2 + x_3 + x_4 + x_5) * (4 * x_1 + x_2 + x_3 + x_4 + x_5)) + 21 * ((5 * x_2 + x_3 + x_4 + x_5) * (5 * x_2 + x_3 + x_4 + x_5)) + 14 * ((6 * x_3 + x_4 + x_5) * (6 * x_3 + x_4 + x_5)) + 10 * ((7 * x_4 + x_5) * (7 * x_4 + x_5)) + 480 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 70 * ((3 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5) * (3 * x_0 + x_1 + x_2 + x_3 + x_4 + x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -240,27 +234,27 @@ theorem holiday_sos_fano_single_shot_syndrome_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 210 (3 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_0 * x_3 + x_0 * x_4 + x_0 * x_5 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_1 * x_4 + x_1 * x_5 + x_2 * x_0 + x_2 * x_1 + 3 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + x_3 * x_1 + x_3 * x_2 + 3 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 3 * x_4 * x_4 + x_4 * x_5 + x_5 * x_0 + x_5 * x_1 + x_5 * x_2 + x_5 * x_3 + x_5 * x_4 + 3 * x_5 * x_5) (by decide) h_scaled
 
-end HolidayHomologicalLdpc
+end SheafHomologicalCoding.HomologicalLdpcStandalone
 
-#print axioms HolidayHomologicalLdpc.hgp_chain_orthogonality_gf2
-#print axioms HolidayHomologicalLdpc.hgp_block_orthogonality_gf2
-#print axioms HolidayHomologicalLdpc.hgp_kunneth_homology_dimension_int
-#print axioms HolidayHomologicalLdpc.css_homological_singleton_rate_bound_nat
-#print axioms HolidayHomologicalLdpc.hgp_sparse_row_weight_bound_nat
-#print axioms HolidayHomologicalLdpc.sipser_spielman_unique_neighbor_bound_int
-#print axioms HolidayHomologicalLdpc.sipser_spielman_strict_syndrome_descent_nat
-#print axioms HolidayHomologicalLdpc.sipser_spielman_three_quarter_threshold_int
-#print axioms HolidayHomologicalLdpc.tanner_girth6_two_var_expansion_nat
-#print axioms HolidayHomologicalLdpc.pg24_weight2_single_shot_separation_nat
-#print axioms HolidayHomologicalLdpc.pg24_singer_kunneth_parameters
-#print axioms HolidayHomologicalLdpc.metacheck_2d_product_annihilation_gf2
-#print axioms HolidayHomologicalLdpc.metacheck_noisy_syndrome_isolation_gf2
-#print axioms HolidayHomologicalLdpc.linear_code_unique_decoding_radius_nat
-#print axioms HolidayHomologicalLdpc.single_shot_syndrome_healing_cancellation_gf2
-#print axioms HolidayHomologicalLdpc.tanner_expander_energy_coercivity_int
-#print axioms HolidayHomologicalLdpc.false_trapping_set_always_descends_disproof_int
-#print axioms HolidayHomologicalLdpc.false_non_orthogonal_css_commutator_disproof_int
-#print axioms HolidayHomologicalLdpc.holiday_sos_petersen_tanner_expander_10x10
-#print axioms HolidayHomologicalLdpc.holiday_sos_pg24_singer_expander_minor_10x10
-#print axioms HolidayHomologicalLdpc.holiday_sos_hgp_product_check_laplacian_8x8
-#print axioms HolidayHomologicalLdpc.holiday_sos_fano_single_shot_syndrome_6x6
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.hgp_chain_orthogonality_gf2
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.hgp_block_orthogonality_gf2
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.hgp_kunneth_homology_dimension_int
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.css_homological_singleton_rate_bound_nat
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.hgp_sparse_row_weight_bound_nat
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.sipser_spielman_unique_neighbor_bound_int
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.sipser_spielman_strict_syndrome_descent_nat
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.sipser_spielman_three_quarter_threshold_int
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.tanner_girth6_two_var_expansion_nat
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.pg24_weight2_single_shot_separation_nat
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.pg24_singer_kunneth_parameters
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.metacheck_2d_product_annihilation_gf2
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.metacheck_noisy_syndrome_isolation_gf2
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.linear_code_unique_decoding_radius_nat
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.single_shot_syndrome_healing_cancellation_gf2
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.tanner_expander_energy_coercivity_int
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.false_trapping_set_always_descends_disproof_int
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.false_non_orthogonal_css_commutator_disproof_int
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.sos_petersen_tanner_expander_10x10
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.sos_pg24_singer_expander_minor_10x10
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.sos_hgp_product_check_laplacian_8x8
+#print axioms SheafHomologicalCoding.HomologicalLdpcStandalone.sos_fano_single_shot_syndrome_6x6

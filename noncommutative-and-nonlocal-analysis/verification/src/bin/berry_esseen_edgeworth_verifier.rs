@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Berry-Esseen CLT Rate O(1/sqrt(n)), Exact Esseen Constant & Heavy-Tail Wall
+// Verification Numerical Oracle: Berry-Esseen CLT Rate O(1/sqrt(n)), Exact Esseen Constant & Heavy-Tail Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact symmetric Rademacher S_n = (1/sqrt(n)) sum X_i (n = 16, 64, 256):
@@ -71,7 +71,7 @@ fn exact_binom_ks(n: usize, p: f64) -> (f64, f64) {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: BERRY-ESSEEN CLT RATE, EDGEWORTH SKEWNESS & HEAVY-TAIL WALL ===");
+    println!("=== VERIFICATION: BERRY-ESSEEN CLT RATE, EDGEWORTH SKEWNESS & HEAVY-TAIL WALL ===");
 
     let c_be = 0.4748f64; // Shevtsova (2011) sharp Berry-Esseen constant
 

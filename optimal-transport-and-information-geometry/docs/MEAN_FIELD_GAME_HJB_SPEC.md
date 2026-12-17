@@ -1,9 +1,8 @@
 # Mean-Field Games (MFG), Lasry–Lions Monotonicity & Anti-Monotone Bifurcation Walls
 
-- **Mathlib4 Suite:** `HolidayMeanFieldGameHjbMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayMeanFieldGameHjbVerified.lean`
+- **Mathlib4 Suite:** `MeanFieldGameHjbMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `MeanFieldGameHjbStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `mean_field_game_hjb_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `9` proved + `1` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -19,4 +18,4 @@ certifying a globally unique Nash equilibrium. When crowd-seeking anti-monotonic
 
 - **Lasry–Lions Monotone Uniqueness ($\gamma = +2.5$, $T = 0.5$):** Opposite initializations $p_0 = 0.02$ and $p_0 = 0.98$ converge to identical `p* = 0.613707600171` (`uniq_diff = 0.000e0`, `fp_res = 4.441e-16`).
 - **Congestion Externality & Price of Anarchy:** Nash equilibrium `J = 1.490151` strictly exceeds social planner optimum `J_soc = 1.476773` (`+0.013378` externality gap).
-- **Honest Anti-Monotone Wall ($\gamma = -2.5 < -2T$):** Splits cleanly into two distinct fixed points `p_A = 0.007188` and `p_B = 0.992812` (`gap = 0.985624`).
+- **Anti-Monotone Wall ($\gamma = -2.5 < -2T$):** Splits cleanly into two distinct fixed points `p_A = 0.007188` and `p_B = 0.992812` (`gap = 0.985624`).

@@ -1,12 +1,12 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-5 #5: Quantum Metrology — Quantum Fisher Information (QFI), Heisenberg Limit (1/N) via
+// : Quantum Metrology — Quantum Fisher Information (QFI), Heisenberg Limit (1/N) via
 // N-Qubit GHZ Entanglement vs Standard Quantum Limit (1/sqrt(N)), Exact Pancharatnam-Berry
 // Bloch Solid-Angle Phase (Omega/2) & Honest Dephasing Decoherence Collapse Wall!
 
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== WAVE-5 #5 ORACLE: QUANTUM FISHER INFORMATION, HEISENBERG LIMIT & BLOCH BERRY PHASE ===");
+    println!("=== ORACLE: QUANTUM FISHER INFORMATION, HEISENBERG LIMIT & BLOCH BERRY PHASE ===");
 
     // 1. N-Qubit Phase Estimation: Unentangled Product State |+>^{tensor N} (SQL: QFI = N, Delta_phi = 1/sqrt(N))
     // vs Maximally Entangled GHZ State (|0...0> + |1...1>)/sqrt(2) (Heisenberg Limit: QFI = N^2, Delta_phi = 1/N)!

@@ -1,0 +1,33 @@
+{
+  "suite": "Poincare-Andronov-Hopf Bifurcation Limit Cycle (r*=sqrt(mu)) & Subcritical +r^3 Wall",
+  "module": "HopfBifurcationLimit",
+  "verifier": "hopf_bifurcation_limit_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 8,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_hopf_limit_cycle_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_lyapunov_cubic_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_stuart_landau_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "HOPF_BIFURCATION_ORACLE: r_sub=2.621e-5 r_in=0.80000000 in_err=3.420e-12 r_out=0.80000000 out_err=5.133e-11 wall_blow=true wall_r=31594253.6",
+    "HOPF_BIFURCATION_LIMIT_ORACLE_PASS"
+  ]
+}

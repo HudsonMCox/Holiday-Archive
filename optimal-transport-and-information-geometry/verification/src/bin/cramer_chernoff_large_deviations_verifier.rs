@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-18 Batch 2 Suite 3:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 3:
 // Cramer Large Deviations Rate Function, Sanov KL Duality & Heavy-Tailed Cauchy Breakdown Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

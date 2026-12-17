@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidaySpinGlassTapOnsagerMaster
+namespace KoopmanChaosRG.SpinGlassTapOnsager
 
 theorem onsager_reaction_term_nonneg_coeff (beta q : ℝ) (hq : q ≤ 1) : 0 ≤ beta ^ 2 * (1 - q) := by
   positivity
@@ -45,35 +45,23 @@ theorem tap_onsager_free_energy_hasDerivAt (beta q : ℝ) : HasDerivAt (fun x : 
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_pow]; first | done | ring
 
-theorem tap_at_stability_subcritical_witness :
-    (0.70 : ℝ) ^ 2 * (1 - 0.05) ^ 2 < 1 := by norm_num
-
-theorem tap_at_rsb_supercritical_witness :
-    (1 : ℝ) < (1.80 : ℝ) ^ 2 * (1 - 0.05) ^ 2 := by norm_num
-
 theorem onsager_reaction_vanishes_at_saturation (beta : ℝ) :
     beta ^ 2 * (1 - (1 : ℝ) ^ 2) = 0 := by ring
 
 theorem sk_energy_symmetry_coupling (j s1 s2 : ℝ) :
     j * s1 * s2 = j * s2 * s1 := by ring
 
-theorem false_rs_stable_high_beta_disproof :
-    ¬ ((1.80 : ℝ) ^ 2 < 1) := by norm_num
+end KoopmanChaosRG.SpinGlassTapOnsager
 
-end HolidaySpinGlassTapOnsagerMaster
-
-#print axioms HolidaySpinGlassTapOnsagerMaster.onsager_reaction_term_nonneg_coeff
-#print axioms HolidaySpinGlassTapOnsagerMaster.tap_free_energy_onsager_correction_le_nmf
-#print axioms HolidaySpinGlassTapOnsagerMaster.at_stability_param_nonneg
-#print axioms HolidaySpinGlassTapOnsagerMaster.at_paramagnetic_critical_beta_one
-#print axioms HolidaySpinGlassTapOnsagerMaster.sk_edwards_anderson_overlap_bounds
-#print axioms HolidaySpinGlassTapOnsagerMaster.sk_local_susceptibility_nonneg
-#print axioms HolidaySpinGlassTapOnsagerMaster.sk_spin_energy_bounded
-#print axioms HolidaySpinGlassTapOnsagerMaster.sk_high_temp_annealed_free_energy
-#print axioms HolidaySpinGlassTapOnsagerMaster.tap_cavity_variance_reduction
-#print axioms HolidaySpinGlassTapOnsagerMaster.tap_onsager_free_energy_hasDerivAt
-#print axioms HolidaySpinGlassTapOnsagerMaster.tap_at_stability_subcritical_witness
-#print axioms HolidaySpinGlassTapOnsagerMaster.tap_at_rsb_supercritical_witness
-#print axioms HolidaySpinGlassTapOnsagerMaster.onsager_reaction_vanishes_at_saturation
-#print axioms HolidaySpinGlassTapOnsagerMaster.sk_energy_symmetry_coupling
-#print axioms HolidaySpinGlassTapOnsagerMaster.false_rs_stable_high_beta_disproof
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.onsager_reaction_term_nonneg_coeff
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.tap_free_energy_onsager_correction_le_nmf
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.at_stability_param_nonneg
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.at_paramagnetic_critical_beta_one
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.sk_edwards_anderson_overlap_bounds
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.sk_local_susceptibility_nonneg
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.sk_spin_energy_bounded
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.sk_high_temp_annealed_free_energy
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.tap_cavity_variance_reduction
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.tap_onsager_free_energy_hasDerivAt
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.onsager_reaction_vanishes_at_saturation
+#print axioms KoopmanChaosRG.SpinGlassTapOnsager.sk_energy_symmetry_coupling

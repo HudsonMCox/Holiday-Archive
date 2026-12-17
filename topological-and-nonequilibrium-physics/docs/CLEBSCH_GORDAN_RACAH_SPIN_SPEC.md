@@ -1,4 +1,4 @@
-# $SU(2)$ Clebsch–Gordan Unitarity, Casimir Diagonalization & Forbidden $J = 3$ Wall
+# $SU(2)$ Clebsch–Gordan Unitarity, Casimir Diagonalization & Forbidden $J = 3$ Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -16,14 +16,13 @@ simultaneously diagonalizing the total-spin Casimir $\mathbf{J}^2 = (\mathbf{J}_
 | :--- | :--- | :--- | :--- |
 | $9 \times 9$ Clebsch–Gordan orthogonality | $C C^\top = I_9$ | `orth_err = 2.22e-16` | PASS |
 | Casimir diagonalization & trace | $C \mathbf{J}^2 C^\top = \operatorname{diag}(6^5, 2^3, 0^1)$, $\operatorname{Tr}(\mathbf{J}^2) = 36$ | `casimir_err = 1.78e-15`, `tr_err = 0.000e0` | PASS |
-| Triangle-Rule Forbidden Wall ($J = 3 > 1 + 1$) | Target Casimir $J(J+1) = 12$ strictly outside $\operatorname{spec}(\mathbf{J}^2) \le 6$ | `wall_j3_gap = 6.0000` (zero eigenspace) | PASS (Wall Confirmed) |
+| Triangle-Rule Forbidden Wall ($J = 3 > 1 + 1$) | Target Casimir $J(J+1) = 12$ strictly outside $\operatorname{spec}(\mathbf{J}^2) \le 6$ | `wall_j3_gap = 6.0000` (zero eigenspace) | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Attempting to couple $j_1 = 1$ and $j_2 = 1$ into a spin-$3$ sector ($J = 3 > j_1 + j_2 = 2$) violates the $SU(2)$ triangle selection rule: the required Casimir eigenvalue $J(J+1) = 12$ lies at distance `6.0000` above the maximum eigenvalue $\lambda_{\max}(\mathbf{J}^2) = 6$, yielding a zero-dimensional subspace.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayClebschGordanRacahSpinMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayClebschGordanRacahSpinVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`ClebschGordanRacahSpinMathlib.lean`):** 13 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`ClebschGordanRacahSpinStandalone.lean`):** 14 machine-checked theorems (including verified SOS Gram certificates).

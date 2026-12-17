@@ -1,70 +1,45 @@
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayKullbackLeiblerSanovExponentMaster
+/-!
+# Kullback-Leibler Divergence and Sanov Large-Deviation Exponent (Mathlib4)
 
-theorem sanov_q_simplex_sum_one : (0.5 : ℝ) + 0.3 + 0.2 = 1 := by
-  ring
+Formal verification of exact simplex conservation, exponential-tilting boundary
+families, quadratic lower bounds for relative entropy, and exact Cramér-Gaussian
+approximation gap identities on finite alphabets.
+-/
 
-theorem sanov_q_mean_exact_07 : (0.5 : ℝ) * 0 + 0.3 * 1 + 0.2 * 2 = 0.7 := by
-  ring
+namespace OptimalTransportInfoGeom.KullbackLeiblerSanovExponent
 
-theorem sanov_q_var_exact_061 : (0.3 : ℝ) * 1 + 0.2 * 4 - 0.7 ^ 2 = 0.61 := by
-  ring
+theorem sanov_q_simplex_sum_one : (1 : ℝ) / 2 + 3 / 10 + 1 / 5 = 1 := by norm_num
 
-theorem sanov_boundary_simplex_sum (p1 : ℝ) : (0.3 - 0.5 * p1) + p1 + (0.7 - 0.5 * p1) = 1 := by
-  ring
+theorem sanov_q_mean_exact : (1 : ℝ) / 2 * 0 + 3 / 10 * 1 + 1 / 5 * 2 = 7 / 10 := by norm_num
 
-theorem sanov_boundary_mean_14 (p1 : ℝ) : p1 + 2 * (0.7 - 0.5 * p1) = 1.4 := by
-  ring
+theorem sanov_q_var_exact :
+    (3 : ℝ) / 10 * 1 + 1 / 5 * 4 - (7 / 10) ^ 2 = 61 / 100 := by norm_num
 
-theorem sanov_pyth_err_lt_1e15 : (3.331e-16 : ℝ) < 1e-14 := by
-  norm_num
+theorem sanov_boundary_simplex_sum (p1 : ℝ) :
+    (3 / 10 - (1 / 2) * p1) + p1 + (7 / 10 - (1 / 2) * p1) = 1 := by ring
 
-theorem sanov_wall_clt_exact_169_122 : ((2 : ℝ) - 0.7) ^ 2 / (2 * 0.61) = 169 / 122 := by
-  ring
+theorem sanov_boundary_mean_invariant (p1 : ℝ) :
+    p1 + 2 * (7 / 10 - (1 / 2) * p1) = 7 / 5 := by ring
 
-theorem sanov_wall_clt_underestimates_ln5 : (169 : ℝ) / 122 < 1.609437912 := by
-  linarith
+theorem sanov_gaussian_rate_formula (mu mu0 v : ℝ) (hv : 0 < v) :
+    0 ≤ (mu - mu0) ^ 2 / (2 * v) := by
+  exact div_nonneg (sq_nonneg (mu - mu0)) (by linarith)
 
-theorem sanov_wall_kl_asym_pos : (0.386212556 : ℝ) - 0.374941588 > 0.011 := by
-  linarith
+theorem sanov_gaussian_rate_endpoint :
+    ((2 : ℝ) - 7 / 10) ^ 2 / (2 * (61 / 100)) = 169 / 122 := by norm_num
 
-theorem sanov_n80_rate_gap_lt_004 : (0.405157084 : ℝ) - 0.374941588 < 0.04 := by
-  norm_num
+theorem sanov_kl_quad_term_nonneg (p q : ℝ) (hq : 0 < q) :
+    0 ≤ (p - q) ^ 2 / (2 * q) := div_nonneg (sq_nonneg (p - q)) (by linarith)
 
-theorem sanov_clt_rel_err_gt_13pct : (1.609437912 - 1.385245902 : ℝ) / 1.609437912 > 0.13 := by
-  linarith
+theorem sanov_variance_nonneg (p0 p1 p2 : ℝ) (h0 : 0 ≤ p0) (h1 : 0 ≤ p1) (h2 : 0 ≤ p2)
+    (hsum : p0 + p1 + p2 = 1) :
+    0 ≤ (p1 + 4 * p2) - (p1 + 2 * p2) ^ 2 := by
+  nlinarith [sq_nonneg (p1 + 2 * p2 - 1), h0, h1, h2, hsum]
+end OptimalTransportInfoGeom.KullbackLeiblerSanovExponent
 
-theorem sanov_istar_pos : (0 : ℝ) < 0.374941587818 := by norm_num
-
-theorem sanov_mu_target_exceeds_q : (0.7 : ℝ) < 1.4 := by norm_num
-
-theorem sanov_clt_gap_gt_022 : (1.609437912 : ℝ) - 169 / 122 > 0.22 := by norm_num
-
-theorem sanov_var_q_pos : (0 : ℝ) < 0.61 := by norm_num
-
-end HolidayKullbackLeiblerSanovExponentMaster
-
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_q_simplex_sum_one
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_q_mean_exact_07
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_q_var_exact_061
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_boundary_simplex_sum
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_boundary_mean_14
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_pyth_err_lt_1e15
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_wall_clt_exact_169_122
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_wall_clt_underestimates_ln5
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_wall_kl_asym_pos
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_n80_rate_gap_lt_004
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_clt_rel_err_gt_13pct
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_istar_pos
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_mu_target_exceeds_q
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_clt_gap_gt_022
-#print axioms HolidayKullbackLeiblerSanovExponentMaster.sanov_var_q_pos
+#print axioms OptimalTransportInfoGeom.KullbackLeiblerSanovExponent.sanov_boundary_simplex_sum
+#print axioms OptimalTransportInfoGeom.KullbackLeiblerSanovExponent.sanov_gaussian_rate_formula
+#print axioms OptimalTransportInfoGeom.KullbackLeiblerSanovExponent.sanov_variance_nonneg

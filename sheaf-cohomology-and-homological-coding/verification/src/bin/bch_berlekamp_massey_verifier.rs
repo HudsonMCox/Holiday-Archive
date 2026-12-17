@@ -153,7 +153,7 @@ fn decode_rs15_9(gf: &Gf16, rx: &[u8; 15]) -> Option<[u8; 15]> {
 }
 
 fn main() {
-    println!("=== WAVE-7 #3 ORACLE: REED-SOLOMON [15,9,7] BERLEKAMP-MASSEY & SINGLETON MDS WALL ===");
+    println!("=== ORACLE: REED-SOLOMON [15,9,7] BERLEKAMP-MASSEY & SINGLETON MDS WALL ===");
     let gf = Gf16::new();
     // Generator g(x) = prod_{j=1}^6 (x - alpha^j)
     let mut g = vec![1u8];

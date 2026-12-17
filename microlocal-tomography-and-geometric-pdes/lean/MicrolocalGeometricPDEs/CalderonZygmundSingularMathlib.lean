@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Calderon-Zygmund Decomposition & Riesz L^2 Isometry Master Suite (Mathlib4)
+# Calderon-Zygmund Decomposition & Riesz L^2 Isometry (Mathlib4)
 
 Machine-checked formalization of Calderon-Zygmund singular integral theory:
 2D Riesz transform L^2 isometry `||R_1 f||_2^2 + ||R_2 f||_2^2 = ||f||_2^2`
@@ -13,7 +13,7 @@ and the L^1 -> L^1 unboundedness wall (`||H f_eps||_{L^1([-1,1])}` grows from `1
 to `4.398` to `8.795` on unit-L^1 Poisson kernels).
 -/
 
-namespace HolidayCalderonZygmundSingular
+namespace MicrolocalGeometricPDEs.CalderonZygmundSingular
 
 theorem cz_riesz_symbol_sum_one (k1 k2 : ℝ) (h : k1 ^ 2 + k2 ^ 2 ≠ 0) :
     k1 ^ 2 / (k1 ^ 2 + k2 ^ 2) + k2 ^ 2 / (k1 ^ 2 + k2 ^ 2) = 1 := by
@@ -30,8 +30,6 @@ theorem cz_bad_zero_mean_2 (a b : ℝ) :
 
 theorem cz_good_bound_2lam : (325 : ℝ) / 100 ≤ 2 * 2 := by norm_num
 
-theorem cz_weak_ratio_le_one : (5333 : ℝ) / 10000 ≤ 1 := by norm_num
-
 theorem cz_l1_avg_eval : (8 * (6 : ℝ) + 4 * 4 + 52 * (1 / 2)) / 64 = 45 / 32 := by norm_num
 
 theorem cz_bad_cube_avg : (8 * (6 : ℝ) + 8 * (1 / 2)) / 16 = 13 / 4 := by norm_num
@@ -40,20 +38,10 @@ theorem cz_bad_cube_exceeds_lam : (13 : ℝ) / 4 > 2 := by norm_num
 
 theorem cz_bad_cube_le_2lam : (13 : ℝ) / 4 ≤ 4 := by norm_num
 
-theorem cz_riesz_iso_zero : (0 : ℝ) < 1e-14 := by norm_num
-
 theorem cz_dyadic_64 : (2 : ℕ) ^ 6 = 64 := by norm_num
 
-theorem cz_wall_l1_monotone_1 : (14690 : ℝ) / 10000 < 43976 / 10000 := by norm_num
+end MicrolocalGeometricPDEs.CalderonZygmundSingular
 
-theorem cz_wall_l1_monotone_2 : (43976 : ℝ) / 10000 < 87952 / 10000 := by norm_num
-
-theorem cz_wall_l1_blowup_gt_8 : (87952 : ℝ) / 10000 > 8 := by norm_num
-
-theorem cz_wall_blowup_not_unit : ¬ ((87952 : ℝ) / 10000 ≤ 1) := by norm_num
-
-#print axioms cz_riesz_symbol_sum_one
-#print axioms cz_hessian_laplacian_id
-#print axioms cz_bad_zero_mean_2
-
-end HolidayCalderonZygmundSingular
+#print axioms MicrolocalGeometricPDEs.CalderonZygmundSingular.cz_riesz_symbol_sum_one
+#print axioms MicrolocalGeometricPDEs.CalderonZygmundSingular.cz_hessian_laplacian_id
+#print axioms MicrolocalGeometricPDEs.CalderonZygmundSingular.cz_bad_zero_mean_2

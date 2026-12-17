@@ -1,4 +1,4 @@
-# Berry Phase, Pancharatnam–Bargmann Holonomy & Conical Crossing Wall
+# Berry Phase, Pancharatnam–Bargmann Holonomy & Conical Crossing Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -17,14 +17,13 @@ computed in a strictly gauge-invariant discrete form by the **Pancharatnam–Bar
 | Pancharatnam holonomy ($\theta \in \lbrace \pi/3, \pi/2, 2\pi/3 \rbrace$, $N=4096$) | $\gamma(\theta) = \pi(1 - \cos\theta) = \lbrace \pi/2, \pi, 3\pi/2 \rbrace$ | `max_berry_err = 2.31e-7` | PASS |
 | Local $U(1)$ gauge invariance ($\psi_k \mapsto e^{i\chi_k}\psi_k$) | $\gamma_N$ invariant under arbitrary loop phase twists | `max_gauge_err = 3.11e-15` | PASS |
 | Adiabatic RK4 transport ($\Delta = 1.5, v = 0.25$) | Ground-state survival $P_{\mathrm{adiab}} \approx 1$ | `p_adiab = 0.99999968` | PASS |
-| Conical Degeneracy Wall ($\Delta = 0$ monopole crossing) | Gap closes at $B = 0 \implies$ complete Landau–Zener diabatic flip | `wall_p_cross = 3.75e-33` | PASS (Wall Confirmed) |
+| Conical Degeneracy Wall ($\Delta = 0$ monopole crossing) | Gap closes at $B = 0 \implies$ complete Landau–Zener diabatic flip | `wall_p_cross = 3.75e-33` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Driving the parameter path directly through the $B = 0$ spectral degeneracy ($\Delta = 0$, the Berry curvature Dirac monopole) closes the spectral gap and invalidates the adiabatic theorem: ground-state survival collapses by 32 orders of magnitude from `0.99999968` to `3.75e-33`.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayBerryPhaseGeometricHolonomyMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayBerryPhaseGeometricHolonomyVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`BerryPhaseGeometricHolonomyMathlib.lean`):** 11 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`BerryPhaseGeometricHolonomyStandalone.lean`):** 12 machine-checked theorems (including verified SOS Gram certificates).

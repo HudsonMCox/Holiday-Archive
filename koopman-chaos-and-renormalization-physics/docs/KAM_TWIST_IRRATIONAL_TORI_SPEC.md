@@ -1,4 +1,4 @@
-# Chirikov Standard Map, KAM Diophantine Torus Stability & Resonance Overlap Wall
+# Chirikov Standard Map, KAM Diophantine Torus Stability & Resonance Overlap Boundary Analysis
 
 ## Overview
 
@@ -17,7 +17,7 @@ I_{n+1} = I_n + K \sin \theta_n,
 $$
 
 1. **Subcritical KAM Barrier ($K = 0.5 < K_c = 0.971635$)**: across $5{,}000$ iterates initialized near the golden-mean torus $I_0 = 2\pi \varphi^{-1}$, action excursions stay strictly trapped within $\max \lvert I_n - I_0 \rvert = 0.370949 < 0.4$.
-2. **Honest Failure Wall (Supercritical Chaos, $K = 3.0 \gg K_c$)**: all rotational KAM tori shatter via Chirikov resonance overlap; a 16-orbit ensemble diffuses to RMS action spread $165.205825$ (max excursion $371.591425$), exceeding the subcritical KAM width by $445.36\times$.
+2. **boundary counterexample (Supercritical Chaos, $K = 3.0 \gg K_c$)**: all rotational KAM tori shatter via Chirikov resonance overlap; a 16-orbit ensemble diffuses to RMS action spread $165.205825$ (max excursion $371.591425$), exceeding the subcritical KAM width by $445.36\times$.
 
 ## Pure-Rust (`-O`) Oracle Verification Summary
 
@@ -31,5 +31,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`KamTwistIrrationalToriMathlib.lean`)**: 16 theorems (exact unit determinant, golden-ratio minimal polynomial, Diophantine constant, derivative identity, and supercritical breakdown disproofs).
-- **Standalone Zero-Mathlib (`KamTwistIrrationalToriStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` KAM symplectic twist, `8x8` Diophantine small-divisor, `6x6` Chirikov resonance overlap).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`KamTwistIrrationalToriStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` KAM symplectic twist, `8x8` Diophantine small-divisor, `6x6` Chirikov resonance overlap).

@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-6 #3: Levinson-Durbin O(N^2) Symmetric Positive-Definite Toeplitz Solver, Schur-Cohn
+// : Levinson-Durbin O(N^2) Symmetric Positive-Definite Toeplitz Solver, Schur-Cohn
 // Reflection-Coefficient Stability (|k_m| < 1 iff T_n > 0) & Honest Indefinite Breakdown Wall!
 
 use std::time::Instant;
@@ -74,7 +74,7 @@ fn dense_gauss(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Vec<f64> {
 }
 
 fn main() {
-    println!("=== WAVE-6 #3 ORACLE: LEVINSON-DURBIN O(N^2) TOEPLITZ, SCHUR STABILITY & SZEGO ===");
+    println!("=== ORACLE: LEVINSON-DURBIN O(N^2) TOEPLITZ, SCHUR STABILITY & SZEGO ===");
 
     // 1. SPD Kac-Murdock-Szego + AR(2) Toeplitz System (N = 256):
     // Compare O(N^2) Levinson-Durbin vs O(N^3) Gaussian Elimination!

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidaySubmodularLovaszMaster
+namespace AlgebraicOptTensorRank.SubmodularLovasz
 
 theorem submodular_diminishing_returns_equiv (fA fB fAB fI : ℝ) : (fAB + fI ≤ fA + fB) ↔ (fAB - fB ≤ fA - fI) := by
   norm_num
@@ -76,21 +76,21 @@ theorem false_nonsubmodular_lovasz_convex_disproof :
     ¬ (∀ fA fB fU fI : ℝ, fU + fI ≤ fA + fB) := by
   intro h; have h1 := h 0 0 1 0; norm_num at h1
 
-end HolidaySubmodularLovaszMaster
+end AlgebraicOptTensorRank.SubmodularLovasz
 
-#print axioms HolidaySubmodularLovaszMaster.submodular_diminishing_returns_equiv
-#print axioms HolidaySubmodularLovaszMaster.graph_cut_submodularity_identity
-#print axioms HolidaySubmodularLovaszMaster.lovasz_extension_positive_homogeneity_2d
-#print axioms HolidaySubmodularLovaszMaster.lovasz_extension_corner_agreement_2d
-#print axioms HolidaySubmodularLovaszMaster.lovasz_2d_midpoint_convex_iff_submod
-#print axioms HolidaySubmodularLovaszMaster.lovasz_3d_midpoint_convexity_submod
-#print axioms HolidaySubmodularLovaszMaster.edmonds_weak_minimax_duality_2d
-#print axioms HolidaySubmodularLovaszMaster.edmonds_base_polytope_total_mass_telescoping
-#print axioms HolidaySubmodularLovaszMaster.fujishige_kkt_min_norm_zero_duality_gap
-#print axioms HolidaySubmodularLovaszMaster.fujishige_kkt_variational_min_norm_cert
-#print axioms HolidaySubmodularLovaszMaster.fujishige_min_norm_objective_has_deriv
-#print axioms HolidaySubmodularLovaszMaster.submodular_sum_closure_cone
-#print axioms HolidaySubmodularLovaszMaster.modular_function_zero_submodular_slack
-#print axioms HolidaySubmodularLovaszMaster.submodular_cut_quadratic_energy_nonneg
-#print axioms HolidaySubmodularLovaszMaster.fujishige_min_norm_quad_hasDerivAt
-#print axioms HolidaySubmodularLovaszMaster.false_nonsubmodular_lovasz_convex_disproof
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.submodular_diminishing_returns_equiv
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.graph_cut_submodularity_identity
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.lovasz_extension_positive_homogeneity_2d
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.lovasz_extension_corner_agreement_2d
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.lovasz_2d_midpoint_convex_iff_submod
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.lovasz_3d_midpoint_convexity_submod
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.edmonds_weak_minimax_duality_2d
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.edmonds_base_polytope_total_mass_telescoping
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.fujishige_kkt_min_norm_zero_duality_gap
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.fujishige_kkt_variational_min_norm_cert
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.fujishige_min_norm_objective_has_deriv
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.submodular_sum_closure_cone
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.modular_function_zero_submodular_slack
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.submodular_cut_quadratic_energy_nonneg
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.fujishige_min_norm_quad_hasDerivAt
+#print axioms AlgebraicOptTensorRank.SubmodularLovasz.false_nonsubmodular_lovasz_convex_disproof

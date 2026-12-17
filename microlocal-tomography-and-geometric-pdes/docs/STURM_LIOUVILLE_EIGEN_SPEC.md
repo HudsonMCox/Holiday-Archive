@@ -1,4 +1,4 @@
-# Sturm–Liouville Self-Adjoint Orthogonality, Monotonicity & Non-Self-Adjoint Convection Wall
+# Sturm–Liouville Self-Adjoint Orthogonality, Monotonicity & Non-Self-Adjoint Convection Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -8,7 +8,7 @@ On $(0, 1)$ with Dirichlet boundary conditions $u(0) = u(1) = 0$, the regular se
 2. **Rayleigh–Ritz Potential Monotonicity:** $V(x) \ge 0 \implies \lambda_k(\mathcal{L}_V) > \lambda_k(\mathcal{L}_0)$ across all $24/24$ discrete modes (`min_shift = 5.227922 > 5.0`).
 3. **Sturm Oscillation Theorem:** The $k$-th eigenfunction ($k = 1, \ldots, 8$) has **exactly $k - 1$ interior sign changes** (`0/8` violations).
 
-## Honest Failure-Wall Control (Non-Self-Adjoint Convection–Diffusion Operator)
+## Failure-Wall Control (Non-Self-Adjoint Convection–Diffusion Operator)
 
 Adding a first-order convective drift $\mathcal{A} u = -u'' + 2 c u'$ ($c = 4$) breaks $L^2$ self-adjointness. Its exact eigenfunctions $\phi_k(x) = e^{c x}\sin(k\pi x)$ are **no longer orthogonal** in unweighted $L^2(0, 1)$:
 

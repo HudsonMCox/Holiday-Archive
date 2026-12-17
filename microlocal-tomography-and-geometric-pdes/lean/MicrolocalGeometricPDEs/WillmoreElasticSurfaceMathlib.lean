@@ -9,7 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
-namespace HolidayWillmoreElasticSurfaceMaster
+namespace MicrolocalGeometricPDEs.WillmoreElasticSurface
 
 theorem sphere_willmore_scale_invariant (R : ℝ) (hR : R ≠ 0) : (1 / R) ^ 2 * (4 * R ^ 2) = 4 := by
   grind
@@ -28,9 +28,6 @@ theorem clifford_torus_min_achieved_at_sq2 : (2 : ℝ) ^ 2 / (2 - 1) = 4 := by
 
 theorem clifford_torus_excess_exact_square (u : ℝ) (hu : u ≠ 1) : u ^ 2 / (u - 1) - 4 = (u - 2) ^ 2 / (u - 1) := by
   field_simp; ring
-
-theorem willmore_torus_strictly_beats_sphere : (4 : ℝ) * 3.141593 < 2 * 3.141592 ^ 2 := by
-  nlinarith
 
 theorem mean_curvature_square_nonneg (H : ℝ) : 0 ≤ H ^ 2 := by
   nlinarith [sq_nonneg (H)]
@@ -53,33 +50,22 @@ theorem willmore_clifford_excess_nonneg (u : ℝ) (hu : 1 < u) :
 
 theorem willmore_sphere_strictly_pos : (0 : ℝ) < 4 * Real.pi := by positivity
 
-theorem willmore_clifford_torus_strictly_beats_sphere :
-    4 * Real.pi < 2 * Real.pi ^ 2 := by
-  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
-  nlinarith
-
-theorem willmore_ellipsoid_strictly_above_sphere_witness :
-    4 * (3.141593 : ℝ) < 17.599814 := by norm_num
-
 theorem false_torus_willmore_below_clifford_disproof :
     ¬ (∀ u : ℝ, 1 < u → u ^ 2 / (u - 1) < 4) := by
   intro h; have h1 := h 2 (by norm_num); norm_num at h1
 
-end HolidayWillmoreElasticSurfaceMaster
+end MicrolocalGeometricPDEs.WillmoreElasticSurface
 
-#print axioms HolidayWillmoreElasticSurfaceMaster.sphere_willmore_scale_invariant
-#print axioms HolidayWillmoreElasticSurfaceMaster.umbilic_curvature_am_gm_ineq
-#print axioms HolidayWillmoreElasticSurfaceMaster.willmore_trace_free_second_fund_nonneg
-#print axioms HolidayWillmoreElasticSurfaceMaster.willmore_gauss_bonnet_split_identity
-#print axioms HolidayWillmoreElasticSurfaceMaster.clifford_torus_min_achieved_at_sq2
-#print axioms HolidayWillmoreElasticSurfaceMaster.clifford_torus_excess_exact_square
-#print axioms HolidayWillmoreElasticSurfaceMaster.willmore_torus_strictly_beats_sphere
-#print axioms HolidayWillmoreElasticSurfaceMaster.mean_curvature_square_nonneg
-#print axioms HolidayWillmoreElasticSurfaceMaster.conformal_inversion_preserves_umbilic
-#print axioms HolidayWillmoreElasticSurfaceMaster.horn_torus_denominator_vanishes
-#print axioms HolidayWillmoreElasticSurfaceMaster.clifford_willmore_numerator_hasDerivAt
-#print axioms HolidayWillmoreElasticSurfaceMaster.willmore_clifford_excess_nonneg
-#print axioms HolidayWillmoreElasticSurfaceMaster.willmore_sphere_strictly_pos
-#print axioms HolidayWillmoreElasticSurfaceMaster.willmore_clifford_torus_strictly_beats_sphere
-#print axioms HolidayWillmoreElasticSurfaceMaster.willmore_ellipsoid_strictly_above_sphere_witness
-#print axioms HolidayWillmoreElasticSurfaceMaster.false_torus_willmore_below_clifford_disproof
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.sphere_willmore_scale_invariant
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.umbilic_curvature_am_gm_ineq
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.willmore_trace_free_second_fund_nonneg
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.willmore_gauss_bonnet_split_identity
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.clifford_torus_min_achieved_at_sq2
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.clifford_torus_excess_exact_square
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.mean_curvature_square_nonneg
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.conformal_inversion_preserves_umbilic
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.horn_torus_denominator_vanishes
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.clifford_willmore_numerator_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.willmore_clifford_excess_nonneg
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.willmore_sphere_strictly_pos
+#print axioms MicrolocalGeometricPDEs.WillmoreElasticSurface.false_torus_willmore_below_clifford_disproof

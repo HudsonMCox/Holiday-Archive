@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: 1D Quantum Tunneling Barrier, Transfer-Matrix Unitarity & Classical Wall
+// Verification Numerical Oracle: 1D Quantum Tunneling Barrier, Transfer-Matrix Unitarity & Classical Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact 1D rectangular potential barrier V0 = 4.0, width a = 1.5 (hbar^2 / 2m = 1):
@@ -64,7 +64,7 @@ fn transfer_barrier(e: f64, v0: f64, a: f64) -> (f64, f64, f64) {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: 1D QUANTUM TUNNELING, TRANSFER UNITARITY & CLASSICAL WALL ===");
+    println!("=== VERIFICATION: 1D QUANTUM TUNNELING, TRANSFER UNITARITY & CLASSICAL WALL ===");
 
     let v0 = 4.0f64;
     let a = 1.5f64;

@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Coordinate Bethe Ansatz Master Suite (Mathlib4)
+# Coordinate Bethe Ansatz (Mathlib4)
 
 Machine-checked formalization of Hans Bethe's (1931) exact 2-magnon solution of
 the periodic 1D Heisenberg XXX spin-1/2 chain (`L = 6`, `dim = 15`): exact Bethe
@@ -13,7 +13,7 @@ Majumdar-Ghosh `J_2 = 1/2` frustration wall (`E_MG = -4.0000`, exact golden-rati
 shift `(3 - sqrt 5)/2 = 1/phi^2 = 0.381966`).
 -/
 
-namespace HolidayBetheAnsatzXxzSpin
+namespace KoopmanChaosRG.BetheAnsatzXxzSpin
 
 theorem ba_hilbert_dim_15 : (6 : ℕ) * 5 / 2 = 15 := by norm_num
 
@@ -40,24 +40,14 @@ theorem ba_bae_l_minus_1 : (6 : ℕ) - 1 = 5 := by norm_num
 
 theorem ba_ferro_vacuum_zero : (1 : ℝ) / 4 - 1 / 4 = 0 := by norm_num
 
-theorem ba_gs_err_zero : (0 : ℝ) < 1e-13 := by norm_num
-
-theorem ba_wall_shift_gt_038 : (381966 : ℝ) / 1000000 > 38 / 100 := by norm_num
-
-theorem ba_singlet_energy_neg : (-3618034 : ℝ) / 1000000 < -3 := by norm_num
-
-theorem ba_mg_below_bethe : (-4 : ℝ) < -3618034 / 1000000 := by norm_num
-
 theorem ba_shift_pos_exact : (3 - Real.sqrt 5) / 2 > 0 := by
   have h : Real.sqrt 5 < 3 := by
     rw [Real.sqrt_lt' (by norm_num)]
     norm_num
   linarith
 
-theorem ba_wall_mg_not_bethe : (-4 : ℝ) ≠ -3618034 / 1000000 := by norm_num
+end KoopmanChaosRG.BetheAnsatzXxzSpin
 
-#print axioms ba_p0_prod_energies
-#print axioms ba_golden_inv_sq
-#print axioms ba_shift_pos_exact
-
-end HolidayBetheAnsatzXxzSpin
+#print axioms KoopmanChaosRG.BetheAnsatzXxzSpin.ba_p0_prod_energies
+#print axioms KoopmanChaosRG.BetheAnsatzXxzSpin.ba_golden_inv_sq
+#print axioms KoopmanChaosRG.BetheAnsatzXxzSpin.ba_shift_pos_exact

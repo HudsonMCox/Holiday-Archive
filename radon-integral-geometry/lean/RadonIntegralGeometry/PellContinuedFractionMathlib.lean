@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayPellContinuedFractionMaster
+namespace RadonIntegralGeometry.PellContinuedFraction
 
 theorem brahmagupta_pell_composition (x1 y1 x2 y2 D : ℝ) : (x1 * x2 + D * y1 * y2) ^ 2 - D * (x1 * y2 + y1 * x2) ^ 2 = (x1 ^ 2 - D * y1 ^ 2) * (x2 ^ 2 - D * y2 ^ 2) := by
   ring
@@ -34,9 +34,6 @@ theorem cf_convergent_det_step (p0 p1 q0 q1 a : ℝ) : (a * p1 + p0) * q1 - p1 *
 
 theorem pell_neg_unit_squares_to_pos (x y D : ℝ) (h : x ^ 2 - D * y ^ 2 = -1) : (x ^ 2 + D * y ^ 2) ^ 2 - D * (2 * x * y) ^ 2 = 1 := by
   ring_nf at *
-  nlinarith
-
-theorem hurwitz_constant_sq_inv_five : (0.4472 : ℝ) ^ 2 < 1 / 5 := by
   nlinarith
 
 theorem pell_d2_fundamental_3_2 : (3 : ℤ) ^ 2 - 2 * 2 ^ 2 = 1 := by
@@ -88,20 +85,19 @@ theorem cf_convergent_two_step_det (p0 p1 q0 q1 a b : ℝ) :
     (b * p2 + p1) * q2 - p2 * (b * q2 + q1) = p1 * q0 - p0 * q1 := by
   ring
 
-end HolidayPellContinuedFractionMaster
+end RadonIntegralGeometry.PellContinuedFraction
 
-#print axioms HolidayPellContinuedFractionMaster.brahmagupta_pell_composition
-#print axioms HolidayPellContinuedFractionMaster.pell_unit_doubling_preserves_one
-#print axioms HolidayPellContinuedFractionMaster.pell_d13_fundamental_exact
-#print axioms HolidayPellContinuedFractionMaster.pell_d29_fundamental_exact
-#print axioms HolidayPellContinuedFractionMaster.pell_d61_bhaskara_exact
-#print axioms HolidayPellContinuedFractionMaster.pell_square_d_factorization
-#print axioms HolidayPellContinuedFractionMaster.cf_convergent_det_step
-#print axioms HolidayPellContinuedFractionMaster.pell_neg_unit_squares_to_pos
-#print axioms HolidayPellContinuedFractionMaster.hurwitz_constant_sq_inv_five
-#print axioms HolidayPellContinuedFractionMaster.pell_d2_fundamental_3_2
-#print axioms HolidayPellContinuedFractionMaster.pell_d3_fundamental_2_1
-#print axioms HolidayPellContinuedFractionMaster.pell_inverse_conjugate_product
-#print axioms HolidayPellContinuedFractionMaster.pell_d3_mod3_no_neg_one
-#print axioms HolidayPellContinuedFractionMaster.pell_square_d_zero_y_forced
-#print axioms HolidayPellContinuedFractionMaster.cf_convergent_two_step_det
+#print axioms RadonIntegralGeometry.PellContinuedFraction.brahmagupta_pell_composition
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_unit_doubling_preserves_one
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_d13_fundamental_exact
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_d29_fundamental_exact
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_d61_bhaskara_exact
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_square_d_factorization
+#print axioms RadonIntegralGeometry.PellContinuedFraction.cf_convergent_det_step
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_neg_unit_squares_to_pos
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_d2_fundamental_3_2
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_d3_fundamental_2_1
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_inverse_conjugate_product
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_d3_mod3_no_neg_one
+#print axioms RadonIntegralGeometry.PellContinuedFraction.pell_square_d_zero_y_forced
+#print axioms RadonIntegralGeometry.PellContinuedFraction.cf_convergent_two_step_det

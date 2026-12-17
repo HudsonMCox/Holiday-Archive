@@ -1,0 +1,33 @@
+{
+  "suite": "Tutte-Chromatic Polynomial Deletion-Contraction (C5, W5) & Odd-Cycle / Clique Wall",
+  "module": "TuttePolyChromatic",
+  "verifier": "tutte_poly_chromatic_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 13,
+    "standalone_theorems": 14,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_tutte_chromatic_poly_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_deletion_contraction_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_odd_cycle_obstruction_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "TUTTE_CHROMATIC_ORACLE: c5_viols=0 w5_viols=0 p_c5_4=240 p_p5_4=324 p_c4_4=84 dc_err=0 wall_c5_k2=0 wall_k4_k3=0 k4_k4=24",
+    "TUTTE_POLY_CHROMATIC_ORACLE_PASS"
+  ]
+}

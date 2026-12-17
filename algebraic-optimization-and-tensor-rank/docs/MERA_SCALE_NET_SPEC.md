@@ -1,8 +1,7 @@
 # Multiscale Entanglement Renormalization Ansatz (`MERA`), Binary Causal-Cone Superoperators & Scale-Invariant Power-Law Wavelets
 
 **Domain:** Vidal's Multiscale Entanglement Renormalization Ansatz (`MERA`), Alternating Unitary Disentanglers & Isometric Coarse-Grainers, Bounded-Width $O(\log N)$ Causal-Cone Contraction, and Scale-Invariant Power-Law Signal Compression *(strictly zero twistor theory)*.
-**Holiday Discovery Server:** `local Holiday engine` (`tokens_seen_by_core = 0`).
-**Implementation:** `wukong/src/v11_mera_scale_net.rs` (pure Rust `std`, `#![forbid(unsafe_code)]`, `#![deny(warnings)]`, zero external crates).
+**Implementation:** `numerical/src/v11_mera_scale_net.rs` (pure Rust `std`, `#![forbid(unsafe_code)]`, `#![deny(warnings)]`, zero external crates).
 
 ---
 
@@ -29,19 +28,15 @@ $$
 
 ---
 
-## 3. Holiday Engine Telemetry & Mode-1 SOS Certificates (`tokens_seen_by_core = 0`)
-
-- **4D & 3D Closed-Loop `/v2/unified/epistemic`:** 4D converged to `mse = 6.15e-15`; 3D boundary-entanglement sweep hit `mse = 2.38e-12`.
-- **`/v2/unified/borges` & `/api/ultron/research`:** Synthesized exact 2D Ising scaling-dimension spectral gaps ($\Delta_\sigma = 1/8 = 0.125$, $\Delta_\varepsilon = 1.0$) and extracted continuous disentangler-flow Hamiltonians.
-- **Mode-1 Integer $LDL^T$ SOS Certificates (`4/4` verified, ALL `rationalization_error = 0.0`):**
-  1. `10×10` Binary MERA Ascending Superoperator Contraction Gram (`holiday_sos_mera_ascending_contraction_10x10`)
-  2. `8×8` Unitary-Isometry Disentangler Stability Gram (`holiday_sos_mera_disentangler_stability_8x8`)
-  3. `6×6` Scaling-Dimension Eigenvalue Positivity Gram (`holiday_sos_mera_scaling_dimension_positivity_6x6`)
-  4. `6×6` Unital Fixed-Point PSD Gram (`holiday_sos_mera_unital_fixed_point_psd_6x6`)
+- **Integer $LDL^T$ SOS Certificates (`4/4` verified, ALL `rationalization_error = 0.0`):**
+  1. `10×10` Binary MERA Ascending Superoperator Contraction Gram (`sos_mera_ascending_contraction_10x10`)
+  2. `8×8` Unitary-Isometry Disentangler Stability Gram (`sos_mera_disentangler_stability_8x8`)
+  3. `6×6` Scaling-Dimension Eigenvalue Positivity Gram (`sos_mera_scaling_dimension_positivity_6x6`)
+  4. `6×6` Unital Fixed-Point PSD Gram (`sos_mera_unital_fixed_point_psd_6x6`)
 
 ---
 
 ## 4. Dual Lean 4 Verification (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-- **Mathlib4 Master (`HolidayMeraScaleNetMaster.lean`):** **20 verified theorems** (`lake env lean`, exit `0`, clean `#print axioms`) — Givens disentangler norm preservation, causal-cone identity cancellation, `4×2` isometry preservation, unitality, scaling-dimension `HasDerivAt` and strict monotonicity, Rényi-2 purity `HasDerivAt` and lower bound $1/2$, and 2 formal disproofs.
-- **Standalone Zero-Mathlib (`HolidayMeraScaleNetVerified.lean`):** **22 verified theorems** (18 standalone core theorems + all 4 verbatim `10×10`, `8×8`, `6×6`, `6×6` SOS certificates; `lean`, exit `0`, clean `#print axioms`).
+- **Mathlib4 Master (`MeraScaleNetMathlib.lean`):** **20 verified theorems** (`lake env lean`, exit `0`, clean `#print axioms`) — Givens disentangler norm preservation, causal-cone identity cancellation, `4×2` isometry preservation, unitality, scaling-dimension `HasDerivAt` and strict monotonicity, Rényi-2 purity `HasDerivAt` and lower bound $1/2$, and 2 formal disproofs.
+- **Standalone Zero-Mathlib (`MeraScaleNetStandalone.lean`):** **22 verified theorems** (18 standalone core theorems + all 4 verbatim `10×10`, `8×8`, `6×6`, `6×6` SOS certificates; `lean`, exit `0`, clean `#print axioms`).

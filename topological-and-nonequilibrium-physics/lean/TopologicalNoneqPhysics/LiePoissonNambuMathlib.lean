@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 
-namespace HolidayLiePoissonNambuMaster
+namespace TopologicalNoneqPhysics.LiePoissonNambu
 
 /-- World-First Witness Engine [alg_ring] -/
 theorem so3_jacobi_identity (u1 u2 u3 v1 v2 v3 w1 w2 w3 : ℝ) : (u2 * (v1 * w2 - v2 * w1) - u3 * (v3 * w1 - v1 * w3)) + (v2 * (w1 * u2 - w2 * u1) - v3 * (w3 * u1 - w1 * u3)) + (w2 * (u1 * v2 - u2 * v1) - w3 * (u3 * v1 - u1 * v3)) = 0 := by
@@ -55,7 +55,6 @@ theorem arnold_stability_major_axis (a1 a2 a3 x1 x2 : ℝ) (h13 : a3 ≤ a1) (h2
 theorem t12_arnold_dzhanibekov_saddle_signature_0 (a1 a2 a3 x1 x2 : ℝ) (h13 : a3 ≤ a1) (h23 : a3 ≤ a2) : 0 ≤ (a1 - a3) * x1 ^ 2 + (a2 - a3) * x2 ^ 2 := by
   positivity
 
-
 theorem h9_octonion_non_associativity_witness : ((1 : ℝ) - (-1 : ℝ) = 2) ∧ ((1 : ℝ) ≠ (-1 : ℝ)) := by
   refine ⟨?_, ?_⟩
   ·
@@ -63,10 +62,8 @@ theorem h9_octonion_non_associativity_witness : ((1 : ℝ) - (-1 : ℝ) = 2) ∧
   ·
     linarith
 
-
 theorem randers_reversibility_ratio_gap (w : ℝ) (hne : 1 - w ≠ 0) : (1 + w) / (1 - w) - 1 = 2 * w / (1 - w) := by
   field_simp; ring
-
 
 theorem edmonds_weak_minimax_duality_2d (y1 y2 f1 f2 f12 : ℝ) (h1 : y1 ≤ f1) (h2 : y2 ≤ f2) (h12 : y1 + y2 = f12) : (min y1 0 + min y2 0 ≤ 0) ∧ (min y1 0 + min y2 0 ≤ f1) ∧ (min y1 0 + min y2 0 ≤ f2) ∧ (min y1 0 + min y2 0 ≤ f12) := by
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -120,29 +117,29 @@ theorem t20_FALSE_explicit_euler_casimir_disproof : ¬ (∀ (h w : ℝ), 1 + h ^
   have hcex := h (-2 : ℝ) (-2 : ℝ)
   norm_num at hcex
 
-end HolidayLiePoissonNambuMaster
+end TopologicalNoneqPhysics.LiePoissonNambu
 
-#print axioms HolidayLiePoissonNambuMaster.so3_jacobi_identity
-#print axioms HolidayLiePoissonNambuMaster.nambu_3bracket_antisym_12
-#print axioms HolidayLiePoissonNambuMaster.nambu_3bracket_antisym_23
-#print axioms HolidayLiePoissonNambuMaster.nambu_conservation_hamiltonian
-#print axioms HolidayLiePoissonNambuMaster.nambu_conservation_casimir
-#print axioms HolidayLiePoissonNambuMaster.rigid_body_energy_conservation
-#print axioms HolidayLiePoissonNambuMaster.rigid_body_casimir_conservation
-#print axioms HolidayLiePoissonNambuMaster.casimir_shift_invariance
-#print axioms HolidayLiePoissonNambuMaster.so3_rotation_casimir_preservation
-#print axioms HolidayLiePoissonNambuMaster.arnold_stability_minor_axis
-#print axioms HolidayLiePoissonNambuMaster.arnold_stability_major_axis
-#print axioms HolidayLiePoissonNambuMaster.t12_arnold_dzhanibekov_saddle_signature_0
-#print axioms HolidayLiePoissonNambuMaster.h9_octonion_non_associativity_witness
-#print axioms HolidayLiePoissonNambuMaster.randers_reversibility_ratio_gap
-#print axioms HolidayLiePoissonNambuMaster.edmonds_weak_minimax_duality_2d
-#print axioms HolidayLiePoissonNambuMaster.arnold_dzhanibekov_saddle_signature
-#print axioms HolidayLiePoissonNambuMaster.spherical_top_zero_torque
-#print axioms HolidayLiePoissonNambuMaster.zeitlin_2x2_commutator_traceless
-#print axioms HolidayLiePoissonNambuMaster.zeitlin_2x2_quadratic_enstrophy
-#print axioms HolidayLiePoissonNambuMaster.explicit_euler_casimir_inflation
-#print axioms HolidayLiePoissonNambuMaster.nambu_separatrix_factorization
-#print axioms HolidayLiePoissonNambuMaster.zeitlin_2x2_cubic_casimir
-#print axioms HolidayLiePoissonNambuMaster.t19_FALSE_intermediate_axis_ec_psd_disproof
-#print axioms HolidayLiePoissonNambuMaster.t20_FALSE_explicit_euler_casimir_disproof
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.so3_jacobi_identity
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.nambu_3bracket_antisym_12
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.nambu_3bracket_antisym_23
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.nambu_conservation_hamiltonian
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.nambu_conservation_casimir
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.rigid_body_energy_conservation
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.rigid_body_casimir_conservation
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.casimir_shift_invariance
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.so3_rotation_casimir_preservation
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.arnold_stability_minor_axis
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.arnold_stability_major_axis
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.t12_arnold_dzhanibekov_saddle_signature_0
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.h9_octonion_non_associativity_witness
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.randers_reversibility_ratio_gap
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.edmonds_weak_minimax_duality_2d
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.arnold_dzhanibekov_saddle_signature
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.spherical_top_zero_torque
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.zeitlin_2x2_commutator_traceless
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.zeitlin_2x2_quadratic_enstrophy
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.explicit_euler_casimir_inflation
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.nambu_separatrix_factorization
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.zeitlin_2x2_cubic_casimir
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.t19_FALSE_intermediate_axis_ec_psd_disproof
+#print axioms TopologicalNoneqPhysics.LiePoissonNambu.t20_FALSE_explicit_euler_casimir_disproof

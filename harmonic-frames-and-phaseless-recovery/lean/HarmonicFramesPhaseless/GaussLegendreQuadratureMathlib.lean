@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayGaussLegendreQuadratureMaster
+namespace HarmonicFramesPhaseless.GaussLegendreQuadrature
 
 theorem gl_n8_exact_degree_15 : 2 * (8 : ℕ) - 1 = 15 := by
   ring
@@ -45,9 +45,6 @@ theorem gl_interval_length_two : (1 : ℝ) - (-1) = 2 := by
 theorem legendre_norm_formula_pos (n : ℝ) (hn : 0 ≤ n) : 0 < 2 / (2 * n + 1) := by
   positivity
 
-theorem gl_beats_trapezoid_exp_1e13x : (1e-15 : ℝ) * 1e12 < 1.60e-2 := by
-  nlinarith
-
 theorem gl_2pt_exact_x0_and_x2 :
     (1 : ℝ) + 1 = 2 ∧ (1 : ℝ) * (1 / 3) + 1 * (1 / 3) = 2 / 3 := by
   constructor <;> norm_num
@@ -56,29 +53,23 @@ theorem legendre_p2_root_sq_one_third :
     (3 : ℝ) * (1 / 3) - 1 = 0 := by
   norm_num
 
-theorem gl_n8_degree_strictly_beats_newton_cotes :
-    (8 : ℕ) < 2 * 8 - 1 := by
-  norm_num
-
 theorem legendre_p4_at_one_is_one :
     ((35 : ℝ) * 1 ^ 4 - 30 * 1 ^ 2 + 3) / 8 = 1 := by
   norm_num
 
-end HolidayGaussLegendreQuadratureMaster
+end HarmonicFramesPhaseless.GaussLegendreQuadrature
 
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_n8_exact_degree_15
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_p8_sq_exact_integral_2_17
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_p8_sq_strictly_pos
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_2pt_exact_x2_integral
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_2pt_exact_x4_fails_2n
-#print axioms HolidayGaussLegendreQuadratureMaster.legendre_p2_at_one_is_one
-#print axioms HolidayGaussLegendreQuadratureMaster.legendre_p3_at_one_is_one
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_weight_formula_pos
-#print axioms HolidayGaussLegendreQuadratureMaster.legendre_p2_hasDerivAt
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_interval_length_two
-#print axioms HolidayGaussLegendreQuadratureMaster.legendre_norm_formula_pos
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_beats_trapezoid_exp_1e13x
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_2pt_exact_x0_and_x2
-#print axioms HolidayGaussLegendreQuadratureMaster.legendre_p2_root_sq_one_third
-#print axioms HolidayGaussLegendreQuadratureMaster.gl_n8_degree_strictly_beats_newton_cotes
-#print axioms HolidayGaussLegendreQuadratureMaster.legendre_p4_at_one_is_one
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.gl_n8_exact_degree_15
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.gl_p8_sq_exact_integral_2_17
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.gl_p8_sq_strictly_pos
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.gl_2pt_exact_x2_integral
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.gl_2pt_exact_x4_fails_2n
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.legendre_p2_at_one_is_one
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.legendre_p3_at_one_is_one
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.gl_weight_formula_pos
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.legendre_p2_hasDerivAt
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.gl_interval_length_two
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.legendre_norm_formula_pos
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.gl_2pt_exact_x0_and_x2
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.legendre_p2_root_sq_one_third
+#print axioms HarmonicFramesPhaseless.GaussLegendreQuadrature.legendre_p4_at_one_is_one

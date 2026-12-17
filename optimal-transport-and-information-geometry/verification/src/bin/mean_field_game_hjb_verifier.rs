@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-3 #8: Mean-Field Games (MFG) — Coupled Forward Fokker-Planck & Backward HJB Equilibrium,
+// : Mean-Field Games (MFG) — Coupled Forward Fokker-Planck & Backward HJB Equilibrium,
 // Lasry-Lions Monotonicity Uniqueness, Price of Anarchy & Honest Anti-Monotone Symmetry-Breaking Wall!
 
 // 2-state discrete-time stationary Mean-Field Game with population distribution m = (p, 1-p) on {0, 1}:
@@ -32,7 +32,7 @@ fn social_cost(p: f64, b0: f64, b1: f64, gamma: f64, temp: f64) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-3 #8 ORACLE: MEAN-FIELD GAMES, LASRY-LIONS MONOTONICITY & BIFURCATION WALL ===");
+    println!("=== ORACLE: MEAN-FIELD GAMES, LASRY-LIONS MONOTONICITY & BIFURCATION WALL ===");
 
     // 1. Lasry-Lions Monotone Congestion Game (gamma = +2.5 > 0, db = b0 - b1 = -0.8, T = 0.5):
     // Start from opposite extremes p0 = 0.02 and p0 = 0.98 -> MUST converge to IDENTICAL unique Nash equilibrium!

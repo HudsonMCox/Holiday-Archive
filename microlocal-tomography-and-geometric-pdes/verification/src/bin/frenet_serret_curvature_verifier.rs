@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-17 Batch 2 (Suite 184):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 184):
 // 3D Frenet-Serret Moving Frame (T,N,B), Constant Helix Curvature/Torsion & Singular Cusp Wall
 // Zero external crates; compiles with `rustc -O`.
 

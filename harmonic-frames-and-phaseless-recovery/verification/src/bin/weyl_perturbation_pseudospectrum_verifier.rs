@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Weyl Hermitian Eigenvalue Perturbation Inequality & Non-Normal Pseudospectrum Wall
+// Verification Numerical Oracle: Weyl Hermitian Eigenvalue Perturbation Inequality & Non-Normal Pseudospectrum Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Symmetric Jacobi eigensolver across 100 random 6x6 symmetric matrix pairs (A, E) with ||E||_2 <= ||E||_F:
@@ -59,7 +59,7 @@ fn jacobi_sym_eig(mut a: Vec<Vec<f64>>) -> Vec<f64> {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: WEYL HERMITIAN PERTURBATION & NON-NORMAL PSEUDOSPECTRUM WALL ===");
+    println!("=== VERIFICATION: WEYL HERMITIAN PERTURBATION & NON-NORMAL PSEUDOSPECTRUM WALL ===");
 
     let mut seed: u64 = 0xFEDCBA9876543211;
     let mut next_f64 = || -> f64 {

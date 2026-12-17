@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Radon Fourier Projection-Slice Theorem & Missing-Wedge Limited-Angle Wall
+// Verification Numerical Oracle: Radon Fourier Projection-Slice Theorem & Missing-Wedge Limited-Angle Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact 2D Gaussian phantom f(x, y) = exp(-(x^2/(2 sx^2) + y^2/(2 sy^2))) with sx = 1.0, sy = 0.5:
@@ -11,7 +11,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: RADON FOURIER PROJECTION-SLICE & MISSING-WEDGE LIMITED-ANGLE WALL ===");
+    println!("=== VERIFICATION: RADON FOURIER PROJECTION-SLICE & MISSING-WEDGE LIMITED-ANGLE WALL ===");
 
     let sx = 1.0f64;
     let sy = 0.5f64;

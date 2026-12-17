@@ -1,4 +1,4 @@
-# Kuramoto Coupled-Oscillator Synchronization, Ott–Antonsen Manifold & Subcritical Collapse Wall
+# Kuramoto Coupled-Oscillator Synchronization, Ott–Antonsen Manifold & Subcritical Collapse Boundary Analysis
 
 ## 1. Domain & Frontier Problem
 The all-to-all Kuramoto model governs $N$ coupled phase oscillators with natural frequencies $\omega_i$:
@@ -13,8 +13,8 @@ For Lorentzian frequencies $g(\omega) = \frac{\gamma/\pi}{\omega^2 + \gamma^2}$,
 On $N = 512$ Lorentzian quantile oscillators ($\gamma = 1.0, K_c = 2.0$, RK4 $\Delta t = 0.02$, $2000$ steps):
 - **Supercritical Ott–Antonsen Locking:** $r(K=4) = 0.707355$ vs. exact $\sqrt{1/2} = 0.707107$ (`err = 2.480e-4`), and $r(K=8) = 0.866835$ vs. exact $\sqrt{3/4} = 0.866025$ (`err = 8.101e-4`).
 - **$U(1)$ Rotational Gauge Invariance:** Shifting all phases by $\phi_0 = 1.234567$ preserves $r$ to `gauge_err = 4.441e-16`.
-- **Honest Failure Wall (Subcritical Incoherent Collapse):** At $K = 0.5 < K_c = 2.0$, $r_{\mathrm{sub}} = 0.014424$ (`sync_drop = 0.692930` vs. $K = 4$).
+- **boundary counterexample (Subcritical Incoherent Collapse):** At $K = 0.5 < K_c = 2.0$, $r_{\mathrm{sub}} = 0.014424$ (`sync_drop = 0.692930` vs. $K = 4$).
 
 ## 3. Formal Lean 4 Verification
-- **Mathlib4 Master (`HolidayKuramotoPhaseSyncOrderMaster.lean`):** 16 machine-checked theorems covering exact $K_c = 2$, Ott–Antonsen strict monotonicity in $K$, exact $U(1)$ norm invariance, and the subcritical collapse wall (`0 sorry`, clean `#print axioms`).
-- **Standalone Zero-Mathlib (`HolidayKuramotoPhaseSyncOrderVerified.lean`):** 18+ theorems (15 algebraic invariants + 3 Holiday Mode-1 SOS PSD certificates).
+- **Mathlib4 Master (`KuramotoPhaseSyncOrderMathlib.lean`):** 9 machine-checked theorems covering exact $K_c = 2$, Ott–Antonsen strict monotonicity in $K$, exact $U(1)$ norm invariance, and the subcritical collapse wall (`0 sorry`, clean `#print axioms`).
+- **Standalone Zero-Mathlib (`KuramotoPhaseSyncOrderStandalone.lean`):** 18+ theorems (15 algebraic invariants + 3 SOS PSD certificates).

@@ -1,4 +1,4 @@
-# Calogero–Moser 3-Body Integrable Lax Pair & Non-Integrable $1/r^3$ Wall
+# Calogero–Moser 3-Body Integrable Lax Pair & Non-Integrable $1/r^3$ Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -13,14 +13,13 @@ $$
 | Check | Exact / Analytic Target | Observed Output | Status |
 | :--- | :--- | :--- | :--- |
 | Integrable $1/r^2$ ($T = 4.0$, 4000 RK4 steps) | $I_1, I_2 = H, I_3 = \frac{1}{3}\operatorname{Tr}(L^3)$ conserved | `I1_err = 6.11e-15`, `I2_err = 3.60e-13`, `I3_err = 1.50e-12` | PASS |
-| Non-Integrable $1/r^3$ Failure Wall | Energy $H_3$ still conserved, yet Lax $I_3$ breaks | `H3_err = 1.01e-12`, `wall_I3_drift = 0.093812`, `ratio = 6.24e10x` | PASS (Wall Confirmed) |
+| Non-Integrable $1/r^3$ boundary counterexample | Energy $H_3$ still conserved, yet Lax $I_3$ breaks | `H3_err = 1.01e-12`, `wall_I3_drift = 0.093812`, `ratio = 6.24e10x` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
-Changing the pairwise repulsion exponent from $1/r^2$ to $1/r^3$ preserves translational momentum and Hamiltonian energy (`H3_err = 1.008e-12`), yet immediately destroys Lax isospectrality: the cubic Moser invariant $I_3$ drifts by `0.093812`, a `6.24e10x` breakdown compared to the integrable $1/r^2$ flow.
+Changing the pairwise repulsion exponent from $1/r^2$ to $1/r^3$ preserves translational momentum and Hamiltonian energy (`H3_err = 1.008e-12`), yet immediately invalidates Lax isospectrality: the cubic Moser invariant $I_3$ drifts by `0.093812`, a `6.24e10x` breakdown compared to the integrable $1/r^2$ flow.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayCalogeroMoserIntegrableMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayCalogeroMoserIntegrableVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`CalogeroMoserIntegrableMathlib.lean`):** 7 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`CalogeroMoserIntegrableStandalone.lean`):** 12 machine-checked theorems (including verified SOS Gram certificates).

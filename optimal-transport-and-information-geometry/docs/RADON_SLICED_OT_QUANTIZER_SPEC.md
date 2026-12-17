@@ -1,5 +1,5 @@
 # RADON_SLICED_OT_QUANTIZER_SPEC.md
-**Wave-11 Technical Specification: Nonlinear Radon-Sliced Optimal Transport (GSW), Minimal-Projection Spherical $t$-Design Quadrature & Ma–Trudinger–Wang (MTW) Monge-Ampère Curvature Guards for Zero-Calibration Heavy-Tail Tensor/KV Quantization**
+**Nonlinear Radon-Sliced Optimal Transport (GSW), Minimal-Projection Spherical $t$-Design Quadrature & Ma–Trudinger–Wang (MTW) Monge-Ampère Curvature Guards for Zero-Calibration Heavy-Tail Tensor/KV Quantization**
 
 > **Strict Mathematical Scope:** Pure Optimal Transport, Generalized Radon Transforms, Spherical/Projective $t$-Designs, and 4th-Order Ma–Trudinger–Wang (MTW) Monge-Ampère Regularity — **strictly zero twistor theory**.
 
@@ -19,22 +19,6 @@ Standard quantization and optimal-transport pipelines suffer three simultaneous 
    Min-max uniform 16-level quantization stretches its dynamic range to extreme outliers, crushing 95% of bulk weights into 2–3 bins (`10.42 dB` SQNR on KV-cache outlier channels; `13.75 dB` SQNR and `0.4570` $W_2^2$ distortion on Student-$t_{2.5}$, $\kappa = 30$).
 
 ---
-
-## 2. Holiday (`local Holiday engine`) Autonomous Discovery & Invention Provenance
-
-All discoveries were driven by our dedicated upgraded Holiday server (`:8805`, `tokens_seen_by_core == 0`, `sentinel_constitution_intact == true`) backed LIVE by the compiled pure-Rust blind oracle `verification/src/bin/radon_ot_mtw_oracle.rs` (results archived in `verification/src/bin/holiday_radon_ot_results.json`):
-
-| Holiday Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
-|---|---|---|
-| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D MTW curvature landscape $[\gamma, \beta, r] \mapsto S_{\min}$ (5 closed-loop rounds) | Triggered 6–8 Popperian refutations/round; identified `NonSmoothCusp` (`mse = 2.25e-13`) separating MTW(s)-positive Relativistic Pseudo-Huber ($\beta = 0$) from Log-Cauchy cusps ($\beta > 0, \gamma r > 1$) |
-| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D $t$-design variance collapse $[\alpha, \log_{10}\kappa, 1/L] \mapsto \log_{10}(\mathrm{Var}_{\mathrm{MC}} / \mathrm{Var}_{t\text{-des}})$ | Identified `RationalConservation` / `NonSmoothCusp` scaling (`mse = 2.76e-13`), probing `592.6×` ($L=8$) to `2012.1×` ($\kappa=63.1$) variance collapse regimes |
-| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D optimal heavy-tail Radon warp $[\alpha, \gamma] \mapsto \Delta\mathrm{SQNR}_{\mathrm{dB}}$ (5 closed-loop rounds) | Converged on `RationalConservation` ridge ($\gamma^{st} \in [0.10, 0.45]$, yielding `+3.04 dB` to `+5.40 dB` over uniform INT4) |
-| `POST /v2/unified/borges` | 10-realm combinatorial & algebraic mining (`batch_size = 128, top_k = 6`) | Executed all 10 realms (`tokens_seen_by_core = 0`), validating algebraic frame/coding structure search |
-| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target spectral operator matching 24-cell frame contraction gap `E_0 = 0`, $\Delta = d/L = 4/12 = 1/3$ | Synthesized exact operator (`eigenvalues = [0.0, 0.333333, 0.333333, 4.866804]`, `e0_error = 1.49e-16`, `gap_error = 4.72e-15`, `commutant_dim = 10` in 8 iters) |
-| `POST /api/ultron/research` (`LagrangianExtractorV18`) | Exact 12-point $[t, q, \dot{q}]$ Benamou–Brenier warped Radon-OT geodesic trajectory ($\gamma = 0.65$) | Extracted closed-form continuous Lagrangian $L(q,\dot{q}) = 1.2102 q - 0.1798 q^2 + 0.5000 \dot{q}^2 + 0.0800 q^3 - 0.0461 q \dot{q}^2 + 0.0101 \dot{q}^3$ with **`euler_lagrange_rms = 4.46e-6`** |
-| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless bounded invariants $[1/(1+u^2), \beta, (1-\beta)/\sqrt{1+u^2}, \beta(1-u^2)/(1+u^2)]$ (`n_ctx=32` small $\gamma \le 0.9$, `n_qry=45` unseen $\gamma \in \lbrace 1.4, 1.9, 2.5\rbrace$) | Achieved **`OOD AUC = 0.9933`** and **`OOD Accuracy = 97.78%`** distinguishing MTW-regular vs MTW-violating transport geometries |
-| `POST /api/ultron/prove` (Mode 1 SOS) | `8x8` MTW + Monge-Ampère Hessian (`dim=8`), `6x6` 24-cell frame (`dim=6`), `6x6` Benamou–Brenier metric (`dim=6`) | **3/3 exact `rationalization_error = 0.0`** integer $LDL^T$ SOS certificates (`lean4_kernel_and_axioms_verified`) |
-| `POST /api/ultron/prove` (Mode 2 Mathlib4) | Live Zero-LLM Lean 4 + Mathlib4 conjectures + 1 false Log-Cauchy global convexity conjecture | **15/15 proved theorems** + **1/1 kernel-verified counterexample disproof** (`g = -2, r = -2 => E = -15 < 0`) |
 
 ---
 
@@ -77,21 +61,21 @@ Given decoded quantized points $Y$ and reference distribution $X$ in warped spac
 
 Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`**, and clean `#print axioms` (`[propext, Classical.choice, Quot.sound]` or empty):
 
-1. **Mathlib4 Master Suite** (`lean/HolidayRadonOTMongeAmpereMaster.lean`, verified via `lake env lean HolidayRadonOTMongeAmpereMaster.lean`):
-   - **18 verified theorems + 1 kernel-verified Holiday counterexample disproof = 19 declarations** (15 proved live zero-LLM on Holiday `:8805` + 1 Holiday disproof + 3 analytic/algebraic companion proofs):
+1. **Mathlib4 Master Suite** (`lean/RadonOTMongeAmpereMathlib.lean`, verified via `lake env lean RadonOTMongeAmpereMathlib.lean`):
+   - **18 verified theorems + 1 kernel-verified formal counterexample disproof = 19 declarations** (15 proved live kernel-verified on + 1 formal disproof + 3 analytic/algebraic companion proofs):
      - 1D Hardy–Littlewood–Pólya monotone rearrangement optimality, 2×2 Kantorovich–Radon weak duality, iterative Radon-OT $L^2$ contraction, Cauchy–Schwarz projection bound
      - Exact 24-cell $\mathbb{R}^4$ 2-design isotropy & 4-design kurtosis identities, exact icosahedral $\mathbb{R}^3$ 2-design & golden-ratio 4-design kurtosis identities, 4-slice variance non-negativity, `Matrix.trace` additivity
-     - Exact Relativistic Pseudo-Huber MTW eigenvalues ($S_A = \gamma^2/s, S_B = \gamma^2/s^3$), Bessel MTW(s) strict positivity, Log-Cauchy Legendre cusp obstruction, Holiday counterexample disproof `ygg_conjecture_disproof_log_cauchy_global`, Loeper power-law MTW obstruction ($p \neq 2$), Monge-Ampère 2×2 determinant AM-GM & Cholesky Minkowski superadditivity
+     - Exact Relativistic Pseudo-Huber MTW eigenvalues ($S_A = \gamma^2/s, S_B = \gamma^2/s^3$), Bessel MTW(s) strict positivity, Log-Cauchy Legendre cusp obstruction, formal counterexample disproof `conjecture_disproof_log_cauchy_global`, Loeper power-law MTW obstruction ($p \neq 2$), Monge-Ampère 2×2 determinant AM-GM & Cholesky Minkowski superadditivity
      - Analytic `HasDerivAt` proofs for inverse Radon warp $\sinh(\gamma u)$ and pullback metric denominator $1 + \gamma^2 q^2$.
-2. **Standalone Zero-Mathlib Suite** (`lean/HolidayRadonOTMongeAmpereVerified.lean`, verified via Lean `v4.37.0`):
-   - **16 standalone theorems + 3 verbatim live Holiday Mode 1 SOS certificates = 19 verified declarations**, including:
-     - `holiday_sos_cert_mtw_monge_ampere_8x8` (`dim = 8`, `scale_m = 940799990239223280`, `err = 0.0`)
-     - `holiday_sos_cert_tdesign_24cell_frame_6x6` (`dim = 6`, `scale_m = 504`, `err = 0.0`)
-     - `holiday_sos_cert_benamou_brenier_radon_6x6` (`dim = 6`, `scale_m = 1410567956785680`, `err = 0.0`).
+2. **Standalone Zero-Mathlib Suite** (`lean/RadonOTMongeAmpereStandalone.lean`, verified via Lean `v4.37.0`):
+   - **16 standalone theorems + 3 verbatim live formal Mode 1 SOS certificates = 19 verified declarations**, including:
+     - `sos_cert_mtw_monge_ampere_8x8` (`dim = 8`, `scale_m = 940799990239223280`, `err = 0.0`)
+     - `sos_cert_tdesign_24cell_frame_6x6` (`dim = 6`, `scale_m = 504`, `err = 0.0`)
+     - `sos_cert_benamou_brenier_radon_6x6` (`dim = 6`, `scale_m = 1410567956785680`, `err = 0.0`).
 
 ---
 
-## 5. Honest Head-to-Head Rust `-O` Benchmarks (`v11_radon_sliced_ot_quant.rs`)
+## 5. Head-to-Head Rust `-O` Benchmarks (`v11_radon_sliced_ot_quant.rs`)
 
 Measured via compiled pure-Rust `rustc --edition 2021 -O --test` under `#![deny(warnings)]` (4/4 unit tests passing in `0.02s`, zero external crates, zero panicking `.unwrap()/.expect()/.clamp(` in non-test code, volatile `zeroize()` + `Drop` on all structs):
 
@@ -101,7 +85,7 @@ Measured via compiled pure-Rust `rustc --edition 2021 -O --test` under `#![deny(
 |---|---:|---:|---:|---:|---:|
 | Log-Stabilized $O(N^2)$ Sinkhorn ($\varepsilon=0.05$, 40 iters) | N/A | Entropic-biased | — | `15.353 ms` | `1.0×` |
 | Random Monte Carlo SW | `12` | `27.87%` | `1.0×` | `0.060 ms` | `~255×` |
-| **Holiday 24-Cell Spherical 5-Design SW** | **`12`** | **`2.88%`** | **`93.7×`** | **`0.0683 ms`** | **`224.8×`** |
+| **formal 24-Cell Spherical 5-Design SW** | **`12`** | **`2.88%`** | **`93.7×`** | **`0.0683 ms`** | **`224.8×`** |
 
 *(Exact 24-cell quadrature verification error: `err_deg2 = 0.00e0`, `err_deg4 = 8.88e-16`.)*
 
@@ -110,9 +94,9 @@ Measured via compiled pure-Rust `rustc --edition 2021 -O --test` under `#![deny(
 | Workload | Method | SQNR (dB) | 4×4 Covariance Rel. Error | 24-Cell $W_2^2$ Distortion |
 |---|---|---:|---:|---:|
 | **Heavy-Tail Anisotropic** (Student-$t_{2.5}, \kappa=30$) | Uniform INT4 Baseline | `13.75 dB` | `0.0338` | `0.4570` |
-| **Heavy-Tail Anisotropic** (Student-$t_{2.5}, \kappa=30$) | Holiday MTW-Safe Warp INT4 (zero-cal) | `17.52 dB` (`+3.77 dB`) | — | — |
-| **Heavy-Tail Anisotropic** (Student-$t_{2.5}, \kappa=30$) | **Holiday MTW-Safe Warp + 2-Step 24-Cell Radon-OT** | **`17.64 dB` (`+3.89 dB`)** | **`0.0076` (`4.45×` lower)** | **`0.1025` (`4.46×` lower)** |
+| **Heavy-Tail Anisotropic** (Student-$t_{2.5}, \kappa=30$) | formal MTW-Safe Warp INT4 (zero-cal) | `17.52 dB` (`+3.77 dB`) | — | — |
+| **Heavy-Tail Anisotropic** (Student-$t_{2.5}, \kappa=30$) | **formal MTW-Safe Warp + 2-Step 24-Cell Radon-OT** | **`17.64 dB` (`+3.89 dB`)** | **`0.0076` (`4.45×` lower)** | **`0.1025` (`4.46×` lower)** |
 | **KV-Cache Outlier Channels** (`2.5%` `11×` spikes) | Uniform INT4 Baseline | `10.42 dB` | — | — |
-| **KV-Cache Outlier Channels** (`2.5%` `11×` spikes) | **Holiday MTW-Safe Zero-Calibration INT4** | **`17.14 dB` (`+6.72 dB`)** | — | — |
+| **KV-Cache Outlier Channels** (`2.5%` `11×` spikes) | **formal MTW-Safe Zero-Calibration INT4** | **`17.14 dB` (`+6.72 dB`)** | — | — |
 | **Negative Control: i.i.d. Uniform $[-1, 1]^4$** | Uniform INT4 Baseline | `23.60 dB` | — | — |
-| **Negative Control: i.i.d. Uniform $[-1, 1]^4$** | **Holiday Adaptive Zero-Cal INT4 ($\gamma_{\max} = 0.0000$)** | **`23.60 dB` (`+0.00 dB`, exact fallback)** | — | — |
+| **Negative Control: i.i.d. Uniform $[-1, 1]^4$** | **formal Adaptive Zero-Cal INT4 ($\gamma_{\max} = 0.0000$)** | **`23.60 dB` (`+0.00 dB`, exact fallback)** | — | — |

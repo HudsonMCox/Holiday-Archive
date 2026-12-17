@@ -21,7 +21,7 @@ fn solve_tridiag(a: &[f64], b: &[f64], c: &[f64], d: &[f64]) -> Vec<f64> {
 }
 
 fn main() {
-    println!("=== WAVE-8 #7 ORACLE: HEAT EQUATION CRANK-NICOLSON UNCONDITIONAL STABILITY & FTCS WALL ===");
+    println!("=== ORACLE: HEAT EQUATION CRANK-NICOLSON UNCONDITIONAL STABILITY & FTCS WALL ===");
     let pi = std::f64::consts::PI;
     // Domain [0, 1], u(0,t)=u(1,t)=0, u(x,0) = sin(pi x), exact u(x,t) = exp(-pi^2 t) sin(pi x)
     let m = 32usize; // interior nodes 1..m-1 -> n = 31

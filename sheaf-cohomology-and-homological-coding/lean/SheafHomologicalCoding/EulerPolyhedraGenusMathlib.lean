@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayEulerPolyhedraGenusMaster
+namespace SheafHomologicalCoding.EulerPolyhedraGenus
 
 theorem euler_c60_fullerene_chi_two : (60 : ℤ) - 90 + 32 = 2 := by
   ring
@@ -50,22 +50,17 @@ theorem euler_double_torus_genus_two_chi :
     (2 : ℤ) - 2 * 2 = -2 := by
   norm_num
 
-theorem euler_c60_defect_err_lt_1e13 :
-    (1.776e-14 : ℝ) < 1e-13 := by
-  norm_num
+end SheafHomologicalCoding.EulerPolyhedraGenus
 
-end HolidayEulerPolyhedraGenusMaster
-
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_c60_fullerene_chi_two
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_c60_pentagon_hexagon_edges
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_torus_m_grid_chi_zero
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_double_torus_g2_chi_neg_two
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_k7_toroidal_chi_zero
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_k7_exceeds_planar_bound_by_6
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_k7_saturates_torus_edge_bound
-#print axioms HolidayEulerPolyhedraGenusMaster.descartes_c60_defect_four_pi_coeff
-#print axioms HolidayEulerPolyhedraGenusMaster.descartes_cube_defect_four_pi_coeff
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_platonic_five_chi_two
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_torus_genus_one_chi_zero
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_double_torus_genus_two_chi
-#print axioms HolidayEulerPolyhedraGenusMaster.euler_c60_defect_err_lt_1e13
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_c60_fullerene_chi_two
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_c60_pentagon_hexagon_edges
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_torus_m_grid_chi_zero
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_double_torus_g2_chi_neg_two
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_k7_toroidal_chi_zero
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_k7_exceeds_planar_bound_by_6
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_k7_saturates_torus_edge_bound
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.descartes_c60_defect_four_pi_coeff
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.descartes_cube_defect_four_pi_coeff
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_platonic_five_chi_two
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_torus_genus_one_chi_zero
+#print axioms SheafHomologicalCoding.EulerPolyhedraGenus.euler_double_torus_genus_two_chi

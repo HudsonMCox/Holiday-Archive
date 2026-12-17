@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-14 Batch 1 (Suite 156):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 156):
 // Courant-Fischer Min-Max Variational Principle, Cauchy Eigenvalue Interlacing & Non-Normal Defective Shear Wall
 // Zero external crates; compiles with `rustc -O`.
 

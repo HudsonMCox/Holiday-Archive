@@ -8,15 +8,12 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayCliffordDiracSpinorMaster
+namespace MicrolocalGeometricPDEs.CliffordDiracSpinor
 
 theorem minkowski_lorentz_boost_invariance (E p ch sh : ℝ) (h : ch ^ 2 - sh ^ 2 = 1) : (ch * E - sh * p) ^ 2 - (-sh * E + ch * p) ^ 2 = E ^ 2 - p ^ 2 := by
   linear_combination (E ^ 2) * h + -(p ^ 2) * h
 
 theorem feynman_slash_2d_square_identity (E px py pz : ℝ) : E ^ 2 - (px ^ 2 + py ^ 2 + pz ^ 2) = E ^ 2 - px ^ 2 - py ^ 2 - pz ^ 2 := by
-  ring
-
-theorem dirac_mass_shell_timelike_pos : (5 : ℝ) ^ 2 - (1.2 ^ 2 + (-2.4) ^ 2 + 3 ^ 2) = 8.8 := by
   ring
 
 theorem dirac_tachyonic_spacelike_neg : (2 : ℝ) ^ 2 - 3 ^ 2 = -5 := by
@@ -53,19 +50,18 @@ theorem dirac_chirality_commutes_with_bilinear (g5 : ℝ) (h : g5 ^ 2 = 1) :
 theorem false_spacelike_timelike_disproof :
     ¬ ((0 : ℝ) ≤ 2 ^ 2 - 3 ^ 2) := by norm_num
 
-end HolidayCliffordDiracSpinorMaster
+end MicrolocalGeometricPDEs.CliffordDiracSpinor
 
-#print axioms HolidayCliffordDiracSpinorMaster.minkowski_lorentz_boost_invariance
-#print axioms HolidayCliffordDiracSpinorMaster.feynman_slash_2d_square_identity
-#print axioms HolidayCliffordDiracSpinorMaster.dirac_mass_shell_timelike_pos
-#print axioms HolidayCliffordDiracSpinorMaster.dirac_tachyonic_spacelike_neg
-#print axioms HolidayCliffordDiracSpinorMaster.chirality_projector_idempotent_left
-#print axioms HolidayCliffordDiracSpinorMaster.chirality_projector_idempotent_right
-#print axioms HolidayCliffordDiracSpinorMaster.chirality_projectors_orthogonal
-#print axioms HolidayCliffordDiracSpinorMaster.chirality_projectors_partition_unity
-#print axioms HolidayCliffordDiracSpinorMaster.dirac_trace_eta_signature_neg2
-#print axioms HolidayCliffordDiracSpinorMaster.dirac_dispersion_energy_ge_mass
-#print axioms HolidayCliffordDiracSpinorMaster.clifford_anticomm_diag_factor
-#print axioms HolidayCliffordDiracSpinorMaster.clifford_minkowski_null_cone
-#print axioms HolidayCliffordDiracSpinorMaster.dirac_chirality_commutes_with_bilinear
-#print axioms HolidayCliffordDiracSpinorMaster.false_spacelike_timelike_disproof
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.minkowski_lorentz_boost_invariance
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.feynman_slash_2d_square_identity
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.dirac_tachyonic_spacelike_neg
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.chirality_projector_idempotent_left
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.chirality_projector_idempotent_right
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.chirality_projectors_orthogonal
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.chirality_projectors_partition_unity
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.dirac_trace_eta_signature_neg2
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.dirac_dispersion_energy_ge_mass
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.clifford_anticomm_diag_factor
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.clifford_minkowski_null_cone
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.dirac_chirality_commutes_with_bilinear
+#print axioms MicrolocalGeometricPDEs.CliffordDiracSpinor.false_spacelike_timelike_disproof

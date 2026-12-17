@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-6 #2: Gauss Arithmetic-Geometric Mean (AGM), Complete Elliptic Integral K(k) = pi/(2 AGM(1, k'))
+// : Gauss Arithmetic-Geometric Mean (AGM), Complete Elliptic Integral K(k) = pi/(2 AGM(1, k'))
 // & Exact Large-Amplitude Nonlinear Pendulum Period vs Small-Angle Linearized Failure Wall!
 
 use std::f64::consts::PI;
@@ -28,7 +28,7 @@ fn elliptic_k_quad(k: f64, n: usize) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-6 #2 ORACLE: GAUSS AGM, ELLIPTIC INTEGRAL K(k) & NONLINEAR PENDULUM ===");
+    println!("=== ORACLE: GAUSS AGM, ELLIPTIC INTEGRAL K(k) & NONLINEAR PENDULUM ===");
 
     // 1. Exact Gauss-Legendre AGM Identity K(k) = pi / (2 * AGM(1, sqrt(1 - k^2))) at theta_0 = 90 deg (k = sin(45 deg) = 1/sqrt(2)):
     let k90 = (0.25 * PI).sin();

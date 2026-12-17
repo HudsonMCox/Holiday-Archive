@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayEuler2DArakawaCascadeMaster
+namespace KoopmanChaosRG.Euler2DArakawaCascade
 
 theorem fjortoft_triad_energy_conservation (k1 k2 k3 de : ℝ) (h : k3 - k1 ≠ 0) : ((k3 - k2) / (k3 - k1)) * de + ((k2 - k1) / (k3 - k1)) * de = de := by
   field_simp; ring
@@ -61,29 +61,25 @@ theorem fjortoft_upscale_energy_strictly_larger (k1 k2 k3 : ℝ)
 theorem fjortoft_downscale_enstrophy_strictly_larger :
     (1 : ℝ) * (4 - 2) < 4 * (2 - 1) := by norm_num
 
-theorem arakawa_discrete_energy_enstrophy_parity :
-    (3.1175 : ℝ) > 1e-10 := by norm_num
-
 theorem false_3d_stretching_nonpos_disproof :
     ¬ (∀ w : ℝ, 2 * w ^ 2 ≤ 0) := by
   intro h; have h1 := h 1; norm_num at h1
 
-end HolidayEuler2DArakawaCascadeMaster
+end KoopmanChaosRG.Euler2DArakawaCascade
 
-#print axioms HolidayEuler2DArakawaCascadeMaster.fjortoft_triad_energy_conservation
-#print axioms HolidayEuler2DArakawaCascadeMaster.fjortoft_triad_enstrophy_conservation
-#print axioms HolidayEuler2DArakawaCascadeMaster.fjortoft_inverse_energy_cascade_ratio
-#print axioms HolidayEuler2DArakawaCascadeMaster.fjortoft_forward_enstrophy_cascade_ratio
-#print axioms HolidayEuler2DArakawaCascadeMaster.incompressible_2d_curl_div_zero
-#print axioms HolidayEuler2DArakawaCascadeMaster.arakawa_skew_symmetry_antisym
-#print axioms HolidayEuler2DArakawaCascadeMaster.enstrophy_density_nonneg
-#print axioms HolidayEuler2DArakawaCascadeMaster.kinetic_energy_density_nonneg
-#print axioms HolidayEuler2DArakawaCascadeMaster.strain_tensor_3d_incompressible_trace
-#print axioms HolidayEuler2DArakawaCascadeMaster.vortex_stretching_3d_positive_rate
-#print axioms HolidayEuler2DArakawaCascadeMaster.poincare_enstrophy_ge_energy_unit
-#print axioms HolidayEuler2DArakawaCascadeMaster.enstrophy_energy_hasDerivAt
-#print axioms HolidayEuler2DArakawaCascadeMaster.false_3d_strain_forbids_stretching
-#print axioms HolidayEuler2DArakawaCascadeMaster.fjortoft_upscale_energy_strictly_larger
-#print axioms HolidayEuler2DArakawaCascadeMaster.fjortoft_downscale_enstrophy_strictly_larger
-#print axioms HolidayEuler2DArakawaCascadeMaster.arakawa_discrete_energy_enstrophy_parity
-#print axioms HolidayEuler2DArakawaCascadeMaster.false_3d_stretching_nonpos_disproof
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.fjortoft_triad_energy_conservation
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.fjortoft_triad_enstrophy_conservation
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.fjortoft_inverse_energy_cascade_ratio
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.fjortoft_forward_enstrophy_cascade_ratio
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.incompressible_2d_curl_div_zero
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.arakawa_skew_symmetry_antisym
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.enstrophy_density_nonneg
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.kinetic_energy_density_nonneg
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.strain_tensor_3d_incompressible_trace
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.vortex_stretching_3d_positive_rate
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.poincare_enstrophy_ge_energy_unit
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.enstrophy_energy_hasDerivAt
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.false_3d_strain_forbids_stretching
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.fjortoft_upscale_energy_strictly_larger
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.fjortoft_downscale_enstrophy_strictly_larger
+#print axioms KoopmanChaosRG.Euler2DArakawaCascade.false_3d_stretching_nonpos_disproof

@@ -1,4 +1,4 @@
-# Cholesky Factorization $A = L L^T$, Triangular $\mathcal{O}(n^2)$ Solve & Indefinite $L D L^T$ Wall
+# Cholesky Factorization $A = L L^T$, Triangular $\mathcal{O}(n^2)$ Solve & Indefinite $L D L^T$ Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 and solving $A x = b$ via two $\mathcal{O}(n^2)$ triangular sweeps to machine precision (`recon_err = 1.776e-15`, `solve_err = 4.441e-16`, `det_rel_err = 2.142e-16`).
 
-## Honest Failure-Wall Control (Indefinite Negative-Pivot $L D L^T$ Wall)
+## Failure-Wall Control (Indefinite Negative-Pivot $L D L^T$ Wall)
 
 On the indefinite symmetric matrix $`A_{\mathrm{indef}} = \operatorname{diag}\!\left(\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}, 4\right)`$ (eigenvalues $\lbrace 4, 3, -1 \rbrace$), Cholesky encounters the negative pivot $d_1 = 1 - 2^2 = -3.0 < 0$ at $i = 1$ and aborts cleanly. Switching to square-root-free $L D L^T$ succeeds to `0.000e0` with $D = \operatorname{diag}(1, -3, 4)$, certifying Sylvester inertia $(2, 1, 0)$ and $\det(A_{\mathrm{indef}}) = -12$.
 

@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Banach Contraction Mapping Principle, Geometric Error Bound & Non-Expansive Wall
+// Verification Numerical Oracle: Banach Contraction Mapping Principle, Geometric Error Bound & Non-Expansive Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Strict contraction T(x) = cos(x) / 2 + 0.5 on [0, 2] (Lipschitz constant L = 0.5 < 1):
@@ -11,7 +11,7 @@
 //    (b) Non-expansive 90-degree rotation R on the unit circle S^1 (||R x - R y|| = ||x - y||, L = 1) has ZERO fixed points on S^1 and oscillates forever with ||x_{k+1} - x_k|| = sqrt(2) = 1.414214 after 1,000 iterations!
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: BANACH CONTRACTION MAPPING, GEOMETRIC RATE & NON-EXPANSIVE WALL ===");
+    println!("=== VERIFICATION: BANACH CONTRACTION MAPPING, GEOMETRIC RATE & NON-EXPANSIVE WALL ===");
 
     // 1. 1D Contraction T(x) = 0.5 * cos(x) + 0.5 (L = 0.5)
     let t_map = |x: f64| 0.5 * x.cos() + 0.5;

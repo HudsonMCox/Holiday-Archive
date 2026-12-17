@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-2 #1: Symplectic Capacities, Gromov Non-Squeezing (pi r^2 <= pi R^2),
+// : Symplectic Capacities, Gromov Non-Squeezing (pi r^2 <= pi R^2),
 // Williamson Symplectic Diagonalization & Volume-Preserving vs Symplectic Embeddings.
 
 fn mat_mul4(a: &[[f64; 4]; 4], b: &[[f64; 4]; 4]) -> [[f64; 4]; 4] {
@@ -123,7 +123,7 @@ fn projected_q1p1_area_ratio(m: &[[f64; 4]; 4]) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-2 #1 ORACLE: SYMPLECTIC CAPACITIES & GROMOV NON-SQUEEZING ===");
+    println!("=== ORACLE: SYMPLECTIC CAPACITIES & GROMOV NON-SQUEEZING ===");
     let j = j4();
 
     // 1. Construct rich family of 4x4 symplectic matrices S in Sp(4, R):

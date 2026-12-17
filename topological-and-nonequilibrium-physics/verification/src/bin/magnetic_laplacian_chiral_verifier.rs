@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-2 #3: Directed Magnetic Graph Laplacians (H_q), Hermitian Complex-Phase Transport,
+// : Directed Magnetic Graph Laplacians (H_q), Hermitian Complex-Phase Transport,
 // Magnetic Frustration / Aharonov-Bohm Cycle Flux & Chiral Directed Community Detection.
 
 use std::f64::consts::PI;
@@ -91,7 +91,7 @@ fn smallest_eig_hermitian(m: &[Vec<C64>], iters: usize) -> (f64, Vec<C64>) {
 }
 
 fn main() {
-    println!("=== WAVE-2 #3 ORACLE: DIRECTED MAGNETIC GRAPH LAPLACIANS (H_q) & CHIRAL FLOWS ===");
+    println!("=== ORACLE: DIRECTED MAGNETIC GRAPH LAPLACIANS (H_q) & CHIRAL FLOWS ===");
 
     // 1. Exact Aharonov-Bohm Flux Spectrum on Directed Cycle C_8:
     // Exact ground eigenvalue: lambda_0(q) = 1 - cos(2 pi q) for 1/8 flux quantum? For unnormalized sym=0.5:

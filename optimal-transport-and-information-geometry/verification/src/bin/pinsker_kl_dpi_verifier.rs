@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Gibbs-Shannon Relative Entropy (KL), Pinsker Inequality & Data-Processing Wall
+// Verification Numerical Oracle: Gibbs-Shannon Relative Entropy (KL), Pinsker Inequality & Data-Processing Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Gibbs' Inequality: D_KL(P || Q) >= 0 across 200 probability pairs on Delta_7 (0 violations), with D_KL(P || P) = 0 exact.
@@ -44,7 +44,7 @@ fn apply_channel(k_mat: &[Vec<f64>], p: &[f64]) -> Vec<f64> {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: GIBBS KL DIVERGENCE, PINSKER INEQUALITY & DATA-PROCESSING WALL ===");
+    println!("=== VERIFICATION: GIBBS KL DIVERGENCE, PINSKER INEQUALITY & DATA-PROCESSING WALL ===");
 
     let mut seed: u64 = 0xD1B54A32D192ED03;
     let mut next_f64 = || -> f64 {

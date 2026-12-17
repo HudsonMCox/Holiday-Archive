@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-3 #3: Spin-Glass Statistical Mechanics — Sherrington-Kirkpatrick (SK) Exact 2^N Partition
+// : Spin-Glass Statistical Mechanics — Sherrington-Kirkpatrick (SK) Exact 2^N Partition
 // Function vs Thouless-Anderson-Palmer (TAP) Onsager Reaction Cavity Equations & de Almeida-Thouless
 // (AT) Replica-Symmetry-Breaking Stability Boundary!
 
@@ -81,7 +81,7 @@ fn rmse(a: &[f64], b: &[f64]) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-3 #3 ORACLE: SPIN-GLASS TAP ONSAGER REACTION & DE ALMEIDA-THOULESS LINE ===");
+    println!("=== ORACLE: SPIN-GLASS TAP ONSAGER REACTION & DE ALMEIDA-THOULESS LINE ===");
     let n = 14usize; // Exact 2^14 = 16,384 Boltzmann state enumeration!
     let mut seed = 0x51A9_2026_u64;
     let scale = 1.0 / (n as f64).sqrt();

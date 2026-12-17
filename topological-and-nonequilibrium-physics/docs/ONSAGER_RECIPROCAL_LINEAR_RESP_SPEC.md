@@ -2,7 +2,7 @@
 
 ## Overview
 
-This suite formally verifies Onsager's reciprocal relations ($L_{12} = L_{21}$), strict positive entropy production ($\sigma = X^T L X > 0$ via Sylvester minors), and the Kelvin-Thomson thermoelectric relation $\Pi = T S$, juxtaposed with two sharp physical **honest failure walls**: the magnetic Casimir-Onsager skew-symmetric Hall term (nondissipative yet asymmetric by $+8$) and an over-coupled matrix ($\det L = -1 < 0$) that produces negative entropy $\sigma = -3 < 0$ in violation of the Second Law.
+This suite formally verifies Onsager's reciprocal relations ($L_{12} = L_{21}$), strict positive entropy production ($\sigma = X^T L X > 0$ via Sylvester minors), and the Kelvin-Thomson thermoelectric relation $\Pi = T S$, juxtaposed with two sharp physical **boundary counterexamples**: the magnetic Casimir-Onsager skew-symmetric Hall term (nondissipative yet asymmetric by $+8$) and an over-coupled matrix ($\det L = -1 < 0$) that produces negative entropy $\sigma = -3 < 0$ in violation of the Second Law.
 
 ## Mathematical Formulation
 
@@ -19,8 +19,8 @@ L = \begin{pmatrix} 5 & 2 \\ 2 & 3 \end{pmatrix},
 $$
 
 1. **Positive Entropy Production & Kelvin-Thomson Identity**: $\min_{\lVert X \rVert = 1} \sigma(X) = 4 - \sqrt{5} = 1.763932 > 0$, with exact reciprocity error $0.0$ and Kelvin-Thomson error $5.551 \times 10^{-17}$.
-2. **Honest Failure Wall A (Magnetic Casimir-Onsager Hall Skew Term)**: $`L_A = \begin{pmatrix} 0 & 4 \\ -4 & 0 \end{pmatrix}`$ breaks symmetry by $L_{12} - L_{21} = 8$ while generating strictly zero dissipation ($X^T L_A X \equiv 0$).
-3. **Honest Failure Wall B (Second-Law Violation)**: increasing off-diagonal coupling to $`L_{\mathrm{bad}} = \begin{pmatrix} 5 & 4 \\ 4 & 3 \end{pmatrix}`$ flips $\det L_{\mathrm{bad}} = 15 - 16 = -1 < 0$, yielding $\sigma(3, -4) = -3 < 0$ (forbidden entropy destruction).
+2. **boundary counterexample A (Magnetic Casimir-Onsager Hall Skew Term)**: $`L_A = \begin{pmatrix} 0 & 4 \\ -4 & 0 \end{pmatrix}`$ breaks symmetry by $L_{12} - L_{21} = 8$ while generating strictly zero dissipation ($X^T L_A X \equiv 0$).
+3. **boundary counterexample B (Second-Law Violation)**: increasing off-diagonal coupling to $`L_{\mathrm{bad}} = \begin{pmatrix} 5 & 4 \\ 4 & 3 \end{pmatrix}`$ flips $\det L_{\mathrm{bad}} = 15 - 16 = -1 < 0$, yielding $\sigma(3, -4) = -3 < 0$ (forbidden entropy destruction).
 
 ## Pure-Rust (`-O`) Oracle Verification Summary
 
@@ -35,5 +35,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`OnsagerReciprocalLinearRespMathlib.lean`)**: 16 theorems (complete-square entropy positivity, eigenvalue polynomial, Kelvin-Thomson identity, derivative identity, and Hall / Second-Law disproofs).
-- **Standalone Zero-Mathlib (`OnsagerReciprocalLinearRespStandalone.lean`)**: 18 theorems (15 core exact integer theorems + 3 live Holiday SOS certificates: `10x10` Onsager entropy production, `8x8` Kelvin-Thomson reciprocity, `6x6` Sylvester Second-Law cone).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`OnsagerReciprocalLinearRespStandalone.lean`)**: 18 theorems (15 core exact integer theorems + 3 live SOS certificates: `10x10` Onsager entropy production, `8x8` Kelvin-Thomson reciprocity, `6x6` Sylvester Second-Law cone).

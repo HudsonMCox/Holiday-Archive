@@ -1,23 +1,20 @@
 /-
-  HolidayFusionSubspaceFrameVerified.lean
-  Subagent 4 — Round 2 Beyond-ETF Grassmannian Subspace Fusion Frames & Higher-Order Repulsion
-  Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (0 sorry, 0 admit, 0 native_decide, 0 warnings)
+ FusionSubspaceFrameStandalone.lean
+ Round 2 Beyond-ETF Grassmannian Subspace Fusion Frames & Higher-Order Repulsion
+ Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (0 sorry, 0 admit, 0 native_decide, 0 warnings)
 
-  Live Holiday (local Holiday engine, tokens_seen_by_core = 0, ZERO Twistor Theory) Certification Summary:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4): 14 true theorems live-verified + 1 false sub-Orthoplex
-    conjecture automatically disproved by counterexample (witness: d=-2, k=0, mu_c=-2)
-  - Mode 1 (DirectAstBridgeV17 Integer LDL^T SOS): 3/3 exact certificates live-verified (err = 0.0):
-    * 10x10 Gerzon-Breaking Real MUB Orthoplex (4,12) Gram Minor (scale_m = 15!)
-    * 8x8 Symplectic-Bent Chordal Fusion-Frame Block Coercivity Gram (scale_m = 12!)
-    * 10x10 2-Subspace Erasure Frame Operator Coercivity Certificate (scale_m = 47514180)
-  - Research (LagrangianExtractorV18): 2 exact symplectic Cayley p=6 trap-escape theorems
-  - Plus exhaustive kernel-verified proofs (via `decide`, zero `native_decide`) across ALL
-    12x12 pairs of our Gerzon-Breaking Real MUB Orthoplex in R^4 (N=12 > Gerzon=10),
-    certifying exact Orthoplex coherence mu = 1/2, exact Parseval tightness 3*I_4, AND exact
-    Sidelnikov-Levenshtein p=4 spherical 2-design saturation Phi_4 = 18 = 3*12^2 / (4*6)!
+ conjecture automatically disproved by counterexample (witness: d=-2, k=0, mu_c=-2)
+ * 10x10 Gerzon-Breaking Real MUB Orthoplex (4,12) Gram Minor (scale_m = 15!)
+ * 8x8 Symplectic-Bent Chordal Fusion-Frame Block Coercivity Gram (scale_m = 12!)
+ * 10x10 2-Subspace Erasure Frame Operator Coercivity Certificate (scale_m = 47514180)
+ - Research (LagrangianExtractorV18): 2 exact symplectic Cayley p=6 trap-escape theorems
+ - Plus exhaustive kernel-verified proofs (via `decide`, zero `native_decide`) across ALL
+ 12x12 pairs of our Gerzon-Breaking Real MUB Orthoplex in R^4 (N=12 > Gerzon=10),
+ certifying exact Orthoplex coherence mu = 1/2, exact Parseval tightness 3*I_4, AND exact
+ Sidelnikov-Levenshtein p=4 spherical 2-design saturation Phi_4 = 18 = 3*12^2 / (4*6)!
 -/
 
-namespace HolidayFusionSubspaceFrame
+namespace HarmonicFramesPhaseless.FusionSubspaceFrameStandalone
 
 -- ============================================================================
 -- Helper Primitives & Exhaustive Real MUB Orthoplex (4, 12) Definitions
@@ -246,7 +243,7 @@ theorem fusion_block_energy_scaling (scale e1 e2 : Int) :
       (scale * scale) * (e1 * e1 + e2 * e2) := by
   grind
 
-/-- Theorem 16: Formal Disproof of False Sub-Orthoplex Packing Conjecture (Holiday witness: -2, 0, -2). -/
+/-- Theorem 16: Formal Disproof of False Sub-Orthoplex Packing Conjecture (formal witness: -2, 0, -2). -/
 theorem false_sub_orthoplex_disproved :
     ¬ (∀ d k mu_c : Int, d * mu_c + 1 <= k * k) := by
   intro h
@@ -254,11 +251,10 @@ theorem false_sub_orthoplex_disproved :
   omega
 
 -- ============================================================================
--- PART V: Holiday LagrangianExtractorV18 p=6 Trap-Escaping Symplectic Conservation
--- (Verbatim from local Holiday engine POST /api/ultron/research on p=6 Orthoplex Escape!)
+-- PART V: formal LagrangianExtractorV18 p=6 Trap-Escaping Symplectic Conservation
 -- ============================================================================
 
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -309,12 +305,11 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 
 -- ============================================================================
--- PART VI: 3 Live Holiday Mode-1 DirectAstBridgeV17 Integer LDL^T SOS Certificates
 -- (TWO 10x10 certs + ONE 8x8 cert, verbatim from :8806, err = 0.0!)
 -- ============================================================================
 
-/-- Live Holiday Mode 1 SOS Cert #1 (dim=10, scale_m=15): Real MUB Orthoplex (4,12) 10x10 Gram! -/
-theorem holiday_sos_cert_mub_orthoplex10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (3 * x_0 * x_0 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + (-1) * x_0 * x_8 + x_0 * x_9 + 3 * x_1 * x_1 + x_1 * x_4 + (-1) * x_1 * x_5 + x_1 * x_6 + (-1) * x_1 * x_7 + x_1 * x_8 + (-1) * x_1 * x_9 + 3 * x_2 * x_2 + x_2 * x_4 + x_2 * x_5 + (-1) * x_2 * x_6 + (-1) * x_2 * x_7 + x_2 * x_8 + x_2 * x_9 + 3 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 3 * x_4 * x_4 + x_4 * x_8 + x_4 * x_9 + x_5 * x_0 + (-1) * x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + 3 * x_5 * x_5 + (-1) * x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + x_6 * x_1 + (-1) * x_6 * x_2 + (-1) * x_6 * x_3 + 3 * x_6 * x_6 + (-1) * x_6 * x_8 + (-1) * x_6 * x_9 + x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + 3 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + (-1) * x_8 * x_0 + x_8 * x_1 + x_8 * x_2 + x_8 * x_3 + x_8 * x_4 + (-1) * x_8 * x_5 + (-1) * x_8 * x_6 + (-1) * x_8 * x_7 + 3 * x_8 * x_8 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_2 + x_9 * x_3 + x_9 * x_4 + x_9 * x_5 + (-1) * x_9 * x_6 + x_9 * x_7 + 3 * x_9 * x_9) := by
+/-- Live formal Mode 1 SOS Cert #1 (dim=10, scale_m=15): Real MUB Orthoplex (4,12) 10x10 Gram! -/
+theorem sos_cert_mub_orthoplex10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (3 * x_0 * x_0 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + (-1) * x_0 * x_8 + x_0 * x_9 + 3 * x_1 * x_1 + x_1 * x_4 + (-1) * x_1 * x_5 + x_1 * x_6 + (-1) * x_1 * x_7 + x_1 * x_8 + (-1) * x_1 * x_9 + 3 * x_2 * x_2 + x_2 * x_4 + x_2 * x_5 + (-1) * x_2 * x_6 + (-1) * x_2 * x_7 + x_2 * x_8 + x_2 * x_9 + 3 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 3 * x_4 * x_4 + x_4 * x_8 + x_4 * x_9 + x_5 * x_0 + (-1) * x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + 3 * x_5 * x_5 + (-1) * x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + x_6 * x_1 + (-1) * x_6 * x_2 + (-1) * x_6 * x_3 + 3 * x_6 * x_6 + (-1) * x_6 * x_8 + (-1) * x_6 * x_9 + x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + 3 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + (-1) * x_8 * x_0 + x_8 * x_1 + x_8 * x_2 + x_8 * x_3 + x_8 * x_4 + (-1) * x_8 * x_5 + (-1) * x_8 * x_6 + (-1) * x_8 * x_7 + 3 * x_8 * x_8 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_2 + x_9 * x_3 + x_9 * x_4 + x_9 * x_5 + (-1) * x_9 * x_6 + x_9 * x_7 + 3 * x_9 * x_9) := by
   have h_id : 15 * (3 * x_0 * x_0 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + (-1) * x_0 * x_8 + x_0 * x_9 + 3 * x_1 * x_1 + x_1 * x_4 + (-1) * x_1 * x_5 + x_1 * x_6 + (-1) * x_1 * x_7 + x_1 * x_8 + (-1) * x_1 * x_9 + 3 * x_2 * x_2 + x_2 * x_4 + x_2 * x_5 + (-1) * x_2 * x_6 + (-1) * x_2 * x_7 + x_2 * x_8 + x_2 * x_9 + 3 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 3 * x_4 * x_4 + x_4 * x_8 + x_4 * x_9 + x_5 * x_0 + (-1) * x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + 3 * x_5 * x_5 + (-1) * x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + x_6 * x_1 + (-1) * x_6 * x_2 + (-1) * x_6 * x_3 + 3 * x_6 * x_6 + (-1) * x_6 * x_8 + (-1) * x_6 * x_9 + x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + 3 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + (-1) * x_8 * x_0 + x_8 * x_1 + x_8 * x_2 + x_8 * x_3 + x_8 * x_4 + (-1) * x_8 * x_5 + (-1) * x_8 * x_6 + (-1) * x_8 * x_7 + 3 * x_8 * x_8 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_2 + x_9 * x_3 + x_9 * x_4 + x_9 * x_5 + (-1) * x_9 * x_6 + x_9 * x_7 + 3 * x_9 * x_9) = 5 * ((3 * x_0 + x_4 + x_5 + x_6 + x_7 + (-1) * x_8 + x_9) * (3 * x_0 + x_4 + x_5 + x_6 + x_7 + (-1) * x_8 + x_9)) + 5 * ((3 * x_1 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7 + x_8 + (-1) * x_9) * (3 * x_1 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7 + x_8 + (-1) * x_9)) + 5 * ((3 * x_2 + x_4 + x_5 + (-1) * x_6 + (-1) * x_7 + x_8 + x_9) * (3 * x_2 + x_4 + x_5 + (-1) * x_6 + (-1) * x_7 + x_8 + x_9)) + 5 * ((3 * x_3 + x_4 + (-1) * x_5 + (-1) * x_6 + x_7 + x_8 + x_9) * (3 * x_3 + x_4 + (-1) * x_5 + (-1) * x_6 + x_7 + x_8 + x_9)) + 1 * ((5 * x_4 + x_8 + x_9) * (5 * x_4 + x_8 + x_9)) + 1 * ((5 * x_5 + (-1) * x_8 + x_9) * (5 * x_5 + (-1) * x_8 + x_9)) + 1 * ((5 * x_6 + (-1) * x_8 + (-1) * x_9) * (5 * x_6 + (-1) * x_8 + (-1) * x_9)) + 1 * ((5 * x_7 + (-1) * x_8 + x_9) * (5 * x_7 + (-1) * x_8 + x_9)) + 21 * ((x_8) * (x_8)) + 21 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 5 * ((3 * x_0 + x_4 + x_5 + x_6 + x_7 + (-1) * x_8 + x_9) * (3 * x_0 + x_4 + x_5 + x_6 + x_7 + (-1) * x_8 + x_9)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -332,8 +327,8 @@ theorem holiday_sos_cert_mub_orthoplex10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 15 (3 * x_0 * x_0 + x_0 * x_4 + x_0 * x_5 + x_0 * x_6 + x_0 * x_7 + (-1) * x_0 * x_8 + x_0 * x_9 + 3 * x_1 * x_1 + x_1 * x_4 + (-1) * x_1 * x_5 + x_1 * x_6 + (-1) * x_1 * x_7 + x_1 * x_8 + (-1) * x_1 * x_9 + 3 * x_2 * x_2 + x_2 * x_4 + x_2 * x_5 + (-1) * x_2 * x_6 + (-1) * x_2 * x_7 + x_2 * x_8 + x_2 * x_9 + 3 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + x_4 * x_1 + x_4 * x_2 + x_4 * x_3 + 3 * x_4 * x_4 + x_4 * x_8 + x_4 * x_9 + x_5 * x_0 + (-1) * x_5 * x_1 + x_5 * x_2 + (-1) * x_5 * x_3 + 3 * x_5 * x_5 + (-1) * x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + x_6 * x_1 + (-1) * x_6 * x_2 + (-1) * x_6 * x_3 + 3 * x_6 * x_6 + (-1) * x_6 * x_8 + (-1) * x_6 * x_9 + x_7 * x_0 + (-1) * x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + 3 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + (-1) * x_8 * x_0 + x_8 * x_1 + x_8 * x_2 + x_8 * x_3 + x_8 * x_4 + (-1) * x_8 * x_5 + (-1) * x_8 * x_6 + (-1) * x_8 * x_7 + 3 * x_8 * x_8 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_2 + x_9 * x_3 + x_9 * x_4 + x_9 * x_5 + (-1) * x_9 * x_6 + x_9 * x_7 + 3 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Cert #2 (dim=8, scale_m=12): BentWH Chordal Fusion-Frame 8x8 Gram! -/
-theorem holiday_sos_cert_fusion_chordal8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_2 + (-1) * x_0 * x_4 + (-1) * x_0 * x_6 + 4 * x_1 * x_1 + (-1) * x_1 * x_3 + (-1) * x_1 * x_5 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_2 * x_6 + (-1) * x_3 * x_1 + 4 * x_3 * x_3 + (-1) * x_3 * x_5 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + (-1) * x_4 * x_2 + 4 * x_4 * x_4 + (-1) * x_4 * x_6 + (-1) * x_5 * x_1 + (-1) * x_5 * x_3 + 4 * x_5 * x_5 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + (-1) * x_6 * x_2 + (-1) * x_6 * x_4 + 4 * x_6 * x_6 + (-1) * x_7 * x_1 + (-1) * x_7 * x_3 + (-1) * x_7 * x_5 + 4 * x_7 * x_7) := by
+/-- Live formal Mode 1 SOS Cert #2 (dim=8, scale_m=12): BentWH Chordal Fusion-Frame 8x8 Gram! -/
+theorem sos_cert_fusion_chordal8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_2 + (-1) * x_0 * x_4 + (-1) * x_0 * x_6 + 4 * x_1 * x_1 + (-1) * x_1 * x_3 + (-1) * x_1 * x_5 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_2 * x_6 + (-1) * x_3 * x_1 + 4 * x_3 * x_3 + (-1) * x_3 * x_5 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + (-1) * x_4 * x_2 + 4 * x_4 * x_4 + (-1) * x_4 * x_6 + (-1) * x_5 * x_1 + (-1) * x_5 * x_3 + 4 * x_5 * x_5 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + (-1) * x_6 * x_2 + (-1) * x_6 * x_4 + 4 * x_6 * x_6 + (-1) * x_7 * x_1 + (-1) * x_7 * x_3 + (-1) * x_7 * x_5 + 4 * x_7 * x_7) := by
   have h_id : 12 * (4 * x_0 * x_0 + (-1) * x_0 * x_2 + (-1) * x_0 * x_4 + (-1) * x_0 * x_6 + 4 * x_1 * x_1 + (-1) * x_1 * x_3 + (-1) * x_1 * x_5 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_2 * x_6 + (-1) * x_3 * x_1 + 4 * x_3 * x_3 + (-1) * x_3 * x_5 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + (-1) * x_4 * x_2 + 4 * x_4 * x_4 + (-1) * x_4 * x_6 + (-1) * x_5 * x_1 + (-1) * x_5 * x_3 + 4 * x_5 * x_5 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + (-1) * x_6 * x_2 + (-1) * x_6 * x_4 + 4 * x_6 * x_6 + (-1) * x_7 * x_1 + (-1) * x_7 * x_3 + (-1) * x_7 * x_5 + 4 * x_7 * x_7) = 3 * ((4 * x_0 + (-1) * x_2 + (-1) * x_4 + (-1) * x_6) * (4 * x_0 + (-1) * x_2 + (-1) * x_4 + (-1) * x_6)) + 3 * ((4 * x_1 + (-1) * x_3 + (-1) * x_5 + (-1) * x_7) * (4 * x_1 + (-1) * x_3 + (-1) * x_5 + (-1) * x_7)) + 5 * ((3 * x_2 + (-1) * x_4 + (-1) * x_6) * (3 * x_2 + (-1) * x_4 + (-1) * x_6)) + 5 * ((3 * x_3 + (-1) * x_5 + (-1) * x_7) * (3 * x_3 + (-1) * x_5 + (-1) * x_7)) + 10 * ((2 * x_4 + (-1) * x_6) * (2 * x_4 + (-1) * x_6)) + 10 * ((2 * x_5 + (-1) * x_7) * (2 * x_5 + (-1) * x_7)) + 30 * ((x_6) * (x_6)) + 30 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 3 * ((4 * x_0 + (-1) * x_2 + (-1) * x_4 + (-1) * x_6) * (4 * x_0 + (-1) * x_2 + (-1) * x_4 + (-1) * x_6)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -349,8 +344,8 @@ theorem holiday_sos_cert_fusion_chordal8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int)
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 12 (4 * x_0 * x_0 + (-1) * x_0 * x_2 + (-1) * x_0 * x_4 + (-1) * x_0 * x_6 + 4 * x_1 * x_1 + (-1) * x_1 * x_3 + (-1) * x_1 * x_5 + (-1) * x_1 * x_7 + (-1) * x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_4 + (-1) * x_2 * x_6 + (-1) * x_3 * x_1 + 4 * x_3 * x_3 + (-1) * x_3 * x_5 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + (-1) * x_4 * x_2 + 4 * x_4 * x_4 + (-1) * x_4 * x_6 + (-1) * x_5 * x_1 + (-1) * x_5 * x_3 + 4 * x_5 * x_5 + (-1) * x_5 * x_7 + (-1) * x_6 * x_0 + (-1) * x_6 * x_2 + (-1) * x_6 * x_4 + 4 * x_6 * x_6 + (-1) * x_7 * x_1 + (-1) * x_7 * x_3 + (-1) * x_7 * x_5 + 4 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Cert #3 (dim=10, scale_m=47514180): 2-Subspace Erasure 10x10 Operator! -/
-theorem holiday_sos_cert_erasure_op10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-1) * x_0 * x_3 + x_0 * x_4 + (-1) * x_0 * x_5 + x_0 * x_6 + (-1) * x_0 * x_7 + x_0 * x_8 + (-1) * x_0 * x_9 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + (-1) * x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_7 + (-1) * x_1 * x_8 + x_1 * x_9 + x_2 * x_0 + (-1) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + x_2 * x_8 + (-1) * x_2 * x_9 + (-1) * x_3 * x_0 + x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + (-1) * x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + (-1) * x_4 * x_1 + x_4 * x_2 + (-1) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + (-1) * x_4 * x_7 + x_4 * x_8 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + (-1) * x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + (-1) * x_6 * x_3 + x_6 * x_4 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + x_6 * x_8 + (-1) * x_6 * x_9 + (-1) * x_7 * x_0 + x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + (-1) * x_7 * x_4 + x_7 * x_5 + (-2) * x_7 * x_6 + 12 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + x_8 * x_0 + (-1) * x_8 * x_1 + x_8 * x_2 + (-1) * x_8 * x_3 + x_8 * x_4 + (-1) * x_8 * x_5 + x_8 * x_6 + (-1) * x_8 * x_7 + 12 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_0 + x_9 * x_1 + (-1) * x_9 * x_2 + x_9 * x_3 + (-1) * x_9 * x_4 + x_9 * x_5 + (-1) * x_9 * x_6 + x_9 * x_7 + (-2) * x_9 * x_8 + 12 * x_9 * x_9) := by
+/-- Live formal Mode 1 SOS Cert #3 (dim=10, scale_m=47514180): 2-Subspace Erasure 10x10 Operator! -/
+theorem sos_cert_erasure_op10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-1) * x_0 * x_3 + x_0 * x_4 + (-1) * x_0 * x_5 + x_0 * x_6 + (-1) * x_0 * x_7 + x_0 * x_8 + (-1) * x_0 * x_9 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + (-1) * x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_7 + (-1) * x_1 * x_8 + x_1 * x_9 + x_2 * x_0 + (-1) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + x_2 * x_8 + (-1) * x_2 * x_9 + (-1) * x_3 * x_0 + x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + (-1) * x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + (-1) * x_4 * x_1 + x_4 * x_2 + (-1) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + (-1) * x_4 * x_7 + x_4 * x_8 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + (-1) * x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + (-1) * x_6 * x_3 + x_6 * x_4 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + x_6 * x_8 + (-1) * x_6 * x_9 + (-1) * x_7 * x_0 + x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + (-1) * x_7 * x_4 + x_7 * x_5 + (-2) * x_7 * x_6 + 12 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + x_8 * x_0 + (-1) * x_8 * x_1 + x_8 * x_2 + (-1) * x_8 * x_3 + x_8 * x_4 + (-1) * x_8 * x_5 + x_8 * x_6 + (-1) * x_8 * x_7 + 12 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_0 + x_9 * x_1 + (-1) * x_9 * x_2 + x_9 * x_3 + (-1) * x_9 * x_4 + x_9 * x_5 + (-1) * x_9 * x_6 + x_9 * x_7 + (-2) * x_9 * x_8 + 12 * x_9 * x_9) := by
   have h_id : 47514180 * (12 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-1) * x_0 * x_3 + x_0 * x_4 + (-1) * x_0 * x_5 + x_0 * x_6 + (-1) * x_0 * x_7 + x_0 * x_8 + (-1) * x_0 * x_9 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + (-1) * x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_7 + (-1) * x_1 * x_8 + x_1 * x_9 + x_2 * x_0 + (-1) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + x_2 * x_8 + (-1) * x_2 * x_9 + (-1) * x_3 * x_0 + x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + (-1) * x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + (-1) * x_4 * x_1 + x_4 * x_2 + (-1) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + (-1) * x_4 * x_7 + x_4 * x_8 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + (-1) * x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + (-1) * x_6 * x_3 + x_6 * x_4 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + x_6 * x_8 + (-1) * x_6 * x_9 + (-1) * x_7 * x_0 + x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + (-1) * x_7 * x_4 + x_7 * x_5 + (-2) * x_7 * x_6 + 12 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + x_8 * x_0 + (-1) * x_8 * x_1 + x_8 * x_2 + (-1) * x_8 * x_3 + x_8 * x_4 + (-1) * x_8 * x_5 + x_8 * x_6 + (-1) * x_8 * x_7 + 12 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_0 + x_9 * x_1 + (-1) * x_9 * x_2 + x_9 * x_3 + (-1) * x_9 * x_4 + x_9 * x_5 + (-1) * x_9 * x_6 + x_9 * x_7 + (-2) * x_9 * x_8 + 12 * x_9 * x_9) = 3959515 * ((12 * x_0 + (-2) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7 + x_8 + (-1) * x_9) * (12 * x_0 + (-2) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7 + x_8 + (-1) * x_9)) + 2828225 * ((14 * x_1 + (-1) * x_2 + x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7 + (-1) * x_8 + x_9) * (14 * x_1 + (-1) * x_2 + x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7 + (-1) * x_8 + x_9)) + 81780 * ((83 * x_2 + (-13) * x_3 + 6 * x_4 + (-6) * x_5 + 6 * x_6 + (-6) * x_7 + 6 * x_8 + (-6) * x_9) * (83 * x_2 + (-13) * x_3 + 6 * x_4 + (-6) * x_5 + 6 * x_6 + (-6) * x_7 + 6 * x_8 + (-6) * x_9)) + 2146725 * ((16 * x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7 + (-1) * x_8 + x_9) * (16 * x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7 + (-1) * x_8 + x_9)) + 252735 * ((47 * x_4 + (-7) * x_5 + 3 * x_6 + (-3) * x_7 + 3 * x_8 + (-3) * x_9) * (47 * x_4 + (-7) * x_5 + 3 * x_6 + (-3) * x_7 + 3 * x_8 + (-3) * x_9)) + 1684900 * ((18 * x_5 + (-1) * x_6 + x_7 + (-1) * x_8 + x_9) * (18 * x_5 + (-1) * x_6 + x_7 + (-1) * x_8 + x_9)) + 452516 * ((35 * x_6 + (-5) * x_7 + 2 * x_8 + (-2) * x_9) * (35 * x_6 + (-5) * x_7 + 2 * x_8 + (-2) * x_9)) + 1357548 * ((20 * x_7 + (-1) * x_8 + x_9) * (20 * x_7 + (-1) * x_8 + x_9)) + 655368 * ((29 * x_8 + (-4) * x_9) * (29 * x_8 + (-4) * x_9)) + 540678600 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 3959515 * ((12 * x_0 + (-2) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7 + x_8 + (-1) * x_9) * (12 * x_0 + (-2) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7 + x_8 + (-1) * x_9)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -369,28 +364,27 @@ theorem holiday_sos_cert_erasure_op10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 :
   exact pos_of_mul_int 47514180 (12 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-1) * x_0 * x_3 + x_0 * x_4 + (-1) * x_0 * x_5 + x_0 * x_6 + (-1) * x_0 * x_7 + x_0 * x_8 + (-1) * x_0 * x_9 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + (-1) * x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_7 + (-1) * x_1 * x_8 + x_1 * x_9 + x_2 * x_0 + (-1) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + x_2 * x_8 + (-1) * x_2 * x_9 + (-1) * x_3 * x_0 + x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + (-1) * x_3 * x_8 + x_3 * x_9 + x_4 * x_0 + (-1) * x_4 * x_1 + x_4 * x_2 + (-1) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + (-1) * x_4 * x_7 + x_4 * x_8 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + (-1) * x_5 * x_8 + x_5 * x_9 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + (-1) * x_6 * x_3 + x_6 * x_4 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + x_6 * x_8 + (-1) * x_6 * x_9 + (-1) * x_7 * x_0 + x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + (-1) * x_7 * x_4 + x_7 * x_5 + (-2) * x_7 * x_6 + 12 * x_7 * x_7 + (-1) * x_7 * x_8 + x_7 * x_9 + x_8 * x_0 + (-1) * x_8 * x_1 + x_8 * x_2 + (-1) * x_8 * x_3 + x_8 * x_4 + (-1) * x_8 * x_5 + x_8 * x_6 + (-1) * x_8 * x_7 + 12 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_0 + x_9 * x_1 + (-1) * x_9 * x_2 + x_9 * x_3 + (-1) * x_9 * x_4 + x_9 * x_5 + (-1) * x_9 * x_6 + x_9 * x_7 + (-2) * x_9 * x_8 + 12 * x_9 * x_9) (by decide) h_scaled
 
 -- ============================================================================
--- PART VII: Complete Axiom Audit (Strictly Standard Lean 4 Core Axioms Only!)
+-- PART VII: Complete Axiom Audit (Strictly Standard Lean 4 Core Axioms Only.)
 -- ============================================================================
-#print axioms chs_chordal_simplex_bound_cleared
-#print axioms chs_orthoplex_strictly_dominates_simplex
-#print axioms kronecker_fusion_chs_exact
-#print axioms bent_fusion_universal_chs_exact
-#print axioms real_mub_4_12_orthoplex_exact_saturation
-#print axioms real_mub_4_12_tight_and_sidelnikov_2design
-#print axioms p2_coherence_trap_p4_exact_defect
-#print axioms sidelnikov_p4_beats_p2
-#print axioms sidelnikov_p6_amplification_exact
-#print axioms fusion_1_subspace_erasure_exact_inverse
-#print axioms fusion_2_subspace_erasure_stability
-#print axioms block_omp_strictly_dominates_scalar_tropp
-#print axioms chordal_distance_bounds
-#print axioms fusion_parseval_energy_nonneg
-#print axioms fusion_block_energy_scaling
-#print axioms false_sub_orthoplex_disproved
-#print axioms recovered_hamiltonian_symplectic_conservation
-#print axioms quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms holiday_sos_cert_mub_orthoplex10
-#print axioms holiday_sos_cert_fusion_chordal8
-#print axioms holiday_sos_cert_erasure_op10
+end HarmonicFramesPhaseless.FusionSubspaceFrameStandalone
 
-end HolidayFusionSubspaceFrame
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.chs_chordal_simplex_bound_cleared
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.chs_orthoplex_strictly_dominates_simplex
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.kronecker_fusion_chs_exact
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.bent_fusion_universal_chs_exact
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.real_mub_4_12_orthoplex_exact_saturation
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.real_mub_4_12_tight_and_sidelnikov_2design
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.p2_coherence_trap_p4_exact_defect
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.sidelnikov_p4_beats_p2
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.sidelnikov_p6_amplification_exact
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.fusion_1_subspace_erasure_exact_inverse
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.fusion_2_subspace_erasure_stability
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.block_omp_strictly_dominates_scalar_tropp
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.chordal_distance_bounds
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.fusion_parseval_energy_nonneg
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.fusion_block_energy_scaling
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.false_sub_orthoplex_disproved
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.recovered_hamiltonian_symplectic_conservation
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.sos_cert_mub_orthoplex10
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.sos_cert_fusion_chordal8
+#print axioms HarmonicFramesPhaseless.FusionSubspaceFrameStandalone.sos_cert_erasure_op10

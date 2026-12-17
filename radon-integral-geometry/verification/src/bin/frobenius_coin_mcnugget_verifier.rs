@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-16 Batch 2 (Suite 176):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 176):
 // Sylvester-Frobenius Coin Problem, Chicken McNugget 3-Coin Exact Bound & Non-Coprime Obstruction Wall
 // Zero external crates; compiles with `rustc -O`.
 

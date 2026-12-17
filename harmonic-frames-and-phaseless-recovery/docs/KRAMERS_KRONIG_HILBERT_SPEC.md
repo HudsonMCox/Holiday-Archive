@@ -1,4 +1,4 @@
-# Kramers–Kronig Causal Dispersion Relations, Hilbert Transform & Acausal Pre-Ringing Wall
+# Kramers–Kronig Causal Dispersion Relations, Hilbert Transform & Acausal Pre-Ringing Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 For the damped Lorentzian oscillator $\chi(\omega) = (\omega_0^2 - \omega^2 - i\gamma\omega)^{-1}$ ($\omega_0 = 2, \gamma = 0.8$), singularity-subtracted quadrature verifies $\chi_1(\omega)$ across 6 frequencies to `max_kk_err = 1.665e-15` and the DC static sum rule $\chi_1(0) = 1/4$ to `5.829e-16`.
 
-## Honest Failure-Wall Control (Acausal Zero-Phase Filter Pre-Ringing)
+## Failure-Wall Control (Acausal Zero-Phase Filter Pre-Ringing)
 
 A purely real zero-phase response $H(\omega) = (1 + \omega^2)^{-1}$ ($\operatorname{Im} H \equiv 0$) has symmetric impulse response $h(t) = \frac{1}{2} e^{-\lvert t \rvert}$, leaking exactly **$50\%$ of its energy into negative time $t < 0$** (acausal pre-ringing) and violating Kramers–Kronig by $1.0000$ at DC (`H(0) = 1` vs `KK[0] = 0`).
 

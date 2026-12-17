@@ -46,7 +46,7 @@ fn has_monochromatic_triangle(n: usize, color: &[Vec<bool>]) -> bool {
 }
 
 fn main() {
-    println!("=== WAVE-8 #5 ORACLE: TURAN EXTREMAL GRAPHS, MANTEL BOUND & RAMSEY R(3,3)=6 WALL ===");
+    println!("=== ORACLE: TURAN EXTREMAL GRAPHS, MANTEL BOUND & RAMSEY R(3,3)=6 WALL ===");
     // 1. Mantel's Theorem (r=2 Turan): T(10, 2) = K_{5,5} has 25 = floor(10^2/4) edges and 0 triangles;
     // Adding ANY single edge (26 edges) immediately forces >= 5 triangles!
     let (mut t10, e10) = turan_graph(10, 2);

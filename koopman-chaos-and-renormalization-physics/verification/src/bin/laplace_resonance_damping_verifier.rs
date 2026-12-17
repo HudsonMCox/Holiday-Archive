@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Driven Damped Oscillator Resonance, Laplace Transfer Pole & Undamped Blowup Wall
+// Verification Numerical Oracle: Driven Damped Oscillator Resonance, Laplace Transfer Pole & Undamped Blowup Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Driven damped harmonic oscillator x'' + 2 zeta omega0 x' + omega0^2 x = cos(omega t) (omega0 = 1.0):
@@ -13,7 +13,7 @@
 use std::f64::consts::PI;
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: LAPLACE TRANSFER RESONANCE, CRITICAL DAMPING & UNDAMPED BLOWUP WALL ===");
+    println!("=== VERIFICATION: LAPLACE TRANSFER RESONANCE, CRITICAL DAMPING & UNDAMPED BLOWUP WALL ===");
 
     let w0 = 1.0f64;
     let zeta = 0.1f64;

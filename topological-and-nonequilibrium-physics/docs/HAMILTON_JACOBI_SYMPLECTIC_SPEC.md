@@ -1,10 +1,10 @@
-# Symplectic Störmer–Verlet Duffing Oscillator, Liouville Volume & Explicit Euler Blowup Wall
+# Symplectic Störmer–Verlet Duffing Oscillator, Liouville Volume & Explicit Euler Blowup Boundary Analysis
 
 ## Mathematical Formulation
 
 For the nonlinear Duffing Hamiltonian $H(q, p) = \frac{1}{2} p^2 + \frac{1}{2} q^2 + \frac{1}{4} q^4$, the **Störmer–Verlet** kick–drift–kick integrator composes three unit-determinant shear maps, preserving the canonical symplectic 2-form $dp \wedge dq$ and Liouville phase-space volume **identically** ($\det J_{\mathrm{Verlet}} \equiv 1$ algebraically, verified to `max_liouville_err = 2.220e-16` across $20{,}000$ steps to $T = 1000$ with bounded energy oscillation `max_verlet_dh = 0.001741`).
 
-## Honest Failure-Wall Control (Explicit Euler Non-Symplectic Blowup)
+## Failure-Wall Control (Explicit Euler Non-Symplectic Blowup)
 
 Explicit Euler has one-step Jacobian determinant
 

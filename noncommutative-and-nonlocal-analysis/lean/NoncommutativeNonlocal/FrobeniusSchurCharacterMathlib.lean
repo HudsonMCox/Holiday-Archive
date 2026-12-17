@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayFrobeniusSchurCharacterMaster
+namespace NoncommutativeNonlocal.FrobeniusSchurCharacter
 
 theorem fs_s3_burnside_six : (1 : ℝ) ^ 2 + 1 ^ 2 + 2 ^ 2 = 6 := by
   ring
@@ -60,21 +60,21 @@ theorem fs_q8_nu2_sum_neg_eight : (2 : ℝ) * 2 + 6 * (-2) = -8 := by
 theorem fs_d4_nu2_sum_pos_eight : (6 : ℝ) * 2 + 2 * (-2) = 8 := by
   norm_num
 
-end HolidayFrobeniusSchurCharacterMaster
+end NoncommutativeNonlocal.FrobeniusSchurCharacter
 
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_s3_burnside_six
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_g8_burnside_eight
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_s3_orth_triv_std
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_s3_norm_std_six
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_g8_norm_chi4_eight
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_q8_nu2_neg_one
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_d4_nu2_pos_one
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_wall_q8_d4_gap_two
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_wall_regular_norm_eight
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_wall_regular_excess_seven
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_burnside_hasDerivAt
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_class_sizes_sum_eight
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_s3_class_sum_six
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_s3_orth_triv_sign
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_q8_nu2_sum_neg_eight
-#print axioms HolidayFrobeniusSchurCharacterMaster.fs_d4_nu2_sum_pos_eight
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_s3_burnside_six
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_g8_burnside_eight
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_s3_orth_triv_std
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_s3_norm_std_six
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_g8_norm_chi4_eight
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_q8_nu2_neg_one
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_d4_nu2_pos_one
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_wall_q8_d4_gap_two
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_wall_regular_norm_eight
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_wall_regular_excess_seven
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_burnside_hasDerivAt
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_class_sizes_sum_eight
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_s3_class_sum_six
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_s3_orth_triv_sign
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_q8_nu2_sum_neg_eight
+#print axioms NoncommutativeNonlocal.FrobeniusSchurCharacter.fs_d4_nu2_sum_pos_eight

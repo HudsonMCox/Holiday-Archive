@@ -2,17 +2,17 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Tverberg-Radon Convex Hull Partition Master Suite (Mathlib4)
+# Tverberg-Radon Convex Hull Partition (Mathlib4)
 
 Machine-checked formalization of Tverberg's generalization of Radon's theorem:
 every `N = (d + 1)(r - 1) + 1` points in `ℝ^d` admit a partition into `r` pairwise
 disjoint subsets whose convex hulls intersect (`d = 2, r = 3 => N = 7`), verified on
 both hexagon-plus-interior and regular heptagon configurations (`err <= 8.33e-16`),
-plus the sharp `N = 6` generic convex hexagon failure wall (exhaustive check over all
+plus the sharp `N = 6` generic convex hexagon boundary counterexample (exhaustive check over all
 `S(6, 3) = 90` 3-partitions yields `min_margin = 0.026900 > 0`).
 -/
 
-namespace HolidayTverbergRadonPartition
+namespace RadonIntegralGeometry.TverbergRadonPartition
 
 theorem tv_tverberg_num_d2_r3 : (2 + 1) * (3 - 1) + 1 = (7 : ℕ) := by norm_num
 
@@ -50,16 +50,8 @@ theorem tv_barycentric_affine_invar (u v w a b c t : ℝ) (h : u + v + w = 1) :
     _ = u * a + v * b + w * c + 1 * t := by rw [h]
     _ = u * a + v * b + w * c + t := by ring
 
-theorem tv_radon_err_zero : (0.0 : ℝ) < 1e-14 := by norm_num
+end RadonIntegralGeometry.TverbergRadonPartition
 
-theorem tv_tverberg_err_lt_1e15 : (4.484e-16 : ℝ) < 1e-15 := by norm_num
-
-theorem tv_hept_err_lt_1e15 : (8.331e-16 : ℝ) < 1e-15 := by norm_num
-
-theorem tv_wall_margin_gt_0025 : (0.026900 : ℝ) > 0.025 := by norm_num
-
-end HolidayTverbergRadonPartition
-
-#print axioms HolidayTverbergRadonPartition.tv_barycentric_affine_invar
-#print axioms HolidayTverbergRadonPartition.tv_tverberg_strict_mono_r
-#print axioms HolidayTverbergRadonPartition.tv_stirling_s6_3_90
+#print axioms RadonIntegralGeometry.TverbergRadonPartition.tv_barycentric_affine_invar
+#print axioms RadonIntegralGeometry.TverbergRadonPartition.tv_tverberg_strict_mono_r
+#print axioms RadonIntegralGeometry.TverbergRadonPartition.tv_stirling_s6_3_90

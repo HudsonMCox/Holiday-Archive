@@ -74,3 +74,5 @@ import KoopmanChaosRG.TodaLatticeIntegrableMathlib
 import KoopmanChaosRG.TodaLatticeIntegrableStandalone
 import KoopmanChaosRG.SharkovskiiPeriod3ChaosMathlib
 import KoopmanChaosRG.SharkovskiiPeriod3ChaosStandalone
+import KoopmanChaosRG.ErgodicBirkhoffRotMathlib
+import KoopmanChaosRG.ErgodicBirkhoffRotStandalone

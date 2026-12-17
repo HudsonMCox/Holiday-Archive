@@ -488,7 +488,7 @@ fn lax_oleinik_trajectory() -> (Vec<f64>, Vec<f64>) {
     (qs, qds)
 }
 
-/// Dimensionless OOD features separating Ultrametric (2-adic) vs Euclidean-smooth correlation signals!
+/// Dimensionless out-of-sample features separating Ultrametric (2-adic) vs Euclidean-smooth correlation signals!
 /// Features:
 ///  f0 = energy fraction in top-8 Kozyrev wavelets
 ///  f1 = energy fraction in top-8 Euclidean DCT modes
@@ -598,7 +598,7 @@ fn main() {
         }
         "ultrametric_ood" => {
             // Train on depth=5 (N=32, 24 examples: 12 ultrametric vs 12 Euclidean smooth)
-            // Test OOD on unseen larger scales depth=6,7,8 (N=64, 128, 256, 60 examples!)
+            // Test out-of-sample on unseen larger scales depth=6,7,8 (N=64, 128, 256, 60 examples!)
             let mut rng = SplitMix64(0x9AD1_C00D_2026_5555u64);
             let make_sample = |depth: u32, is_ultra: bool, rng: &mut SplitMix64| -> Vec<f64> {
                 let n = 1usize << depth;

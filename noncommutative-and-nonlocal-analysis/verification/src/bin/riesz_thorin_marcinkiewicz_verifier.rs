@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-18 Batch 2 Suite 4:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 4:
 // Riesz-Thorin Complex Interpolation, Hausdorff-Young Unitary DFT Bound & Beyond-p=2 Reversal Wall
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

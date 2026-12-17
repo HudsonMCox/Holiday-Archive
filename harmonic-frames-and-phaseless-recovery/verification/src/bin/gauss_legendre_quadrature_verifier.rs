@@ -37,7 +37,7 @@ fn gauss_legendre_nodes_weights(n: usize) -> (Vec<f64>, Vec<f64>) {
 }
 
 fn main() {
-    println!("=== WAVE-8 #3 ORACLE: GAUSS-LEGENDRE 2n-1 EXACTNESS, ORTHOGONALITY & 2n DEGREE WALL ===");
+    println!("=== ORACLE: GAUSS-LEGENDRE 2n-1 EXACTNESS, ORTHOGONALITY & 2n DEGREE WALL ===");
     // 1. n = 8 Gauss-Legendre rule integrates ALL monomials x^k for k = 0..15 (degree <= 2n-1 = 15) to machine precision!
     let n = 8usize;
     let (xs, ws) = gauss_legendre_nodes_weights(n);

@@ -1,4 +1,4 @@
-# Hadamard Determinant Bound (Sylvester $H_4$), Fischer SPD Block Bound & Indefinite Violation Wall
+# Hadamard Determinant Bound (Sylvester $H_4$), Fischer SPD Block Bound & Indefinite Violation Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -19,12 +19,9 @@ $$
 - **Sylvester–Hadamard $H_4$ Saturation**: $\det H_4 = 16$, $(\det H_4)^2 = 256 = 4^4$, `slack = 0`.
 - **4x4 SPD Tridiagonal Matrix**: $\det(B) = \det(D) = 15$, $\det(M) = 209 < 225 = \det(B)\det(D)$ (`Fischer gap = 16`).
 
-## 3. Honest Failure Wall: Indefinite Symmetric Block Matrix Violates Fischer's Inequality
+## 3. boundary counterexample: Indefinite Symmetric Block Matrix Violates Fischer's Inequality
 
-Dropping positive-definiteness breaks Fischer's inequality completely: for the symmetric indefinite $4 \times 4$ matrix with $B = D = \mathrm{diag}(1, -1)$ ($\det B = \det D = -1 \implies \det B\det D = +1$) and coupling $`C = \bigl(\begin{smallmatrix} 0 & 2 \\ 2 & 0 \end{smallmatrix}\bigr)`$, the exact determinant jumps to $\det(M_{\text{indef}}) = +25 \gg +1$ (`violation = +24`), even though Hadamard's bound $25^2 = 625 = 5^4$ continues to hold!
+Dropping positive-definiteness breaks Fischer's inequality completely: for the symmetric indefinite $4 \times 4$ matrix with $B = D = \mathrm{diag}(1, -1)$ ($\det B = \det D = -1 \implies \det B\det D = +1$) and coupling $`C = \bigl(\begin{smallmatrix} 0 & 2 \\ 2 & 0 \end{smallmatrix}\bigr)`$, the exact determinant jumps to $\det(M_{\text{indef}}) = +25 \gg +1$ (`violation = +24`), even though Hadamard's bound $25^2 = 625 = 5^4$ continues to hold.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayHadamardFischerDetBoundMaster.lean`)**: Exact $H_4$ saturation, SPD Fischer gap `16`, universal 2x2 Hadamard identity, and indefinite `+24` Fischer violation wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayHadamardFischerDetBoundVerified.lean`)**: 15 integer core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`HadamardFischerDetBoundMathlib.lean`)**: Exact $H_4$ saturation, SPD Fischer gap `16`, universal 2x2 Hadamard identity, and indefinite `+24` Fischer violation wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`HadamardFischerDetBoundStandalone.lean`)**: 15 integer core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

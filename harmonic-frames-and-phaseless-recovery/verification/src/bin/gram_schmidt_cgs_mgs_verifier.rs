@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-14 Batch 2 (Suite 160):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 160):
 // Classical vs Modified vs Reorthogonalized Gram-Schmidt (CGS2 "Twice is Enough") & Orthogonality Collapse Wall
 // Zero external crates; compiles with `rustc -O`.
 

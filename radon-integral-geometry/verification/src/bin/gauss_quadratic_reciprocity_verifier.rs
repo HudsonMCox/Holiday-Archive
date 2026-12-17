@@ -30,7 +30,7 @@ fn is_prime(n: u64) -> bool {
 }
 
 fn main() {
-    println!("=== WAVE-8 #8 ORACLE: GAUSS QUADRATIC RECIPROCITY, EULER CRITERION & NON-RESIDUE WALL ===");
+    println!("=== ORACLE: GAUSS QUADRATIC RECIPROCITY, EULER CRITERION & NON-RESIDUE WALL ===");
     // 1. Exhaustive Gauss Quadratic Reciprocity over ALL distinct odd prime pairs (p, q) < 200:
     // (p/q) * (q/p) == (-1)^(((p-1)/2) * ((q-1)/2))!
     let primes: Vec<u64> = (3..200u64).filter(|&n| is_prime(n)).collect();

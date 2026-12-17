@@ -1,4 +1,4 @@
-# Birkhoff–von Neumann Doubly Stochastic Polytope Decomposition & Non-Bistochastic Wall
+# Birkhoff–von Neumann Doubly Stochastic Polytope Decomposition & Non-Bistochastic Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 On a dense $4 \times 4$ doubly stochastic matrix, constructive Hall-matching peeling decomposes $P$ into $m = 9 \le 10$ permutation matrices (vs $4! = 24$) with weight sum $1.000000000000$ and entrywise reconstruction error `5.551e-17`.
 
-## Honest Failure-Wall Control (Non-Bistochastic Row-Stochastic Matrix)
+## Failure-Wall Control (Non-Bistochastic Row-Stochastic Matrix)
 
 A row-stochastic matrix $Q_{\mathrm{bad}}$ whose rows all sum to $1$ yet whose column sums are $(2.0, 1.0, 0.0)$ fails Hall's marriage condition (`bad_has_matching = false`: 3 rows map into only 2 non-zero columns) and exhibits column-sum $\ell_1$ defect `2.0000 > 0`, placing it strictly outside the Birkhoff polytope $\mathcal{B}_3$.
 

@@ -1,4 +1,4 @@
-# Chernoff–Hoeffding Sub-Gaussian Concentration vs Chebyshev & Correlated-Copies Wall
+# Chernoff–Hoeffding Sub-Gaussian Concentration vs Chebyshev & Correlated-Copies Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -10,7 +10,7 @@ $$
 
 For $\operatorname{Binomial}(n = 100, p = 1/2)$ across all $26$ thresholds $k \in \lbrace 55, \ldots, 80 \rbrace$, both bounds hold with `0/26` violations. At $t = 0.25$ ($k \ge 75$), exact tail `2.818e-7` $<$ Chernoff `2.084e-6` $<$ Hoeffding `3.727e-6` $\ll$ Chebyshev `0.0400` (**$10{,}733.5\times$ sharper**).
 
-## Honest Failure-Wall Control (Correlated / Identical-Copies Non-Independence Wall)
+## Failure-Wall Control (Correlated / Identical-Copies Non-Independence Wall)
 
 Dropping independence via identical copies $X_1 = X_2 = \cdots = X_{100} \sim \operatorname{Bern}(1/2)$ preserves every marginal distribution and mean $\mu = 1/2$, yet $\mathbb{P}(\bar{X}_{100} - 0.5 \ge 0.25) = \mathbb{P}(X_1 = 1) = 0.5000$, violating Hoeffding's bound $e^{-12.5} = 3.727 \times 10^{-6}$ by $134{,}168.6\times$.
 

@@ -5,16 +5,15 @@ import Mathlib.Tactic
 
 /-!
 # Round 2 Master Formal Verification: Dyson Brownian Motion, Vandermonde Log-Gas
-  Coulomb Equilibria, Dumitriu–Edelman Tridiagonal Beta-Ensemble Edge Universality,
-  Wigner Semicircle Catalan / Stieltjes Laws & Painlevé-II / BBP Scaling
+ Coulomb Equilibria, Dumitriu–Edelman Tridiagonal Beta-Ensemble Edge Universality,
+ Wigner Semicircle Catalan / Stieltjes Laws & Painlevé-II / BBP Scaling
 
-Autonomously discovered via dedicated Holiday Engine (`local Holiday engine`,
-`tokens_seen_by_core == 0`, strictly ZERO twistor theory) and formally verified in
+Autonomously discovered via dedicated formal verification pipeline (`local verification host`,
 Lean 4 + Mathlib4 (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`,
 standard Lean 4 core axioms only).
 -/
 
-namespace HolidayDysonBetaEdge
+namespace NoncommutativeNonlocal.DysonBetaEdge
 
 -- ============================================================================
 -- PART I: Dumitriu–Edelman O(N) Tridiagonal Beta-Ensemble Spectral Identities
@@ -232,19 +231,19 @@ theorem false_poisson_beta0_avoids_eigenvalue_coalescence_disproof :
   have hcex := h (-2 : ℝ) (-2 : ℝ) (0 : ℝ)
   norm_num at hcex
 
-end HolidayDysonBetaEdge
+end NoncommutativeNonlocal.DysonBetaEdge
 
-#print axioms HolidayDysonBetaEdge.dumitriu_edelman_charpoly_2x2_discriminant
-#print axioms HolidayDysonBetaEdge.dumitriu_edelman_strict_avoidance_nonzero_chi
-#print axioms HolidayDysonBetaEdge.dyson_log_gas_center_of_mass_force_zero_3
-#print axioms HolidayDysonBetaEdge.dyson_log_gas_virial_identity_3
-#print axioms HolidayDysonBetaEdge.dyson_log_gas_virial_identity_4
-#print axioms HolidayDysonBetaEdge.dyson_log_gas_potential_hasDerivAt
-#print axioms HolidayDysonBetaEdge.dyson_log_gas_force_deriv_positive_curvature
-#print axioms HolidayDysonBetaEdge.dyson_ou_2particle_potential_hasDerivAt
-#print axioms HolidayDysonBetaEdge.wigner_catalan_moments_c0_to_c4
-#print axioms HolidayDysonBetaEdge.wigner_stieltjes_quadratic_inverse_r_transform
-#print axioms HolidayDysonBetaEdge.bbp_supercritical_outlier_above_semicircle_edge
-#print axioms HolidayDysonBetaEdge.painleve_ii_airy_scaling_balance
-#print axioms HolidayDysonBetaEdge.tracy_widom_n23_strictly_sharper_than_n12
-#print axioms HolidayDysonBetaEdge.false_poisson_beta0_avoids_eigenvalue_coalescence_disproof
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.dumitriu_edelman_charpoly_2x2_discriminant
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.dumitriu_edelman_strict_avoidance_nonzero_chi
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.dyson_log_gas_center_of_mass_force_zero_3
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.dyson_log_gas_virial_identity_3
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.dyson_log_gas_virial_identity_4
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.dyson_log_gas_potential_hasDerivAt
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.dyson_log_gas_force_deriv_positive_curvature
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.dyson_ou_2particle_potential_hasDerivAt
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.wigner_catalan_moments_c0_to_c4
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.wigner_stieltjes_quadratic_inverse_r_transform
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.bbp_supercritical_outlier_above_semicircle_edge
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.painleve_ii_airy_scaling_balance
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.tracy_widom_n23_strictly_sharper_than_n12
+#print axioms NoncommutativeNonlocal.DysonBetaEdge.false_poisson_beta0_avoids_eigenvalue_coalescence_disproof

@@ -1,10 +1,10 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-5 #1: Discrete-Time Coined Hadamard Quantum Walk (Ballistic O(T) vs Classical Diffusive
+// : Discrete-Time Coined Hadamard Quantum Walk (Ballistic O(T) vs Classical Diffusive
 // O(sqrt(T)) Spreading) & Exact Grover Amplitude Amplification (pi*sqrt(N)/4 Quadratic Speedup
 // + Honest Over-Rotation Oscillatory Wall)!
 
 fn main() {
-    println!("=== WAVE-5 #1 ORACLE: QUANTUM WALK BALLISTIC SPREADING & GROVER AMPLIFICATION ===");
+    println!("=== ORACLE: QUANTUM WALK BALLISTIC SPREADING & GROVER AMPLIFICATION ===");
 
     // 1. 1D Discrete-Time Hadamard Quantum Walk (symmetric initial coin (|0> + i|1>)/sqrt(2)) vs Classical Random Walk for T = 60 steps:
     let t_steps = 60usize;

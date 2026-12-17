@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-2 #4: Non-Adaptive Disjunct Group Testing (Kautz-Singleton Reed-Solomon Matrices)
+// : Non-Adaptive Disjunct Group Testing (Kautz-Singleton Reed-Solomon Matrices)
 // & Coherence-Certified Compressed Sensing (Gershgorin RIP + Orthogonal Matching Pursuit).
 
 // Construct Kautz-Singleton binary test matrix from Reed-Solomon code over F_p (prime p):
@@ -54,7 +54,7 @@ fn comp_decode(t: usize, cols: &[Vec<usize>], defectives: &[usize]) -> Vec<usize
 }
 
 fn main() {
-    println!("=== WAVE-2 #4 ORACLE: KAUTZ-SINGLETON DISJUNCT GROUP TESTING & COHERENCE RIP ===");
+    println!("=== ORACLE: KAUTZ-SINGLETON DISJUNCT GROUP TESTING & COHERENCE RIP ===");
 
     // 1. Exact Kautz-Singleton F_7 (p=7, k=3): T = 49 tests, N = 7^3 = 343 items, w = 7, max_overlap = 2
     // Guaranteed d-disjunct for d = floor((7-1)/2) = 3! (343 / 49 = 7.0x test compression!)

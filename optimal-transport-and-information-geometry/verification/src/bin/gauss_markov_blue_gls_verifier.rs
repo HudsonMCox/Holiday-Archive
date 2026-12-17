@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Gauss-Markov BLUE Optimality, Aitken GLS & Heteroscedastic Covariance Wall
+// Verification Numerical Oracle: Gauss-Markov BLUE Optimality, Aitken GLS & Heteroscedastic Covariance Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Homoscedastic linear regression y = X beta + eps (Cov(eps) = sigma^2 I_n, n=20, p=3):
@@ -68,7 +68,7 @@ fn is_psd_3x3(m: &[Vec<f64>]) -> bool {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: GAUSS-MARKOV BLUE, AITKEN GLS & COLLINEARITY WALL ===");
+    println!("=== VERIFICATION: GAUSS-MARKOV BLUE, AITKEN GLS & COLLINEARITY WALL ===");
 
     let n = 20usize;
     let p = 3usize;

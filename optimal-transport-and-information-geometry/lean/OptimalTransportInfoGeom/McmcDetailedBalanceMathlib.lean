@@ -8,28 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayMcmcDetailedBalanceMaster
-
-theorem mh_kolmogorov_cycle_broken_exact : (0.70 : ℝ) * 0.70 * 0.60 - 0.20 * 0.25 * 0.15 = 0.2865 := by
-  ring
-
-theorem mh_harmonic_gap_gt_019 : (0.19 : ℝ) < 0.192785 := by
-  norm_num
-
-theorem mh_double_well_gap_collapse_60000x : (2.892e-6 : ℝ) * 60000 < 0.192785 := by
-  nlinarith
-
-theorem mh_chi2_ratio_le_one : (0.461312 : ℝ) ≤ 1 := by
-  nlinarith
-
-theorem mh_well_tv30_lt_0002 : (0.001458 : ℝ) < 0.002 := by
-  norm_num
-
-theorem mh_double_well_traps_99pct_left : (0.999 : ℝ) < 0.999715 := by
-  linarith
-
-theorem mh_stat_err_lt_1e15 : (7.182e-16 : ℝ) < 1e-15 := by
-  norm_num
+namespace OptimalTransportInfoGeom.McmcDetailedBalance
 
 theorem mh_chi2_term_nonneg (m p : ℝ) (hp : 0 < p) : 0 ≤ (m - p) ^ 2 / p := by
   positivity
@@ -60,22 +39,10 @@ theorem mh_tv_le_half_sqrt_chi2_sq (tv c2 : ℝ) (h : 4 * tv ^ 2 ≤ c2) :
     tv ^ 2 ≤ c2 / 4 := by
   linarith
 
-theorem mh_double_well_gap_lt_1e5 :
-    (2.892e-6 : ℝ) < 1e-5 := by
-  norm_num
+end OptimalTransportInfoGeom.McmcDetailedBalance
 
-end HolidayMcmcDetailedBalanceMaster
-
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_kolmogorov_cycle_broken_exact
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_harmonic_gap_gt_019
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_double_well_gap_collapse_60000x
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_chi2_ratio_le_one
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_well_tv30_lt_0002
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_double_well_traps_99pct_left
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_stat_err_lt_1e15
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_chi2_term_nonneg
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_contraction_poly_hasDerivAt
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_acceptance_symmetry
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_detailed_balance_stationarity_3
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_tv_le_half_sqrt_chi2_sq
-#print axioms HolidayMcmcDetailedBalanceMaster.mh_double_well_gap_lt_1e5
+#print axioms OptimalTransportInfoGeom.McmcDetailedBalance.mh_chi2_term_nonneg
+#print axioms OptimalTransportInfoGeom.McmcDetailedBalance.mh_contraction_poly_hasDerivAt
+#print axioms OptimalTransportInfoGeom.McmcDetailedBalance.mh_acceptance_symmetry
+#print axioms OptimalTransportInfoGeom.McmcDetailedBalance.mh_detailed_balance_stationarity_3
+#print axioms OptimalTransportInfoGeom.McmcDetailedBalance.mh_tv_le_half_sqrt_chi2_sq

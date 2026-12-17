@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-16 Batch 2 (Suite 177):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 177):
 // Minkowski Convex Body Theorem, Gauss 2D Lattice Reduction (Hermite gamma_2) & Sharp Boundary Wall
 // Zero external crates; compiles with `rustc -O`.
 

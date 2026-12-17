@@ -1,4 +1,4 @@
-# Pesin Entropy Formula, SRB Measures & Singular Dirac Deficit Wall
+# Pesin Entropy Formula, SRB Measures & Singular Dirac Deficit Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -16,14 +16,13 @@ For general invariant measures, **Ruelle's Inequality** yields only $h_{\mathrm{
 | :--- | :--- | :--- | :--- |
 | Hyperbolic toral map $`A = \begin{pmatrix}3 & 2 \\ 1 & 1\end{pmatrix} \in SL(2,\mathbb{Z})`$ | $\lambda_+ = \ln(2 + \sqrt{3}) \approx 1.316958$, $\lambda_+ + \lambda_- = 0$, $\frac{1}{n}\ln N_n \to \lambda_+$ | `pesin_toral_err = 0.000e0`, `sum_lyap_err = 2.22e-16` | PASS |
 | Skew piecewise-expanding Bernoulli ($p_1 = \frac{1}{3}, p_2 = \frac{2}{3}$) | $h_{\mathrm{KS}} = \ln 3 - \frac{2}{3}\ln 2 \approx 0.636514 = \int \ln\lvert T'\rvert\,dx < \ln 2$ | `pesin_skew_err = 0.000e0`, `var_gap = 0.056633` | PASS |
-| Singular Dirac Wall ($\mu = \delta_{(0,0)}$ at saddle) | $\lambda_+ = 1.316958 > 0$, yet $h_{\mathrm{KS}}(\delta_0) = 0$ (100% Pesin deficit) | `wall_dirac_deficit = 1.316958` | PASS (Wall Confirmed) |
+| Singular Dirac Wall ($\mu = \delta_{(0,0)}$ at saddle) | $\lambda_+ = 1.316958 > 0$, yet $h_{\mathrm{KS}}(\delta_0) = 0$ (100% Pesin deficit) | `wall_dirac_deficit = 1.316958` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Evaluating the same hyperbolic matrix $A$ on the singular invariant Dirac measure $\delta_{(0,0)}$ supported at the hyperbolic saddle fixed point retains the full positive Lyapunov exponent $\lambda_+ = \ln(2+\sqrt{3}) \approx 1.3170$ while collapsing metric entropy to $h_{\mathrm{KS}}(\delta_0) = 0$, breaking Pesin's equality by `100%` (`1.3170` nats).
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayPesinEntropyLyapunovSrbMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayPesinEntropyLyapunovSrbVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`PesinEntropyLyapunovSrbMathlib.lean`):** 13 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`PesinEntropyLyapunovSrbStandalone.lean`):** 13 machine-checked theorems (including verified SOS Gram certificates).

@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-5 #6: 3D Bose-Einstein Condensation (BEC) Polylogarithm Li_{3/2}(z) Critical Density
+// : 3D Bose-Einstein Condensation (BEC) Polylogarithm Li_{3/2}(z) Critical Density
 // (zeta(3/2) = 2.612375), Macroscopic Ground-State Fraction 1 - (T/T_c)^{3/2} &
 // Honest 2D Mermin-Wagner / Hohenberg Non-Condensation Logarithmic Divergence Wall!
 
@@ -15,7 +15,7 @@ fn polylog(s: f64, z: f64, terms: usize) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-5 #6 ORACLE: 3D BOSE-EINSTEIN CONDENSATION & 2D LOGARITHMIC NO-BEC WALL ===");
+    println!("=== ORACLE: 3D BOSE-EINSTEIN CONDENSATION & 2D LOGARITHMIC NO-BEC WALL ===");
 
     // 1. Exact Riemann zeta(3/2) = Li_{3/2}(1) via Euler-Maclaurin acceleration (exact = 2.612375348685488)
     let n_em = 4000usize;

@@ -1,9 +1,8 @@
 # Chebyshev Spectral Approximation, Minimax Equioscillation & Runge Phenomenon
 
-- **Mathlib4 Suite:** `HolidayChebyshevSpectralRungeMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayChebyshevSpectralRungeVerified.lean`
+- **Mathlib4 Suite:** `ChebyshevSpectralRungeMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `ChebyshevSpectralRungeStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `chebyshev_spectral_gibbs_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `11` proved + `0` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -15,6 +14,6 @@ $$
 
 ## 2. Verified Formal & Numerical Results
 
-- **Runge Function $1/(1 + 25 x^2)$ Interpolation:** At $N = 16$, Chebyshev beats equispaced by `392.1x`; at $N = 24$, equispaced explodes to `2.5721e2` (`Leb = 1.38e5`) while Chebyshev drops to `8.1657e-3` (`Leb = 2.9844`, **`31,499.0x` sharper**).
+- **Runge Function $1/(1 + 25 x^2)$ Interpolation:** At $N = 16$, Chebyshev outperforms equispaced by `392.1x`; at $N = 24$, equispaced explodes to `2.5721e2` (`Leb = 1.38e5`) while Chebyshev drops to `8.1657e-3` (`Leb = 2.9844`, **`31,499.0x` sharper**).
 - **Minimax Degree-8 Equioscillation:** $\max \lvert T_8 / 128 \rvert = 0.0078125$ (`err = 0.00e0`, `128x` smaller than monic $x^8$).
-- **Honest Non-Analytic Kink Wall ($f(x) = \lvert x \rvert$):** Convergence slows cleanly to algebraic $O(1/N)$ (`0.03719 -> 0.01864`, ratio `2.00x`).
+- **Non-Analytic Kink Wall ($f(x) = \lvert x \rvert$):** Convergence slows cleanly to algebraic $O(1/N)$ (`0.03719 -> 0.01864`, ratio `2.00x`).

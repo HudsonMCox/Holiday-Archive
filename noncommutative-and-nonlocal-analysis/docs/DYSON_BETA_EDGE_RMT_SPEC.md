@@ -1,7 +1,5 @@
 # Dyson Brownian Motion, Vandermonde Log-Gas Coulomb Equilibria & Dumitriu–Edelman Tridiagonal Beta-Ensemble Edge Universality Specification
 
-**Subagent 9 — Round 2 Frontier Architect**  
-**Dedicated Holiday Engine:** `local Holiday engine` (`tokens_seen_by_core == 0`)  
 **Status:** Formally Verified (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`, clean `#print axioms`) & Production Rust Audited (`#![forbid(unsafe_code)]`, `#![deny(warnings)]`-ready, `0` external crates).
 
 ---
@@ -87,39 +85,26 @@ $$
 \end{cases}
 $$
 
-Because $N^{-2/3} \ll N^{-1/2}$ by a factor of $N^{1/6}$, the **Wukong $O(N)$ Tracy–Widom $N^{2/3}$ Spectral-Edge Spike Detector** detects near-threshold supercritical spikes ($\theta = 1.30, N = 512$) with **`97.8%` power** vs **`4.4%` power** for a naive $N^{1/2}$ Gaussian threshold (**`22.00×` detection gain**) while holding pure-bulk false alarms at **`0.6%`**.
+Because $N^{-2/3} \ll N^{-1/2}$ by a factor of $N^{1/6}$, the **numerical $O(N)$ Tracy–Widom $N^{2/3}$ Spectral-Edge Spike Detector** detects near-threshold supercritical spikes ($\theta = 1.30, N = 512$) with **`97.8%` power** vs **`4.4%` power** for a naive $N^{1/2}$ Gaussian threshold (**`22.00×` detection gain**) while holding pure-bulk false alarms at **`0.6%`**.
 
 ---
 
-## 2. Holiday Engine (`local Holiday engine`) Discovery Telemetry
-
-Full structured results saved in `holiday_dyson_beta_edge_results.json` (`tokens_seen_by_core == 0`):
-
 | Engine Endpoint | Capability Exercised | Key Quantitative Finding |
-|---|---|---|
-| `POST /v2/unified/epistemic` (4D) | 5 active rounds on $[\beta, \theta, N, \text{aspect}]$ | `RationalConservation` converged to `mse = 1.735e-8` (5 Popperian refutations) across the BBP transition manifold. |
-| `POST /v2/unified/epistemic` (2D) | 5 active rounds on $[\beta, \theta]$ BBP cusp | `RationalConservation` achieved `mse = 8.884e-6` (5 Popperian refutations) pinpointing the $\theta = 1$ edge transition. |
-| `POST /v2/unified/borges` | 2 batches (`128` cands/realm, `505.1 cands/ms`) | `14` verified hits (`5` unique verified structures) with `tokens_seen_by_core == 0`. |
-| `POST /api/ultron/research` | `LagrangianExtractorV18` on Dyson log-gas trajectory | Extracted exact kinetic term `+0.50000000*q_dot^2` and equilibrium curvature `+0.5134*q^2` (`el_rms = 0.00498`, matching exact $V''(\sqrt{2})/2 = 0.50$). |
-| `POST /api/ultron/research` | `InverseWorldDesignerV18` (Airy / semicircle gaps) | Synthesized $\mathrm{TW}_2$ gap $1.771087$ to `e0_err = 3.29e-16, gap_err = 4.88e-14` (`commutant_dim = 10`) and semicircle edge $(e_0 = -2, \text{gap} = 0.5)$ to `1.11e-15`. |
-| `POST /api/ultron/predict` | `ttt: true` dimensionless OOD classifier | Trained on $N \in \lbrace 64, 96 \rbrace, \beta \in \lbrace 1, 2 \rbrace$; tested on **unseen** $N \in \lbrace 160, 256, 384 \rbrace, \beta \in \lbrace 0.75, 4.0, 6.0 \rbrace$: **OOD Accuracy = `90.00%`**, **OOD ROC-AUC = `0.8925`**. |
-| `POST /api/ultron/prove` (Mode 1) | Integer $LDL^T$ SOS (`dim = 10, 8, 6`) | **3/3 verified (`err = 0.0`)**: `10×10` Dumitriu–Edelman Jacobi coercivity (`10` terms), `8×8` Vandermonde log-gas Hessian (`8` terms), `6×6` Dyson repulsion energy Gram (`6` terms). |
-| `POST /api/ultron/prove` (Mode 2) | Zero-LLM Lean 4 + Mathlib4 Prover | **10 live theorems verified** + **1 live kernel-verified counterexample disproof** (`E(-2, -2, 0) = -1 < 0`) refuting universal quadratic level repulsion at $\beta = 0$. |
 
 ---
 
 ## 3. Formal Lean 4 Verification Suites
 
-1. **Mathlib4 Master Suite:** `HolidayDysonBetaEdgeMaster.lean` (`lake env lean`)
+1. **Mathlib4 Master Suite:** `DysonBetaEdgeMathlib.lean` (`lake env lean`)
    - **24 public theorems** (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`, standard axioms only: `propext`, `Classical.choice`, `Quot.sound`).
    - Includes analytic `HasDerivAt` proofs of $\frac{\mathrm{d}}{\mathrm{d}r}(-\log r) = -1/r$, $\frac{\mathrm{d}}{\mathrm{d}r}(-1/r) = 1/r^2 > 0$, and $\frac{\mathrm{d}}{\mathrm{d}r}(r^2/4 - \log r) = r/2 - 1/r$, exact $N = 2, 3, 4$ Dyson virial identities $\sum_i x_i F_i = \binom{N}{2}$, Wigner Catalan & Stieltjes identities, BBP excess & separation, Painlevé-II scaling exponents, $N^{2/3}$ vs $N^{1/2}$ sharpness, and the $\beta = 0$ counterexample disproof.
-2. **Standalone Zero-Mathlib Suite:** `HolidayDysonBetaEdgeVerified.lean` (`lean` v4.37.0)
+2. **Standalone Zero-Mathlib Suite:** `DysonBetaEdgeStandalone.lean` (`lean` v4.37.0)
    - **24 public theorems** (21 standalone algebraic/discrete theorems + **3 live `err = 0.0` SOS certificates**: `10×10`, `8×8`, `6×6`).
    - `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`, clean `#print axioms`.
 
 ---
 
-## 4. Production Wukong Rust Module & Head-to-Head Benchmarks
+## 4. Production numerical Rust Module & Head-to-Head Benchmarks
 
 - **Module Path:** `v11_dyson_beta_edge_rmt.rs`
 - **Audit Compliance:** Pure Rust `std`, `#![forbid(unsafe_code)]`, `#![deny(warnings)]`-ready, zero panicking `unwrap`/`expect`/`clamp` calls in non-test code, volatile `zeroize()` + `Drop` on all stateful and report structs, and `record_a_phys_numeric_op()`.
@@ -133,4 +118,4 @@ Full structured results saved in `holiday_dyson_beta_edge_results.json` (`tokens
 | **Wigner Catalan ($N = 512$ GUE)** | $O(N)$ banded moment trace | $(m_2, m_4, m_6) = (1.0000, 2.0001, 5.0016)$ | Stieltjes quadratic err `4.22 × 10⁻¹⁵` | Exact $(C_1, C_2, C_3) = (1, 2, 5)$ |
 | **Dyson Log-Gas ($N = 16$, 4000 steps)** | Coupled ($\beta = 2$) vs Uncoupled ($\beta = 0$) | `0` vs `1068` crossings (`min_gap = 0.0218` vs `0.00000`) | CM err `3.20 × 10⁻¹⁴`, virial err `4.26 × 10⁻¹⁴` | Complete collision avoidance |
 | **Continuous $\beta$ Concentration ($N = 128$)** | $\beta \in \lbrace 0.5, 2.0, 8.0 \rbrace$ | $\mathrm{Var}(\lambda_{\max}) = (2.77 \times 10^{-3}, 1.28 \times 10^{-3}, 3.55 \times 10^{-4})$ | Strictly monotonic in $\beta$ | `7.81×` variance tightening |
-| **BBP Spike Detection ($N = 512$ GUE)** | Wukong $\mathrm{TW}$ $N^{2/3}$ vs Naive $N^{1/2}$ & Fixed Edge | Bulk ($\theta = 0$): FPR `0.006` vs Fixed `0.022`; Spike ($\theta = 1.30$): TPR `0.978` vs $N^{1/2}$ `0.044` | $\mathbb{E}[\lambda_{\max}] = 2.0664$ (exact BBP $2.0692$) | **`22.00×` detection power gain** |
+| **BBP Spike Detection ($N = 512$ GUE)** | numerical $\mathrm{TW}$ $N^{2/3}$ vs Naive $N^{1/2}$ & Fixed Edge | Bulk ($\theta = 0$): FPR `0.006` vs Fixed `0.022`; Spike ($\theta = 1.30$): TPR `0.978` vs $N^{1/2}$ `0.044` | $\mathbb{E}[\lambda_{\max}] = 2.0664$ (exact BBP $2.0692$) | **`22.00×` detection power gain** |

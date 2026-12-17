@@ -2,7 +2,7 @@
 // Zero external crates, exact high-order Gauss-Legendre / Simpson time-of-descent quadrature T = int sqrt((1+y'^2)/(2 g y)) dx.
 
 fn main() {
-    println!("=== WAVE-9 #4 ORACLE: EULER-LAGRANGE BRACHISTOCHRONE CYCLOID VS STRAIGHT-LINE WALL ===");
+    println!("=== ORACLE: EULER-LAGRANGE BRACHISTOCHRONE CYCLOID VS STRAIGHT-LINE WALL ===");
     let pi = std::f64::consts::PI;
     // Standard Brachistochrone from (0, 0) to (pi, 2) under gravity g = 1 (y measured downward):
     // Exact Beltrami-Euler-Lagrange minimizer is inverted cycloid of radius R = 1:

@@ -44,7 +44,7 @@ fn solve_pell(d: u128) -> (u128, u128, usize) {
 }
 
 fn main() {
-    println!("=== WAVE-6 #5 ORACLE: CONTINUED FRACTIONS, PELL EQUATION & HURWITZ DIOPHANTINE BOUND ===");
+    println!("=== ORACLE: CONTINUED FRACTIONS, PELL EQUATION & HURWITZ DIOPHANTINE BOUND ===");
     // 1. Famous non-trivial Pell solutions: D = 61 (Bhaskara/Fermat challenge!), D = 13, D = 19, D = 29
     let (x61, y61, per61) = solve_pell(61);
     let res61 = (x61 as i128) * (x61 as i128) - 61i128 * (y61 as i128) * (y61 as i128);

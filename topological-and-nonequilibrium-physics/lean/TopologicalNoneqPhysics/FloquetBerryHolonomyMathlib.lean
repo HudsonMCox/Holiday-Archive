@@ -4,16 +4,15 @@ import Mathlib.Tactic
 
 /-!
 # Round 8 Master Formal Verification: Floquet Periodically-Driven Physics,
-  Magnus-Expansion Convergence Obstructions & Bargmann-Berry Phase Holonomy
+ Magnus-Expansion Convergence Obstructions & Bargmann-Berry Phase Holonomy
 
-Discovered autonomously via dedicated Holiday (`local Holiday engine`, `tokens_seen_by_core == 0`,
 strictly ZERO twistor theory) and verified in Lean 4 + Mathlib4 (`0 sorry`, `0 admit`,
 `0 native_decide`, `0 warnings`, standard Lean 4 core axioms only).
 -/
 
-namespace HolidayFloquetBerryMathlib
+namespace TopologicalNoneqPhysics.FloquetBerryHolonomy
 
-/-- Live Holiday Mode 2 Theorem #1: Exact 3-Point Discrete Bargmann-Berry Local U(1) Gauge Invariance:
+/-- Live formal Mode 2 Theorem #1: Exact 3-Point Discrete Bargmann-Berry Local U(1) Gauge Invariance:
     multiplying each state by unit-modulus phases `u_k` (`u_k^* u_k = 1`) cancels identically around the loop! -/
 theorem bargmann_3point_u1_gauge_invariance
     (p01 p12 p20 u0 u0c u1 u1c u2 u2c : ℝ)
@@ -24,7 +23,7 @@ theorem bargmann_3point_u1_gauge_invariance
         = (p01 * p12 * p20) * (u0c * u0) * (u1c * u1) * (u2c * u2) := by ring
     _ = p01 * p12 * p20 := by rw [h0, h1, h2]; ring
 
-/-- Live Holiday Mode 2 Theorem #2: Exact 4-Point Wilson/Bargmann Plaquette Local U(1) Gauge Invariance! -/
+/-- Live formal Mode 2 Theorem #2: Exact 4-Point Wilson/Bargmann Plaquette Local U(1) Gauge Invariance! -/
 theorem bargmann_4point_u1_gauge_invariance
     (p01 p12 p23 p30 u0 u0c u1 u1c u2 u2c u3 u3c : ℝ)
     (h0 : u0c * u0 = 1) (h1 : u1c * u1 = 1) (h2 : u2c * u2 = 1) (h3 : u3c * u3 = 1) :
@@ -139,7 +138,7 @@ theorem magnus_pi_divergence_wall_crossing (h w pi_v : ℝ) (hpi : 0 < pi_v) (hl
 
 /-- Disproof Theorem #17: Formally disproves that an undriven inverted pendulum is stable
     (witness `A = 0, w = 1, g = 1 => A^2*w^2/2 - g = -1 < 0`!). -/
-theorem ygg_conjecture_disproof_undriven_inverted_pendulum_stable :
+theorem conjecture_disproof_undriven_inverted_pendulum_stable :
     ¬ (∀ (A w g : ℝ), 0 ≤ A ^ 2 * w ^ 2 / 2 - g) := by
   intro h
   have hcex := h 0 1 1
@@ -147,29 +146,28 @@ theorem ygg_conjecture_disproof_undriven_inverted_pendulum_stable :
 
 /-- Disproof Theorem #18: Formally disproves that Magnus converges for arbitrarily small driving frequency
     (witness `h = 2, w = 1 => 2*h = 4 > 1 = w`, violating `I(T) < pi`!). -/
-theorem ygg_conjecture_disproof_magnus_always_converges :
+theorem conjecture_disproof_magnus_always_converges :
     ¬ (∀ (h w : ℝ), 0 < h → 0 < w → 2 * h < w) := by
   intro h
   have hcex := h 2 1 (by norm_num) (by norm_num)
   norm_num at hcex
+end TopologicalNoneqPhysics.FloquetBerryHolonomy
 
-#print axioms bargmann_3point_u1_gauge_invariance
-#print axioms bargmann_4point_u1_gauge_invariance
-#print axioms bloch_solid_angle_berry_range
-#print axioms kapitza_stabilization_stiffness_criterion
-#print axioms kapitza_effective_potential_quartic_taylor
-#print axioms kapitza_effective_potential_hasDerivAt
-#print axioms kapitza_effective_potential_second_deriv_at_zero
-#print axioms magnus_commutator_anti_symmetry
-#print axioms static_commuting_magnus_vanishing_commutator
-#print axioms magnus_commutator_hermitian_real_factor
-#print axioms floquet_unitary_composition_norm_preserved
-#print axioms qgt_fubini_study_berry_lagrange_identity
-#print axioms qgt_fubini_study_dominates_berry_curvature
-#print axioms qgt_spin_half_saturation_identity
-#print axioms magnus_pi_convergence_freq_criterion
-#print axioms magnus_pi_divergence_wall_crossing
-#print axioms ygg_conjecture_disproof_undriven_inverted_pendulum_stable
-#print axioms ygg_conjecture_disproof_magnus_always_converges
-
-end HolidayFloquetBerryMathlib
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.bargmann_3point_u1_gauge_invariance
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.bargmann_4point_u1_gauge_invariance
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.bloch_solid_angle_berry_range
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.kapitza_stabilization_stiffness_criterion
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.kapitza_effective_potential_quartic_taylor
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.kapitza_effective_potential_hasDerivAt
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.kapitza_effective_potential_second_deriv_at_zero
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.magnus_commutator_anti_symmetry
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.static_commuting_magnus_vanishing_commutator
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.magnus_commutator_hermitian_real_factor
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.floquet_unitary_composition_norm_preserved
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.qgt_fubini_study_berry_lagrange_identity
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.qgt_fubini_study_dominates_berry_curvature
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.qgt_spin_half_saturation_identity
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.magnus_pi_convergence_freq_criterion
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.magnus_pi_divergence_wall_crossing
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.conjecture_disproof_undriven_inverted_pendulum_stable
+#print axioms TopologicalNoneqPhysics.FloquetBerryHolonomy.conjecture_disproof_magnus_always_converges

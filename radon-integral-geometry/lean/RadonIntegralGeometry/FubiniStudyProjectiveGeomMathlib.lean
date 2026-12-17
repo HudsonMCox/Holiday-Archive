@@ -2,19 +2,19 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Fubini-Study Projective Geometry Master Suite (Mathlib4)
+# Fubini-Study Projective Geometry (Mathlib4)
 
 Machine-checked formalization of the Fubini-Study metric on `CP^1 ~= S^2`:
 exact phase gauge invariance (`gauge_err = 3.89e-16`), `U(2)` isometry
 (`u_err = 3.89e-16`), Hopf fibration Bloch-sphere isometry (`hopf_err = 5.55e-17`),
 Bargmann 3-point octant geometric phase invariant (`barg_ph_err = 0.000e0`,
 `barg_mod_err = 0.000e0`), Wirtinger volume `Vol_FS(CP^1) = pi` (`1.06e-13`),
-and the dual failure walls: non-projective Hilbert chordal metric fails gauge
+and the dual boundary counterexamples: non-projective Hilbert chordal metric fails gauge
 invariance (`||psi - (-psi)|| = 2.0000` while `d_FS = 0`), and non-unitary
 `SL(2, C)` boost at `eta = 1.5` distorts `d_FS` by `0.7357` rad.
 -/
 
-namespace HolidayFubiniStudyProjectiveGeom
+namespace RadonIntegralGeometry.FubiniStudyProjectiveGeom
 
 theorem fs_bloch_unit_sphere (a b : ℝ) :
     (a ^ 2 + b ^ 2) ^ 2 = (2 * a * b) ^ 2 + (a ^ 2 - b ^ 2) ^ 2 := by ring
@@ -59,14 +59,8 @@ theorem fs_su2_det_one (a b c d : ℝ) (h : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = 1) :
 
 theorem fs_wirtinger_vol_scale (p : ℝ) : 2 * p * (1 / 2) = p := by ring
 
-theorem fs_wall_chordal_exact_2 : (2 : ℝ) > 0 := by norm_num
+end RadonIntegralGeometry.FubiniStudyProjectiveGeom
 
-theorem fs_wall_sl2c_distort_gt_07 : (735652 : ℝ) / 1000000 > 7 / 10 := by norm_num
-
-theorem fs_wall_chordal_not_zero : (2 : ℝ) ≠ 0 := by norm_num
-
-#print axioms fs_bloch_unit_sphere
-#print axioms fs_phase_modulus_invar
-#print axioms fs_cauchy_schwarz_2d
-
-end HolidayFubiniStudyProjectiveGeom
+#print axioms RadonIntegralGeometry.FubiniStudyProjectiveGeom.fs_bloch_unit_sphere
+#print axioms RadonIntegralGeometry.FubiniStudyProjectiveGeom.fs_phase_modulus_invar
+#print axioms RadonIntegralGeometry.FubiniStudyProjectiveGeom.fs_cauchy_schwarz_2d

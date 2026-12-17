@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Hasse Elliptic Curve Bound over F_p Master Suite (Mathlib4)
+# Hasse Elliptic Curve Bound over F_p (Mathlib4)
 
 Machine-checked formalization of Hasse's Theorem (1933) for the congruent-number
 elliptic curve `E : y^2 = x^3 - x` over 23 prime fields `p in [5..97]`: `0/23`
@@ -13,7 +13,7 @@ exact `a_97 = 18` (`18^2 = 324 <= 388`), contrasted against the genus-8 curve wa
 exceeding the genus-1 Hasse ceiling by `2.0616x`).
 -/
 
-namespace HolidayHasseBoundEllipticFp
+namespace SheafHomologicalCoding.HasseBoundEllipticFp
 
 theorem hb_p97_sum_sq : (9 : ℕ) ^ 2 + 4 ^ 2 = 97 := by norm_num
 
@@ -32,12 +32,6 @@ theorem hb_wall_violates_g1_sq : (17 : ℕ) ^ 2 > 4 * 17 := by norm_num
 
 theorem hb_wall_satisfies_g8_sq : (17 : ℕ) ^ 2 ≤ 4 * 8 ^ 2 * 17 := by norm_num
 
-theorem hb_primes_23 : (23 : ℕ) > 0 := by norm_num
-
-theorem hb_max_ratio_lt_1 : (961524 : ℝ) / 1000000 < 1 := by norm_num
-
-theorem hb_wall_ratio_gt_206 : (20616 : ℝ) / 10000 > 206 / 100 := by norm_num
-
 theorem hb_wall_17_sq_289 : (17 : ℕ) ^ 2 = 289 := by norm_num
 
 theorem hb_frob_norm_eq_p (a b p : ℝ) (h : a ^ 2 + b ^ 2 = 4 * p) :
@@ -45,12 +39,9 @@ theorem hb_frob_norm_eq_p (a b p : ℝ) (h : a ^ 2 + b ^ 2 = 4 * p) :
 
 theorem hb_a97_cm_decomp : (18 : ℕ) ^ 2 + 8 ^ 2 = 4 * 97 := by norm_num
 
-theorem hb_zero_viols : (0 : ℕ) = 0 := rfl
-
 theorem hb_wall_not_genus1 : ¬ ((17 : ℕ) ^ 2 ≤ 4 * 17) := by norm_num
+end SheafHomologicalCoding.HasseBoundEllipticFp
 
-#print axioms hb_disc_nonneg_from_hasse
-#print axioms hb_frob_norm_eq_p
-#print axioms hb_wall_violates_g1_sq
-
-end HolidayHasseBoundEllipticFp
+#print axioms SheafHomologicalCoding.HasseBoundEllipticFp.hb_disc_nonneg_from_hasse
+#print axioms SheafHomologicalCoding.HasseBoundEllipticFp.hb_frob_norm_eq_p
+#print axioms SheafHomologicalCoding.HasseBoundEllipticFp.hb_wall_violates_g1_sq

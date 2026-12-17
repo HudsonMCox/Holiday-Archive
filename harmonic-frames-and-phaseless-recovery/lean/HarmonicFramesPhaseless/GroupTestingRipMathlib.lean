@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayGroupTestingRipMaster
+namespace HarmonicFramesPhaseless.GroupTestingRip
 
 theorem kautz_singleton_disjunct_criterion (w d r : ℤ) (h : d * r < w) : 0 < w - d * r := by
   aesop
@@ -62,22 +62,22 @@ theorem rip_delta_pos_implies_invertible (delta x : ℝ) (hd : delta < 1) (hx : 
 
 theorem false_over_capacity_d7_f7_disproof : ¬ ((7 : ℕ) * (3 - 1) < 7) := by norm_num
 
-end HolidayGroupTestingRipMaster
+end HarmonicFramesPhaseless.GroupTestingRip
 
-#print axioms HolidayGroupTestingRipMaster.kautz_singleton_disjunct_criterion
-#print axioms HolidayGroupTestingRipMaster.kautz_singleton_f7_exact_d3
-#print axioms HolidayGroupTestingRipMaster.kautz_singleton_f11_exact_d5
-#print axioms HolidayGroupTestingRipMaster.kautz_singleton_compression_ratio
-#print axioms HolidayGroupTestingRipMaster.gershgorin_rip_lower_bound
-#print axioms HolidayGroupTestingRipMaster.omp_exact_recovery_coherence_margin
-#print axioms HolidayGroupTestingRipMaster.comp_zero_false_negatives_monotone
-#print axioms HolidayGroupTestingRipMaster.disjunct_union_cover_impossible
-#print axioms HolidayGroupTestingRipMaster.kautz_singleton_overlap_degree_bound
-#print axioms HolidayGroupTestingRipMaster.rip_isometry_sandwich_width
-#print axioms HolidayGroupTestingRipMaster.kautz_singleton_disjunct_exact_margin
-#print axioms HolidayGroupTestingRipMaster.kautz_singleton_f7_compression_7x
-#print axioms HolidayGroupTestingRipMaster.kautz_singleton_f11_compression_11x
-#print axioms HolidayGroupTestingRipMaster.gershgorin_rip_upper_lower_symmetry
-#print axioms HolidayGroupTestingRipMaster.welch_coherence_sq_bound_cleared
-#print axioms HolidayGroupTestingRipMaster.rip_delta_pos_implies_invertible
-#print axioms HolidayGroupTestingRipMaster.false_over_capacity_d7_f7_disproof
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.kautz_singleton_disjunct_criterion
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.kautz_singleton_f7_exact_d3
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.kautz_singleton_f11_exact_d5
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.kautz_singleton_compression_ratio
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.gershgorin_rip_lower_bound
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.omp_exact_recovery_coherence_margin
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.comp_zero_false_negatives_monotone
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.disjunct_union_cover_impossible
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.kautz_singleton_overlap_degree_bound
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.rip_isometry_sandwich_width
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.kautz_singleton_disjunct_exact_margin
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.kautz_singleton_f7_compression_7x
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.kautz_singleton_f11_compression_11x
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.gershgorin_rip_upper_lower_symmetry
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.welch_coherence_sq_bound_cleared
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.rip_delta_pos_implies_invertible
+#print axioms HarmonicFramesPhaseless.GroupTestingRip.false_over_capacity_d7_f7_disproof

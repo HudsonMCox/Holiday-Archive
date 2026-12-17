@@ -1,9 +1,9 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-3 #2: Causal Inference, Pearl Do-Calculus Backdoor Adjustment, Simpson's Paradox
+// : Causal Inference, Pearl Do-Calculus Backdoor Adjustment, Simpson's Paradox
 // Reversal & Exact Balke-Pearl Linear-Program Instrumental Variable (IV) Sharp Polytope Bounds!
 
 fn main() {
-    println!("=== WAVE-3 #2 ORACLE: CAUSAL DO-CALCULUS, BACKDOOR ADJUSTMENT & BALKE-PEARL IV BOUNDS ===");
+    println!("=== ORACLE: CAUSAL DO-CALCULUS, BACKDOOR ADJUSTMENT & BALKE-PEARL IV BOUNDS ===");
 
     // 1. Exact Simpson's Paradox Confounded Structural Causal Model (Z -> X, Z -> Y, X -> Y):
     // P(Z=1) = 0.5, P(Z=0) = 0.5.

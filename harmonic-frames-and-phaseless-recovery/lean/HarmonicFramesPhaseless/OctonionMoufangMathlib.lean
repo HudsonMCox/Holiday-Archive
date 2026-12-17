@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayOctonionMoufangMaster
+namespace HarmonicFramesPhaseless.OctonionMoufang
 
 theorem h9_degen_graves_8square_composition (a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 : ℝ) : (a0*b0 - a1*b1 - a2*b2 - a3*b3 - a4*b4 - a5*b5 - a6*b6 - a7*b7) ^ 2 + (a0*b1 + a1*b0 + a2*b3 - a3*b2 + a4*b5 - a5*b4 - a6*b7 + a7*b6) ^ 2 + (a0*b2 - a1*b3 + a2*b0 + a3*b1 + a4*b6 + a5*b7 - a6*b4 - a7*b5) ^ 2 + (a0*b3 + a1*b2 - a2*b1 + a3*b0 + a4*b7 - a5*b6 + a6*b5 - a7*b4) ^ 2 + (a0*b4 - a1*b5 - a2*b6 - a3*b7 + a4*b0 + a5*b1 + a6*b2 + a7*b3) ^ 2 + (a0*b5 + a1*b4 - a2*b7 + a3*b6 - a4*b1 + a5*b0 - a6*b3 + a7*b2) ^ 2 + (a0*b6 + a1*b7 + a2*b4 - a3*b5 - a4*b2 + a5*b3 + a6*b0 - a7*b1) ^ 2 + (a0*b7 - a1*b6 + a2*b5 + a3*b4 - a4*b3 - a5*b2 + a6*b1 + a7*b0) ^ 2 = (a0^2 + a1^2 + a2^2 + a3^2 + a4^2 + a5^2 + a6^2 + a7^2) * (b0^2 + b1^2 + b2^2 + b3^2 + b4^2 + b5^2 + b6^2 + b7^2) := by
   ring
@@ -65,20 +65,20 @@ theorem false_octonion_associativity_disproof :
     ¬ (∀ s : ℤ, s = -s) := by
   intro h; have h1 := h 1; omega
 
-end HolidayOctonionMoufangMaster
+end HarmonicFramesPhaseless.OctonionMoufang
 
-#print axioms HolidayOctonionMoufangMaster.h9_degen_graves_8square_composition
-#print axioms HolidayOctonionMoufangMaster.h9_g2_cross7_orthogonality_u
-#print axioms HolidayOctonionMoufangMaster.h9_g2_cross7_orthogonality_v
-#print axioms HolidayOctonionMoufangMaster.h9_g2_cross7_lagrange_identity
-#print axioms HolidayOctonionMoufangMaster.h9_g2_cross7_antisymmetry
-#print axioms HolidayOctonionMoufangMaster.h9_octonion_real_part_comm
-#print axioms HolidayOctonionMoufangMaster.h9_octonion_conj_involution_c1
-#print axioms HolidayOctonionMoufangMaster.h9_octonion_self_conj_norm
-#print axioms HolidayOctonionMoufangMaster.h9_unit_octonion_layer_isometry
-#print axioms HolidayOctonionMoufangMaster.h9_g2_cross7_cauchy_schwarz_gap
-#print axioms HolidayOctonionMoufangMaster.h9_octonion_non_associativity_witness
-#print axioms HolidayOctonionMoufangMaster.h9_sedenion_zero_divisor_hurwitz_wall
-#print axioms HolidayOctonionMoufangMaster.sedenion_hurwitz_wall_zero_divisor_disproof
-#print axioms HolidayOctonionMoufangMaster.octonion_unit_rotor_norm_const_hasDerivAt
-#print axioms HolidayOctonionMoufangMaster.false_octonion_associativity_disproof
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_degen_graves_8square_composition
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_g2_cross7_orthogonality_u
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_g2_cross7_orthogonality_v
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_g2_cross7_lagrange_identity
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_g2_cross7_antisymmetry
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_octonion_real_part_comm
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_octonion_conj_involution_c1
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_octonion_self_conj_norm
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_unit_octonion_layer_isometry
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_g2_cross7_cauchy_schwarz_gap
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_octonion_non_associativity_witness
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.h9_sedenion_zero_divisor_hurwitz_wall
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.sedenion_hurwitz_wall_zero_divisor_disproof
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.octonion_unit_rotor_norm_const_hasDerivAt
+#print axioms HarmonicFramesPhaseless.OctonionMoufang.false_octonion_associativity_disproof

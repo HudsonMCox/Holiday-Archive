@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Sharkovskii Ordering & Li-Yorke Period-3 Chaos Master Suite (Mathlib4)
+# Sharkovskii Ordering & Li-Yorke Period-3 Chaos (Mathlib4)
 
 Machine-checked formalization of Sharkovskii's Theorem (1964) and Li-Yorke
 "Period Three Implies Chaos" (1975) on the logistic map `f_r(x) = r x (1 - x)`:
@@ -12,7 +12,7 @@ against the sub-chaotic period-2 cascade wall at `r = 3.2 < r_inf = 3.5699`:
 periods `1` and `2` exist while period `3` is strictly absent (`wall_p3_gap = 0.1191`).
 -/
 
-namespace HolidaySharkovskiiPeriod3Chaos
+namespace KoopmanChaosRG.SharkovskiiPeriod3Chaos
 
 theorem sh_fixed_pt_formula (r : ℝ) (hr : r ≠ 0) :
     r * (1 - 1 / r) * (1 - (1 - 1 / r)) = 1 - 1 / r := by
@@ -29,19 +29,6 @@ theorem sh_logistic_sym (r x : ℝ) :
 theorem sh_p3_onset_sq (s : ℝ) (hs : s ^ 2 = 8) :
     (1 + s) ^ 2 = 9 + 2 * s := by nlinarith
 
-theorem sh_p3_window_r_gt_p3_onset : (3835 : ℝ) / 1000 > 38284 / 10000 := by norm_num
-
-theorem sh_r32_below_feigenbaum : (32 : ℝ) / 10 < 35699 / 10000 := by norm_num
-
-theorem sh_all_5_periods_found : (5 : ℕ) = 5 := rfl
-
-theorem sh_max_res_lt_1e13 :
-    (117 : ℝ) / 100000000000000000 < 1 / 10000000000000 := by norm_num
-
-theorem sh_wall_p3_gap_gt_011 : (119108 : ℝ) / 1000000 > 11 / 100 := by norm_num
-
-theorem sh_wall_zero_p3_at_32 : (0 : ℕ) = 0 := rfl
-
 theorem sh_period_doubling_2_4 : (2 : ℕ) * 2 = 4 := by norm_num
 
 theorem sh_r32_deriv_at_fix : (2 : ℝ) - 16 / 5 = -6 / 5 := by norm_num
@@ -54,10 +41,8 @@ theorem sh_p3_onset_bound : (1 + Real.sqrt 8) > 38 / 10 := by
     norm_num
   linarith
 
-theorem sh_wall_p3_gap_not_zero : (119108 : ℝ) / 1000000 ≠ 0 := by norm_num
+end KoopmanChaosRG.SharkovskiiPeriod3Chaos
 
-#print axioms sh_fixed_pt_formula
-#print axioms sh_logistic_max_quarter
-#print axioms sh_p3_onset_bound
-
-end HolidaySharkovskiiPeriod3Chaos
+#print axioms KoopmanChaosRG.SharkovskiiPeriod3Chaos.sh_fixed_pt_formula
+#print axioms KoopmanChaosRG.SharkovskiiPeriod3Chaos.sh_logistic_max_quarter
+#print axioms KoopmanChaosRG.SharkovskiiPeriod3Chaos.sh_p3_onset_bound

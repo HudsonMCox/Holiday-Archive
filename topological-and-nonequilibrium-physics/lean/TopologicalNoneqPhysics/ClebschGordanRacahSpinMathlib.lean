@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday SU(2) Clebsch-Gordan Unitarity & Casimir Decomposition Master Suite (Mathlib4)
+# SU(2) Clebsch-Gordan Unitarity & Casimir Decomposition (Mathlib4)
 
 Machine-checked formalization of SU(2) angular-momentum tensor decomposition
 `3 x 3 = 1 + 3 + 5` (`j_1 = j_2 = 1 -> J in {0, 1, 2}`): exact `9x9` orthogonal
@@ -12,7 +12,7 @@ diagonalization `CG J^2 CG^T = diag(6,6,6,6,6, 2,2,2, 0)` (`casimir_err = 1.78e-
 sector wall (`J(J+1) = 12` exceeds maximal Casimir eigenvalue `6` by `6.0000`).
 -/
 
-namespace HolidayClebschGordanRacahSpin
+namespace TopologicalNoneqPhysics.ClebschGordanRacahSpin
 
 theorem cg_dim_decomp_3x3 : (1 : ℕ) + 3 + 5 = 3 * 3 := by norm_num
 
@@ -38,18 +38,9 @@ theorem cg_wall_j3_casimir_12 : (3 : ℕ) * (3 + 1) = 12 := by norm_num
 
 theorem cg_wall_j3_gap_6 : (12 : ℕ) - 6 = 6 := by norm_num
 
-theorem cg_wall_j3_exceeds_max : (12 : ℕ) > 6 := by norm_num
-
-theorem cg_orth_err_lt_1e14 :
-    (222 : ℝ) / 1000000000000000000 < 1 / 100000000000000 := by norm_num
-
-theorem cg_casimir_err_lt_1e14 :
-    (178 : ℝ) / 100000000000000000 < 1 / 100000000000000 := by norm_num
-
 theorem cg_wall_j3_forbidden_triangle : ¬ ((3 : ℕ) ≤ 1 + 1) := by norm_num
+end TopologicalNoneqPhysics.ClebschGordanRacahSpin
 
-#print axioms cg_dim_decomp_3x3
-#print axioms cg_trace_j2_36
-#print axioms cg_wall_j3_forbidden_triangle
-
-end HolidayClebschGordanRacahSpin
+#print axioms TopologicalNoneqPhysics.ClebschGordanRacahSpin.cg_dim_decomp_3x3
+#print axioms TopologicalNoneqPhysics.ClebschGordanRacahSpin.cg_trace_j2_36
+#print axioms TopologicalNoneqPhysics.ClebschGordanRacahSpin.cg_wall_j3_forbidden_triangle

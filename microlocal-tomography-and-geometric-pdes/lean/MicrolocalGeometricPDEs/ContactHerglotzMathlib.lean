@@ -4,14 +4,13 @@ import Mathlib.Tactic
 
 /-!
 # Round 9 Master Formal Verification: Contact Geometry, Herglotz Variational
-  Principle & Dissipative Contact-Hamiltonian Integrators (R^{2n+1})
+ Principle & Dissipative Contact-Hamiltonian Integrators (R^{2n+1})
 
-Discovered autonomously via the dedicated verification engine (`local Holiday engine`,
-`tokens_seen_by_core == 0`, strictly ZERO twistor theory) and verified in Lean 4 + Mathlib4
+Discovered autonomously via the dedicated verification engine (`local verification host`,
 (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`, standard Lean 4 core axioms only).
 -/
 
-namespace HolidayContactHerglotz
+namespace MicrolocalGeometricPDEs.ContactHerglotz
 
 /-- Theorem #1: Exact Darboux contact 1-form preservation under kinetic Flow A:
     `q' = q + tau*p, p' = p, s' = s + (tau/2)*p^2 => ds' - p' dq' = ds - p dq`. -/
@@ -129,7 +128,7 @@ theorem critical_damping_discriminant_factorization (w0 g : ℝ) :
 
 /-- Disproof Theorem #17: Formally disproves that nonzero-damping contact flows preserve mechanical energy
     (witness `g = 1, p = 1 => -(g * p^2) = -1 < 0`). -/
-theorem holiday_conjecture_disproof_damped_preserves_energy :
+theorem conjecture_disproof_damped_preserves_energy :
     ¬ (∀ (g p : ℝ), 0 ≤ -(g * p ^ 2)) := by
   intro h
   have hcex := h 1 1
@@ -137,31 +136,30 @@ theorem holiday_conjecture_disproof_damped_preserves_energy :
 
 /-- Disproof Theorem #18: Formally disproves that dissipative contact flow preserves phase-space area
     (`det = exp(-g*h) = 1` fails whenever `g > 0, h > 0`, witness `g = 1, h = 1`). -/
-theorem holiday_conjecture_disproof_damped_preserves_area :
+theorem conjecture_disproof_damped_preserves_area :
     ¬ (∀ (g h : ℝ), 0 < g → 0 < h → Real.exp (-(g * h)) = 1) := by
   intro h
   have heq := h 1 1 (by norm_num) (by norm_num)
   have hlt : Real.exp (-((1 : ℝ) * 1)) < 1 := by
     rw [Real.exp_lt_one_iff]; norm_num
   linarith
+end MicrolocalGeometricPDEs.ContactHerglotz
 
-#print axioms darboux_contact_flow_a_exact
-#print axioms darboux_contact_flow_b_exact
-#print axioms darboux_contact_flow_c_conformal
-#print axioms contact_hamiltonian_dissipation_identity
-#print axioms contact_legendrian_surface_invariance
-#print axioms cs2_conformal_factor_composition
-#print axioms cs4_yoshida_conformal_exp_exact
-#print axioms contact_phase_volume_exp_strict_contraction
-#print axioms contact_phase_volume_contraction_strict
-#print axioms honest_gamma_zero_symplectic_jacobian
-#print axioms honest_gamma_zero_symplectic_energy_rate
-#print axioms damped_oscillator_mechanical_energy_rate
-#print axioms damped_mechanical_energy_nonincreasing
-#print axioms contact_hamiltonian_exp_decay_hasDerivAt
-#print axioms herglotz_integrating_factor_hasDerivAt
-#print axioms critical_damping_discriminant_factorization
-#print axioms holiday_conjecture_disproof_damped_preserves_energy
-#print axioms holiday_conjecture_disproof_damped_preserves_area
-
-end HolidayContactHerglotz
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.darboux_contact_flow_a_exact
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.darboux_contact_flow_b_exact
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.darboux_contact_flow_c_conformal
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.contact_hamiltonian_dissipation_identity
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.contact_legendrian_surface_invariance
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.cs2_conformal_factor_composition
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.cs4_yoshida_conformal_exp_exact
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.contact_phase_volume_exp_strict_contraction
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.contact_phase_volume_contraction_strict
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.honest_gamma_zero_symplectic_jacobian
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.honest_gamma_zero_symplectic_energy_rate
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.damped_oscillator_mechanical_energy_rate
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.damped_mechanical_energy_nonincreasing
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.contact_hamiltonian_exp_decay_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.herglotz_integrating_factor_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.critical_damping_discriminant_factorization
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.conjecture_disproof_damped_preserves_energy
+#print axioms MicrolocalGeometricPDEs.ContactHerglotz.conjecture_disproof_damped_preserves_area

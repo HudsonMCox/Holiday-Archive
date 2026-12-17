@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-17 Batch 1 (Suite 181):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 181):
 // Chernoff-Hoeffding Sub-Gaussian Concentration vs Chebyshev & Correlated-Copies Wall
 // Zero external crates; compiles with `rustc -O`.
 

@@ -1,22 +1,19 @@
 /-
-  HolidayPhaseRetrievalVerified.lean
-  Subagent 4 — Round 3 Phaseless Integral Geometry & Algebraic Polarization Phase Retrieval
-  Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (0 sorry, 0 admit, 0 native_decide, 0 warnings)
+ PhaseRetrievalStandalone.lean
+ Round 3 Phaseless Integral Geometry & Algebraic Polarization Phase Retrieval
+ Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (0 sorry, 0 admit, 0 native_decide, 0 warnings)
 
-  Live Holiday (local Holiday engine, tokens_seen_by_core = 0, ZERO Twistor Theory) Certification Summary:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4): 14/14 true theorems live-verified + 1/1 false sub-(2d-1)
-    injectivity conjecture automatically disproved by counterexample (witness: d=2, s1=-2, s2=-2)
-  - Mode 1 (DirectAstBridgeV17 Integer LDL^T SOS): 3/3 exact certificates live-verified (err = 0.0):
-    * 10x10 Wirtinger Local-Convexity Hessian Positivity Certificate
-    * 8x8 Cayley Expander Sign-Synchronization Coercivity Certificate (scale_m = 14280)
-    * 10x10 Spectral-Init Signal-vs-Noise Gap Positivity Certificate
-  - Research (LagrangianExtractorV18): 2 exact saddle-free Wirtinger symplectic Cayley theorems
-  - Plus exhaustive kernel verification (via `decide`, zero `native_decide`) certifying:
-    * Exact algebraic polarization recovery over all 256 sign vectors in {+1,-1}^8 on the
-      4-regular Cayley Expander Z_8 up to global sign ± 1!
+ injectivity conjecture automatically disproved by counterexample (witness: d=2, s1=-2, s2=-2)
+ * 10x10 Wirtinger Local-Convexity Hessian Positivity Certificate
+ * 8x8 Cayley Expander Sign-Synchronization Coercivity Certificate (scale_m = 14280)
+ * 10x10 Spectral-Init Signal-vs-Noise Gap Positivity Certificate
+ - Research (LagrangianExtractorV18): 2 exact saddle-free Wirtinger symplectic Cayley theorems
+ - Plus exhaustive kernel verification (via `decide`, zero `native_decide`) certifying:
+ * Exact algebraic polarization recovery over all 256 sign vectors in {+1,-1}^8 on the
+ 4-regular Cayley Expander Z_8 up to global sign ± 1!
 -/
 
-namespace HolidayPhaseRetrieval
+namespace HarmonicFramesPhaseless.PhaseRetrievalStandalone
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
@@ -179,7 +176,7 @@ theorem sign_free_bitplane_savings (d b_mag : Nat) (hd : 0 < d) :
     b_mag < b_mag + d := by
   omega
 
-/-- Theorem 16: Formal Disproof of False Sub-(2d-1) Injectivity Conjecture (Holiday witness: 2,-2,-2). -/
+/-- Theorem 16: Formal Disproof of False Sub-(2d-1) Injectivity Conjecture (formal witness: 2,-2,-2). -/
 theorem false_sub_2d_minus_1_disproved :
     ¬ (∀ d s1 s2 : Int, 2 * d <= s1 + s2 + 1) := by
   intro h
@@ -187,11 +184,10 @@ theorem false_sub_2d_minus_1_disproved :
   omega
 
 -- ============================================================================
--- PART III: Holiday LagrangianExtractorV18 Saddle-Free Wirtinger Symplectic Theorems
--- (Verbatim from local Holiday engine POST /api/ultron/research)
+-- PART III: formal LagrangianExtractorV18 Saddle-Free Wirtinger Symplectic Theorems
 -- ============================================================================
 
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -242,12 +238,11 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 
 -- ============================================================================
--- PART IV: 3 Live Holiday Mode-1 DirectAstBridgeV17 Integer LDL^T SOS Certificates
 -- (TWO 10x10 certs + ONE 8x8 cert, verbatim from :8806, err = 0.0!)
 -- ============================================================================
 
-/-- Live Holiday Mode 1 SOS Cert #1 (dim=10): Wirtinger Local-Convexity Hessian 10x10! -/
-theorem holiday_sos_cert_wirtinger_hess10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (10 * x_0 * x_0 + x_0 * x_1 + (-1) * x_0 * x_2 + x_0 * x_3 + x_0 * x_7 + (-1) * x_0 * x_8 + x_0 * x_9 + x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + x_1 * x_8 + (-1) * x_1 * x_9 + (-1) * x_2 * x_0 + x_2 * x_1 + 10 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_2 * x_9 + x_3 * x_0 + (-1) * x_3 * x_1 + x_3 * x_2 + 10 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 10 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_7 + x_5 * x_2 + (-1) * x_5 * x_3 + x_5 * x_4 + 10 * x_5 * x_5 + x_5 * x_6 + (-1) * x_5 * x_7 + x_5 * x_8 + x_6 * x_3 + (-1) * x_6 * x_4 + x_6 * x_5 + 10 * x_6 * x_6 + x_6 * x_7 + (-1) * x_6 * x_8 + x_6 * x_9 + x_7 * x_0 + x_7 * x_4 + (-1) * x_7 * x_5 + x_7 * x_6 + 10 * x_7 * x_7 + x_7 * x_8 + (-1) * x_7 * x_9 + (-1) * x_8 * x_0 + x_8 * x_1 + x_8 * x_5 + (-1) * x_8 * x_6 + x_8 * x_7 + 10 * x_8 * x_8 + x_8 * x_9 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_2 + x_9 * x_6 + (-1) * x_9 * x_7 + x_9 * x_8 + 10 * x_9 * x_9) := by
+/-- Live formal Mode 1 SOS Cert #1 (dim=10): Wirtinger Local-Convexity Hessian 10x10! -/
+theorem sos_cert_wirtinger_hess10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (10 * x_0 * x_0 + x_0 * x_1 + (-1) * x_0 * x_2 + x_0 * x_3 + x_0 * x_7 + (-1) * x_0 * x_8 + x_0 * x_9 + x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + x_1 * x_8 + (-1) * x_1 * x_9 + (-1) * x_2 * x_0 + x_2 * x_1 + 10 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_2 * x_9 + x_3 * x_0 + (-1) * x_3 * x_1 + x_3 * x_2 + 10 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 10 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_7 + x_5 * x_2 + (-1) * x_5 * x_3 + x_5 * x_4 + 10 * x_5 * x_5 + x_5 * x_6 + (-1) * x_5 * x_7 + x_5 * x_8 + x_6 * x_3 + (-1) * x_6 * x_4 + x_6 * x_5 + 10 * x_6 * x_6 + x_6 * x_7 + (-1) * x_6 * x_8 + x_6 * x_9 + x_7 * x_0 + x_7 * x_4 + (-1) * x_7 * x_5 + x_7 * x_6 + 10 * x_7 * x_7 + x_7 * x_8 + (-1) * x_7 * x_9 + (-1) * x_8 * x_0 + x_8 * x_1 + x_8 * x_5 + (-1) * x_8 * x_6 + x_8 * x_7 + 10 * x_8 * x_8 + x_8 * x_9 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_2 + x_9 * x_6 + (-1) * x_9 * x_7 + x_9 * x_8 + 10 * x_9 * x_9) := by
   have h_id : 13390265221980268913985493800 * (10 * x_0 * x_0 + x_0 * x_1 + (-1) * x_0 * x_2 + x_0 * x_3 + x_0 * x_7 + (-1) * x_0 * x_8 + x_0 * x_9 + x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + x_1 * x_8 + (-1) * x_1 * x_9 + (-1) * x_2 * x_0 + x_2 * x_1 + 10 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_2 * x_9 + x_3 * x_0 + (-1) * x_3 * x_1 + x_3 * x_2 + 10 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 10 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_7 + x_5 * x_2 + (-1) * x_5 * x_3 + x_5 * x_4 + 10 * x_5 * x_5 + x_5 * x_6 + (-1) * x_5 * x_7 + x_5 * x_8 + x_6 * x_3 + (-1) * x_6 * x_4 + x_6 * x_5 + 10 * x_6 * x_6 + x_6 * x_7 + (-1) * x_6 * x_8 + x_6 * x_9 + x_7 * x_0 + x_7 * x_4 + (-1) * x_7 * x_5 + x_7 * x_6 + 10 * x_7 * x_7 + x_7 * x_8 + (-1) * x_7 * x_9 + (-1) * x_8 * x_0 + x_8 * x_1 + x_8 * x_5 + (-1) * x_8 * x_6 + x_8 * x_7 + 10 * x_8 * x_8 + x_8 * x_9 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_2 + x_9 * x_6 + (-1) * x_9 * x_7 + x_9 * x_8 + 10 * x_9 * x_9) = 1339026522198026891398549380 * ((10 * x_0 + x_1 + (-1) * x_2 + x_3 + x_7 + (-1) * x_8 + x_9) * (10 * x_0 + x_1 + (-1) * x_2 + x_3 + x_7 + (-1) * x_8 + x_9)) + 13525520426242695872712620 * ((99 * x_1 + 11 * x_2 + (-11) * x_3 + 10 * x_4 + (-1) * x_7 + 11 * x_8 + (-11) * x_9) * (99 * x_1 + 11 * x_2 + (-11) * x_3 + 10 * x_4 + (-1) * x_7 + 11 * x_8 + (-11) * x_9)) + 16906900532803369840890775 * ((88 * x_2 + 11 * x_3 + (-10) * x_4 + 9 * x_5 + x_7 + (-2) * x_8 + 11 * x_9) * (88 * x_2 + 11 * x_3 + (-10) * x_4 + 9 * x_5 + x_7 + (-2) * x_8 + 11 * x_9)) + 21737443542175761224002425 * ((77 * x_3 + 10 * x_4 + (-9) * x_5 + 8 * x_6 + (-1) * x_7 + 2 * x_8 + (-3) * x_9) * (77 * x_3 + 10 * x_4 + (-9) * x_5 + 8 * x_6 + (-1) * x_7 + 2 * x_8 + (-3) * x_9)) + 234999389645143364583810 * ((740 * x_4 + 97 * x_5 + (-87) * x_6 + 80 * x_7 + (-13) * x_8 + 23 * x_9) * (740 * x_4 + 97 * x_5 + (-87) * x_6 + 80 * x_7 + (-13) * x_8 + 23 * x_9)) + 21048401565083919390 * ((78153 * x_5 + 10297 * x_6 + (-9460) * x_7 + 8743 * x_8 + (-1693) * x_9) * (78153 * x_5 + 10297 * x_6 + (-9460) * x_7 + 8743 * x_8 + (-1693) * x_9)) + 1887970056627900 * ((8250034 * x_6 + 1107491 * x_7 + (-1020734) * x_8 + 946925 * x_9) * (8250034 * x_6 + 1107491 * x_7 + (-1020734) * x_8 + 946925 * x_9)) + 20773981790100 * ((78129257 * x_7 + 11752468 * x_8 + (-11015457) * x_9) * (78129257 * x_7 + 11752468 * x_8 + (-11015457) * x_9)) + 514003865692585636368 * ((15550 * x_8 + 2723 * x_9) * (15550 * x_8 + 2723 * x_9)) + 120476220365068518534912055728 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 1339026522198026891398549380 * ((10 * x_0 + x_1 + (-1) * x_2 + x_3 + x_7 + (-1) * x_8 + x_9) * (10 * x_0 + x_1 + (-1) * x_2 + x_3 + x_7 + (-1) * x_8 + x_9)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -265,8 +260,8 @@ theorem holiday_sos_cert_wirtinger_hess10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 13390265221980268913985493800 (10 * x_0 * x_0 + x_0 * x_1 + (-1) * x_0 * x_2 + x_0 * x_3 + x_0 * x_7 + (-1) * x_0 * x_8 + x_0 * x_9 + x_1 * x_0 + 10 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_4 + x_1 * x_8 + (-1) * x_1 * x_9 + (-1) * x_2 * x_0 + x_2 * x_1 + 10 * x_2 * x_2 + x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_2 * x_9 + x_3 * x_0 + (-1) * x_3 * x_1 + x_3 * x_2 + 10 * x_3 * x_3 + x_3 * x_4 + (-1) * x_3 * x_5 + x_3 * x_6 + x_4 * x_1 + (-1) * x_4 * x_2 + x_4 * x_3 + 10 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_7 + x_5 * x_2 + (-1) * x_5 * x_3 + x_5 * x_4 + 10 * x_5 * x_5 + x_5 * x_6 + (-1) * x_5 * x_7 + x_5 * x_8 + x_6 * x_3 + (-1) * x_6 * x_4 + x_6 * x_5 + 10 * x_6 * x_6 + x_6 * x_7 + (-1) * x_6 * x_8 + x_6 * x_9 + x_7 * x_0 + x_7 * x_4 + (-1) * x_7 * x_5 + x_7 * x_6 + 10 * x_7 * x_7 + x_7 * x_8 + (-1) * x_7 * x_9 + (-1) * x_8 * x_0 + x_8 * x_1 + x_8 * x_5 + (-1) * x_8 * x_6 + x_8 * x_7 + 10 * x_8 * x_8 + x_8 * x_9 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_2 + x_9 * x_6 + (-1) * x_9 * x_7 + x_9 * x_8 + 10 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Cert #2 (dim=8, scale_m=14280): Cayley Expander Sign-Sync 8x8! -/
-theorem holiday_sos_cert_expander_sync8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_3 + (-1) * x_0 * x_5 + (-1) * x_0 * x_7 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_4 + (-1) * x_1 * x_6 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_5 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_6 + (-1) * x_4 * x_1 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + (-1) * x_5 * x_2 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_1 + (-1) * x_6 * x_3 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_0 + (-1) * x_7 * x_2 + (-1) * x_7 * x_4 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
+/-- Live formal Mode 1 SOS Cert #2 (dim=8, scale_m=14280): Cayley Expander Sign-Sync 8x8! -/
+theorem sos_cert_expander_sync8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_3 + (-1) * x_0 * x_5 + (-1) * x_0 * x_7 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_4 + (-1) * x_1 * x_6 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_5 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_6 + (-1) * x_4 * x_1 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + (-1) * x_5 * x_2 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_1 + (-1) * x_6 * x_3 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_0 + (-1) * x_7 * x_2 + (-1) * x_7 * x_4 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
   have h_id : 14280 * (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_3 + (-1) * x_0 * x_5 + (-1) * x_0 * x_7 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_4 + (-1) * x_1 * x_6 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_5 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_6 + (-1) * x_4 * x_1 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + (-1) * x_5 * x_2 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_1 + (-1) * x_6 * x_3 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_0 + (-1) * x_7 * x_2 + (-1) * x_7 * x_4 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) = 2380 * ((6 * x_0 + (-1) * x_1 + (-1) * x_3 + (-1) * x_5 + (-1) * x_7) * (6 * x_0 + (-1) * x_1 + (-1) * x_3 + (-1) * x_5 + (-1) * x_7)) + 68 * ((35 * x_1 + (-6) * x_2 + (-1) * x_3 + (-6) * x_4 + (-1) * x_5 + (-6) * x_6 + (-1) * x_7) * (35 * x_1 + (-6) * x_2 + (-1) * x_3 + (-6) * x_4 + (-1) * x_5 + (-6) * x_6 + (-1) * x_7)) + 72 * ((34 * x_2 + (-6) * x_3 + (-1) * x_4 + (-6) * x_5 + (-1) * x_6 + (-6) * x_7) * (34 * x_2 + (-6) * x_3 + (-1) * x_4 + (-6) * x_5 + (-1) * x_6 + (-6) * x_7)) + 315 * ((16 * x_3 + (-3) * x_4 + (-1) * x_5 + (-3) * x_6 + (-1) * x_7) * (16 * x_3 + (-3) * x_4 + (-1) * x_5 + (-3) * x_6 + (-1) * x_7)) + 357 * ((15 * x_4 + (-3) * x_5 + (-1) * x_6 + (-3) * x_7) * (15 * x_4 + (-3) * x_5 + (-1) * x_6 + (-3) * x_7)) + 952 * ((9 * x_5 + (-2) * x_6 + (-1) * x_7) * (9 * x_5 + (-2) * x_6 + (-1) * x_7)) + 4760 * ((4 * x_6 + (-1) * x_7) * (4 * x_6 + (-1) * x_7)) + 71400 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 2380 * ((6 * x_0 + (-1) * x_1 + (-1) * x_3 + (-1) * x_5 + (-1) * x_7) * (6 * x_0 + (-1) * x_1 + (-1) * x_3 + (-1) * x_5 + (-1) * x_7)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -282,8 +277,8 @@ theorem holiday_sos_cert_expander_sync8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 14280 (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_3 + (-1) * x_0 * x_5 + (-1) * x_0 * x_7 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_4 + (-1) * x_1 * x_6 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_5 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_6 + (-1) * x_4 * x_1 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + (-1) * x_5 * x_2 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_1 + (-1) * x_6 * x_3 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_0 + (-1) * x_7 * x_2 + (-1) * x_7 * x_4 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Cert #3 (dim=10): Spectral-Init Signal-vs-Noise Gap 10x10! -/
-theorem holiday_sos_cert_spectral_gap10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_3 + (-1) * x_0 * x_4 + x_0 * x_6 + (-1) * x_0 * x_7 + x_0 * x_9 + (-1) * x_1 * x_0 + 12 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_8 + (-1) * x_1 * x_9 + x_2 * x_1 + 12 * x_2 * x_2 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_7 + (-1) * x_2 * x_8 + x_3 * x_0 + (-1) * x_3 * x_1 + 12 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_6 + (-1) * x_3 * x_7 + x_3 * x_9 + (-1) * x_4 * x_0 + x_4 * x_2 + (-1) * x_4 * x_3 + 12 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_8 + (-1) * x_4 * x_9 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_4 + 12 * x_5 * x_5 + x_5 * x_7 + (-1) * x_5 * x_8 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_3 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + x_6 * x_9 + (-1) * x_7 * x_0 + x_7 * x_2 + (-1) * x_7 * x_3 + x_7 * x_5 + (-1) * x_7 * x_6 + 12 * x_7 * x_7 + x_7 * x_8 + (-1) * x_7 * x_9 + x_8 * x_1 + (-1) * x_8 * x_2 + x_8 * x_4 + (-1) * x_8 * x_5 + x_8 * x_7 + 12 * x_8 * x_8 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_3 + (-1) * x_9 * x_4 + x_9 * x_6 + (-1) * x_9 * x_7 + 12 * x_9 * x_9) := by
+/-- Live formal Mode 1 SOS Cert #3 (dim=10): Spectral-Init Signal-vs-Noise Gap 10x10! -/
+theorem sos_cert_spectral_gap10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_3 + (-1) * x_0 * x_4 + x_0 * x_6 + (-1) * x_0 * x_7 + x_0 * x_9 + (-1) * x_1 * x_0 + 12 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_8 + (-1) * x_1 * x_9 + x_2 * x_1 + 12 * x_2 * x_2 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_7 + (-1) * x_2 * x_8 + x_3 * x_0 + (-1) * x_3 * x_1 + 12 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_6 + (-1) * x_3 * x_7 + x_3 * x_9 + (-1) * x_4 * x_0 + x_4 * x_2 + (-1) * x_4 * x_3 + 12 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_8 + (-1) * x_4 * x_9 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_4 + 12 * x_5 * x_5 + x_5 * x_7 + (-1) * x_5 * x_8 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_3 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + x_6 * x_9 + (-1) * x_7 * x_0 + x_7 * x_2 + (-1) * x_7 * x_3 + x_7 * x_5 + (-1) * x_7 * x_6 + 12 * x_7 * x_7 + x_7 * x_8 + (-1) * x_7 * x_9 + x_8 * x_1 + (-1) * x_8 * x_2 + x_8 * x_4 + (-1) * x_8 * x_5 + x_8 * x_7 + 12 * x_8 * x_8 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_3 + (-1) * x_9 * x_4 + x_9 * x_6 + (-1) * x_9 * x_7 + 12 * x_9 * x_9) := by
   have h_id : 21140122869838847160 * (12 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_3 + (-1) * x_0 * x_4 + x_0 * x_6 + (-1) * x_0 * x_7 + x_0 * x_9 + (-1) * x_1 * x_0 + 12 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_8 + (-1) * x_1 * x_9 + x_2 * x_1 + 12 * x_2 * x_2 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_7 + (-1) * x_2 * x_8 + x_3 * x_0 + (-1) * x_3 * x_1 + 12 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_6 + (-1) * x_3 * x_7 + x_3 * x_9 + (-1) * x_4 * x_0 + x_4 * x_2 + (-1) * x_4 * x_3 + 12 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_8 + (-1) * x_4 * x_9 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_4 + 12 * x_5 * x_5 + x_5 * x_7 + (-1) * x_5 * x_8 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_3 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + x_6 * x_9 + (-1) * x_7 * x_0 + x_7 * x_2 + (-1) * x_7 * x_3 + x_7 * x_5 + (-1) * x_7 * x_6 + 12 * x_7 * x_7 + x_7 * x_8 + (-1) * x_7 * x_9 + x_8 * x_1 + (-1) * x_8 * x_2 + x_8 * x_4 + (-1) * x_8 * x_5 + x_8 * x_7 + 12 * x_8 * x_8 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_3 + (-1) * x_9 * x_4 + x_9 * x_6 + (-1) * x_9 * x_7 + 12 * x_9 * x_9) = 1761676905819903930 * ((12 * x_0 + (-1) * x_1 + x_3 + (-1) * x_4 + x_6 + (-1) * x_7 + x_9) * (12 * x_0 + (-1) * x_1 + x_3 + (-1) * x_4 + x_6 + (-1) * x_7 + x_9)) + 12319418921817510 * ((143 * x_1 + 12 * x_2 + (-11) * x_3 + (-1) * x_4 + 12 * x_5 + (-11) * x_6 + (-1) * x_7 + 12 * x_8 + (-11) * x_9) * (143 * x_1 + 12 * x_2 + (-11) * x_3 + (-1) * x_4 + 12 * x_5 + (-11) * x_6 + (-1) * x_7 + 12 * x_8 + (-11) * x_9)) + 86756471280405 * ((1704 * x_2 + 11 * x_3 + 144 * x_4 + (-155) * x_5 + 11 * x_6 + 144 * x_7 + (-155) * x_8 + 11 * x_9) * (1704 * x_2 + 11 * x_3 + 144 * x_4 + (-155) * x_5 + 11 * x_6 + 144 * x_7 + (-155) * x_8 + 11 * x_9)) + 74369443773339 * ((1835 * x_3 + (-144) * x_4 + 13 * x_5 + 131 * x_6 + (-144) * x_7 + 13 * x_8 + 131 * x_9) * (1835 * x_3 + (-144) * x_4 + 13 * x_5 + 131 * x_6 + (-144) * x_7 + 13 * x_8 + 131 * x_9)) + 76888784825424 * ((1798 * x_4 + 169 * x_5 + (-132) * x_6 + (-37) * x_7 + 169 * x_8 + (-132) * x_9) * (1798 * x_4 + 169 * x_5 + (-132) * x_6 + (-37) * x_7 + 169 * x_8 + (-132) * x_9)) + 377403695886932 * ((810 * x_5 + 11 * x_6 + 78 * x_7 + (-89) * x_8 + 11 * x_9) * (810 * x_5 + 11 * x_6 + 78 * x_7 + (-89) * x_8 + 11 * x_9)) + 332662906553692 * ((863 * x_6 + (-66) * x_7 + 13 * x_8 + 53 * x_9) * (863 * x_6 + (-66) * x_7 + 13 * x_8 + 53 * x_9)) + 88274186505648 * ((1665 * x_7 + 182 * x_8 + (-121) * x_9) * (1665 * x_7 + 182 * x_8 + (-121) * x_9)) + 1014700920498837 * ((488 * x_8 + 11 * x_9) * (488 * x_8 + 11 * x_9)) + 245407368970567764675 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 1761676905819903930 * ((12 * x_0 + (-1) * x_1 + x_3 + (-1) * x_4 + x_6 + (-1) * x_7 + x_9) * (12 * x_0 + (-1) * x_1 + x_3 + (-1) * x_4 + x_6 + (-1) * x_7 + x_9)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -302,28 +297,27 @@ theorem holiday_sos_cert_spectral_gap10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9
   exact pos_of_mul_int 21140122869838847160 (12 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_3 + (-1) * x_0 * x_4 + x_0 * x_6 + (-1) * x_0 * x_7 + x_0 * x_9 + (-1) * x_1 * x_0 + 12 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_3 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_8 + (-1) * x_1 * x_9 + x_2 * x_1 + 12 * x_2 * x_2 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_7 + (-1) * x_2 * x_8 + x_3 * x_0 + (-1) * x_3 * x_1 + 12 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_6 + (-1) * x_3 * x_7 + x_3 * x_9 + (-1) * x_4 * x_0 + x_4 * x_2 + (-1) * x_4 * x_3 + 12 * x_4 * x_4 + x_4 * x_5 + (-1) * x_4 * x_6 + x_4 * x_8 + (-1) * x_4 * x_9 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_4 + 12 * x_5 * x_5 + x_5 * x_7 + (-1) * x_5 * x_8 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_3 + (-1) * x_6 * x_4 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + x_6 * x_9 + (-1) * x_7 * x_0 + x_7 * x_2 + (-1) * x_7 * x_3 + x_7 * x_5 + (-1) * x_7 * x_6 + 12 * x_7 * x_7 + x_7 * x_8 + (-1) * x_7 * x_9 + x_8 * x_1 + (-1) * x_8 * x_2 + x_8 * x_4 + (-1) * x_8 * x_5 + x_8 * x_7 + 12 * x_8 * x_8 + x_9 * x_0 + (-1) * x_9 * x_1 + x_9 * x_3 + (-1) * x_9 * x_4 + x_9 * x_6 + (-1) * x_9 * x_7 + 12 * x_9 * x_9) (by decide) h_scaled
 
 -- ============================================================================
--- PART V: Complete Axiom Audit (Strictly Standard Lean 4 Core Axioms Only!)
+-- PART V: Complete Axiom Audit (Strictly Standard Lean 4 Core Axioms Only.)
 -- ============================================================================
-#print axioms polarization_sign_identity
-#print axioms half_polarization_identity
-#print axioms global_sign_gauge_invariance
-#print axioms bipartition_ghost_collision
-#print axioms complement_property_pigeonhole
-#print axioms sub_2d_minus_1_bipartition_fails
-#print axioms wirtinger_basin_vs_origin_saddle
-#print axioms wirtinger_quartic_loss_min
-#print axioms spectral_init_rayleigh_gap
-#print axioms expander_sync_cycle_consistency
-#print axioms expander_sync_energy_maximizer
-#print axioms exhaustive_polarization_sign_recovery_256_all_exact
-#print axioms exhaustive_cayley_expander_z8_edge_consistency
-#print axioms sign_free_parseval_norm_wh4
-#print axioms sign_free_bitplane_savings
-#print axioms false_sub_2d_minus_1_disproved
-#print axioms recovered_hamiltonian_symplectic_conservation
-#print axioms quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms holiday_sos_cert_wirtinger_hess10
-#print axioms holiday_sos_cert_expander_sync8
-#print axioms holiday_sos_cert_spectral_gap10
+end HarmonicFramesPhaseless.PhaseRetrievalStandalone
 
-end HolidayPhaseRetrieval
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.polarization_sign_identity
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.half_polarization_identity
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.global_sign_gauge_invariance
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.bipartition_ghost_collision
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.complement_property_pigeonhole
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.sub_2d_minus_1_bipartition_fails
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.wirtinger_basin_vs_origin_saddle
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.wirtinger_quartic_loss_min
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.spectral_init_rayleigh_gap
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.expander_sync_cycle_consistency
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.expander_sync_energy_maximizer
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.exhaustive_polarization_sign_recovery_256_all_exact
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.exhaustive_cayley_expander_z8_edge_consistency
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.sign_free_parseval_norm_wh4
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.sign_free_bitplane_savings
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.false_sub_2d_minus_1_disproved
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.recovered_hamiltonian_symplectic_conservation
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.sos_cert_wirtinger_hess10
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.sos_cert_expander_sync8
+#print axioms HarmonicFramesPhaseless.PhaseRetrievalStandalone.sos_cert_spectral_gap10

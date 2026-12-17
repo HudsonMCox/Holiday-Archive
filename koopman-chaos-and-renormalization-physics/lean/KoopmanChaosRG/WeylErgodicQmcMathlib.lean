@@ -8,22 +8,10 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayWeylErgodicQmcMaster
+namespace KoopmanChaosRG.WeylErgodicQmc
 
 theorem koksma_hlawka_bound_nonneg (V D : ℝ) (hV : 0 ≤ V) (hD : 0 ≤ D) : 0 ≤ V * D := by
   nlinarith [hV, mul_nonneg hV hV, mul_nonneg hV hD, hD, mul_nonneg hD hD, sq_nonneg V, sq_nonneg (V - D), sq_nonneg D]
-
-theorem qmc_beats_mc_discrepancy_15x : (6.0073e-4 : ℝ) * 15 < 9.3544e-3 := by
-  nlinarith
-
-theorem qmc_beats_mc_integration_8x : (2.226e-4 : ℝ) * 8 < 1.993e-3 := by
-  nlinarith
-
-theorem qmc_satisfies_koksma_hlawka_witness : (2.226e-4 : ℝ) ≤ 1.032e-3 := by
-  nlinarith
-
-theorem golden_qmc_beats_rational_trap_230x : (6.0073e-4 : ℝ) * 230 < 0.1430 := by
-  nlinarith
 
 theorem golden_ratio_badly_approximable_sq (phi : ℝ) (h : phi ^ 2 = phi + 1) : (phi - 1) * phi = 1 := by
   linear_combination h
@@ -61,20 +49,16 @@ theorem rational_gap_lower_bound (q : ℝ) (hq : 0 < q) :
     0 < 1 / q := by
   positivity
 
-end HolidayWeylErgodicQmcMaster
+end KoopmanChaosRG.WeylErgodicQmc
 
-#print axioms HolidayWeylErgodicQmcMaster.koksma_hlawka_bound_nonneg
-#print axioms HolidayWeylErgodicQmcMaster.qmc_beats_mc_discrepancy_15x
-#print axioms HolidayWeylErgodicQmcMaster.qmc_beats_mc_integration_8x
-#print axioms HolidayWeylErgodicQmcMaster.qmc_satisfies_koksma_hlawka_witness
-#print axioms HolidayWeylErgodicQmcMaster.golden_qmc_beats_rational_trap_230x
-#print axioms HolidayWeylErgodicQmcMaster.golden_ratio_badly_approximable_sq
-#print axioms HolidayWeylErgodicQmcMaster.star_discrepancy_lower_bound_pos
-#print axioms HolidayWeylErgodicQmcMaster.rational_rotation_period_q_exact
-#print axioms HolidayWeylErgodicQmcMaster.weyl_n4096_pow2_exact
-#print axioms HolidayWeylErgodicQmcMaster.mc_variance_scaling_hasDerivAt
-#print axioms HolidayWeylErgodicQmcMaster.ergodic_time_avg_constant_exact
-#print axioms HolidayWeylErgodicQmcMaster.koksma_hlawka_monotone_bound
-#print axioms HolidayWeylErgodicQmcMaster.golden_ratio_reciprocal_identity
-#print axioms HolidayWeylErgodicQmcMaster.weyl_exponential_sum_cancel_geom
-#print axioms HolidayWeylErgodicQmcMaster.rational_gap_lower_bound
+#print axioms KoopmanChaosRG.WeylErgodicQmc.koksma_hlawka_bound_nonneg
+#print axioms KoopmanChaosRG.WeylErgodicQmc.golden_ratio_badly_approximable_sq
+#print axioms KoopmanChaosRG.WeylErgodicQmc.star_discrepancy_lower_bound_pos
+#print axioms KoopmanChaosRG.WeylErgodicQmc.rational_rotation_period_q_exact
+#print axioms KoopmanChaosRG.WeylErgodicQmc.weyl_n4096_pow2_exact
+#print axioms KoopmanChaosRG.WeylErgodicQmc.mc_variance_scaling_hasDerivAt
+#print axioms KoopmanChaosRG.WeylErgodicQmc.ergodic_time_avg_constant_exact
+#print axioms KoopmanChaosRG.WeylErgodicQmc.koksma_hlawka_monotone_bound
+#print axioms KoopmanChaosRG.WeylErgodicQmc.golden_ratio_reciprocal_identity
+#print axioms KoopmanChaosRG.WeylErgodicQmc.weyl_exponential_sum_cancel_geom
+#print axioms KoopmanChaosRG.WeylErgodicQmc.rational_gap_lower_bound

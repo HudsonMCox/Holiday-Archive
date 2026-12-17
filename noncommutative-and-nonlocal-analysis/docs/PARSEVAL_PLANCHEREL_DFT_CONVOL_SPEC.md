@@ -1,4 +1,4 @@
-# Discrete Plancherel–Parseval Unitarity, Donoho–Stark Uncertainty & Wrap-Around Aliasing Wall
+# Discrete Plancherel–Parseval Unitarity, Donoho–Stark Uncertainty & Wrap-Around Aliasing Boundary Analysis
 
 ## 1. Overview & Mathematical Statement
 
@@ -19,12 +19,9 @@ $$
 - **Circular Convolution ($N = 64$)**: `max_err = 2.911e-13`.
 - **Donoho–Stark Dirac Comb Saturation**: $\lvert \mathrm{supp}(f) \rvert = 8$, $\lvert \mathrm{supp}(\hat{f}) \rvert = 8$, product $= 64 = N$.
 
-## 3. Honest Failure Wall: Un-Padded Circular Wrap-Around Aliasing
+## 3. boundary counterexample: Un-Padded Circular Wrap-Around Aliasing
 
 Convolving two length-40 boxcar signals produces a length-$79$ linear support ($40 + 40 - 1 = 79 > 64$). Evaluating the product via an un-padded $N = 64$ circular DFT folds indices $64, \dots, 78$ back onto $0, \dots, 14$, inflating index $0$ from exact `1.0` to `16.0` (`wall_alias_err = 15.000000`). Zero-padding to $N = 128 \ge 79$ eliminates wrap-around aliasing and recovers the exact linear convolution to `2.593e-13`.
 
-## 4. Formal Verification & Holiday Engine Audit
-
-- **Mathlib4 Master (`HolidayParsevalPlancherelDftConvolMaster.lean`)**: Exact Donoho–Stark saturation, complex norm multiplicativity, support length bounds, and wrap-around aliasing wall (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayParsevalPlancherelDftConvolVerified.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` Holiday SOS certificates.
-- **Holiday Live Campaign**: `3/3` SOS verified, zero-LLM Mode-2 proofs verified, and `OOD AUC = 1.0000`.
+- **Mathlib4 Master (`ParsevalPlancherelDftConvolMathlib.lean`)**: Exact Donoho–Stark saturation, complex norm multiplicativity, support length bounds, and wrap-around aliasing wall (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`ParsevalPlancherelDftConvolStandalone.lean`)**: 15 integer/rational core theorems + 3 live `10x10`, `8x8`, `6x6` SOS certificates.

@@ -1,4 +1,4 @@
-# Gauss's Theorema Egregium (Catenoid-Helicoid Isometry) & Sphere-vs-Plane Cartographic Wall
+# Gauss's Theorema Egregium (Catenoid-Helicoid Isometry) & Sphere-vs-Plane Cartographic Boundary Analysis
 
 ## Overview
 
@@ -17,7 +17,7 @@ H_C = H_H = 0.
 $$
 
 1. **Catenoid-Helicoid Isometry**: across 21 stations $u \in [-1.5, 1.5]$, First Fundamental Forms match to `8.882e-16`, Gaussian curvatures match Brioschi's intrinsic formula $-1/\cosh^4 u$ to `1.110e-16`, and mean curvatures vanish to `5.622e-17` — while the extrinsic Second Fundamental Forms differ by $\sqrt{3} = 1.732051$.
-2. **Honest Failure Wall (Cartographic Obstruction, $S^2$ vs $\mathbb{R}^2$)**: $\lvert K_{S^2} - K_{\mathbb{R}^2} \rvert = 1.0 \ne 0$ forbids any local isometry from the sphere to the plane; Mercator's conformal projection inflates area by $\sec^2(60^\circ) = 4.0$ at latitude $60^\circ$.
+2. **boundary counterexample (Cartographic Obstruction, $S^2$ vs $\mathbb{R}^2$)**: $\lvert K_{S^2} - K_{\mathbb{R}^2} \rvert = 1.0 \ne 0$ forbids any local isometry from the sphere to the plane; Mercator's conformal projection inflates area by $\sec^2(60^\circ) = 4.0$ at latitude $60^\circ$.
 
 ## Pure-Rust (`-O`) Oracle Verification Summary
 
@@ -31,5 +31,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`GaussCodazziTheoremaEgregiumMathlib.lean`)**: 16 theorems (intrinsic $K$ invariance, minimal $H = 0$, extrinsic SFF Frobenius separation, derivative identity, and sphere-vs-plane / Mercator disproofs).
-- **Standalone Zero-Mathlib (`GaussCodazziTheoremaEgregiumStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` first fundamental metric, `8x8` Brioschi Theorema Egregium, `6x6` Gauss-Codazzi Weingarten).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`GaussCodazziTheoremaEgregiumStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` first fundamental metric, `8x8` Brioschi Theorema Egregium, `6x6` Gauss-Codazzi Weingarten).

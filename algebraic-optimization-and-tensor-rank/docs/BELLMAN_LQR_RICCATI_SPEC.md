@@ -1,4 +1,4 @@
-# Bellman Optimal LQR Control, Golden-Ratio Algebraic Riccati & Uncontrollable Mode Wall
+# Bellman Optimal LQR Control, Golden-Ratio Algebraic Riccati & Uncontrollable Mode Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -16,7 +16,7 @@ $$
 
 verified across $200/200$ gains to `3.553e-15` (e.g., deadbeat $K = 1$ incurs $J(1) = 2.0 > P^{\ast}$).
 
-## Honest Failure-Wall Control (Uncontrollable Unstable Mode)
+## Failure-Wall Control (Uncontrollable Unstable Mode)
 
 For $A = \operatorname{diag}(2, 0.5)$ and $B = [0, 1]^T$, the Kalman controllability matrix $\mathcal{C} = [B,\, A B]$ has $\det(\mathcal{C}) = 0$ ($\operatorname{rank} = 1 < 2$). The unstable mode $x_{1,t} = 2^t x_{1,0}$ is completely decoupled from $u_t$, forcing the 20-step state cost to explode to $(4^{20} - 1)/3 = 366{,}503{,}875{,}925 > 3.66 \times 10^{11}$ under every possible control law.
 

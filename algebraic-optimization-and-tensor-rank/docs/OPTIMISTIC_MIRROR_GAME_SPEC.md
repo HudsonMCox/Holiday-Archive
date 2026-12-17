@@ -1,9 +1,8 @@
 # Algorithmic Game Theory: Optimistic Mirror Descent (OMD) & Last-Iterate Nash Convergence
 
-- **Mathlib4 Suite:** `HolidayOptimisticMirrorGameMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayOptimisticMirrorGameVerified.lean`
+- **Mathlib4 Suite:** `OptimisticMirrorGameMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `OptimisticMirrorGameStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `optimistic_mirror_game_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `7` proved + `1` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -23,4 +22,4 @@ $$
 
 - **Bilinear Saddle ($\eta = 0.35$, $T = 80$):** Vanilla GDA explodes to $\lVert z_{80} \rVert = 1.0173 \times 10^2$ while Extragradient contracts monotonically (`0` Lyapunov violations) to `1.0579e-2`, matching analytical $(1 - \eta^2 + \eta^4)^{40}$ to machine precision.
 - **Rock–Paper–Scissors Simplex ($\eta = 0.25$, $T = 400$):** Vanilla MWU/Hedge diverges to the simplex boundary (`KL = 6.3618`), whereas Optimistic MWU (OMWU) converges last-iterate to Nash (`KL = 1.253e-4`, `5.1e4x` closer).
-- **Honest Step-Size Wall ($\eta = 1.15 > 1$):** Factor $1 - \eta^2 + \eta^4 = 1.4265 > 1$ triggers clean divergence (`||z_40|| = 1.218e3`).
+- **Step-Size Wall ($\eta = 1.15 > 1$):** Factor $1 - \eta^2 + \eta^4 = 1.4265 > 1$ triggers clean divergence (`||z_40|| = 1.218e3`).

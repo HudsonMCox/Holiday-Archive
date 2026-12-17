@@ -1,4 +1,4 @@
-# Kepler Two-Body Problem, Laplace-Runge-Lenz Hidden Symmetry & Escape Wall
+# Kepler Two-Body Problem, Laplace-Runge-Lenz Hidden Symmetry & Escape Boundary Analysis
 
 ## 1. Domain & Governing Mathematics
 
@@ -10,15 +10,15 @@ $$
 
 is conserved identically, locking bound orbits ($E < 0 \iff e < 1$) into closed ellipses obeying Kepler's Third Law $T^2 / a^3 = 4\pi^2 / \mu$. Above escape velocity $v_{\mathrm{esc}} = \sqrt{2\mu / r}$, total energy turns positive ($E > 0 \iff e > 1$) and trajectories escape along open hyperbolas.
 
-## 2. Pure-Rust Numerical Oracle & Honest Hyperbolic Escape Wall
+## 2. Pure-Rust Numerical Oracle & Hyperbolic Escape Boundary Analysis
 
 | Experiment | Metric | Measured Result |
 | :--- | :--- | :--- |
 | Eccentric Kepler ($e = 0.6$, $5$ orbits, Yoshida-4) | $\max \lvert \Delta L \rvert$, LRL identity err, $\max \lvert \Delta E \rvert$ | $\Delta L = 6.55 \times 10^{-15}$, LRL id err $= 1.11 \times 10^{-16}$, $\Delta E = 7.81 \times 10^{-8}$ |
 | Kepler Third Law ($a = 1, 2, 4, 9$) | $\max \lvert T^2 / a^3 - 4\pi^2 \rvert$ | $0.00 \times 10^0$ exact |
-| Honest Hyperbolic Escape Wall ($v = 1.6 > \sqrt{2}$) | Energy $E$ & radial escape at $T = 20$ | $E = +0.2800 > 0$, escapes to $r = 18.1171$ (unbounded!) |
+| Hyperbolic Escape Wall ($v = 1.6 > \sqrt{2}$) | Energy $E$ & radial escape at $T = 20$ | $E = +0.2800 > 0$, escapes to $r = 18.1171$ (unbounded.) |
 
 ## 3. Formal Verification & Live Campaign Summary
 
-- **Mathlib4 Master (`HolidayKeplerLrlSymplecticMaster.lean`):** Machine-checked proofs of Vis-Viva energy, LRL eccentricity identity, bound vs. hyperbolic classification, Kepler Third Law witnesses, and escape-wall refutations (`0 sorry`, `0` custom axioms).
-- **Standalone Zero-Mathlib Suite (`HolidayKeplerLrlSymplecticVerified.lean`):** Kernel-checked integer orbital mechanics theorems paired with live Mode-1 Sum-of-Squares PSD certificates (`10x10`, `8x8`, `6x6`).
+- **Mathlib4 Master (`KeplerLrlSymplecticMathlib.lean`):** Machine-checked proofs of Vis-Viva energy, LRL eccentricity identity, bound vs. hyperbolic classification, Kepler Third Law witnesses, and escape-wall refutations (`0 sorry`, `0` custom axioms).
+- **Standalone Zero-Mathlib Suite (`KeplerLrlSymplecticStandalone.lean`):** Kernel-checked integer orbital mechanics theorems paired with live Sum-of-Squares PSD certificates (`10x10`, `8x8`, `6x6`).

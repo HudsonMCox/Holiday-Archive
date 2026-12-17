@@ -462,7 +462,7 @@ fn main() {
         }
         "bbp_ood" => {
             // Train on small d=16 spiked Wishart matrices (q in {0.25, 0.50}, 24 samples: 12 supercritical vs 12 subcritical)
-            // Test OOD on unseen larger dimensions d=24, 32 and unseen aspect ratios q in {0.3, 0.6, 0.8} (60 samples!)
+            // Test out-of-sample on unseen larger dimensions d=24, 32 and unseen aspect ratios q in {0.3, 0.6, 0.8} (60 samples!)
             let mut rng = SplitMix64(0xBB90_00D0_2026_9999u64);
             let feat_of = |d: usize, n_s: usize, ell: f64, seed: u64| -> Vec<f64> {
                 let q = (d as f64) / (n_s as f64);

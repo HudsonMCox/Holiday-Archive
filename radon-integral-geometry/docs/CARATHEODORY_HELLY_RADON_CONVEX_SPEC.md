@@ -2,7 +2,7 @@
 
 ## Overview
 
-This suite formally verifies the foundational combinatorial convexity trio in $\mathbb{R}^2$ — Radon's $d+2 = 4$ partition theorem, Carathéodory's $d+1 = 3$ hull representation theorem on a 12-gon, and Helly's $d+1 = 3$ intersection theorem — contrasted with the sharp **Helly pairwise-only failure wall** ($k = 2 < d+1 = 3$) where three lines intersect in all $3/3$ pairs yet have a strictly positive global squared-distance separation of $1.0$.
+This suite formally verifies the foundational combinatorial convexity trio in $\mathbb{R}^2$ — Radon's $d+2 = 4$ partition theorem, Carathéodory's $d+1 = 3$ hull representation theorem on a 12-gon, and Helly's $d+1 = 3$ intersection theorem — contrasted with the sharp **Helly pairwise-only boundary counterexample** ($k = 2 < d+1 = 3$) where three lines intersect in all $3/3$ pairs yet have a strictly positive global squared-distance separation of $1.0$.
 
 ## Mathematical Formulation
 
@@ -32,5 +32,4 @@ certifying $L_1 \cap L_2 \cap L_3 = \emptyset$ globally across all $(x, y) \in \
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`CaratheodoryHellyRadonConvexMathlib.lean`)**: 16 theorems (Radon affine partitions, exact SOS lower bound $\ge 1$ for pairwise Helly failure, derivative identity, and sharpness disproofs).
-- **Standalone Zero-Mathlib (`CaratheodoryHellyRadonConvexStandalone.lean`)**: 18 theorems (15 core exact integer theorems + 3 live Holiday SOS certificates: `10x10` Radon partition affine, `8x8` Carathéodory barycentric, `6x6` Helly intersection gap).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`CaratheodoryHellyRadonConvexStandalone.lean`)**: 18 theorems (15 core exact integer theorems + 3 live SOS certificates: `10x10` Radon partition affine, `8x8` Carathéodory barycentric, `6x6` Helly intersection gap).

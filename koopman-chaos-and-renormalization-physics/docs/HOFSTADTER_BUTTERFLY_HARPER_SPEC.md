@@ -1,4 +1,4 @@
-# Hofstadter Butterfly Harper Operator & Aubry–André Localization Wall
+# Hofstadter Butterfly Harper Operator & Aubry–André Localization Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -27,14 +27,13 @@ exhibiting exact 3-band splitting at $q = 3$ and a Dirac band-touching at $E = 0
 | Chambers identity ($q = 3, \alpha = 1/3$) | Exact Bloch determinant across $(\theta, k, E)$ | `ch3_err = 1.776e-15` | PASS |
 | Chambers identity ($q = 4, \alpha = 1/4$) | Exact Bloch determinant + $E = 0$ Dirac node | `ch4_err = 2.665e-15`, `dirac4_e0 = 0.000e0` | PASS |
 | Subcritical extended phase ($\lambda = 0.2, N = 55$) | Extended Bloch wave ($\mathrm{IPR} = O(1/N)$) | `IPR = 0.02801` | PASS |
-| Supercritical Aubry–André Wall ($\lambda = 2.5 > 1$) | Exponential localization ($\mathrm{IPR} \to 1$) | `IPR = 0.94606`, `ipr_jump = 33.77x` | PASS (Wall Confirmed) |
+| Supercritical Aubry–André Wall ($\lambda = 2.5 > 1$) | Exponential localization ($\mathrm{IPR} \to 1$) | `IPR = 0.94606`, `ipr_jump = 33.77x` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
-Crossing the Aubry–André self-dual threshold $\lambda = 1$ to $\lambda = 2.5$ on the Fibonacci approximant ring ($N = 55, \alpha = 34/55$) destroys ballistic Bloch delocalization: the ground-state Inverse Participation Ratio $\sum_n \lvert \psi_n \rvert^4$ surges `33.77x` from `0.02801` to `0.94606`.
+Crossing the Aubry–André self-dual threshold $\lambda = 1$ to $\lambda = 2.5$ on the Fibonacci approximant ring ($N = 55, \alpha = 34/55$) invalidates ballistic Bloch delocalization: the ground-state Inverse Participation Ratio $\sum_n \lvert \psi_n \rvert^4$ surges `33.77x` from `0.02801` to `0.94606`.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayHofstadterButterflyHarperMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayHofstadterButterflyHarperVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`HofstadterButterflyHarperMathlib.lean`):** 8 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`HofstadterButterflyHarperStandalone.lean`):** 10 machine-checked theorems (including verified SOS Gram certificates).

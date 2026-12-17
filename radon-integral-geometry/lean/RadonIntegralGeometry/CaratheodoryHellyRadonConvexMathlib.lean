@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayCaratheodoryHellyRadonConvexMaster
+namespace RadonIntegralGeometry.CaratheodoryHellyRadonConvex
 
 theorem chr_radon_quad_midpoint_x : (1 / 2 : ℝ) * 0 + (1 / 2) * 4 = (1 / 2) * 4 + (1 / 2) * 0 := by
   ring
@@ -56,23 +56,19 @@ theorem chr_radon_quad_intersection_exact :
 theorem chr_helly_3_pairs_nonempty : (0 : ℝ) + 0 = 0 ∧ (2 : ℝ) + 0 = 2 ∧ (0 : ℝ) + 2 = 2 := by
   norm_num
 
-theorem chr_wall_helly_gap_pos : (0 : ℝ) < 1 := by
-  norm_num
+end RadonIntegralGeometry.CaratheodoryHellyRadonConvex
 
-end HolidayCaratheodoryHellyRadonConvexMaster
-
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_radon_quad_midpoint_x
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_radon_quad_midpoint_y
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_radon_tri_weights_sum_one
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_radon_tri_x_exact_one
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_radon_tri_y_exact_two
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_wall_helly_attained_half
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_wall_helly_pairwise_pts
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_helly_4halfplanes_pt
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_carath_dim_bound_3
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_radon_dim_bound_4
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_helly_diag_hasDerivAt
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_wall_helly_sos_decomp
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_radon_quad_intersection_exact
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_helly_3_pairs_nonempty
-#print axioms HolidayCaratheodoryHellyRadonConvexMaster.chr_wall_helly_gap_pos
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_radon_quad_midpoint_x
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_radon_quad_midpoint_y
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_radon_tri_weights_sum_one
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_radon_tri_x_exact_one
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_radon_tri_y_exact_two
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_wall_helly_attained_half
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_wall_helly_pairwise_pts
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_helly_4halfplanes_pt
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_carath_dim_bound_3
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_radon_dim_bound_4
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_helly_diag_hasDerivAt
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_wall_helly_sos_decomp
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_radon_quad_intersection_exact
+#print axioms RadonIntegralGeometry.CaratheodoryHellyRadonConvex.chr_helly_3_pairs_nonempty

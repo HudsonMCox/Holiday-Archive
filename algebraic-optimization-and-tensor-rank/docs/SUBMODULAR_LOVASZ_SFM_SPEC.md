@@ -1,7 +1,6 @@
 # Submodular Function Minimization (`SFM`), Lovász Extension Choquet Integrals & Fujishige–Wolfe Base-Polytope Duality
 
 **Domain:** Exact Equivalence of Discrete Submodularity and Continuous Lovász-Extension Convexity, Edmonds Base-Polytope Polymatroids, and Fujishige–Wolfe Min-Norm-Point Exact SFM *(strictly zero twistor theory)*.
-**Holiday Discovery Server:** `local Holiday engine` (`tokens_seen_by_core = 0`).
 
 ---
 
@@ -18,7 +17,7 @@ For any submodular set function $F : 2^V \to \mathbb{R}$, its continuous **Lová
 | **`n = 16`** (`2^{16}` exhaustive `-14.152003`) | **`-14.152003`** | **`-14.152003`** | **`1.776e-15`** | `14` | Trapped at `0.000000` |
 | **`n = 32`** | **`-25.489713`** | **`-25.489713`** | **`0.000e0`** | `40` | Trapped at `0.000000` |
 | **`n = 64`** (`2^{64}` infeasible exhaustively) | **`-56.283345`** | **`-56.283345`** | **`5.684e-14`** | `129` | Trapped at `0.000000` |
-| **Honest Modular Control** | Exact `0.000e0` diff vs Greedy | `0.000e0` gap | `0.000e0` | `1` | Exact tie |
+| **Modular Control** | Exact `0.000e0` diff vs Greedy | `0.000e0` gap | `0.000e0` | `1` | Exact tie |
 
 - **Lovász Axioms:** Corner error `4.441e-16`, positive homogeneity `1.776e-14`, **`0 / 100`** midpoint convexity violations; non-submodular violation cleanly detected (`0.4918`).
-- **Holiday Engine Telemetry:** **`14/14`** live Mode-2 proofs, **`3/3` `err = 0.0` SOS certs** (`10×10`, `8×8`, `6×6`), **`OOD ROC-AUC = 0.9678`**, **`29` unique Borges discoveries**.
+- **formal Engine Telemetry:** **`14/14`** live proofs, **`3/3` `err = 0.0` SOS certs** (`10×10`, `8×8`, `6×6`), **`out-of-sample ROC-AUC = 0.9678`**, **`29` unique symbolic discoveries**.

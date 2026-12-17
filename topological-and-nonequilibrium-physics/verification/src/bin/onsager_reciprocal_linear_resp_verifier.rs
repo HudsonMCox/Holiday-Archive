@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-19 Batch 2 Suite 3:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 3:
 // Onsager Reciprocal Relations, Positive Entropy Production & Casimir-Hall / Second-Law Walls
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

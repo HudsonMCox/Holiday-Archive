@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-2 #5: Discrete-Time Algebraic Riccati Equation (DARE), Kalman Filter Covariance
+// : Discrete-Time Algebraic Riccati Equation (DARE), Kalman Filter Covariance
 // Monotonicity, Thompson-Metric Contraction & Exact Observability-Rank Failure Wall.
 
 fn mat_mul2(a: [[f64; 2]; 2], b: [[f64; 2]; 2]) -> [[f64; 2]; 2] {
@@ -60,7 +60,7 @@ fn min_eig2(m: [[f64; 2]; 2]) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-2 #5 ORACLE: DISCRETE ALGEBRAIC RICCATI (DARE), JOSEPH FORM & OBSERVABILITY ===");
+    println!("=== ORACLE: DISCRETE ALGEBRAIC RICCATI (DARE), JOSEPH FORM & OBSERVABILITY ===");
 
     // 1. Observable Unstable Double-Integrator (pos/vel tracking, dt=0.2, Q=0.05 I, R=0.25)
     let a = [[1.0, 0.2], [0.0, 1.0]];

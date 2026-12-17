@@ -1,14 +1,13 @@
 /-!
-# Standalone Zero-Mathlib Formal Verification (Round 9):
-  Contact Geometry, Herglotz Variational Principle & Dissipative
-  Contact-Hamiltonian Integrators on R^{2n+1} (Zero External Imports!)
+# Standalone Zero-Mathlib Formal Verification :
+ Contact Geometry, Herglotz Variational Principle & Dissipative
+ Contact-Hamiltonian Integrators on R^{2n+1} (Zero External Imports.)
 
 Verified under standalone Lean 4.37.0 (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`,
 standard core axioms only). Includes 18 standalone integer theorems + 3 verbatim live
-DirectAstBridgeV17 SOS certificates (`10x10`, `8x8`, `6x6`, `err = 0.0`, total 21 declarations).
 -/
 
-namespace HolidayContactHerglotz
+namespace MicrolocalGeometricPDEs.ContactHerglotzStandalone
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
@@ -143,13 +142,11 @@ theorem canonical_contact_damping_regimes_witness :
   decide
 
 -- ============================================================================
--- PART III: Three Live DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
--- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, err = 0.0)
 -- ============================================================================
 
 /-- Live Mode 1 SOS Certificate #1 (10x10): Contact-Lyapunov Damped-Oscillator Modified-Energy Hessian
     (dim = 10, scale_m = 81846658968908851974801221685, n_sos_terms = 10, err = 0.0). -/
-theorem holiday_sos_cert_contact_lyapunov_hessian_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + (-2) * x_7 * x_8 + (-2) * x_8 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) := by
+theorem sos_contact_lyapunov_hessian_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + (-2) * x_7 * x_8 + (-2) * x_8 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) := by
   have h_id : 81846658968908851974801221685 * (9 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + (-2) * x_7 * x_8 + (-2) * x_8 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) = 9094073218767650219422357965 * ((9 * x_0 + (-2) * x_1) * (9 * x_0 + (-2) * x_1)) + 118104846996982470382108545 * ((77 * x_1 + (-18) * x_2) * (77 * x_1 + (-18) * x_2)) + 1617874616397020142220665 * ((657 * x_2 + (-154) * x_3) * (657 * x_2 + (-154) * x_3)) + 22225931393857368590721 * ((5605 * x_3 + (-1314) * x_4) * (5605 * x_3 + (-1314) * x_4)) + 305381703698774309641 * ((47817 * x_4 + (-11210) * x_5) * (47817 * x_4 + (-11210) * x_5)) + 4195945043013509585 * ((407933 * x_5 + (-95634) * x_6) * (407933 * x_5 + (-95634) * x_6)) + 57652318095615705 * ((3480129 * x_6 + (-815866) * x_7) * (3480129 * x_6 + (-815866) * x_7)) + 792143327434785 * ((29689429 * x_7 + (-6960258) * x_8) * (29689429 * x_7 + (-6960258) * x_8)) + 10884055885737 * ((253284345 * x_8 + (-59378858) * x_9) * (253284345 * x_8 + (-59378858) * x_9)) + 698244395582472952134273726297 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 9094073218767650219422357965 * ((9 * x_0 + (-2) * x_1) * (9 * x_0 + (-2) * x_1)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -169,7 +166,7 @@ theorem holiday_sos_cert_contact_lyapunov_hessian_10x10 (x_0 x_1 x_2 x_3 x_4 x_5
 
 /-- Live Mode 1 SOS Certificate #2 (8x8): Herglotz Action-Curvature Gram
     (dim = 8, scale_m = 2447094254927285057814720, n_sos_terms = 8, err = 0.0). -/
-theorem holiday_sos_cert_herglotz_action_curvature_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (11 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 11 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 11 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 11 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 11 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-2) * x_5 * x_4 + 11 * x_5 * x_5 + (-2) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-2) * x_6 * x_5 + 11 * x_6 * x_6 + (-2) * x_6 * x_7 + x_7 * x_5 + (-2) * x_7 * x_6 + 11 * x_7 * x_7) := by
+theorem sos_herglotz_action_curvature_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (11 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 11 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 11 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 11 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 11 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-2) * x_5 * x_4 + 11 * x_5 * x_5 + (-2) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-2) * x_6 * x_5 + 11 * x_6 * x_6 + (-2) * x_6 * x_7 + x_7 * x_5 + (-2) * x_7 * x_6 + 11 * x_7 * x_7) := by
   have h_id : 2447094254927285057814720 * (11 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 11 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 11 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 11 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 11 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-2) * x_5 * x_4 + 11 * x_5 * x_5 + (-2) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-2) * x_6 * x_5 + 11 * x_6 * x_6 + (-2) * x_6 * x_7 + x_7 * x_5 + (-2) * x_7 * x_6 + 11 * x_7 * x_7) = 222463114084298641619520 * ((11 * x_0 + (-2) * x_1 + x_2) * (11 * x_0 + (-2) * x_1 + x_2)) + 1901394137472637962560 * ((117 * x_1 + (-20) * x_2 + 11 * x_3) * (117 * x_1 + (-20) * x_2 + 11 * x_3)) + 16867206058225014184 * ((1240 * x_2 + (-214) * x_3 + 117 * x_4) * (1240 * x_2 + (-214) * x_3 + 117 * x_4)) + 601115780935829016 * ((6566 * x_3 + (-1133) * x_4 + 620 * x_5) * (6566 * x_3 + (-1133) * x_4 + 620 * x_5)) + 5359695469687845 * ((69536 * x_4 + (-11999) * x_5 + 6566 * x_6) * (69536 * x_4 + (-11999) * x_5 + 6566 * x_6)) + 11947189361107 * ((1472805 * x_5 + (-254146) * x_6 + 139072 * x_7) * (1472805 * x_5 + (-254146) * x_6 + 139072 * x_7)) + 38455805740352 * ((820913 * x_6 + (-141656) * x_7) * (820913 * x_6 + (-141656) * x_7)) + 25915295522420629333968960 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 222463114084298641619520 * ((11 * x_0 + (-2) * x_1 + x_2) * (11 * x_0 + (-2) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -187,7 +184,7 @@ theorem holiday_sos_cert_herglotz_action_curvature_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 
 
 /-- Live Mode 1 SOS Certificate #3 (6x6): Contact-Nesterov Acceleration Coercivity Gram
     (dim = 6, scale_m = 80943408, n_sos_terms = 6, err = 0.0). -/
-theorem holiday_sos_cert_contact_nesterov_coercivity_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 8 * x_5 * x_5) := by
+theorem sos_contact_nesterov_coercivity_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 8 * x_5 * x_5) := by
   have h_id : 80943408 * (8 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 8 * x_5 * x_5) = 10117926 * ((8 * x_0 + (-1) * x_1 + (-1) * x_2) * (8 * x_0 + (-1) * x_1 + (-1) * x_2)) + 160602 * ((63 * x_1 + (-9) * x_2 + (-8) * x_3) * (63 * x_1 + (-9) * x_2 + (-8) * x_3)) + 214136 * ((54 * x_2 + (-8) * x_3 + (-7) * x_4) * (54 * x_2 + (-8) * x_3 + (-7) * x_4)) + 14413 * ((208 * x_3 + (-31) * x_4 + (-27) * x_5) * (208 * x_3 + (-31) * x_4 + (-27) * x_5)) + 3 * ((14413 * x_4 + (-2151) * x_5) * (14413 * x_4 + (-2151) * x_5)) + 623159784 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 10117926 * ((8 * x_0 + (-1) * x_1 + (-1) * x_2) * (8 * x_0 + (-1) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -204,26 +201,26 @@ theorem holiday_sos_cert_contact_nesterov_coercivity_6x6 (x_0 x_1 x_2 x_3 x_4 x_
 -- ============================================================================
 -- Axiom Audit (strictly standard Lean 4 core axioms only, zero sorryAx)
 -- ============================================================================
-#print axioms darboux_contact_flow_a_int
-#print axioms darboux_contact_flow_b_int
-#print axioms darboux_contact_flow_c_conformal_int
-#print axioms contact_hamiltonian_dissipation_int
-#print axioms contact_legendrian_invariance_int
-#print axioms cs2_conformal_factor_int
-#print axioms cs4_yoshida_weight_conservation_int
-#print axioms cs2_phase_jacobian_det_int
-#print axioms contact_phase_volume_contraction_int
-#print axioms damped_oscillator_energy_rate_int
-#print axioms damped_mechanical_energy_nonincreasing_int
-#print axioms honest_gamma_zero_symplectic_int
-#print axioms herglotz_integrating_factor_algebra_int
-#print axioms critical_damping_discriminant_int
-#print axioms reeb_vector_field_normalization_int
-#print axioms contact_conformal_scaling_composition_int
-#print axioms damped_preserves_energy_disproof
-#print axioms canonical_contact_damping_regimes_witness
-#print axioms holiday_sos_cert_contact_lyapunov_hessian_10x10
-#print axioms holiday_sos_cert_herglotz_action_curvature_8x8
-#print axioms holiday_sos_cert_contact_nesterov_coercivity_6x6
+end MicrolocalGeometricPDEs.ContactHerglotzStandalone
 
-end HolidayContactHerglotz
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.darboux_contact_flow_a_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.darboux_contact_flow_b_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.darboux_contact_flow_c_conformal_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.contact_hamiltonian_dissipation_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.contact_legendrian_invariance_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.cs2_conformal_factor_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.cs4_yoshida_weight_conservation_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.cs2_phase_jacobian_det_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.contact_phase_volume_contraction_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.damped_oscillator_energy_rate_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.damped_mechanical_energy_nonincreasing_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.honest_gamma_zero_symplectic_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.herglotz_integrating_factor_algebra_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.critical_damping_discriminant_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.reeb_vector_field_normalization_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.contact_conformal_scaling_composition_int
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.damped_preserves_energy_disproof
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.canonical_contact_damping_regimes_witness
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.sos_contact_lyapunov_hessian_10x10
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.sos_herglotz_action_curvature_8x8
+#print axioms MicrolocalGeometricPDEs.ContactHerglotzStandalone.sos_contact_nesterov_coercivity_6x6

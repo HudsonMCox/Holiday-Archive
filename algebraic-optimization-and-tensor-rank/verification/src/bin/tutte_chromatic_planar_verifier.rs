@@ -55,7 +55,7 @@ fn chromatic_poly(n: usize, edges: &[(usize, usize)]) -> Vec<i64> {
 }
 
 fn main() {
-    println!("=== WAVE-7 #2 ORACLE: CHROMATIC POLYNOMIAL DELETION-CONTRACTION & KURATOWSKI WALL ===");
+    println!("=== ORACLE: CHROMATIC POLYNOMIAL DELETION-CONTRACTION & KURATOWSKI WALL ===");
     // 1. Exact deletion-contraction chromatic polynomials on K4, C5, W5 (wheel with 5 vertices), Petersen-subgraph K3,3
     let k4_edges = vec![(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)];
     let pk4 = chromatic_poly(4, &k4_edges);

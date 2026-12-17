@@ -1,9 +1,8 @@
 # Causal Do-Calculus, Pearl Backdoor Adjustment & Balke–Pearl IV Polytopes
 
-- **Mathlib4 Suite:** `HolidayCausalDoCalculusIvMaster.lean`
-- **Standalone Zero-Mathlib Suite:** `HolidayCausalDoCalculusIvVerified.lean`
+- **Mathlib4 Suite:** `CausalDoCalculusIvMathlib.lean`
+- **Standalone Zero-Mathlib Suite:** `CausalDoCalculusIvStandalone.lean`
 - **Pure-Rust Numerical Oracle:** `causal_docalculus_iv_oracle.rs`
-- **Live Holiday Campaign Summary:** SOS `3/3`, Mode-2 `11` proved + `1` disproved, OOD AUC `1.0000`.
 
 ## 1. Mathematical Overview
 
@@ -19,4 +18,4 @@ Under **unmeasured confounding** $U$ with a binary instrumental variable $Z \to 
 
 - **Simpson's Paradox Reversal:** Naive observational difference `-0.300000` (wrong sign) vs Pearl Backdoor ATE `+0.100000000000` (`err = 2.776e-17`).
 - **Balke–Pearl Sharp IV Polytope (`true ACE = +0.4500`):** Naive association `+0.1500` (biased by `0.3000`); Manski `[-0.4250, +0.5750]` (`width = 1.0000`) vs Balke–Pearl `[+0.1500, +0.4500]` (`width = 0.3000`, `3.33x` tighter, strictly certifies $\mathrm{ACE} > 0$).
-- **Honest Weak-Instrument Wall ($Z \perp X$):** Interval width collapses to `1.0000`, matching Manski's no-IV bound identically.
+- **Weak-Instrument Wall ($Z \perp X$):** Interval width collapses to `1.0000`, matching Manski's no-IV bound identically.

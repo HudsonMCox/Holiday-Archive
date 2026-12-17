@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-15 Batch 2 (Suite 169):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 169):
 // Vandermonde Determinant Product Formula, Lagrange Partition of Unity & Coalescing/Conditioning Wall
 // Zero external crates; compiles with `rustc -O`.
 

@@ -1,22 +1,19 @@
 /-
-  HolidaySphericalHodgeDecVerified.lean
-  Round 3 — Spherical-Mean (Wave-Equation / Photoacoustic) Radon Inversion,
-  3D-Huygens vs 2D-Tail Parity Obstruction, & Discrete Exterior Calculus (DEC)
-  Hodge-Helmholtz 1-Form Optical-Flow Compression.
-  Consolidated Standalone Lean 4 (Zero-Mathlib, Zero-sorry, Zero-warning) Verification Suite.
+ SphericalHodgeDecStandalone.lean
+ Round 3 — Spherical-Mean (Wave-Equation / Photoacoustic) Radon Inversion,
+ 3D-Huygens vs 2D-Tail Parity Obstruction, & Discrete Exterior Calculus (DEC)
+ Hodge-Helmholtz 1-Form Optical-Flow Compression.
+ Consolidated Standalone Lean 4 (Zero-Mathlib, Zero-sorry, Zero-warning) Verification Suite.
 
-  Summary of Live Holiday (local Holiday engine, tokens_seen_by_core = 0) Formal Certifications:
-  - Mode 2 (Zero-LLM Lean 4 + Mathlib4 Prover): 15 live-verified theorems + 2 kernel-verified
-    counterexample disproofs (verified independently in HolidaySphericalHodgeDecMaster.lean)
-  - Mode 1 (DirectAstBridgeV17 SOS): 3 exact integer LDL^T SOS certificates live-verified:
-      * 10x10 Discrete Hodge 1-Form Laplacian L_1 Coercivity Gram (dim=10, err=0.0)
-      * 8x8 EPD Spherical Wave-Energy Stiffness Gram (dim=8, err=0.0)
-      * 6x6 3-Way Hodge-Helmholtz Energy Metric Gram (dim=6, err=0.0)
-  - LagrangianExtractorV18: Auto-synthesized Zero-Mathlib Symplectic Cayley Conservation
-    theorems for the Holiday-invented EPD Wave Lagrangian (euler_lagrange_rms = 0.00667)
+ counterexample disproofs (verified independently in SphericalHodgeDecMathlib.lean)
+ * 10x10 Discrete Hodge 1-Form Laplacian L_1 Coercivity Gram (dim=10, err=0.0)
+ * 8x8 EPD Spherical Wave-Energy Stiffness Gram (dim=8, err=0.0)
+ * 6x6 3-Way Hodge-Helmholtz Energy Metric Gram (dim=6, err=0.0)
+ - LagrangianExtractorV18: Auto-synthesized Zero-Mathlib Symplectic Cayley Conservation
+ theorems for the formal-invented EPD Wave Lagrangian (euler_lagrange_rms = 0.00667)
 -/
 
-namespace HolidaySphericalHodgeDec
+namespace MicrolocalGeometricPDEs.SphericalHodgeDecStandalone
 
 -- ============================================================================
 -- Helper Primitives (Zero-Mathlib Exact Integer Positivity)
@@ -199,13 +196,12 @@ theorem cfl_leapfrog_wave_stability_bound_int (c dt dx : Int)
   omega
 
 -- ============================================================================
--- PART IV: Holiday LagrangianExtractorV18 Symplectic Conservation (EPD Wave Flow)
--- (Verbatim Zero-Mathlib Lean 4 output from local Holiday engine /api/ultron/research)
+-- PART IV: formal LagrangianExtractorV18 Symplectic Conservation (EPD Wave Flow)
 -- ============================================================================
 
 namespace EpdWaveSymplectic
 
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -255,18 +251,15 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
 
-
 end EpdWaveSymplectic
 
 -- ============================================================================
--- PART V: Three Live Holiday DirectAstBridgeV17 SOS Positivity Certificates
--- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1: 10x10 + 8x8 + 6x6!)
 -- ============================================================================
 
-/-- Live Holiday Mode 1 SOS Certificate #1 (10x10!):
+/-- Live formal Mode 1 SOS Certificate #1 (10x10!):
     Discrete Hodge 1-Form Laplacian L_1 = d_0 d_0^T + d_1^T d_1 Coercivity Gram
     (dim = 10, n_sos_terms = 10, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_dec_hodge_laplacian_l1_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_0 * x_4 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_0 + (-2) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_5 * x_0 + 6 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_5 * x_9 + (-2) * x_6 * x_5 + 6 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 6 * x_7 * x_7 + (-2) * x_7 * x_8 + (-2) * x_8 * x_7 + 6 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_5 + (-2) * x_9 * x_8 + 6 * x_9 * x_9) := by
+theorem sos_cert_dec_hodge_laplacian_l1_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_0 * x_4 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_0 + (-2) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_5 * x_0 + 6 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_5 * x_9 + (-2) * x_6 * x_5 + 6 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 6 * x_7 * x_7 + (-2) * x_7 * x_8 + (-2) * x_8 * x_7 + 6 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_5 + (-2) * x_9 * x_8 + 6 * x_9 * x_9) := by
   have h_id : 1107069523301280 * (6 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_0 * x_4 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_0 + (-2) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_5 * x_0 + 6 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_5 * x_9 + (-2) * x_6 * x_5 + 6 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 6 * x_7 * x_7 + (-2) * x_7 * x_8 + (-2) * x_8 * x_7 + 6 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_5 + (-2) * x_9 * x_8 + 6 * x_9 * x_9) = 184511587216880 * ((6 * x_0 + (-2) * x_1 + (-2) * x_4 + (-1) * x_5) * (6 * x_0 + (-2) * x_1 + (-2) * x_4 + (-1) * x_5)) + 23063948402110 * ((16 * x_1 + (-6) * x_2 + (-2) * x_4 + (-1) * x_5) * (16 * x_1 + (-6) * x_2 + (-2) * x_4 + (-1) * x_5)) + 3294849771730 * ((42 * x_2 + (-16) * x_3 + (-2) * x_4 + (-1) * x_5 + (-8) * x_7) * (42 * x_2 + (-16) * x_3 + (-2) * x_4 + (-1) * x_5 + (-8) * x_7)) + 479250875888 * ((110 * x_3 + (-44) * x_4 + (-1) * x_5 + (-8) * x_7) * (110 * x_3 + (-44) * x_4 + (-1) * x_5 + (-8) * x_7)) + 10064268393648 * ((22 * x_4 + (-2) * x_5 + (-1) * x_7) * (22 * x_4 + (-2) * x_5 + (-1) * x_7)) + 396231039120 * ((127 * x_5 + (-44) * x_6 + (-1) * x_7 + (-44) * x_9) * (127 * x_5 + (-44) * x_6 + (-1) * x_7 + (-44) * x_9)) + 51733429440 * ((337 * x_6 + (-128) * x_7 + (-44) * x_9) * (337 * x_6 + (-128) * x_7 + (-44) * x_9)) + 64362711 * ((9280 * x_7 + (-3707) * x_8 + (-517) * x_9) * (9280 * x_7 + (-3707) * x_8 + (-517) * x_9)) + 9886569 * ((24133 * x_8 + (-9797) * x_9) * (24133 * x_8 + (-9797) * x_9)) + 4809029638533120 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 184511587216880 * ((6 * x_0 + (-2) * x_1 + (-2) * x_4 + (-1) * x_5) * (6 * x_0 + (-2) * x_1 + (-2) * x_4 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -284,10 +277,10 @@ theorem holiday_sos_cert_dec_hodge_laplacian_l1_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 1107069523301280 (6 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_0 * x_4 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 6 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 6 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 6 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_0 + (-2) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_5 * x_0 + 6 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_5 * x_9 + (-2) * x_6 * x_5 + 6 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 6 * x_7 * x_7 + (-2) * x_7 * x_8 + (-2) * x_8 * x_7 + 6 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_5 + (-2) * x_9 * x_8 + 6 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #2 (8x8):
+/-- Live formal Mode 1 SOS Certificate #2 (8x8):
     EPD Spherical Wave-Energy Stiffness Gram
     (dim = 8, n_sos_terms = 8, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_epd_spherical_wave_energy_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-3) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-3) * x_1 * x_3 + (-3) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-3) * x_2 * x_4 + (-3) * x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-3) * x_3 * x_5 + (-3) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-3) * x_4 * x_6 + (-3) * x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-3) * x_5 * x_7 + (-3) * x_6 * x_4 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-3) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) := by
+theorem sos_cert_epd_spherical_wave_energy_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-3) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-3) * x_1 * x_3 + (-3) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-3) * x_2 * x_4 + (-3) * x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-3) * x_3 * x_5 + (-3) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-3) * x_4 * x_6 + (-3) * x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-3) * x_5 * x_7 + (-3) * x_6 * x_4 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-3) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) := by
   have h_id : 692783733526202210640 * (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-3) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-3) * x_1 * x_3 + (-3) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-3) * x_2 * x_4 + (-3) * x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-3) * x_3 * x_5 + (-3) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-3) * x_4 * x_6 + (-3) * x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-3) * x_5 * x_7 + (-3) * x_6 * x_4 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-3) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) = 69278373352620221064 * ((10 * x_0 + (-2) * x_1 + (-3) * x_2) * (10 * x_0 + (-2) * x_1 + (-3) * x_2)) + 25979390007232582899 * ((16 * x_1 + (-1) * x_2 + (-5) * x_3) * (16 * x_1 + (-1) * x_2 + (-5) * x_3)) + 244627024550212645 * ((177 * x_2 + (-35) * x_3 + (-48) * x_4) * (177 * x_2 + (-35) * x_3 + (-48) * x_4)) + 520068083019320 * ((3763 * x_3 + (-210) * x_4 + (-1062) * x_5) * (3763 * x_3 + (-210) * x_4 + (-1062) * x_5)) + 4386564245624 * ((41970 * x_4 + (-8156) * x_5 + (-11289) * x_6) * (41970 * x_4 + (-8156) * x_5 + (-11289) * x_6)) + 146586280216 * ((225214 * x_5 + (-12234) * x_6 + (-62955) * x_7) * (225214 * x_5 + (-12234) * x_6 + (-62955) * x_7)) + 37272213960 * ((412655 * x_6 + (-97426) * x_7) * (412655 * x_6 + (-97426) * x_7)) + 5993085886443874544040 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 69278373352620221064 * ((10 * x_0 + (-2) * x_1 + (-3) * x_2) * (10 * x_0 + (-2) * x_1 + (-3) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -303,10 +296,10 @@ theorem holiday_sos_cert_epd_spherical_wave_energy_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 692783733526202210640 (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-3) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-3) * x_1 * x_3 + (-3) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-3) * x_2 * x_4 + (-3) * x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-3) * x_3 * x_5 + (-3) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-3) * x_4 * x_6 + (-3) * x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-3) * x_5 * x_7 + (-3) * x_6 * x_4 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-3) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
+/-- Live formal Mode 1 SOS Certificate #3 (6x6):
     3-Way Hodge-Helmholtz Energy Metric Gram
     (dim = 6, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem holiday_sos_cert_hodge_3way_energy_metric_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-3) * x_0 * x_1 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-3) * x_1 * x_2 + (-3) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-3) * x_3 * x_4 + (-3) * x_4 * x_3 + 12 * x_4 * x_4 + (-3) * x_4 * x_5 + (-3) * x_5 * x_4 + 12 * x_5 * x_5) := by
+theorem sos_cert_hodge_3way_energy_metric_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-3) * x_0 * x_1 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-3) * x_1 * x_2 + (-3) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-3) * x_3 * x_4 + (-3) * x_4 * x_3 + 12 * x_4 * x_4 + (-3) * x_4 * x_5 + (-3) * x_5 * x_4 + 12 * x_5 * x_5) := by
   have h_id : 127457220 * (12 * x_0 * x_0 + (-3) * x_0 * x_1 + (-3) * x_1 * x_0 + 12 * x_1 * x_1 + (-3) * x_1 * x_2 + (-3) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-3) * x_3 * x_4 + (-3) * x_4 * x_3 + 12 * x_4 * x_4 + (-3) * x_4 * x_5 + (-3) * x_5 * x_4 + 12 * x_5 * x_5) = 95592915 * ((4 * x_0 + (-1) * x_1) * (4 * x_0 + (-1) * x_1)) + 6372861 * ((15 * x_1 + (-4) * x_2) * (15 * x_1 + (-4) * x_2)) + 1544936 * ((33 * x_2 + (-5) * x_3) * (33 * x_2 + (-5) * x_3)) + 8545 * ((452 * x_3 + (-99) * x_4) * (452 * x_3 + (-99) * x_4)) + 495 * ((1709 * x_4 + (-452) * x_5) * (1709 * x_4 + (-452) * x_5)) + 1428356160 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 95592915 * ((4 * x_0 + (-1) * x_1) * (4 * x_0 + (-1) * x_1)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -323,26 +316,25 @@ theorem holiday_sos_cert_hodge_3way_energy_metric_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 :
 -- ============================================================================
 -- PART VI: Complete Axiom Audit (Standard Lean 4 Core Axioms Only, Zero sorryAx)
 -- ============================================================================
-#print axioms dec_cochain_nilpotency_d1_d0_int
-#print axioms dec_conilpotency_d0adj_d1adj_int
-#print axioms dec_stokes_two_plaquette_cancellation_int
-#print axioms dec_stokes_four_plaquette_patch_int
-#print axioms hodge_3way_pythagorean_energy_int
-#print axioms hodge_laplacian_l1_nonneg_int
-#print axioms hodge_harmonic_kernel_characterization_int
-#print axioms torus_constant_harmonic_1form_exact_kernel_int
-#print axioms false_zero_harmonic_on_torus_disproof_int
-#print axioms hodge_projection_energy_contraction_int
-#print axioms dec_hodge_codec_distortion_decoupling_int
-#print axioms epd_3d_huygens_algebraic_darboux_int
-#print axioms false_2d_huygens_parity_obstruction_disproof_int
-#print axioms wave_energy_symplectic_hamiltonian_zero_int
-#print axioms wave_tail_2d_neumann_contraction_int
-#print axioms cfl_leapfrog_wave_stability_bound_int
-#print axioms EpdWaveSymplectic.recovered_hamiltonian_symplectic_conservation
-#print axioms EpdWaveSymplectic.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms holiday_sos_cert_dec_hodge_laplacian_l1_10x10
-#print axioms holiday_sos_cert_epd_spherical_wave_energy_8x8
-#print axioms holiday_sos_cert_hodge_3way_energy_metric_6x6
+end MicrolocalGeometricPDEs.SphericalHodgeDecStandalone
 
-end HolidaySphericalHodgeDec
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.dec_cochain_nilpotency_d1_d0_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.dec_conilpotency_d0adj_d1adj_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.dec_stokes_two_plaquette_cancellation_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.dec_stokes_four_plaquette_patch_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.hodge_3way_pythagorean_energy_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.hodge_laplacian_l1_nonneg_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.hodge_harmonic_kernel_characterization_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.torus_constant_harmonic_1form_exact_kernel_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.false_zero_harmonic_on_torus_disproof_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.hodge_projection_energy_contraction_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.dec_hodge_codec_distortion_decoupling_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.epd_3d_huygens_algebraic_darboux_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.false_2d_huygens_parity_obstruction_disproof_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.wave_energy_symplectic_hamiltonian_zero_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.wave_tail_2d_neumann_contraction_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.cfl_leapfrog_wave_stability_bound_int
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.EpdWaveSymplectic.recovered_hamiltonian_symplectic_conservation
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.sos_cert_dec_hodge_laplacian_l1_10x10
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.sos_cert_epd_spherical_wave_energy_8x8
+#print axioms MicrolocalGeometricPDEs.SphericalHodgeDecStandalone.sos_cert_hodge_3way_energy_metric_6x6

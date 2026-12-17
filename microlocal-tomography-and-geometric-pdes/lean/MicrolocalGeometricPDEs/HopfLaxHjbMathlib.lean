@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 
-namespace HolidayHopfLaxHjbMaster
+namespace MicrolocalGeometricPDEs.HopfLaxHjb
 
 /-- World-First Witness Engine [alg_ring] -/
 theorem hopf_lax_quadratic_exact_completion (x y a t : ℝ) : ((x - y) ^ 2 + a * t * y ^ 2) * (1 + a * t) - a * t * x ^ 2 = ((1 + a * t) * y - x) ^ 2 := by
@@ -104,25 +104,25 @@ theorem hopf_lax_quadratic_time_hasDerivAt (x t : ℝ) (ht : 1 + t ≠ 0) :
   field_simp
   ring
 
-end HolidayHopfLaxHjbMaster
+end MicrolocalGeometricPDEs.HopfLaxHjb
 
-#print axioms HolidayHopfLaxHjbMaster.hopf_lax_quadratic_exact_completion
-#print axioms HolidayHopfLaxHjbMaster.hopf_lax_quadratic_minimizer_attainment
-#print axioms HolidayHopfLaxHjbMaster.hopf_lax_quadratic_hasDerivAt_space
-#print axioms HolidayHopfLaxHjbMaster.hjb_pde_exact_residual_zero
-#print axioms HolidayHopfLaxHjbMaster.hopf_lax_semigroup_composition_law
-#print axioms HolidayHopfLaxHjbMaster.hopf_fenchel_saddle_attainment
-#print axioms HolidayHopfLaxHjbMaster.hjb_viscosity_comparison_monotonicity
-#print axioms HolidayHopfLaxHjbMaster.cmos_cubic_power_jensen_beats_oscillation
-#print axioms HolidayHopfLaxHjbMaster.cmos_prox_discriminant_boundary_identity
-#print axioms HolidayHopfLaxHjbMaster.cmos_cubic_power_hasDerivAt
-#print axioms HolidayHopfLaxHjbMaster.hopf_fenchel_saddle_exact_gap_identity
-#print axioms HolidayHopfLaxHjbMaster.pontryagin_bang_bang_pos_costate_ineq
-#print axioms HolidayHopfLaxHjbMaster.pontryagin_bang_bang_neg_costate_ineq
-#print axioms HolidayHopfLaxHjbMaster.huber_pontryagin_interior_gap_identity
-#print axioms HolidayHopfLaxHjbMaster.cmos_pontryagin_young_exact_factorization
-#print axioms HolidayHopfLaxHjbMaster.false_oscillating_dvfs_beats_constant_pacing_disproof
-#print axioms HolidayHopfLaxHjbMaster.false_l1_viscosity_never_hits_kink_deadzone_disproof
-#print axioms HolidayHopfLaxHjbMaster.cmos_cubic_oscillation_exact_penalty
-#print axioms HolidayHopfLaxHjbMaster.cmos_cubic_oscillation_penalty_nonneg
-#print axioms HolidayHopfLaxHjbMaster.hopf_lax_quadratic_time_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hopf_lax_quadratic_exact_completion
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hopf_lax_quadratic_minimizer_attainment
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hopf_lax_quadratic_hasDerivAt_space
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hjb_pde_exact_residual_zero
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hopf_lax_semigroup_composition_law
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hopf_fenchel_saddle_attainment
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hjb_viscosity_comparison_monotonicity
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.cmos_cubic_power_jensen_beats_oscillation
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.cmos_prox_discriminant_boundary_identity
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.cmos_cubic_power_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hopf_fenchel_saddle_exact_gap_identity
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.pontryagin_bang_bang_pos_costate_ineq
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.pontryagin_bang_bang_neg_costate_ineq
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.huber_pontryagin_interior_gap_identity
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.cmos_pontryagin_young_exact_factorization
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.false_oscillating_dvfs_beats_constant_pacing_disproof
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.false_l1_viscosity_never_hits_kink_deadzone_disproof
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.cmos_cubic_oscillation_exact_penalty
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.cmos_cubic_oscillation_penalty_nonneg
+#print axioms MicrolocalGeometricPDEs.HopfLaxHjb.hopf_lax_quadratic_time_hasDerivAt

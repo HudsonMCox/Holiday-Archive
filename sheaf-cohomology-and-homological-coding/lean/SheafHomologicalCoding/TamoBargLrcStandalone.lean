@@ -1,25 +1,24 @@
 /-
-  HolidayTamoBargLrcVerified.lean
-  Subagent 5 — Tamo-Barg LRC & Distributed Repair Architect (Round 3)
-  Consolidated Standalone Zero-Mathlib Lean 4.37.0 Verification Suite
-  (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning)
+ TamoBargLrcStandalone.lean
+ Tamo-Barg LRC & Distributed Repair Architect 
+ Consolidated Standalone Zero-Mathlib Lean 4.37.0 Verification Suite
+ (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning)
 
-  Domain: Tamo-Barg Optimal Locally Repairable Codes (LRCs), Good-Polynomial
-  Subgroup Coset Algebras & Gopalan-Huang-Simitci-Yekhanin Locality-Singleton Bound
-  (Strictly Zero Twistor Theory).
+ Domain: Tamo-Barg Optimal Locally Repairable Codes (LRCs), Good-Polynomial
+ Subgroup Coset Algebras & Gopalan-Huang-Simitci-Yekhanin Locality-Singleton Bound
+ (Strictly Zero Twistor Theory).
 
-  Live Holiday (local Holiday engine, tokens_seen_by_core = 0) Certifications Included:
-  - 3 Exact Integer LDL^T SOS Certificates live-verified with rationalization_error = 0.0:
-      * 10x10 Tamo-Barg 2-Coset Vandermonde Coercivity Gram (scale_m=1848, 10 terms)
-      *  8x8  Two r=3 Local-Repair Lagrange Interpolation Gram (scale_m=12, 8 terms)
-      *  6x6  Global Multi-Erasure Recovery Gram for F_13 [12,6,r=2,d=5] (scale_m=840, 6 terms)
-  - 18 Standalone Zero-Mathlib Kernel Theorems (16 true + 2 disproofs) + 3 SOS certs = 21 theorems.
+ - 3 Exact Integer LDL^T SOS Certificates live-verified with rationalization_error = 0.0:
+ * 10x10 Tamo-Barg 2-Coset Vandermonde Coercivity Gram (scale_m=1848, 10 terms)
+ * 8x8 Two r=3 Local-Repair Lagrange Interpolation Gram (scale_m=12, 8 terms)
+ * 6x6 Global Multi-Erasure Recovery Gram for F_13 [12,6,r=2,d=5] (scale_m=840, 6 terms)
+ - 18 Standalone Zero-Mathlib Kernel Theorems (16 true + 2 disproofs) + 3 SOS certs = 21 theorems.
 -/
 
-namespace HolidayTamoBargLrc
+namespace SheafHomologicalCoding.TamoBargLrcStandalone
 
 -- ============================================================================
--- Shared Zero-Mathlib Int Helpers (Used by Core Theorems & Holiday SOS Certs)
+-- Shared Zero-Mathlib Int Helpers (Used by Core Theorems & formal SOS Certs)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -174,13 +173,11 @@ theorem false_rs_matches_lrc_repair_bw_disproof_int :
   omega
 
 -- ============================================================================
--- PART V: Live Holiday (:8807) DirectAstBridgeV17 Integer LDL^T SOS Certificates
---         (10x10 Coset-Vandermonde, 8x8 Local-Repair, 6x6 Global Recovery)
+-- (10x10 Coset-Vandermonde, 8x8 Local-Repair, 6x6 Global Recovery)
 -- ============================================================================
 
--- Live Holiday (:8807) DirectAstBridgeV17 10x10 SOS Cert (err=0.0, scale_m=1848, terms=10)
 -- I_2 (x) (3*I_5 + C_5) > 0 (Tamo-Barg 2-Coset Vandermonde Coercivity Gram)
-theorem holiday_sos_tamo_barg_coset_vandermonde_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (3 * x_0 * x_0 + x_0 * x_1 + x_0 * x_4 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 3 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 3 * x_3 * x_3 + x_3 * x_4 + x_4 * x_0 + x_4 * x_3 + 3 * x_4 * x_4 + 3 * x_5 * x_5 + x_5 * x_6 + x_5 * x_9 + x_6 * x_5 + 3 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 3 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 3 * x_8 * x_8 + x_8 * x_9 + x_9 * x_5 + x_9 * x_8 + 3 * x_9 * x_9) := by
+theorem sos_tamo_barg_coset_vandermonde_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (3 * x_0 * x_0 + x_0 * x_1 + x_0 * x_4 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 3 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 3 * x_3 * x_3 + x_3 * x_4 + x_4 * x_0 + x_4 * x_3 + 3 * x_4 * x_4 + 3 * x_5 * x_5 + x_5 * x_6 + x_5 * x_9 + x_6 * x_5 + 3 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 3 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 3 * x_8 * x_8 + x_8 * x_9 + x_9 * x_5 + x_9 * x_8 + 3 * x_9 * x_9) := by
   have h_id : 1848 * (3 * x_0 * x_0 + x_0 * x_1 + x_0 * x_4 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 3 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 3 * x_3 * x_3 + x_3 * x_4 + x_4 * x_0 + x_4 * x_3 + 3 * x_4 * x_4 + 3 * x_5 * x_5 + x_5 * x_6 + x_5 * x_9 + x_6 * x_5 + 3 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 3 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 3 * x_8 * x_8 + x_8 * x_9 + x_9 * x_5 + x_9 * x_8 + 3 * x_9 * x_9) = 616 * ((3 * x_0 + x_1 + x_4) * (3 * x_0 + x_1 + x_4)) + 77 * ((8 * x_1 + 3 * x_2 + (-1) * x_4) * (8 * x_1 + 3 * x_2 + (-1) * x_4)) + 11 * ((21 * x_2 + 8 * x_3 + x_4) * (21 * x_2 + 8 * x_3 + x_4)) + 40 * ((11 * x_3 + 4 * x_4) * (11 * x_3 + 4 * x_4)) + 4200 * ((x_4) * (x_4)) + 616 * ((3 * x_5 + x_6 + x_9) * (3 * x_5 + x_6 + x_9)) + 77 * ((8 * x_6 + 3 * x_7 + (-1) * x_9) * (8 * x_6 + 3 * x_7 + (-1) * x_9)) + 11 * ((21 * x_7 + 8 * x_8 + x_9) * (21 * x_7 + 8 * x_8 + x_9)) + 40 * ((11 * x_8 + 4 * x_9) * (11 * x_8 + 4 * x_9)) + 4200 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 616 * ((3 * x_0 + x_1 + x_4) * (3 * x_0 + x_1 + x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -198,9 +195,8 @@ theorem holiday_sos_tamo_barg_coset_vandermonde_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 1848 (3 * x_0 * x_0 + x_0 * x_1 + x_0 * x_4 + x_1 * x_0 + 3 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 3 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 3 * x_3 * x_3 + x_3 * x_4 + x_4 * x_0 + x_4 * x_3 + 3 * x_4 * x_4 + 3 * x_5 * x_5 + x_5 * x_6 + x_5 * x_9 + x_6 * x_5 + 3 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 3 * x_7 * x_7 + x_7 * x_8 + x_8 * x_7 + 3 * x_8 * x_8 + x_8 * x_9 + x_9 * x_5 + x_9 * x_8 + 3 * x_9 * x_9) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 8x8 SOS Cert (err=0.0, scale_m=12, terms=8)
 -- I_2 (x) (5*I_4 - J_4) > 0 (Two r=3 Local-Repair Lagrange Interpolation Gram)
-theorem holiday_sos_tamo_barg_local_repair_interp_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) := by
+theorem sos_tamo_barg_local_repair_interp_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) := by
   have h_id : 12 * (4 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) = 3 * ((4 * x_0 + (-1) * x_1 + (-1) * x_2 + (-1) * x_3) * (4 * x_0 + (-1) * x_1 + (-1) * x_2 + (-1) * x_3)) + 5 * ((3 * x_1 + (-1) * x_2 + (-1) * x_3) * (3 * x_1 + (-1) * x_2 + (-1) * x_3)) + 10 * ((2 * x_2 + (-1) * x_3) * (2 * x_2 + (-1) * x_3)) + 30 * ((x_3) * (x_3)) + 3 * ((4 * x_4 + (-1) * x_5 + (-1) * x_6 + (-1) * x_7) * (4 * x_4 + (-1) * x_5 + (-1) * x_6 + (-1) * x_7)) + 5 * ((3 * x_5 + (-1) * x_6 + (-1) * x_7) * (3 * x_5 + (-1) * x_6 + (-1) * x_7)) + 10 * ((2 * x_6 + (-1) * x_7) * (2 * x_6 + (-1) * x_7)) + 30 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 3 * ((4 * x_0 + (-1) * x_1 + (-1) * x_2 + (-1) * x_3) * (4 * x_0 + (-1) * x_1 + (-1) * x_2 + (-1) * x_3)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -216,9 +212,8 @@ theorem holiday_sos_tamo_barg_local_repair_interp_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 12 (4 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_0 * x_3 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_0 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_4 + 4 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 4 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_4 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 4 * x_7 * x_7) (by decide) h_scaled
 
--- Live Holiday (:8807) DirectAstBridgeV17 6x6 SOS Cert (err=0.0, scale_m=840, terms=6)
 -- G_6 > 0 (Global Multi-Erasure Recovery Gram for F_13 [12,6,r=2,d=5])
-theorem holiday_sos_tamo_barg_global_recovery_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_3 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_5 + x_3 * x_0 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_2 + (-1) * x_5 * x_4 + 4 * x_5 * x_5) := by
+theorem sos_tamo_barg_global_recovery_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (4 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_3 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_5 + x_3 * x_0 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_2 + (-1) * x_5 * x_4 + 4 * x_5 * x_5) := by
   have h_id : 840 * (4 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_3 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_5 + x_3 * x_0 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_2 + (-1) * x_5 * x_4 + 4 * x_5 * x_5) = 210 * ((4 * x_0 + (-1) * x_1 + x_3) * (4 * x_0 + (-1) * x_1 + x_3)) + 14 * ((15 * x_1 + (-4) * x_2 + x_3) * (15 * x_1 + (-4) * x_2 + x_3)) + 1 * ((56 * x_2 + (-14) * x_3 + 15 * x_5) * (56 * x_2 + (-14) * x_3 + 15 * x_5)) + 15 * ((14 * x_3 + (-4) * x_4 + x_5) * (14 * x_3 + (-4) * x_4 + x_5)) + 195 * ((4 * x_4 + (-1) * x_5) * (4 * x_4 + (-1) * x_5)) + 2925 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 210 * ((4 * x_0 + (-1) * x_1 + x_3) * (4 * x_0 + (-1) * x_1 + x_3)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -232,26 +227,26 @@ theorem holiday_sos_tamo_barg_global_recovery_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 840 (4 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_3 + (-1) * x_1 * x_0 + 4 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 4 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_5 + x_3 * x_0 + (-1) * x_3 * x_2 + 4 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 4 * x_4 * x_4 + (-1) * x_4 * x_5 + x_5 * x_2 + (-1) * x_5 * x_4 + 4 * x_5 * x_5) (by decide) h_scaled
 
-end HolidayTamoBargLrc
+end SheafHomologicalCoding.TamoBargLrcStandalone
 
-#print axioms HolidayTamoBargLrc.gopalan_reduces_to_classical_singleton_nat
-#print axioms HolidayTamoBargLrc.gopalan_strict_locality_penalty_nat
-#print axioms HolidayTamoBargLrc.lrc_rate_distance_locality_tradeoff_nat
-#print axioms HolidayTamoBargLrc.global_erasure_survivability_bound_nat
-#print axioms HolidayTamoBargLrc.repair_bandwidth_strict_reduction_nat
-#print axioms HolidayTamoBargLrc.tamo_barg_f13_coset_constancy
-#print axioms HolidayTamoBargLrc.tamo_barg_f17_coset_constancy
-#print axioms HolidayTamoBargLrc.tamo_barg_f257_coset_constancy
-#print axioms HolidayTamoBargLrc.tamo_barg_f257_exact_gopalan_saturation_nat
-#print axioms HolidayTamoBargLrc.tamo_barg_f17_f13_exact_gopalan_saturation_nat
-#print axioms HolidayTamoBargLrc.local_lagrange_r2_repair_identity_int
-#print axioms HolidayTamoBargLrc.local_lagrange_r3_repair_identity_int
-#print axioms HolidayTamoBargLrc.tamo_barg_coset_folding_degree_drop_int
-#print axioms HolidayTamoBargLrc.tamo_barg_poly_degree_distance_bound_nat
-#print axioms HolidayTamoBargLrc.coset_partition_redundancy_identity_nat
-#print axioms HolidayTamoBargLrc.lagrange_compute_quadratic_speedup_nat
-#print axioms HolidayTamoBargLrc.false_lrc_achieves_mds_distance_disproof_int
-#print axioms HolidayTamoBargLrc.false_rs_matches_lrc_repair_bw_disproof_int
-#print axioms HolidayTamoBargLrc.holiday_sos_tamo_barg_coset_vandermonde_10x10
-#print axioms HolidayTamoBargLrc.holiday_sos_tamo_barg_local_repair_interp_8x8
-#print axioms HolidayTamoBargLrc.holiday_sos_tamo_barg_global_recovery_6x6
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.gopalan_reduces_to_classical_singleton_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.gopalan_strict_locality_penalty_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.lrc_rate_distance_locality_tradeoff_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.global_erasure_survivability_bound_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.repair_bandwidth_strict_reduction_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.tamo_barg_f13_coset_constancy
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.tamo_barg_f17_coset_constancy
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.tamo_barg_f257_coset_constancy
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.tamo_barg_f257_exact_gopalan_saturation_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.tamo_barg_f17_f13_exact_gopalan_saturation_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.local_lagrange_r2_repair_identity_int
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.local_lagrange_r3_repair_identity_int
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.tamo_barg_coset_folding_degree_drop_int
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.tamo_barg_poly_degree_distance_bound_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.coset_partition_redundancy_identity_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.lagrange_compute_quadratic_speedup_nat
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.false_lrc_achieves_mds_distance_disproof_int
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.false_rs_matches_lrc_repair_bw_disproof_int
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.sos_tamo_barg_coset_vandermonde_10x10
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.sos_tamo_barg_local_repair_interp_8x8
+#print axioms SheafHomologicalCoding.TamoBargLrcStandalone.sos_tamo_barg_global_recovery_6x6

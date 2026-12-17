@@ -385,7 +385,7 @@ fn run_epistemic(alpha: f64, beta: f64, m_poles: f64, horizon_t: f64) {
     println!("{:.10}", excess_memory);
 }
 
-/// Dimensionless OOD classification dataset: power-law fractional (alpha in 0.35..0.80, label=1)
+/// Dimensionless out-of-sample classification dataset: power-law fractional (alpha in 0.35..0.80, label=1)
 /// vs classical exponential Markov (alpha = 1.0 with varied lambda, label=0) across unseen horizons!
 fn run_ood_batch() {
     let mut state: u64 = 888_2026 ^ 0x9E37_79B9_7F4A_7C15;
@@ -397,7 +397,7 @@ fn run_ood_batch() {
     };
     println!("[");
     let mut first = true;
-    // 24 train on T=10.0, 60 OOD test on T=25.0..60.0 and unseen lambda scales!
+    // 24 train on T=10.0, 60 out-of-sample test on T=25.0..60.0 and unseen lambda scales!
     for idx in 0..84 {
         let is_train = idx < 24;
         let t_hor = if is_train { 10.0 } else { 25.0 + 35.0 * next_u() };
@@ -435,7 +435,7 @@ fn run_ood_batch() {
         first = false;
         print!(
             "  {{\"split\": \"{}\", \"horizon\": {:.2}, \"x\": [{:.6}, {:.6}, {:.6}, {:.6}], \"y\": {}}}",
-            if is_train { "train" } else { "ood" },
+            if is_train { "train" } else { "out_of_sample" },
             t_hor, f0, f1, f2, log_ratio, if is_frac { 1 } else { 0 }
         );
     }

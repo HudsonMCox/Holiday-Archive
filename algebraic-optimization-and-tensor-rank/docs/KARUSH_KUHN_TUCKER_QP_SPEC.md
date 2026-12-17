@@ -1,4 +1,4 @@
-# Convex QP Karush–Kuhn–Tucker (KKT) Complementary Slackness & Non-Convex Saddle Trap Wall
+# Convex QP Karush–Kuhn–Tucker (KKT) Complementary Slackness & Non-Convex Saddle Trap Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -14,7 +14,7 @@ $$
 (x - 3)^2 + (y - 2)^2 - 2 = (x - 2)^2 + (y - 1)^2 + 2\,(3 - x - y) \ge 0.
 $$
 
-## Honest Failure-Wall Control (Non-Convex KKT Global-Maximum Trap)
+## Failure-Wall Control (Non-Convex KKT Global-Maximum Trap)
 
 Dropping convexity via $\min_{-1 \le x \le 1} (-x^2)$ breaks KKT sufficiency: $x_{\mathrm{KKT}} = 0$ with $\mu_1 = \mu_2 = 0$ satisfies every KKT condition (`trap_grad = 0.000e0`), yet $h(0) = 0$ is the **strict global maximum**, suboptimal by $+1.0$ relative to the true minima $h(\pm 1) = -1$.
 

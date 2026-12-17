@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-4 #4: 2D Incompressible Euler Vorticity Dynamics — Exact Arakawa Energy + Enstrophy
+// : 2D Incompressible Euler Vorticity Dynamics — Exact Arakawa Energy + Enstrophy
 // Double-Conservation (E = 0.5 int |u|^2, Z = 0.5 int omega^2) vs Naive Central-Difference Drift &
 // Honest 3D Vortex-Stretching Enstrophy Production Wall!
 
@@ -64,7 +64,7 @@ fn naive_jacobian(psi: &[f64], w: &[f64], n: usize, h: f64) -> Vec<f64> {
 }
 
 fn main() {
-    println!("=== WAVE-4 #4 ORACLE: 2D EULER ARAKAWA ENERGY/ENSTROPHY CONSERVATION & 3D STRETCHING WALL ===");
+    println!("=== ORACLE: 2D EULER ARAKAWA ENERGY/ENSTROPHY CONSERVATION & 3D STRETCHING WALL ===");
     let n = 16usize;
     let h = 2.0 * std::f64::consts::PI / (n as f64);
     let mut psi = vec![0.0f64; n * n];

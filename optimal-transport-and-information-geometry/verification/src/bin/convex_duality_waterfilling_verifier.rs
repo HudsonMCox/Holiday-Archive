@@ -2,7 +2,7 @@
 // Zero external crates.
 
 fn main() {
-    println!("=== WAVE-9 #7 ORACLE: CONVEX KKT STRONG DUALITY, WATER-FILLING & NON-CONVEX GAP WALL ===");
+    println!("=== ORACLE: CONVEX KKT STRONG DUALITY, WATER-FILLING & NON-CONVEX GAP WALL ===");
     // 1. Shannon Water-Filling Convex Program (Information Theory & Wireless Power Allocation):
     // Minimize -sum_{i=1}^4 ln(sigma_i^2 + p_i) s.t. p_i >= 0, sum p_i <= P_tot
     // Noise levels sigma^2 = [0.2, 0.5, 1.2, 3.0], total power budget P_tot = 3.0

@@ -1,4 +1,4 @@
-# Jensen–Bregman Gap Identity, Generalized Pythagorean Theorem & Concave/Asymmetry Wall
+# Jensen–Bregman Gap Identity, Generalized Pythagorean Theorem & Concave/Asymmetry Boundary Analysis
 
 ## Mathematical Formulation
 
@@ -14,10 +14,10 @@ For a strictly convex differentiable generator $f$ with Bregman divergence $D_f(
    D_f(p \,\|\, q) = D_f(p \,\|\, r) + D_f(r \,\|\, q) + \langle p - r,\, \nabla f(r) - \nabla f(q) \rangle.
    $$
 
-## Honest Failure-Wall Controls
+## Failure-Wall Controls
 
 1. **Concave Jensen Inversion Wall:** Replacing convex $f$ with concave $f(x) = \sqrt{x}$ flips the sign of the Jensen gap to $\mathbb{E}[\sqrt{X}] - \sqrt{\mathbb{E}[X]} = -0.100120 < 0$.
-2. **Non-Metric Asymmetry & Triangle-Inequality Failure Wall:** On the 3D simplex, $D_{\mathrm{KL}}(p \,\lVert \, q) = 0.707297 \neq 0.821531 = D_{\mathrm{KL}}(q \,\rVert\, p)$ (`asym_gap = 0.114234`) and $D_{\mathrm{KL}}(p \, \Vert \, q) - \bigl(D_{\mathrm{KL}}(p \, \Vert \, r) + D_{\mathrm{KL}}(r \, \Vert \, q)\bigr) = +0.310663 > 0$, proving KL is neither symmetric nor a metric.
+2. **Non-Metric Asymmetry & Triangle-Inequality boundary counterexample:** On the 3D simplex, $D_{\mathrm{KL}}(p \,\lVert \, q) = 0.707297 \neq 0.821531 = D_{\mathrm{KL}}(q \,\rVert\, p)$ (`asym_gap = 0.114234`) and $D_{\mathrm{KL}}(p \, \Vert \, q) - \bigl(D_{\mathrm{KL}}(p \, \Vert \, r) + D_{\mathrm{KL}}(r \, \Vert \, q)\bigr) = +0.310663 > 0$, proving KL is neither symmetric nor a metric.
 
 ## Verification Summary
 

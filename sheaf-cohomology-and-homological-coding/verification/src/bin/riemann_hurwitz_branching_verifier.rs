@@ -1,4 +1,4 @@
-// Pure-Rust exact integer oracle for Wave-19 Batch 1 Suite 2:
+// Pure-Rust exact integer oracle for Batch 1 Suite 2:
 // Riemann-Hurwitz Ramification Formula, Fermat Degree-Genus Law & Nodal Cubic Singularity Wall
 // Zero external crates; exact i64 integer arithmetic.
 

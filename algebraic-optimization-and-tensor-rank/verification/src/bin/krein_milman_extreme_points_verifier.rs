@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-20 Batch 2 Suite 4:
+// Pure-Rust exact numerical oracle for Batch 2 Suite 4:
 // Krein-Milman Extreme Points, Bauer Maximum Principle & Non-Compact / Strict-Minimum Walls
 // Zero external crates; deterministic IEEE-754 f64 arithmetic.
 

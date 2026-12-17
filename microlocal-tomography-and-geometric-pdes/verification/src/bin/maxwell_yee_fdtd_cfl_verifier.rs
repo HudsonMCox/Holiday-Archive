@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-5 #8: 2D Staggered Yee FDTD Maxwell Equations — Exact Discrete Gauss Law div_h(B) = 0
+// : 2D Staggered Yee FDTD Maxwell Equations — Exact Discrete Gauss Law div_h(B) = 0
 // to 1e-16 across 400 Steps, Exact CFL Stability Limit S = c dt / dx <= 1/sqrt(2) &
 // Honest Super-CFL Exponential Blowup Wall (S = 0.78 > 0.7071)!
 
@@ -71,7 +71,7 @@ fn run_yee_2d(n: usize, steps: usize, cfl: f64) -> (f64, f64, f64, f64) {
 }
 
 fn main() {
-    println!("=== WAVE-5 #8 ORACLE: 2D YEE FDTD MAXWELL, EXACT DIV(B)=0 & CFL STABILITY WALL ===");
+    println!("=== ORACLE: 2D YEE FDTD MAXWELL, EXACT DIV(B)=0 & CFL STABILITY WALL ===");
 
     // 1. Sub-CFL Stable Evolution (S = 0.50 <= 1/sqrt(2) = 0.707107, 400 steps on 24x24 grid):
     let (div_ok, e0_ok, e1_ok, amp_ok) = run_yee_2d(24, 400, 0.50);

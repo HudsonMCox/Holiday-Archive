@@ -154,7 +154,7 @@ fn eval_epistemic_3d(aniso: f64, gauge_frac: f64, noise_sigma: f64) -> (f64, f64
 }
 
 /// Simulate exact Solenoidal-Projected 2-Tensor Landweber / Helmholtz-Hodge flow trajectory
-/// for Holiday's LagrangianExtractorV18: damped harmonic + quartic SPD barrier dynamics.
+/// for formal's LagrangianExtractorV18: damped harmonic + quartic SPD barrier dynamics.
 fn emit_solenoidal_trajectory() {
     let dt = 0.06;
     let steps = 36usize;
@@ -183,10 +183,10 @@ fn emit_solenoidal_trajectory() {
     println!("]}}");
 }
 
-/// Generate dimensionless OOD classification dataset:
+/// Generate dimensionless out-of-sample classification dataset:
 /// Pure-gauge potential 2-tensor fields (f = d^s_h v, label=0.0) vs
 /// Physically solenoidal / mixed 2-tensor fields (W_h(f) != 0, label=1.0).
-/// Train on small amplitudes / N=12; OOD test on unseen N=16/20, high anisotropy & mixed frequencies!
+/// Train on small amplitudes / N=12; out-of-sample test on unseen N=16/20, high anisotropy & mixed frequencies!
 fn emit_gauge_dataset() {
     let extract_features = |n: usize, f11: &[f64], two_f12: &[f64], f22: &[f64]| -> [f64; 4] {
         let w = discrete_mac_saint_venant(n, f11, two_f12, f22);
@@ -266,7 +266,7 @@ fn emit_gauge_dataset() {
         }
     }
 
-    // OOD test queries: unseen grid sizes N=16, 20, high frequencies 2.5..4.0, huge amplitudes 3..10, heavy gauge mixing!
+    // out-of-sample test queries: unseen grid sizes N=16, 20, high frequencies 2.5..4.0, huge amplitudes 3..10, heavy gauge mixing!
     let mut x_qry = Vec::new();
     let mut y_qry = Vec::new();
     let ood_specs = [
@@ -417,7 +417,7 @@ fn run_baseline_benchmark() {
         calderon_gaps.push((k, qa, qb, qb - qa));
     }
 
-    // 3. Exact Integer SPD Grams for Holiday Mode 1 SOS Certification (10x10, 8x8, 6x6!)
+    // 3. Exact Integer SPD Grams for formal Mode 1 SOS Certification (10x10, 8x8, 6x6!)
     // (a) 10x10 Solenoidal Saint-Venant Biharmonic Coercivity Gram (1D 5-node coupled biharmonic + Airy stiffness, small exact integers)
     let gram_10x10: Vec<i64> = vec![
         10, -3,  1,  0,  0,  0,  0,  0,  0,  0,

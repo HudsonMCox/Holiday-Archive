@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-4 #5: Chebyshev Spectral Approximation Theory — Exponential Convergence vs Equispaced
+// : Chebyshev Spectral Approximation Theory — Exponential Convergence vs Equispaced
 // Runge Phenomenon Explosion (f(x) = 1/(1 + 25 x^2)), Logarithmic vs Exponential Lebesgue Constant
 // & Exact Clenshaw-Curtis Spectral Quadrature!
 
@@ -45,7 +45,7 @@ fn lebesgue_const(nodes: &[f64]) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-4 #5 ORACLE: CHEBYSHEV SPECTRAL INTERPOLATION VS RUNGE EXPLOSION ===");
+    println!("=== ORACLE: CHEBYSHEV SPECTRAL INTERPOLATION VS RUNGE EXPLOSION ===");
 
     // 1. Equispaced vs Chebyshev-Lobatto Interpolation of Runge function f(x) = 1/(1 + 25 x^2) at N = 16 and N = 24:
     for &n in &[16usize, 24] {

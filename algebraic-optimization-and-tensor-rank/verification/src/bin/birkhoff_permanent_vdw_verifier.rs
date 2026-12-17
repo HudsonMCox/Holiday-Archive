@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-5 #2: van der Waerden Permanent Conjecture (Egorychev-Falikman Theorem: perm(A) >= n!/n^n
+// : van der Waerden Permanent Conjecture (Egorychev-Falikman Theorem: perm(A) >= n!/n^n
 // on Doubly Stochastic Birkhoff Polytope), Exact Ryser O(2^n n) Permanent vs Naive O(n!) &
 // Sinkhorn Doubly-Stochastic Scaling Lower Bound!
 
@@ -46,7 +46,7 @@ fn sinkhorn_ds(mut a: Vec<Vec<f64>>, iters: usize) -> Vec<Vec<f64>> {
 }
 
 fn main() {
-    println!("=== WAVE-5 #2 ORACLE: VAN DER WAERDEN PERMANENT, BIRKHOFF POLYTOPE & RYSER O(2^n n) ===");
+    println!("=== ORACLE: VAN DER WAERDEN PERMANENT, BIRKHOFF POLYTOPE & RYSER O(2^n n) ===");
 
     // 1. Exact van der Waerden Minimum at Uniform Matrix J_n / n across n = 4, 5, 6, 7:
     // perm(J_n / n) = n! / n^n!

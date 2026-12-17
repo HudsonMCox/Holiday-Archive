@@ -91,7 +91,7 @@ fn cheeger_audit(n: usize, edges: &[(usize, usize)]) -> (f64, f64, bool) {
 }
 
 fn main() {
-    println!("=== WAVE-10 #1 ORACLE: CHEEGER-ALON-MILMAN SPECTRAL ISOPERIMETRIC INEQUALITY ===");
+    println!("=== ORACLE: CHEEGER-ALON-MILMAN SPECTRAL ISOPERIMETRIC INEQUALITY ===");
     // 1. Complete K_8 (d=7): exact lam_2 = 8/7 = 1.142857, h = 4/7 = 0.571429 => EXACT SATURATION h == lam_2 / 2!
     let mut k8 = Vec::new();
     for i in 0..8 { for j in (i + 1)..8 { k8.push((i, j)); } }

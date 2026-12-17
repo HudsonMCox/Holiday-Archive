@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-15 Batch 2 (Suite 167):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 167):
 // Holder & Minkowski L^p Inequalities, Saturation Duality & Quasi-Norm L^{1/2} Triangle-Violation Wall
 // Zero external crates; compiles with `rustc -O`.
 

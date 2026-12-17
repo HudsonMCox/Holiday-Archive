@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-17 Batch 1 (Suite 179):
+// Pure-Rust exact numerical oracle for Batch 1 (Suite 179):
 // Eckart-Young-Mirsky Optimal Low-Rank SVD Approximation & Orthogonal Incompressibility Wall
 // Zero external crates; compiles with `rustc -O`.
 

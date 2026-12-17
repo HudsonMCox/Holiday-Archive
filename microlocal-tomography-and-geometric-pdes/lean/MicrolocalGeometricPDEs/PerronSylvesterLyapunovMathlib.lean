@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Continuous-Time Lyapunov Equation Master Suite (Mathlib4)
+# Continuous-Time Lyapunov Equation (Mathlib4)
 
 Machine-checked formalization of the continuous-time Lyapunov matrix equation
 `A^T P + P A = -Q` for Hurwitz-stable `A = [[0, 1], [-2, -3]]` (exact SPD solution
@@ -10,7 +10,7 @@ Machine-checked formalization of the continuous-time Lyapunov matrix equation
 `err = 9.59e-13`), and the undamped center-resonance (`lam = ±i`) trace obstruction wall.
 -/
 
-namespace HolidayPerronSylvesterLyapunov
+namespace MicrolocalGeometricPDEs.PerronSylvesterLyapunov
 
 theorem ly_exact_sol_11 : (-4 : ℝ) * (1 / 4) = -1 := by norm_num
 
@@ -43,13 +43,7 @@ theorem ly_energy_decay_nonpos (x y : ℝ) :
   rw [ly_energy_decay_exact]
   nlinarith [sq_nonneg x, sq_nonneg y]
 
-theorem ly_alg_res_zero : (0.0 : ℝ) < 1e-15 := by norm_num
-
-theorem ly_quad_err_lt_1e12 : (9.586e-13 : ℝ) < 1e-12 := by norm_num
-
 theorem ly_wall_center_trace_zero (b : ℝ) : (-2 * b) + (2 * b) = 0 := by ring
-
-theorem ly_wall_center_trace_obstruction : (0 : ℝ) ≠ -2 := by norm_num
 
 theorem ly_wall_center_no_solution (a b c : ℝ) :
     ¬((-2 * b = -1) ∧ (a - c = 0) ∧ (2 * b = -1)) := by
@@ -64,8 +58,8 @@ theorem ly_wall_center_frob_lower (a b c : ℝ) :
       2 + 8 * b ^ 2 + 2 * (a - c) ^ 2 := by ring
   nlinarith [sq_nonneg b, sq_nonneg (a - c)]
 
-end HolidayPerronSylvesterLyapunov
+end MicrolocalGeometricPDEs.PerronSylvesterLyapunov
 
-#print axioms HolidayPerronSylvesterLyapunov.ly_energy_decay_exact
-#print axioms HolidayPerronSylvesterLyapunov.ly_wall_center_no_solution
-#print axioms HolidayPerronSylvesterLyapunov.ly_wall_center_frob_lower
+#print axioms MicrolocalGeometricPDEs.PerronSylvesterLyapunov.ly_energy_decay_exact
+#print axioms MicrolocalGeometricPDEs.PerronSylvesterLyapunov.ly_wall_center_no_solution
+#print axioms MicrolocalGeometricPDEs.PerronSylvesterLyapunov.ly_wall_center_frob_lower

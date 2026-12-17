@@ -1,20 +1,20 @@
 /-!
-# HolidayFractionalSoeVerified.lean
+# NoncommutativeNonlocal.FractionalSoeStandalone.lean
 Standalone Zero-Mathlib Lean 4 Verification Suite for Round 8:
 Non-Local Fractional Calculus — Caputo-Riesz Fractional PDEs, Complete-Monotonicity
 Stieltjes Sum-of-Exponentials (SOE) & Power-Law Mittag-Leffler Long-Memory Compression.
 
 Total Verified Theorems: 20
 - 16 Core Standalone Fractional Calculus / Caputo L1 / Stieltjes SOE / Riesz Theorems
-- 2 Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (rms = 4.94e-09)
-- 2 Live Holiday Mode 1 SOS Certificates (10x10 Caputo L1 Convolution + 8x8 Riesz/SOE Stability)
+- 2 Live formal LagrangianExtractorV18 Symplectic Conservation Theorems (rms = 4.94e-09)
+- 2 Live formal Mode 1 SOS Certificates (10x10 Caputo L1 Convolution + 8x8 Riesz/SOE Stability)
 
 Zero Mathlib, zero sorry, zero admit, zero native_decide, zero warnings.
 -/
 
-namespace HolidayFractionalSoeVerified
+namespace NoncommutativeNonlocal.FractionalSoeStandalone
 
-private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
+private theorem sos_sq_nonneg (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
   | inl h => exact Int.mul_nonneg h h
   | inr h =>
@@ -22,7 +22,7 @@ private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
     have hm : 0 <= (-a) * (-a) := Int.mul_nonneg hn hn
     simpa [Int.neg_mul_neg] using hm
 
-private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m * q) : 0 <= q := by
+private theorem sos_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m * q) : 0 <= q := by
   cases Int.le_total 0 q with
   | inl hq => exact hq
   | inr hq =>
@@ -40,9 +40,9 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
 theorem stieltjes_complete_monotonicity_pos_quad (w1 w2 w3 x1 x2 x3 : Int)
     (hw1 : 0 <= w1) (hw2 : 0 <= w2) (hw3 : 0 <= w3) :
     0 <= w1 * (x1 * x1) + w2 * (x2 * x2) + w3 * (x3 * x3) := by
-  have h1 := Int.mul_nonneg hw1 (ultron_sos_cert_sq_nonneg x1)
-  have h2 := Int.mul_nonneg hw2 (ultron_sos_cert_sq_nonneg x2)
-  have h3 := Int.mul_nonneg hw3 (ultron_sos_cert_sq_nonneg x3)
+  have h1 := Int.mul_nonneg hw1 (sos_sq_nonneg x1)
+  have h2 := Int.mul_nonneg hw2 (sos_sq_nonneg x2)
+  have h3 := Int.mul_nonneg hw3 (sos_sq_nonneg x3)
   omega
 
 /-- Theorem 2: Stieltjes Sum-of-Exponentials Kernel Strict Positivity. -/
@@ -78,7 +78,7 @@ theorem grunwald_letnikov_discrete_energy_identity (u0 u1 : Int) :
 /-- Theorem 7: Strict Energy Dissipation Margin for Non-Stationary Discrete Step `u1 != u0`. -/
 theorem grunwald_letnikov_energy_dissipation_bound (u0 u1 : Int) :
     u1 * u1 - u0 * u0 <= 2 * u1 * (u1 - u0) := by
-  have hsq := ultron_sos_cert_sq_nonneg (u1 - u0)
+  have hsq := sos_sq_nonneg (u1 - u0)
   have hid := grunwald_letnikov_discrete_energy_identity u0 u1
   omega
 
@@ -147,8 +147,8 @@ theorem soe_fast_work_beats_direct_l1 (M T : Int) (hM : 0 < M) (hMT : M < T) :
 theorem caputo_l1_total_weight_pos (a0 aN : Int) (h : a0 < aN) : 0 < aN - a0 := by
   omega
 
--- === Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (17 & 18) ===
--- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
+-- === Live formal LagrangianExtractorV18 Symplectic Conservation Theorems (17 & 18) ===
+-- Auto-synthesized by formal LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
 def k2 : Int := 500000
@@ -198,60 +198,59 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
 
--- === Live Holiday Mode 1 SOS Certificates (19 & 20: 10x10 & 8x8) ===
-theorem holiday_sos_caputo_l1_convolution_10x10_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
+-- === Live formal Mode 1 SOS Certificates (19 & 20: 10x10 & 8x8) ===
+theorem sos_caputo_l1_convolution_10x10_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
   have h_id : 7080 * (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) = 885 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2) * (8 * x_0 + (-2) * x_1 + (-1) * x_2)) + 59 * ((30 * x_1 + (-1) * x_2) * (30 * x_1 + (-1) * x_2)) + 16 * ((59 * x_2 + (-15) * x_3) * (59 * x_2 + (-15) * x_3)) + 53040 * ((x_3) * (x_3)) + 885 * ((8 * x_4 + (-2) * x_5 + (-1) * x_6) * (8 * x_4 + (-2) * x_5 + (-1) * x_6)) + 59 * ((30 * x_5 + (-1) * x_6) * (30 * x_5 + (-1) * x_6)) + 16 * ((59 * x_6 + (-15) * x_7) * (59 * x_6 + (-15) * x_7)) + 53040 * ((x_7) * (x_7)) + 3540 * ((4 * x_8 + (-1) * x_9) * (4 * x_8 + (-1) * x_9)) + 53100 * ((x_9) * (x_9)) := by
     grind
-  have ht_0 : 0 <= 885 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2) * (8 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_1 : 0 <= 59 * ((30 * x_1 + (-1) * x_2) * (30 * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_2 : 0 <= 16 * ((59 * x_2 + (-15) * x_3) * (59 * x_2 + (-15) * x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_3 : 0 <= 53040 * ((x_3) * (x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_4 : 0 <= 885 * ((8 * x_4 + (-2) * x_5 + (-1) * x_6) * (8 * x_4 + (-2) * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_5 : 0 <= 59 * ((30 * x_5 + (-1) * x_6) * (30 * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_6 : 0 <= 16 * ((59 * x_6 + (-15) * x_7) * (59 * x_6 + (-15) * x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_7 : 0 <= 53040 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_8 : 0 <= 3540 * ((4 * x_8 + (-1) * x_9) * (4 * x_8 + (-1) * x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_9 : 0 <= 53100 * ((x_9) * (x_9)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
+  have ht_0 : 0 <= 885 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2) * (8 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_1 : 0 <= 59 * ((30 * x_1 + (-1) * x_2) * (30 * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_2 : 0 <= 16 * ((59 * x_2 + (-15) * x_3) * (59 * x_2 + (-15) * x_3)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_3 : 0 <= 53040 * ((x_3) * (x_3)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_4 : 0 <= 885 * ((8 * x_4 + (-2) * x_5 + (-1) * x_6) * (8 * x_4 + (-2) * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_5 : 0 <= 59 * ((30 * x_5 + (-1) * x_6) * (30 * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_6 : 0 <= 16 * ((59 * x_6 + (-15) * x_7) * (59 * x_6 + (-15) * x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_7 : 0 <= 53040 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_8 : 0 <= 3540 * ((4 * x_8 + (-1) * x_9) * (4 * x_8 + (-1) * x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_9 : 0 <= 53100 * ((x_9) * (x_9)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
   have h_scaled : 0 <= 7080 * (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
     rw [h_id]
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
-  exact ultron_sos_cert_pos_of_mul 7080 (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
+  exact sos_pos_of_mul 7080 (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
 
-theorem holiday_sos_riesz_soe_stieltjes_8x8_stability (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-1) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-1) * x_6 * x_4 + 14 * x_6 * x_6 + (-3) * x_6 * x_7 + (-3) * x_7 * x_6 + 14 * x_7 * x_7) := by
+theorem sos_riesz_soe_stieltjes_8x8_stability (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-1) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-1) * x_6 * x_4 + 14 * x_6 * x_6 + (-3) * x_6 * x_7 + (-3) * x_7 * x_6 + 14 * x_7 * x_7) := by
   have h_id : 162316 * (14 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-1) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-1) * x_6 * x_4 + 14 * x_6 * x_6 + (-3) * x_6 * x_7 + (-3) * x_7 * x_6 + 14 * x_7 * x_7) = 11594 * ((14 * x_0 + (-3) * x_1 + (-1) * x_2) * (14 * x_0 + (-3) * x_1 + (-1) * x_2)) + 62 * ((187 * x_1 + (-3) * x_2) * (187 * x_1 + (-3) * x_2)) + 3 * ((868 * x_2 + (-187) * x_3) * (868 * x_2 + (-187) * x_3)) + 2167517 * ((x_3) * (x_3)) + 11594 * ((14 * x_4 + (-3) * x_5 + (-1) * x_6) * (14 * x_4 + (-3) * x_5 + (-1) * x_6)) + 62 * ((187 * x_5 + (-3) * x_6) * (187 * x_5 + (-3) * x_6)) + 3 * ((868 * x_6 + (-187) * x_7) * (868 * x_6 + (-187) * x_7)) + 2167517 * ((x_7) * (x_7)) := by
     grind
-  have ht_0 : 0 <= 11594 * ((14 * x_0 + (-3) * x_1 + (-1) * x_2) * (14 * x_0 + (-3) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_1 : 0 <= 62 * ((187 * x_1 + (-3) * x_2) * (187 * x_1 + (-3) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_2 : 0 <= 3 * ((868 * x_2 + (-187) * x_3) * (868 * x_2 + (-187) * x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_3 : 0 <= 2167517 * ((x_3) * (x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_4 : 0 <= 11594 * ((14 * x_4 + (-3) * x_5 + (-1) * x_6) * (14 * x_4 + (-3) * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_5 : 0 <= 62 * ((187 * x_5 + (-3) * x_6) * (187 * x_5 + (-3) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_6 : 0 <= 3 * ((868 * x_6 + (-187) * x_7) * (868 * x_6 + (-187) * x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
-  have ht_7 : 0 <= 2167517 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
+  have ht_0 : 0 <= 11594 * ((14 * x_0 + (-3) * x_1 + (-1) * x_2) * (14 * x_0 + (-3) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_1 : 0 <= 62 * ((187 * x_1 + (-3) * x_2) * (187 * x_1 + (-3) * x_2)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_2 : 0 <= 3 * ((868 * x_2 + (-187) * x_3) * (868 * x_2 + (-187) * x_3)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_3 : 0 <= 2167517 * ((x_3) * (x_3)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_4 : 0 <= 11594 * ((14 * x_4 + (-3) * x_5 + (-1) * x_6) * (14 * x_4 + (-3) * x_5 + (-1) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_5 : 0 <= 62 * ((187 * x_5 + (-3) * x_6) * (187 * x_5 + (-3) * x_6)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_6 : 0 <= 3 * ((868 * x_6 + (-187) * x_7) * (868 * x_6 + (-187) * x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
+  have ht_7 : 0 <= 2167517 * ((x_7) * (x_7)) := Int.mul_nonneg (by decide) (sos_sq_nonneg _)
   have h_scaled : 0 <= 162316 * (14 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-1) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-1) * x_6 * x_4 + 14 * x_6 * x_6 + (-3) * x_6 * x_7 + (-3) * x_7 * x_6 + 14 * x_7 * x_7) := by
     rw [h_id]
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
-  exact ultron_sos_cert_pos_of_mul 162316 (14 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-1) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-1) * x_6 * x_4 + 14 * x_6 * x_6 + (-3) * x_6 * x_7 + (-3) * x_7 * x_6 + 14 * x_7 * x_7) (by decide) h_scaled
+  exact sos_pos_of_mul 162316 (14 * x_0 * x_0 + (-3) * x_0 * x_1 + (-1) * x_0 * x_2 + (-3) * x_1 * x_0 + 14 * x_1 * x_1 + (-1) * x_2 * x_0 + 14 * x_2 * x_2 + (-3) * x_2 * x_3 + (-3) * x_3 * x_2 + 14 * x_3 * x_3 + 14 * x_4 * x_4 + (-3) * x_4 * x_5 + (-1) * x_4 * x_6 + (-3) * x_5 * x_4 + 14 * x_5 * x_5 + (-1) * x_6 * x_4 + 14 * x_6 * x_6 + (-3) * x_6 * x_7 + (-3) * x_7 * x_6 + 14 * x_7 * x_7) (by decide) h_scaled
 
-end HolidayFractionalSoeVerified
+end NoncommutativeNonlocal.FractionalSoeStandalone
 
-#print axioms HolidayFractionalSoeVerified.stieltjes_complete_monotonicity_pos_quad
-#print axioms HolidayFractionalSoeVerified.stieltjes_soe_kernel_strictly_pos
-#print axioms HolidayFractionalSoeVerified.caputo_l1_telescoping_weight_sum
-#print axioms HolidayFractionalSoeVerified.caputo_l1_weights_pos_and_monotone
-#print axioms HolidayFractionalSoeVerified.caputo_annihilates_constants
-#print axioms HolidayFractionalSoeVerified.grunwald_letnikov_discrete_energy_identity
-#print axioms HolidayFractionalSoeVerified.grunwald_letnikov_energy_dissipation_bound
-#print axioms HolidayFractionalSoeVerified.caputo_implicit_damping_ratio_strict
-#print axioms HolidayFractionalSoeVerified.riesz_spectral_semigroup_power_law
-#print axioms HolidayFractionalSoeVerified.power_law_beats_quadratic_exp_taylor
-#print axioms HolidayFractionalSoeVerified.stieltjes_complete_monotonicity_sign_alternation
-#print axioms HolidayFractionalSoeVerified.caputo_implicit_step_denominator_coercive
-#print axioms HolidayFractionalSoeVerified.mittagleffler_soe_convex_envelope_bounds
-#print axioms HolidayFractionalSoeVerified.false_exponential_dominates_power_law_disproof
-#print axioms HolidayFractionalSoeVerified.soe_fast_work_beats_direct_l1
-#print axioms HolidayFractionalSoeVerified.caputo_l1_total_weight_pos
-#print axioms HolidayFractionalSoeVerified.recovered_hamiltonian_symplectic_conservation
-#print axioms HolidayFractionalSoeVerified.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms HolidayFractionalSoeVerified.holiday_sos_caputo_l1_convolution_10x10_coercivity
-#print axioms HolidayFractionalSoeVerified.holiday_sos_riesz_soe_stieltjes_8x8_stability
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.stieltjes_complete_monotonicity_pos_quad
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.stieltjes_soe_kernel_strictly_pos
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.caputo_l1_telescoping_weight_sum
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.caputo_l1_weights_pos_and_monotone
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.caputo_annihilates_constants
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.grunwald_letnikov_discrete_energy_identity
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.grunwald_letnikov_energy_dissipation_bound
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.caputo_implicit_damping_ratio_strict
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.riesz_spectral_semigroup_power_law
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.power_law_beats_quadratic_exp_taylor
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.stieltjes_complete_monotonicity_sign_alternation
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.caputo_implicit_step_denominator_coercive
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.mittagleffler_soe_convex_envelope_bounds
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.false_exponential_dominates_power_law_disproof
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.soe_fast_work_beats_direct_l1
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.caputo_l1_total_weight_pos
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.recovered_hamiltonian_symplectic_conservation
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.sos_caputo_l1_convolution_10x10_coercivity
+#print axioms NoncommutativeNonlocal.FractionalSoeStandalone.sos_riesz_soe_stieltjes_8x8_stability

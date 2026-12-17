@@ -946,7 +946,7 @@ fn exact_area_law_oracle(l_float: f64, chi_float: f64, xi_float: f64, mode: f64)
     }
 }
 
-/// Compute dimensionless spectral features for OOD area-law vs volume-law classification.
+/// Compute dimensionless spectral features for out-of-sample area-law vs volume-law classification.
 /// Features: [chi * Tr(rho^2) (normalized purity), sigma_2/sigma_1, S_2 / ln(chi), tail_energy_ratio]
 fn generate_ood_features(l: usize, is_area_law: bool, seed: u64) -> [f64; 4] {
     let mut rng = Rng64::new(seed);
@@ -1028,8 +1028,8 @@ fn main() {
         return;
     }
 
-    if args.len() >= 2 && args[1] == "--ood-data" {
-        // Print train (L=3,4,5) and test (L=6,8,10,12,16) dimensionless OOD samples
+    if args.len() >= 2 && args[1] == "--out_of_sample-data" {
+        // Print train (L=3,4,5) and test (L=6,8,10,12,16) dimensionless out-of-sample samples
         println!("split,L,label,f0,f1,f2,f3");
         for (idx, &l) in [3usize, 4, 5].iter().enumerate() {
             for rep in 0..4 {

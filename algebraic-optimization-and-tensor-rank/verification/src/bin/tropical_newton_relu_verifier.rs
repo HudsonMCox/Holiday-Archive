@@ -361,13 +361,13 @@ fn run_epistemic(width_m: f64, dim_d: f64, bias_spread: f64, prune_frac: f64) {
     println!("{:.10}", scaled);
 }
 
-/// Dimensionless OOD classification dataset: essential Newton-polytope vertex (label=1) vs
-/// strictly interior dominated monomial (label=0) across unseen widths (M=24 train -> M=48..96 OOD)!
+/// Dimensionless out-of-sample classification dataset: essential Newton-polytope vertex (label=1) vs
+/// strictly interior dominated monomial (label=0) across unseen widths (M=24 train -> M=48..96 out-of-sample)!
 fn run_ood_batch() {
     let mut rng = DetRng::new(909_2026);
     println!("[");
     let mut first = true;
-    // Generate 24 train monomials from width=24 and 60 OOD monomials from width=48,64,96
+    // Generate 24 train monomials from width=24 and 60 out-of-sample monomials from width=48,64,96
     let mut rows = Vec::new();
     for (is_train, width, n_vert, need) in [(true, 24usize, 10usize, 24usize), (false, 64usize, 20usize, 30usize), (false, 96usize, 24usize, 30usize)] {
         let scale = rng.uniform(0.6, 2.5);
@@ -438,7 +438,7 @@ fn run_ood_batch() {
         first = false;
         print!(
             "  {{\"split\": \"{}\", \"width\": {}, \"x\": [{:.6}, {:.6}, {:.6}, {:.6}], \"y\": {}}}",
-            if is_train { "train" } else { "ood" },
+            if is_train { "train" } else { "out_of_sample" },
             width, x[0], x[1], x[2], x[3], y
         );
     }

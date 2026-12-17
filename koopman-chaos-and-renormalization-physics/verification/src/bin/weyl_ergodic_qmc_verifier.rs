@@ -1,5 +1,5 @@
 // Pure-Rust (-O, zero external crates) exact numerical oracle for:
-// Wave-6 #4: Weyl Equidistribution, Birkhoff Ergodic Theorem, Koksma-Hlawka Star Discrepancy
+// : Weyl Equidistribution, Birkhoff Ergodic Theorem, Koksma-Hlawka Star Discrepancy
 // (Golden-Ratio Low-Discrepancy O((log N)/N) vs Monte Carlo O(1/sqrt(N))) &
 // Honest Rational Rotation Periodic-Trap Non-Ergodic Wall!
 
@@ -22,7 +22,7 @@ fn lcg(state: &mut u64) -> f64 {
 }
 
 fn main() {
-    println!("=== WAVE-6 #4 ORACLE: WEYL EQUIDISTRIBUTION, GOLDEN QUASI-MONTE CARLO & RATIONAL TRAP ===");
+    println!("=== ORACLE: WEYL EQUIDISTRIBUTION, GOLDEN QUASI-MONTE CARLO & RATIONAL TRAP ===");
     let n = 4096usize;
     let phi_frac = 0.5 * (5.0f64.sqrt() - 1.0); // {phi} = 0.618033988749895
 

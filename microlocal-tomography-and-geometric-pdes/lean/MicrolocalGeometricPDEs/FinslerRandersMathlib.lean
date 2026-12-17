@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 
-namespace HolidayFinslerRandersMaster
+namespace MicrolocalGeometricPDEs.FinslerRanders
 
 /-- World-First Witness Engine [alg_ring] -/
 theorem randers_positive_homogeneity (c a b y : ℝ) : c * a + b * (c * y) = c * (a + b * y) := by
@@ -27,14 +27,11 @@ theorem randers_admissible_cauchy_schwarz_strict_0 (d : ℝ) (hd : d ≠ 0) : 0 
   ·
     linarith
 
-
 theorem nambu_3bracket_antisym_23 (a1 a2 a3 b1 b2 b3 c1 c2 c3 : ℝ) : (a1 * (b2 * c3 - b3 * c2) + a2 * (b3 * c1 - b1 * c3) + a3 * (b1 * c2 - b2 * c1)) + (a1 * (c2 * b3 - c3 * b2) + a2 * (c3 * b1 - c1 * b3) + a3 * (c1 * b2 - c2 * b1)) = 0 := by
   ring
 
-
 theorem randers_admissible_cauchy_schwarz_strict_2 (a beta : ℝ) : ((a + beta) + (a - beta)) / 2 = a := by
   ring
-
 
 theorem nambu_conservation_hamiltonian (h1 h2 h3 c1 c2 c3 : ℝ) : h1 * (h2 * c3 - h3 * c2) + h2 * (h3 * c1 - h1 * c3) + h3 * (h1 * c2 - h2 * c1) = 0 := by
   ring
@@ -119,27 +116,27 @@ theorem randers_zero_drift_symmetric_riemannian (a : ℝ) :
     a + (0 : ℝ) = a - 0 := by
   ring
 
-end HolidayFinslerRandersMaster
+end MicrolocalGeometricPDEs.FinslerRanders
 
-#print axioms HolidayFinslerRandersMaster.randers_positive_homogeneity
-#print axioms HolidayFinslerRandersMaster.randers_asymmetry_gap_exact
-#print axioms HolidayFinslerRandersMaster.randers_symmetrized_mean_riemannian
-#print axioms HolidayFinslerRandersMaster.randers_admissible_cauchy_schwarz_strict_0
-#print axioms HolidayFinslerRandersMaster.nambu_3bracket_antisym_23
-#print axioms HolidayFinslerRandersMaster.randers_admissible_cauchy_schwarz_strict_2
-#print axioms HolidayFinslerRandersMaster.nambu_conservation_hamiltonian
-#print axioms HolidayFinslerRandersMaster.randers_admissible_cauchy_schwarz_strict
-#print axioms HolidayFinslerRandersMaster.randers_triangle_inequality_linear_beta
-#print axioms HolidayFinslerRandersMaster.zermelo_randers_indicatrix_exact
-#print axioms HolidayFinslerRandersMaster.zermelo_randers_unit_norm_cancellation
-#print axioms HolidayFinslerRandersMaster.zermelo_woodbury_inverse_identity
-#print axioms HolidayFinslerRandersMaster.randers_reversibility_ratio_gap
-#print axioms HolidayFinslerRandersMaster.cartan_torsion_vanishes_riemannian_limit
-#print axioms HolidayFinslerRandersMaster.zermelo_crab_angle_pythagorean
-#print axioms HolidayFinslerRandersMaster.randers_squared_energy_hasDerivAt
-#print axioms HolidayFinslerRandersMaster.false_randers_is_symmetric
-#print axioms HolidayFinslerRandersMaster.false_supercritical_randers_positive
-#print axioms HolidayFinslerRandersMaster.randers_1d_squared_energy_hasDerivAt
-#print axioms HolidayFinslerRandersMaster.zermelo_subcritical_conformal_pos
-#print axioms HolidayFinslerRandersMaster.randers_reversibility_strictly_gt_one
-#print axioms HolidayFinslerRandersMaster.randers_zero_drift_symmetric_riemannian
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_positive_homogeneity
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_asymmetry_gap_exact
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_symmetrized_mean_riemannian
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_admissible_cauchy_schwarz_strict_0
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.nambu_3bracket_antisym_23
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_admissible_cauchy_schwarz_strict_2
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.nambu_conservation_hamiltonian
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_admissible_cauchy_schwarz_strict
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_triangle_inequality_linear_beta
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.zermelo_randers_indicatrix_exact
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.zermelo_randers_unit_norm_cancellation
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.zermelo_woodbury_inverse_identity
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_reversibility_ratio_gap
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.cartan_torsion_vanishes_riemannian_limit
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.zermelo_crab_angle_pythagorean
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_squared_energy_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.false_randers_is_symmetric
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.false_supercritical_randers_positive
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_1d_squared_energy_hasDerivAt
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.zermelo_subcritical_conformal_pos
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_reversibility_strictly_gt_one
+#print axioms MicrolocalGeometricPDEs.FinslerRanders.randers_zero_drift_symmetric_riemannian

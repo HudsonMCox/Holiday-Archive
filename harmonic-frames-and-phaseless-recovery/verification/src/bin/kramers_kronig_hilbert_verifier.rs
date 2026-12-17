@@ -1,4 +1,4 @@
-// Pure-Rust exact numerical oracle for Wave-16 Batch 2 (Suite 175):
+// Pure-Rust exact numerical oracle for Batch 2 (Suite 175):
 // Kramers-Kronig Causal Dispersion Relations, Hilbert Transform & Acausal Pre-Ringing Wall
 // Zero external crates; compiles with `rustc -O`.
 

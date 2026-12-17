@@ -6,7 +6,7 @@
 // 2. Kapitza Inverted-Pendulum Dynamic Stabilization:
 //    - Symplectic Velocity-Verlet integration of \ddot{\theta} = (g - A w^2 cos(w t)) sin(\theta)
 //    - Sharp dynamic stabilization cusp at A^2 w^2 = 2 g (V_eff''(0) = A^2 w^2 / 2 - g > 0)
-//    - Slow-envelope Kapitza oscillation trajectory for Holiday LagrangianExtractorV18!
+//    - Slow-envelope Kapitza oscillation trajectory for formal LagrangianExtractorV18!
 // 3. Gauge-Invariant Discrete Pancharatnam-Bargmann Berry Phase Holonomy:
 //    - Spin-1/2 Bloch-sphere cone loop: exact gamma_B = -pi*(1 - cos(theta))
 //    - Arbitrary random per-vertex U(1) gauge scrambles: Bargmann invariance < 1e-14 vs naive collapse!

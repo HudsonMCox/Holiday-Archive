@@ -865,9 +865,9 @@ fn main() {
             println!("{{\"dim\": {}, \"gram\": [{}]}}", dim, g.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(", "));
         }
         "sinogram_ood_features" => {
-            // Dimensionless John-syndrome features for OOD clean vs silently-corrupted 3D X-ray sinograms
+            // Dimensionless John-syndrome features for out-of-sample clean vs silently-corrupted 3D X-ray sinograms
             // Training context: N=6 (small volume, 24 examples: 12 clean, 12 corrupted)
-            // OOD test queries: N=8, 10, 12 (unseen larger volumes, 60 examples: 30 clean, 30 silently corrupted with varying amplitudes!)
+            // out-of-sample test queries: N=8, 10, 12 (unseen larger volumes, 60 examples: 30 clean, 30 silently corrupted with varying amplitudes!)
             let mut rng = SplitMix64(0xCAFE_BEEF_1234_5678u64);
             println!("{{\"train\": [");
             for i in 0..24usize {

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayPositroidPluckerClusterMaster
+namespace AlgebraicOptTensorRank.PositroidPluckerCluster
 
 theorem plucker_3term_identity_exact (a1 a2 b1 b2 c1 c2 d1 d2 : ℝ) : (a1 * c2 - a2 * c1) * (b1 * d2 - b2 * d1) = (a1 * b2 - a2 * b1) * (c1 * d2 - c2 * d1) + (a1 * d2 - a2 * d1) * (b1 * c2 - b2 * c1) := by
   ring
@@ -55,19 +55,19 @@ theorem gr25_quad_count_five : (5 : ℕ) * 4 * 3 * 2 / 24 = 5 := by norm_num
 theorem false_unordered_positroid_positive_disproof :
     ¬ ((1 : ℝ) * 3 - 4 * 1 > 0) := by norm_num
 
-end HolidayPositroidPluckerClusterMaster
+end AlgebraicOptTensorRank.PositroidPluckerCluster
 
-#print axioms HolidayPositroidPluckerClusterMaster.plucker_3term_identity_exact
-#print axioms HolidayPositroidPluckerClusterMaster.plucker_subtraction_free_mutation_pos
-#print axioms HolidayPositroidPluckerClusterMaster.cluster_a2_step3_laurent_pos
-#print axioms HolidayPositroidPluckerClusterMaster.cluster_a2_step4_laurent_exact
-#print axioms HolidayPositroidPluckerClusterMaster.cluster_a2_step5_laurent_exact
-#print axioms HolidayPositroidPluckerClusterMaster.cluster_a2_period5_returns_x1
-#print axioms HolidayPositroidPluckerClusterMaster.cauchy_binet_2x2_det_mult
-#print axioms HolidayPositroidPluckerClusterMaster.positroid_swap_breaks_sign
-#print axioms HolidayPositroidPluckerClusterMaster.plucker_antisymmetry_zero_diag
-#print axioms HolidayPositroidPluckerClusterMaster.gr25_minor_count_ten
-#print axioms HolidayPositroidPluckerClusterMaster.cluster_a2_period5_returns_x2
-#print axioms HolidayPositroidPluckerClusterMaster.plucker_3term_positive_implies_pos
-#print axioms HolidayPositroidPluckerClusterMaster.gr25_quad_count_five
-#print axioms HolidayPositroidPluckerClusterMaster.false_unordered_positroid_positive_disproof
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.plucker_3term_identity_exact
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.plucker_subtraction_free_mutation_pos
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.cluster_a2_step3_laurent_pos
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.cluster_a2_step4_laurent_exact
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.cluster_a2_step5_laurent_exact
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.cluster_a2_period5_returns_x1
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.cauchy_binet_2x2_det_mult
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.positroid_swap_breaks_sign
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.plucker_antisymmetry_zero_diag
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.gr25_minor_count_ten
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.cluster_a2_period5_returns_x2
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.plucker_3term_positive_implies_pos
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.gr25_quad_count_five
+#print axioms AlgebraicOptTensorRank.PositroidPluckerCluster.false_unordered_positroid_positive_disproof

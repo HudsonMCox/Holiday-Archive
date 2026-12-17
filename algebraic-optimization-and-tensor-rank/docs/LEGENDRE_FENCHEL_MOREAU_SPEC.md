@@ -1,4 +1,4 @@
-# Moreau Envelope, Proximal Operator, Moreau Decomposition & Non-Convex Duality Gap Wall
+# Moreau Envelope, Proximal Operator, Moreau Decomposition & Non-Convex Duality Gap Boundary Analysis
 
 ## Overview
 
@@ -15,7 +15,7 @@ $$
 $$
 
 1. **Exact Moreau Identity & Huber Smoothing ($\lambda = 2$)**: $\operatorname{prox}_{\lambda \lvert \cdot \rvert}$ (soft-thresholding) plus $\operatorname{proj}_{[-\lambda, \lambda]}$ equals $x$ to `0.000e0`, $M_{\lambda \lvert \cdot \rvert} = \operatorname{Huber}_\lambda$ to `0.000e0`, and firm non-expansiveness holds across all $10{,}201$ pairs (`0` violations).
-2. **Honest Failure Wall (Non-Convex Double-Well $f(x) = (x^2 - 1)^2$)**: the convex biconjugate $f^{\ast\ast}(0) = 0$ creates an exact Fenchel duality gap $f(0) - f^{\ast\ast}(0) = 1.0$, and $(z^2 - 1)^2 + z^2 = \frac{3}{4} + (z^2 - \frac{1}{2})^2$ attains its minimum $\frac{3}{4}$ at two symmetric minimizers $z = \pm 1/\sqrt{2}$ (proximal jump $= \sqrt{2} = 1.414214$).
+2. **boundary counterexample (Non-Convex Double-Well $f(x) = (x^2 - 1)^2$)**: the convex biconjugate $f^{\ast\ast}(0) = 0$ creates an exact Fenchel duality gap $f(0) - f^{\ast\ast}(0) = 1.0$, and $(z^2 - 1)^2 + z^2 = \frac{3}{4} + (z^2 - \frac{1}{2})^2$ attains its minimum $\frac{3}{4}$ at two symmetric minimizers $z = \pm 1/\sqrt{2}$ (proximal jump $= \sqrt{2} = 1.414214$).
 
 ## Pure-Rust (`-O`) Oracle Verification Summary
 
@@ -29,5 +29,4 @@ $$
 ## Machine-Checked Formal Proof Coverage
 
 - **Mathlib4 Master (`LegendreFenchelMoreauEnvelopeMathlib.lean`)**: 16 theorems (Moreau decompositions, Huber $C^1$ match, complete-square lower bound $\ge 3/4$, derivative identities, and non-convex wall disproofs).
-- **Standalone Zero-Mathlib (`LegendreFenchelMoreauEnvelopeStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live Holiday SOS certificates: `10x10` Moreau proximal firm non-expansiveness, `8x8` Huber smooth envelope, `6x6` Fenchel biconjugate).
-- **Proof Hygiene**: `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms, `OOD AUC = 1.0000`.
+- **Standalone Zero-Mathlib (`LegendreFenchelMoreauEnvelopeStandalone.lean`)**: 18 theorems (15 core integer/scaled theorems + 3 live SOS certificates: `10x10` Moreau proximal firm non-expansiveness, `8x8` Huber smooth envelope, `6x6` Fenchel biconjugate).

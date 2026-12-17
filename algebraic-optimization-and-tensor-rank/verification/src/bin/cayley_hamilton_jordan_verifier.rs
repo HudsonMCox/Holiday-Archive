@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Cayley-Hamilton Theorem, Faddeev-LeVerrier & Non-Diagonalizable Jordan Wall
+// Verification Numerical Oracle: Cayley-Hamilton Theorem, Faddeev-LeVerrier & Non-Diagonalizable Jordan Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact Cayley-Hamilton annihilation p_A(A) = 0 across 50 random 4x4 matrices via Faddeev-LeVerrier
@@ -82,7 +82,7 @@ fn eval_mat_poly(a: &[Vec<f64>], coeffs: &[f64]) -> Vec<Vec<f64>> {
 }
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: CAYLEY-HAMILTON, FADDEEV-LEVERRIER & JORDAN NILPOTENT WALL ===");
+    println!("=== VERIFICATION: CAYLEY-HAMILTON, FADDEEV-LEVERRIER & JORDAN NILPOTENT WALL ===");
 
     let mut seed: u64 = 0x243F6A8885A308D3;
     let mut next_f64 = || -> f64 {

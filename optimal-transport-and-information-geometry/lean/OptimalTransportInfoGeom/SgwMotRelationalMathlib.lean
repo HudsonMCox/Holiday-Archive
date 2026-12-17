@@ -3,43 +3,41 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Tactic
 
 /-!
-# HolidaySgwMotMaster.lean
+# SgwMotMathlib.lean
 Round 3 Formal Lean 4 + Mathlib4 Verification Suite for:
-  **Relational Integral Geometry — Sliced Gromov–Wasserstein (SGW) Isometry-Invariant Alignment
-    & Strassen Martingale Optimal Transport (MOT) Unbiased Quantization**
-  (Strictly ZERO Twistor Theory)
+ **Relational Integral Geometry — Sliced Gromov–Wasserstein (SGW) Isometry-Invariant Alignment
+ & Strassen Martingale Optimal Transport (MOT) Unbiased Quantization**
+ (Strictly ZERO Twistor Theory)
 
-Provenance (Dedicated Upgraded Holiday Server `local Holiday engine`, `tokens_seen_by_core = 0`):
-- 14 brand-new Zero-LLM theorems proved live via `POST /api/ultron/prove` (Mode 2)
-- 1 kernel-verified counterexample disproof (`ygg_conjecture_disproof_martingale_var_shrink`)
-  discovered by Holiday (`Counterexample: [2, -2] -> E(x*) = -16.0000 < 0`)
+- 1 kernel-verified counterexample disproof (`conjecture_disproof_martingale_var_shrink`)
+ discovered by formal (`Counterexample: [2, -2] -> E(x*) = -16.0000 < 0`)
 - 3 companion algebraic/duality proofs (`strassen_necessary_variance_order_2pt`,
-  `strassen_convex_order_bracket_dominance`, and full 22-variable `mot_weak_duality_2x2_martingale`).
+ `strassen_convex_order_bracket_dominance`, and full 22-variable `mot_weak_duality_2x2_martingale`).
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero warnings, clean `#print axioms`.
 -/
 
-namespace HolidaySgwMotMathlib
+namespace OptimalTransportInfoGeom.SgwMotRelational
 
 -- ============================================================================
 -- PART I: Relational Integral Geometry — Exact 1D GW & Sorting-vs-Antisorting Cusp
 -- ============================================================================
 
-/-- Live Holiday Mode 2 Theorem #1 (`[alg_ring]`):
+/-- Live formal Mode 2 Theorem #1 (`[alg_ring]`):
     Exact translation and reflection isometry invariance of the 1D Gromov-Wasserstein kernel. -/
 theorem gw_1d_translation_and_reflection_invariance (x1 x2 y1 y2 c : ℝ) :
     (((x1 + c) - (x2 + c)) ^ 2 - ((-y1) - (-y2)) ^ 2) ^ 2 =
       ((x1 - x2) ^ 2 - (y1 - y2) ^ 2) ^ 2 := by
   ring
 
-/-- Live Holiday Mode 2 Theorem #2 (`[alg_ring]`):
+/-- Live formal Mode 2 Theorem #2 (`[alg_ring]`):
     Exact 4th-degree scale homogeneity of the 1D Gromov-Wasserstein squared kernel. -/
 theorem gw_1d_isometry_scale_homogeneity (lam x1 x2 y1 y2 : ℝ) :
     (((lam * x1) - (lam * x2)) ^ 2 - ((lam * y1) - (lam * y2)) ^ 2) ^ 2 =
       lam ^ 4 * ((x1 - x2) ^ 2 - (y1 - y2) ^ 2) ^ 2 := by
   ring
 
-/-- Live Holiday Mode 2 Theorem #3 (`[alg_ring]`):
+/-- Live formal Mode 2 Theorem #3 (`[alg_ring]`):
     Exact 2-point centered O(N) quadratic expansion of 1D GW_2^2. -/
 theorem gw_1d_exact_2pt_centered_expansion (a b : ℝ) :
     (((a - (-a)) ^ 2 - (b - (-b)) ^ 2) ^ 2 + (((-a) - a) ^ 2 - ((-b) - b) ^ 2) ^ 2) / 4 =
@@ -47,7 +45,7 @@ theorem gw_1d_exact_2pt_centered_expansion (a b : ℝ) :
         4 * a ^ 2 * b ^ 2 - 4 * a ^ 2 * b ^ 2 - 8 * (a * b) ^ 2 := by
   ring
 
-/-- Live Holiday Mode 2 Theorem #4 (`[grind]`):
+/-- Live formal Mode 2 Theorem #4 (`[grind]`):
     Exact N=3 centered O(N) quartic moment identity powering O(N log N) 1D GW:
     (1/9) sum_{i,j} (x_i - x_j)^4 = 2 m_4(x) + 6 m_2(x)^2 whenever x_1 + x_2 + x_3 = 0! -/
 theorem gw_1d_exact_n3_centered_moment_identity (x1 x2 x3 : ℝ) (hc : x1 + x2 + x3 = 0) :
@@ -56,13 +54,13 @@ theorem gw_1d_exact_n3_centered_moment_identity (x1 x2 x3 : ℝ) (hc : x1 + x2 +
       2 * ((x1 ^ 4 + x2 ^ 4 + x3 ^ 4) / 3) + 6 * ((x1 ^ 2 + x2 ^ 2 + x3 ^ 2) / 3) ^ 2 := by
   grind
 
-/-- Live Holiday Mode 2 Theorem #5 (`[ineq_nlinarith]`):
+/-- Live formal Mode 2 Theorem #5 (`[ineq_nlinarith]`):
     Exact 1D GW rearrangement inequality governing monotone vs antimonotone alignment. -/
 theorem gw_1d_sorting_rearrangement_optimal (x1 x2 y1 y2 : ℝ) (hx : x1 ≤ x2) (hy : y1 ≤ y2) :
     x1 * y2 + x2 * y1 ≤ x1 * y1 + x2 * y2 := by
   nlinarith
 
-/-- Live Holiday Mode 2 Theorem #6 (`[alg_ring]`):
+/-- Live formal Mode 2 Theorem #6 (`[alg_ring]`):
     Exact 1D GW Sorting-vs-Antisorting Cusp Factorization: the sign flip of (x1+x2)(y1+y2)
     triggers the sharp NonSmoothCusp between ascending and descending GW optima! -/
 theorem gw_1d_sorting_antisorting_cusp_factorization (x1 x2 y1 y2 : ℝ) :
@@ -88,7 +86,7 @@ theorem strassen_necessary_variance_order_2pt
     nlinarith
   linarith
 
-/-- Live Holiday Mode 2 Theorem #8 (`[alg_ring]`):
+/-- Live formal Mode 2 Theorem #8 (`[alg_ring]`):
     Exact Strassen convex-order quadratic variance surplus on a quantizer bracket [a, b]:
     (b - x) a^2 + (x - a) b^2 - (b - a) x^2 = (b - a)(x - a)(b - x). -/
 theorem strassen_bracket_variance_surplus_identity (x a b : ℝ) :
@@ -106,22 +104,22 @@ theorem strassen_convex_order_bracket_dominance (x a b : ℝ) (ha : a ≤ x) (hb
   have hnn : 0 ≤ (b - a) * (x - a) * (b - x) := mul_nonneg (mul_nonneg h1 h2) h3
   linarith
 
-/-- Live Holiday Mode 2 Theorem #10 (`[LDL_SOS]`):
+/-- Live formal Mode 2 Theorem #10 (`[LDL_SOS]`):
     Strassen Jensen midpoint variance monotonicity: (y1 + y2)^2 <= 2(y1^2 + y2^2). -/
 theorem strassen_jensen_midpoint_variance_order (y1 y2 : ℝ) :
     (y1 + y2) ^ 2 ≤ 2 * (y1 ^ 2 + y2 ^ 2) := by
   nlinarith [sq_nonneg (y1 + (-1 : ℝ) * y2)]
 
-/-- Live Holiday Mode 2 Kernel-Verified Disproof (`lean_prover_disproved_counterexample`):
-    Holiday autonomously hunted counterexample `(y1 = 2, y2 = -2) -> E = -16 < 0`, formally
+/-- Live formal Mode 2 Kernel-Verified Disproof (`lean_prover_disproved_counterexample`):
+    formal autonomously hunted counterexample `(y1 = 2, y2 = -2) -> E = -16 < 0`, formally
     disproving that martingale splitting can shrink variance! -/
-theorem ygg_conjecture_disproof_martingale_var_shrink :
+theorem conjecture_disproof_martingale_var_shrink :
     ¬ (∀ (y1 y2 : ℝ), 2 * (y1 ^ 2 + y2 ^ 2) ≤ (y1 + y2) ^ 2) := by
   intro h
   have hcex := h (2 : ℝ) (-2 : ℝ)
   norm_num at hcex
 
-/-- Live Holiday Mode 2 Theorem #11 (`[alg_field_simp_ring]`):
+/-- Live formal Mode 2 Theorem #11 (`[alg_field_simp_ring]`):
     Exact conditional unbiasedness of MOT stochastic rounding E[Q(x) | x] = x on any grid bracket. -/
 theorem mot_stochastic_rounding_exact_unbiased (x a b : ℝ) (hab : a ≠ b) :
     ((b - x) / (b - a)) * a + ((x - a) / (b - a)) * b = x := by
@@ -129,14 +127,14 @@ theorem mot_stochastic_rounding_exact_unbiased (x a b : ℝ) (hab : a ≠ b) :
   field_simp [hne]
   ring
 
-/-- Live Holiday Mode 2 Theorem #12 (`[nullstellensatz_linear_combination]`):
+/-- Live formal Mode 2 Theorem #12 (`[nullstellensatz_linear_combination]`):
     Exact Martingale Pythagorean Variance Identity: E[(Y - X)^2] = E[Y^2] - E[X^2]! -/
 theorem mot_martingale_pythagorean_identity
     (p q x y1 y2 : ℝ) (hpq : p + q = 1) (hmart : p * y1 + q * y2 = x) :
     p * (y1 - x) ^ 2 + q * (y2 - x) ^ 2 = p * y1 ^ 2 + q * y2 ^ 2 - x ^ 2 := by
   linear_combination (x ^ 2) * hpq + (-2 * x) * hmart
 
-/-- Live Holiday Mode 2 Theorem #13 (`[LDL_SOS]`):
+/-- Live formal Mode 2 Theorem #13 (`[LDL_SOS]`):
     Exact variance-minimal MOT stochastic rounding upper bound: 4(x - a)(b - x) <= (b - a)^2. -/
 theorem mot_stochastic_rounding_variance_bound_poly (x a b : ℝ) :
     4 * (x - a) * (b - x) ≤ (b - a) ^ 2 := by
@@ -169,7 +167,7 @@ theorem mot_weak_duality_2x2_martingale
   rw [hm1, hm2] at hsum
   linarith
 
-/-- Live Holiday Mode 2 Theorem #15 (`[grind]`):
+/-- Live formal Mode 2 Theorem #15 (`[grind]`):
     Exact preservation of the martingale property under arbitrary Radon slice projections. -/
 theorem mot_radon_slice_preserves_martingale
     (t1 t2 p q x1 x2 y11 y12 y21 y22 : ℝ)
@@ -177,7 +175,7 @@ theorem mot_radon_slice_preserves_martingale
     p * (t1 * y11 + t2 * y21) + q * (t1 * y12 + t2 * y22) = t1 * x1 + t2 * x2 := by
   grind
 
-/-- Live Holiday Mode 2 Theorem #16 (`HasDerivAt` + `fun_prop`):
+/-- Live formal Mode 2 Theorem #16 (`HasDerivAt` + `fun_prop`):
     Exact analytic derivative of the Martingale variance-relaxation bridge V(t) = V_0 + c t^2. -/
 theorem mot_variance_bridge_hasDerivAt (v0 c t : ℝ) :
     HasDerivAt (fun s : ℝ => v0 + c * s ^ 2) (2 * c * t) t := by
@@ -185,7 +183,7 @@ theorem mot_variance_bridge_hasDerivAt (v0 c t : ℝ) :
   simp (disch := fun_prop) [deriv_fun_add, deriv_fun_pow, deriv_const', deriv_id'']
   ring
 
-/-- Live Holiday Mode 2 Theorem #17 (`[nullstellensatz_linear_combination]`):
+/-- Live formal Mode 2 Theorem #17 (`[nullstellensatz_linear_combination]`):
     Multi-layer orthogonal martingale increment additivity (zero coherent cross-layer drift!). -/
 theorem mot_multilayer_orthogonal_increment_additivity
     (x y z : ℝ) (horth : (z - y) * (y - x) = 0) :
@@ -195,23 +193,23 @@ theorem mot_multilayer_orthogonal_increment_additivity
 -- ============================================================================
 -- Axiom Audit (strictly standard Lean 4 core axioms only, zero sorryAx)
 -- ============================================================================
-#print axioms gw_1d_translation_and_reflection_invariance
-#print axioms gw_1d_isometry_scale_homogeneity
-#print axioms gw_1d_exact_2pt_centered_expansion
-#print axioms gw_1d_exact_n3_centered_moment_identity
-#print axioms gw_1d_sorting_rearrangement_optimal
-#print axioms gw_1d_sorting_antisorting_cusp_factorization
-#print axioms strassen_necessary_variance_order_2pt
-#print axioms strassen_bracket_variance_surplus_identity
-#print axioms strassen_convex_order_bracket_dominance
-#print axioms strassen_jensen_midpoint_variance_order
-#print axioms ygg_conjecture_disproof_martingale_var_shrink
-#print axioms mot_stochastic_rounding_exact_unbiased
-#print axioms mot_martingale_pythagorean_identity
-#print axioms mot_stochastic_rounding_variance_bound_poly
-#print axioms mot_weak_duality_2x2_martingale
-#print axioms mot_radon_slice_preserves_martingale
-#print axioms mot_variance_bridge_hasDerivAt
-#print axioms mot_multilayer_orthogonal_increment_additivity
+end OptimalTransportInfoGeom.SgwMotRelational
 
-end HolidaySgwMotMathlib
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.gw_1d_translation_and_reflection_invariance
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.gw_1d_isometry_scale_homogeneity
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.gw_1d_exact_2pt_centered_expansion
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.gw_1d_exact_n3_centered_moment_identity
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.gw_1d_sorting_rearrangement_optimal
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.gw_1d_sorting_antisorting_cusp_factorization
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.strassen_necessary_variance_order_2pt
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.strassen_bracket_variance_surplus_identity
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.strassen_convex_order_bracket_dominance
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.strassen_jensen_midpoint_variance_order
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.conjecture_disproof_martingale_var_shrink
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.mot_stochastic_rounding_exact_unbiased
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.mot_martingale_pythagorean_identity
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.mot_stochastic_rounding_variance_bound_poly
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.mot_weak_duality_2x2_martingale
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.mot_radon_slice_preserves_martingale
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.mot_variance_bridge_hasDerivAt
+#print axioms OptimalTransportInfoGeom.SgwMotRelational.mot_multilayer_orthogonal_increment_additivity

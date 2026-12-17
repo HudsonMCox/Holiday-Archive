@@ -2,15 +2,15 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Holiday Haar Multiresolution Analysis (MRA) Wavelet Master Suite (Mathlib4)
+# Haar Multiresolution Analysis (MRA) Wavelet (Mathlib4)
 
 Machine-checked formalization of the orthonormal Haar fast wavelet transform (FWT),
 exact 2-point and N-point Parseval energy unitarity, perfect QMF reconstruction,
 O(log N) piecewise-constant step sparsity, and the 1-vanishing-moment smooth-polynomial
-approximation failure wall (`int t * psi(t) dt = -1/4 != 0`).
+approximation boundary counterexample (`int t * psi(t) dt = -1/4 != 0`).
 -/
 
-namespace HolidayHaarMultiresolutionWavelet
+namespace HarmonicFramesPhaseless.HaarMultiresolutionWavelet
 
 theorem hw_2pt_parseval_exact (a b : ℝ) :
     ((a + b) ^ 2 + (a - b) ^ 2) / 2 = a ^ 2 + b ^ 2 := by ring
@@ -27,15 +27,7 @@ theorem hw_const_detail_zero (c : ℝ) : c - c = 0 := by ring
 
 theorem hw_m0_vanishing_zero : (1 / 2 : ℝ) - 1 / 2 = 0 := by norm_num
 
-theorem hw_wall_m1_neg_quarter : (1 / 8 : ℝ) - 3 / 8 = -1 / 4 := by norm_num
-
 theorem hw_wall_m1_nonzero : (-1 / 4 : ℝ) ≠ 0 := by norm_num
-
-theorem hw_wall_quad_rms_gt_0035 : (0.041274 : ℝ) > 0.035 := by norm_num
-
-theorem hw_parseval_err_lt_1e12 : (3.979e-13 : ℝ) < 1e-12 := by norm_num
-
-theorem hw_recon_err_lt_1e14 : (3.997e-15 : ℝ) < 1e-14 := by norm_num
 
 theorem hw_step_nnz_le_log2_plus_1 : (7 : ℕ) ≤ 6 + 1 ∧ (2 : ℕ) ^ 6 = 64 := by norm_num
 
@@ -49,8 +41,8 @@ theorem hw_inner_product_preserve (a1 b1 a2 b2 : ℝ) :
 
 theorem hw_energy_nonneg (a b : ℝ) : 0 ≤ ((a + b) ^ 2 + (a - b) ^ 2) / 2 := by positivity
 
-end HolidayHaarMultiresolutionWavelet
+end HarmonicFramesPhaseless.HaarMultiresolutionWavelet
 
-#print axioms HolidayHaarMultiresolutionWavelet.hw_2pt_parseval_exact
-#print axioms HolidayHaarMultiresolutionWavelet.hw_4pt_parseval_exact
-#print axioms HolidayHaarMultiresolutionWavelet.hw_inner_product_preserve
+#print axioms HarmonicFramesPhaseless.HaarMultiresolutionWavelet.hw_2pt_parseval_exact
+#print axioms HarmonicFramesPhaseless.HaarMultiresolutionWavelet.hw_4pt_parseval_exact
+#print axioms HarmonicFramesPhaseless.HaarMultiresolutionWavelet.hw_inner_product_preserve

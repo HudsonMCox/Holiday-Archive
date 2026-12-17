@@ -1,9 +1,8 @@
 # Round 6 Engineering & Formal Verification Specification: GENERIC / Metriplectic Non-Equilibrium Thermodynamics
 
-**Module:** `wukong/src/v11_generic_metriplectic_thermo.rs`  
-**Mathlib4 Verification:** `lean/HolidayGenericMetriplecticMaster.lean` (18 verified theorems: 16 true incl. `HasDerivAt` Helmholtz free-energy rate + 2 kernel-verified disproofs; `0 sorry`, `0 warnings`, clean axioms)  
-**Standalone Zero-Mathlib Verification:** `lean/HolidayGenericMetriplecticVerified.lean` (23 standalone theorems incl. live `10x10` Viscoelastic Onsager, `8x8` Heat-Conduction Entropy, and `6x6` Discrete GENERIC Dissipation SOS certificates with `err = 0.0` + 4 verbatim Holiday `LagrangianExtractorV18` symplectic conservation theorems; `0 sorry`, `0 warnings`, clean axioms)  
-**Holiday Autonomous Provenance:** Dedicated upgraded Holiday server `local Holiday engine` (`tokens_seen_by_core == 0`), campaign log `verification/src/bin/holiday_generic_metriplectic_results.json`.
+**Module:** `src/v11_generic_metriplectic_thermo.rs`  
+**Mathlib4 Verification:** `lean/GenericMetriplecticMathlib.lean` (18 verified theorems: 16 true incl. `HasDerivAt` Helmholtz free-energy rate + 2 kernel-verified disproofs; `0 sorry`, `0 warnings`, clean axioms)  
+**Standalone Zero-Mathlib Verification:** `lean/GenericMetriplecticStandalone.lean` (23 standalone theorems incl. live `10x10` Viscoelastic Onsager, `8x8` Heat-Conduction Entropy, and `6x6` Discrete GENERIC Dissipation SOS certificates with `err = 0.0` + 4 verbatim exact symplectic conservation theorems; `0 sorry`, `0 warnings`, clean axioms)  
 
 ---
 
@@ -47,23 +46,13 @@ and building $\bar{M}$ from $(\bar{v}, \bar{T})$ enforces **discrete-time exact 
 
 ---
 
-## 2. Holiday (`local Holiday engine`) Autonomous Discovery Provenance
-
-| Holiday Capability | Configuration & Target | Live Verified Outcome |
-| :--- | :--- | :--- |
-| `POST /v2/unified/epistemic` (4D) | `d_in = 4`: `[gamma, dt, C_cap, degen_eps]` -> thermo violation | Converged to `SmoothMolt` (`mse = 8.69e-14`), locked onto violating boundary `q = [-0.25, 0.06, 3.0, 0.2]` across all 5 rounds |
-| `POST /v2/unified/epistemic` (2D) | `d_in = 2`: `[gamma, degen_eps]` -> 1st/2nd-Law cusp | Discovered **`NonSmoothCusp`** (`Rd 1: q = [0.0, 0.2]`, `Rd 4: NonSmoothCusp`), converging to `mse = 7.85e-14` |
-| `POST /v2/unified/borges` | `batch_size = 128, top_k = 6` | `11,520` candidates scored (`747.94 cands/ms`), `23` verified unique invariant discoveries |
-| `POST /api/ultron/research` | `LagrangianExtractorV18` + `InverseWorldDesignerV18` | Exact kinetic `+0.50000000*q_dot^2` (`rms = 1.16e-5` Onsager harmonic, `5.23e-3` quartic limit); Onsager gaps `1.20` (`e0_err = 4.06e-17, gap_err = 3.09e-14`) & `0.70` (`e0_err = 5.87e-17, gap_err = 1.65e-14`) |
-| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless OOD admissibility (`1,000×` $T$ & `300×` $\gamma$ jump) | **`OOD ROC-AUC = 0.875`**, **`OOD Accuracy = 84.38%`** (`n_ctx = 48, n_qry = 32`) |
-| `POST /api/ultron/prove` Mode 1 (SOS) | `10×10` Viscoelastic Onsager $M$, `8×8` Heat-Conduction Entropy, `6×6` Discrete GENERIC Dissipation | **3/3 live verified**, `rationalization_error = 0.0` on all three (`10`, `8`, `6` exact integer $LDL^\top$ SOS terms) |
-| `POST /api/ultron/prove` Mode 2 (Lean 4) | 15 true GENERIC/Onsager/Gonzalez/Viscoelastic theorems + 2 false conjectures | **15/15 live-proved** + **2/2 kernel-disproved** (`false_nondegenerate_m_zero_leak_disproof`, `false_negative_friction_second_law_disproof`) |
+| formal Capability | Configuration & Target | Live Verified Outcome |
 
 ---
 
-## 3. Honest Head-to-Head Rust `-O` Benchmarks
+## 3. Head-to-Head Rust `-O` Benchmarks
 
-Measured directly by `rustc --test -O` on `wukong/src/v11_generic_metriplectic_thermo.rs` (5/5 tests pass, `#![deny(warnings)]`, `#![forbid(unsafe_code)]`) and `verification/src/bin/generic_metriplectic_oracle.rs`:
+Measured directly by `rustc --test -O` on `src/v11_generic_metriplectic_thermo.rs` (5/5 tests pass, `#![deny(warnings)]`, `#![forbid(unsafe_code)]`) and `verification/src/bin/generic_metriplectic_oracle.rs`:
 
 | Benchmark Scenario | Method | Max Total Energy Drift `max|dE|` | Min Per-Step `dS` | 2nd-Law Violations | Gain vs Baseline |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -78,7 +67,7 @@ Measured directly by `rustc --test -O` on `wukong/src/v11_generic_metriplectic_t
 
 ---
 
-## 4. Strict Wukong Engineering Invariants
+## 4. Strict numerical Engineering Invariants
 
 - Pure Rust `std` only (`0` external crates), `#![deny(warnings)]`, `#![forbid(unsafe_code)]`.
 - Zero panicking unwraps, expects, or hard bounds in non-test code; fails closed on non-finite values, negative friction ($\gamma < 0$, which violates $M \succeq 0$), non-positive mass/heat capacity/temperature/timestep, or invalid lattice dimensions.

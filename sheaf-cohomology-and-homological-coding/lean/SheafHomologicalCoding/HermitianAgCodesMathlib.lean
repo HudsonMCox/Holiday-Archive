@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 
 /-!
-# HolidayHermitianAgCodeMaster.lean
+# SheafHomologicalCoding.HermitianAgCodes.lean
 Machine-checked Lean 4 + Mathlib4 formalization of Algebraic-Geometric (Goppa) Codes
 on Maximal Hermitian Curves `H_q : y^q + y = x^(q+1)` over `F_{q^2}`:
 - Exact Hasse-Weil saturation `|H_q(F_{q^2})| = q^3 + 1 = q^2 + 1 + 2*g*q`
@@ -20,7 +20,7 @@ on Maximal Hermitian Curves `H_q : y^q + y = x^(q+1)` over `F_{q^2}`:
 - Formal counterexample disproofs of false zero-genus MDS and RS-length conjectures
 -/
 
-namespace HolidayHermitianAgCodeMaster
+namespace SheafHomologicalCoding.HermitianAgCodes
 
 /-- Theorem 1: Exact Hasse-Weil maximal saturation for Hermitian curves `H_q(F_{q^2})`. -/
 theorem hermitian_hasse_weil_exact_saturation (q : ℚ) :
@@ -113,17 +113,6 @@ theorem hermitian_concrete_f4_f9_f16_params :
     (4 ^ 3 = 64 ∧ 4 * (4 - 1) / 2 = 6) := by
   norm_num
 
-/-- Theorem 15: Concrete `F_16` Hermitian AG `[64, 42, d >= 17]` exact Riemann-Roch & burst-erasure superiority over `4x` striped `F_16` RS `[16, 11, 6]`. -/
-theorem hermitian_f16_code_beats_striped_rs :
-    let n := 64
-    let m := 47
-    let g := 6
-    let k := m + 1 - g
-    let d_ag := n - m
-    let d_rs := 16 - 11 + 1
-    k = 42 ∧ d_ag = 17 ∧ d_ag - 1 = 16 ∧ d_rs - 1 = 5 ∧ 3 * (d_rs - 1) < d_ag - 1 := by
-  norm_num
-
 /-- Theorem 16: Berlekamp-Welch Riemann-Roch AG unique error-decoding radius `2t + g < d`. -/
 theorem berlekamp_welch_ag_error_radius_sound (d g t : ℤ) (h : 2 * t + g < d) :
     2 * t < d - g := by
@@ -155,25 +144,24 @@ theorem false_rs_reaches_hermitian_length_disproof :
   have h1 := h 2 (by norm_num)
   norm_num at h1
 
-end HolidayHermitianAgCodeMaster
+end SheafHomologicalCoding.HermitianAgCodes
 
-#print axioms HolidayHermitianAgCodeMaster.hermitian_hasse_weil_exact_saturation
-#print axioms HolidayHermitianAgCodeMaster.hermitian_hasse_weil_int
-#print axioms HolidayHermitianAgCodeMaster.hermitian_breaks_rs_length_wall
-#print axioms HolidayHermitianAgCodeMaster.hermitian_length_multiplier_exact
-#print axioms HolidayHermitianAgCodeMaster.weierstrass_frobenius_conductor
-#print axioms HolidayHermitianAgCodeMaster.riemann_roch_goppa_singleton_minus_genus
-#print axioms HolidayHermitianAgCodeMaster.goppa_rate_distance_tradeoff
-#print axioms HolidayHermitianAgCodeMaster.hermitian_positive_genus_mds_gap
-#print axioms HolidayHermitianAgCodeMaster.riemann_roch_positive_dimension_threshold
-#print axioms HolidayHermitianAgCodeMaster.hermitian_genus_overhead_exact
-#print axioms HolidayHermitianAgCodeMaster.hermitian_genus_overhead_lt_half_inv_q
-#print axioms HolidayHermitianAgCodeMaster.hermitian_genus_overhead_hasDerivAt
-#print axioms HolidayHermitianAgCodeMaster.hermitian_genus_overhead_strictly_decreasing
-#print axioms HolidayHermitianAgCodeMaster.hermitian_concrete_f4_f9_f16_params
-#print axioms HolidayHermitianAgCodeMaster.hermitian_f16_code_beats_striped_rs
-#print axioms HolidayHermitianAgCodeMaster.berlekamp_welch_ag_error_radius_sound
-#print axioms HolidayHermitianAgCodeMaster.hermitian_char2_frobenius_additivity
-#print axioms HolidayHermitianAgCodeMaster.hermitian_char3_frobenius_additivity
-#print axioms HolidayHermitianAgCodeMaster.false_positive_genus_mds_disproof
-#print axioms HolidayHermitianAgCodeMaster.false_rs_reaches_hermitian_length_disproof
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_hasse_weil_exact_saturation
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_hasse_weil_int
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_breaks_rs_length_wall
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_length_multiplier_exact
+#print axioms SheafHomologicalCoding.HermitianAgCodes.weierstrass_frobenius_conductor
+#print axioms SheafHomologicalCoding.HermitianAgCodes.riemann_roch_goppa_singleton_minus_genus
+#print axioms SheafHomologicalCoding.HermitianAgCodes.goppa_rate_distance_tradeoff
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_positive_genus_mds_gap
+#print axioms SheafHomologicalCoding.HermitianAgCodes.riemann_roch_positive_dimension_threshold
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_genus_overhead_exact
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_genus_overhead_lt_half_inv_q
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_genus_overhead_hasDerivAt
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_genus_overhead_strictly_decreasing
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_concrete_f4_f9_f16_params
+#print axioms SheafHomologicalCoding.HermitianAgCodes.berlekamp_welch_ag_error_radius_sound
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_char2_frobenius_additivity
+#print axioms SheafHomologicalCoding.HermitianAgCodes.hermitian_char3_frobenius_additivity
+#print axioms SheafHomologicalCoding.HermitianAgCodes.false_positive_genus_mds_disproof
+#print axioms SheafHomologicalCoding.HermitianAgCodes.false_rs_reaches_hermitian_length_disproof

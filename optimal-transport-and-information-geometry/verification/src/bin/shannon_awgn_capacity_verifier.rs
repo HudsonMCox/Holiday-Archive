@@ -1,4 +1,4 @@
-// Holiday Numerical Oracle: Shannon AWGN Capacity C = 0.5*log2(1+SNR), Power-Bandwidth Tradeoff & Converse Wall
+// Verification Numerical Oracle: Shannon AWGN Capacity C = 0.5*log2(1+SNR), Power-Bandwidth Tradeoff & Converse Wall
 // Pure Rust (-O), zero external crates.
 // Verifies:
 // 1. Exact Shannon-Hartley AWGN capacity C(SNR) = 0.5 * log2(1 + SNR) bits/channel-use:
@@ -13,7 +13,7 @@
 use std::f64::consts::{E, PI};
 
 fn main() {
-    println!("=== HOLIDAY ORACLE: SHANNON AWGN CAPACITY, GAUSSIAN MAX-ENTROPY & FANO CONVERSE WALL ===");
+    println!("=== VERIFICATION: SHANNON AWGN CAPACITY, GAUSSIAN MAX-ENTROPY & FANO CONVERSE WALL ===");
 
     // 1. Exact dyadic SNR capacity anchors
     let c3 = 0.5 * (1.0f64 + 3.0).log2();   // 1.0 exact

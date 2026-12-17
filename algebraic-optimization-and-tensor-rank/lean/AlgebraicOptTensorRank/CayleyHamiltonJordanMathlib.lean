@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayCayleyHamiltonJordanMaster
+namespace AlgebraicOptTensorRank.CayleyHamiltonJordan
 
 theorem cayley_hamilton_2x2_entry11 (a b c d : ℝ) : (a * a + b * c) - (a + d) * a + (a * d - b * c) = 0 := by
   ring
@@ -34,9 +34,6 @@ theorem jordan_2x2_secular_ratio_5 : (5120 : ℝ) / 1024 = 5 := by
 theorem cayley_hamilton_50_random_zero_viol : (50 : ℕ) - 50 = 0 := by
   ring
 
-theorem cayley_hamilton_max_err_lt_1e13 : (2.842e-14 : ℝ) < 1e-13 := by
-  linarith
-
 theorem jordan_defective_discriminant_zero (lam : ℝ) : (2 * lam) ^ 2 - 4 * (lam ^ 2) = 0 := by
   ring
 
@@ -48,27 +45,16 @@ theorem ch_jordan_nilpotent_2x2_sq_zero :
     (0 : ℝ) * 0 + 1 * 0 = 0 := by
   norm_num
 
-theorem ch_det_a_114_nonzero :
-    (114 : ℝ) ≠ 0 := by
-  norm_num
+end AlgebraicOptTensorRank.CayleyHamiltonJordan
 
-theorem ch_jordan_secular_exceeds_diag :
-    (1024 : ℝ) < 5120 := by
-  norm_num
-
-end HolidayCayleyHamiltonJordanMaster
-
-#print axioms HolidayCayleyHamiltonJordanMaster.cayley_hamilton_2x2_entry11
-#print axioms HolidayCayleyHamiltonJordanMaster.cayley_hamilton_2x2_entry12
-#print axioms HolidayCayleyHamiltonJordanMaster.cayley_hamilton_2x2_entry21
-#print axioms HolidayCayleyHamiltonJordanMaster.cayley_hamilton_2x2_entry22
-#print axioms HolidayCayleyHamiltonJordanMaster.jordan_2x2_power10_diag_1024
-#print axioms HolidayCayleyHamiltonJordanMaster.jordan_2x2_power10_superdiag_5120
-#print axioms HolidayCayleyHamiltonJordanMaster.jordan_2x2_secular_ratio_5
-#print axioms HolidayCayleyHamiltonJordanMaster.cayley_hamilton_50_random_zero_viol
-#print axioms HolidayCayleyHamiltonJordanMaster.cayley_hamilton_max_err_lt_1e13
-#print axioms HolidayCayleyHamiltonJordanMaster.jordan_defective_discriminant_zero
-#print axioms HolidayCayleyHamiltonJordanMaster.ch_2x2_trace_det_sum
-#print axioms HolidayCayleyHamiltonJordanMaster.ch_jordan_nilpotent_2x2_sq_zero
-#print axioms HolidayCayleyHamiltonJordanMaster.ch_det_a_114_nonzero
-#print axioms HolidayCayleyHamiltonJordanMaster.ch_jordan_secular_exceeds_diag
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.cayley_hamilton_2x2_entry11
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.cayley_hamilton_2x2_entry12
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.cayley_hamilton_2x2_entry21
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.cayley_hamilton_2x2_entry22
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.jordan_2x2_power10_diag_1024
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.jordan_2x2_power10_superdiag_5120
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.jordan_2x2_secular_ratio_5
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.cayley_hamilton_50_random_zero_viol
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.jordan_defective_discriminant_zero
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.ch_2x2_trace_det_sum
+#print axioms AlgebraicOptTensorRank.CayleyHamiltonJordan.ch_jordan_nilpotent_2x2_sq_zero

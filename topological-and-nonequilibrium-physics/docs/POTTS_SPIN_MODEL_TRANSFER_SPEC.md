@@ -1,4 +1,4 @@
-# $q$-State Potts Model Transfer Matrix & 1D No-Transition Wall
+# $q$-State Potts Model Transfer Matrix & 1D No-Transition Boundary Analysis
 
 ## 1. Mathematical Overview
 
@@ -17,14 +17,13 @@ In 2D on the square lattice, **Kramers–Wannier self-duality** pins the exact c
 | 2D Kramers–Wannier duality ($q = 3$) | $(e^{\beta_c} - 1)^2 = 3$ | `kw_err = 4.441e-16` | PASS |
 | 1D Transfer Matrix vs all $3^8 = 6,561$ states | $Z_8 = \lambda_+^8 + 2\lambda_-^8$ | `z_rel_err = 3.054e-14` | PASS |
 | Exact spectral gap ratio at $\beta_c$ | $\lambda_- / \lambda_+ = (\sqrt{3} - 1)/2 = 0.36602540$ | `ratio_err = 5.551e-17` | PASS |
-| 1D No-Phase-Transition Wall at $\beta_c$ | Finite $\xi = 0.99497$, exponential decay | `wall_corr_r20 = 1.863e-9` | PASS (Wall Confirmed) |
+| 1D No-Phase-Transition Wall at $\beta_c$ | Finite $\xi = 0.99497$, exponential decay | `wall_corr_r20 = 1.863e-9` | PASS (Verified) |
 
-## 3. Honest Failure Wall
+## 3. Boundary Conditions and Counterexamples
 
 Even at the 2D critical inverse temperature $\beta_c = \ln(1 + \sqrt{3})$, the 1D $q=3$ Potts transfer matrix retains a strict Perron–Frobenius gap ($\lambda_- / \lambda_+ = 0.366025$), forcing correlation length $\xi = 0.99497 < 1$ and collapsing spin-spin correlation to `1.863e-9` at distance $r = 20$.
 
-## 4. Machine-Checked Lean 4 & Holiday Verification
+## 4. Machine-Checked Lean 4 Verification
 
-- **Mathlib4 Master (`HolidayPottsSpinModelTransferMaster.lean`):** 16 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
-- **Standalone Zero-Mathlib (`HolidayPottsSpinModelTransferVerified.lean`):** 18 machine-checked theorems (`15` core + `3` live Holiday SOS Gram certificates: `10x10`, `8x8`, `6x6`).
-- **Holiday Engine Audit:** `SOS = 3/3`, `OOD AUC = 1.0000`, `tokens_seen_by_core = 0`.
+- **Mathlib4 Master (`PottsSpinModelTransferMathlib.lean`):** 10 machine-checked theorems (`0 sorry`, `0 admit`, `0 native_decide`).
+- **Standalone Zero-Mathlib (`PottsSpinModelTransferStandalone.lean`):** 12 machine-checked theorems (including verified SOS Gram certificates).

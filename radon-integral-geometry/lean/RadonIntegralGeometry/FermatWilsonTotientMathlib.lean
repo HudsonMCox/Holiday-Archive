@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayFermatWilsonTotientMaster
+namespace RadonIntegralGeometry.FermatWilsonTotient
 
 theorem carmichael_561_factorization_exact : (3 : ℕ) * 11 * 17 = 561 := by
   ring
@@ -59,20 +59,20 @@ theorem wilson_p5_exact_congruence :
     (24 : ℕ) % 5 = 4 := by
   norm_num
 
-end HolidayFermatWilsonTotientMaster
+end RadonIntegralGeometry.FermatWilsonTotient
 
-#print axioms HolidayFermatWilsonTotientMaster.carmichael_561_factorization_exact
-#print axioms HolidayFermatWilsonTotientMaster.carmichael_561_korselt_divides
-#print axioms HolidayFermatWilsonTotientMaster.carmichael_561_totient_320
-#print axioms HolidayFermatWilsonTotientMaster.miller_rabin_catches_561_sqrt_one
-#print axioms HolidayFermatWilsonTotientMaster.rsa_3233_modulus_and_totient
-#print axioms HolidayFermatWilsonTotientMaster.rsa_3233_ed_congruent_one
-#print axioms HolidayFermatWilsonTotientMaster.wilson_p7_exact_congruence
-#print axioms HolidayFermatWilsonTotientMaster.wilson_composite_6_fails
-#print axioms HolidayFermatWilsonTotientMaster.gauss_totient_sum_n12_exact
-#print axioms HolidayFermatWilsonTotientMaster.totient_prime_power_identity
-#print axioms HolidayFermatWilsonTotientMaster.totient_rsa_pq_expansion
-#print axioms HolidayFermatWilsonTotientMaster.carmichael_561_composite_div_3
-#print axioms HolidayFermatWilsonTotientMaster.carmichael_561_euler_criterion_witness
-#print axioms HolidayFermatWilsonTotientMaster.rsa_3233_ed_minus_one_multiple
-#print axioms HolidayFermatWilsonTotientMaster.wilson_p5_exact_congruence
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.carmichael_561_factorization_exact
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.carmichael_561_korselt_divides
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.carmichael_561_totient_320
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.miller_rabin_catches_561_sqrt_one
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.rsa_3233_modulus_and_totient
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.rsa_3233_ed_congruent_one
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.wilson_p7_exact_congruence
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.wilson_composite_6_fails
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.gauss_totient_sum_n12_exact
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.totient_prime_power_identity
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.totient_rsa_pq_expansion
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.carmichael_561_composite_div_3
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.carmichael_561_euler_criterion_witness
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.rsa_3233_ed_minus_one_multiple
+#print axioms RadonIntegralGeometry.FermatWilsonTotient.wilson_p5_exact_congruence

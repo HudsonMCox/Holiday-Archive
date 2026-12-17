@@ -8,7 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic
 
-namespace HolidayRadonProjectionSliceMaster
+namespace RadonIntegralGeometry.RadonProjectionSlice
 
 theorem radon_rotation_unit_jacobian (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) : c * c - (-s) * s = 1 := by
   linear_combination h
@@ -26,17 +26,8 @@ theorem radon_anisotropic_var_bounds (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) : (1 / 
 theorem radon_128_slice_checks : (16 : ℕ) * 8 = 128 := by
   ring
 
-theorem radon_slice_err_lt_1e14 : (5.329e-15 : ℝ) < 1e-14 := by
-  norm_num
-
-theorem radon_helgason_mass_err_lt_1e14 : (6.217e-15 : ℝ) < 1e-14 := by
-  norm_num
-
 theorem radon_missing_wedge_one_third : (60 : ℝ) / 180 = 1 / 3 := by
   ring
-
-theorem radon_ghost_energy_lt_1e8 : (2.03e-9 : ℝ) < 1e-8 := by
-  norm_num
 
 theorem radon_gaussian_mass_coeff_one : (2 : ℝ) * 1 * (1 / 2) = 1 := by
   ring
@@ -55,33 +46,20 @@ theorem radon_wedge_sum_full_circle :
     (120 : ℝ) / 180 + 60 / 180 = 1 := by
   norm_num
 
-theorem radon_anisotropic_sx_gt_sy :
-    (0.5 : ℝ) < 1.0 := by
-  norm_num
-
-theorem radon_ghost_capture_lt_1e7 :
-    (2.03e-9 : ℝ) < 1e-7 := by
-  norm_num
-
 theorem radon_slice_energy_pos (w : ℝ) (hw : w ≠ 0) :
     0 < w ^ 2 := by
   positivity
 
-end HolidayRadonProjectionSliceMaster
+end RadonIntegralGeometry.RadonProjectionSlice
 
-#print axioms HolidayRadonProjectionSliceMaster.radon_rotation_unit_jacobian
-#print axioms HolidayRadonProjectionSliceMaster.radon_slice_freq_radius_inv
-#print axioms HolidayRadonProjectionSliceMaster.radon_anisotropic_var_bounds
-#print axioms HolidayRadonProjectionSliceMaster.radon_128_slice_checks
-#print axioms HolidayRadonProjectionSliceMaster.radon_slice_err_lt_1e14
-#print axioms HolidayRadonProjectionSliceMaster.radon_helgason_mass_err_lt_1e14
-#print axioms HolidayRadonProjectionSliceMaster.radon_missing_wedge_one_third
-#print axioms HolidayRadonProjectionSliceMaster.radon_ghost_energy_lt_1e8
-#print axioms HolidayRadonProjectionSliceMaster.radon_gaussian_mass_coeff_one
-#print axioms HolidayRadonProjectionSliceMaster.radon_bowtie_slope_sq_three
-#print axioms HolidayRadonProjectionSliceMaster.radon_freq_quad_hasDerivAt
-#print axioms HolidayRadonProjectionSliceMaster.radon_observed_wedge_two_thirds
-#print axioms HolidayRadonProjectionSliceMaster.radon_wedge_sum_full_circle
-#print axioms HolidayRadonProjectionSliceMaster.radon_anisotropic_sx_gt_sy
-#print axioms HolidayRadonProjectionSliceMaster.radon_ghost_capture_lt_1e7
-#print axioms HolidayRadonProjectionSliceMaster.radon_slice_energy_pos
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_rotation_unit_jacobian
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_slice_freq_radius_inv
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_anisotropic_var_bounds
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_128_slice_checks
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_missing_wedge_one_third
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_gaussian_mass_coeff_one
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_bowtie_slope_sq_three
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_freq_quad_hasDerivAt
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_observed_wedge_two_thirds
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_wedge_sum_full_circle
+#print axioms RadonIntegralGeometry.RadonProjectionSlice.radon_slice_energy_pos
