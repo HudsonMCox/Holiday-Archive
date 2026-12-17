@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 10 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 12 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 5 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 6 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -29,6 +29,8 @@ radon-integral-geometry/
 │   │   ├── PadicTropicalRadonStandalone.lean
 │   │   ├── FunkRadonSphericalMathlib.lean
 │   │   ├── FunkRadonSphericalStandalone.lean
+│   │   ├── PadicHenselLiftingMathlib.lean
+│   │   ├── PadicHenselLiftingStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -39,23 +41,26 @@ radon-integral-geometry/
 │   │       ├── hyperbolic_horocycle_verifier.rs
 │   │       ├── padic_tropical_radon_verifier.rs
 │   │       ├── funk_radon_sh_verifier.rs
+│   │       ├── padic_hensel_lifting_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
 │   │       ├── hyperbolic_horocycle_audit.json
 │   │       ├── padic_tropical_radon_audit.json
 │   │       ├── funk_radon_sh_audit.json
+│   │       ├── padic_hensel_lifting_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
 │   ├── HYPERBOLIC_HOROCYCLE_RADON_SPEC.md
 │   ├── PADIC_TROPICAL_RADON_SPEC.md
 │   ├── FUNK_RADON_SPHERICAL_SH_SPEC.md
+│   ├── PADIC_HENSEL_LIFTING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (107 Mathlib4 + 111 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (120 Mathlib4 + 134 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -64,6 +69,7 @@ radon-integral-geometry/
 | [`HyperbolicHorocycleMathlib.lean`](lean/RadonIntegralGeometry/HyperbolicHorocycleMathlib.lean) + [`HyperbolicHorocycleStandalone.lean`](lean/RadonIntegralGeometry/HyperbolicHorocycleStandalone.lean) | 21 Mathlib4 / 22 Standalone | Poincaré $\mathbb{H}^2$ Helgason–Horocycle Radon (`+23.57 dB` / `227x` lower MSE vs 2D Haar at `204.8x`), Bruhat–Tits tree horocycle intertwining (`4.44e-16`, `+19.42 dB` on 2,047-node tree), Ramanujan `OOD AUC = 0.9838`, `10x10` + `8x8` SOS certs. |
 | [`PadicTropicalRadonMathlib.lean`](lean/RadonIntegralGeometry/PadicTropicalRadonMathlib.lean) + [`PadicTropicalRadonStandalone.lean`](lean/RadonIntegralGeometry/PadicTropicalRadonStandalone.lean) | 20 Mathlib4 / 22 Standalone | Ultrametric $p$-adic Vladimirov–Kozyrev exact diagonalization (`6.28e-16` off-diag, `+51.19 dB` 2-adic / `+61.50 dB` 3-adic vs DCT), zero-mul tropical max-plus 26-DOP hulls (`28.57x` tighter than AABB, `96.5%` false-ray rejection), `10x10` + `8x8` SOS certs. |
 | [`FunkRadonSphericalMathlib.lean`](lean/RadonIntegralGeometry/FunkRadonSphericalMathlib.lean) + [`FunkRadonSphericalStandalone.lean`](lean/RadonIntegralGeometry/FunkRadonSphericalStandalone.lean) | 22 Mathlib4 / 22 Standalone | Parity-complete Funk+Hemisphere & Lambertian+Hemisphere deconvolution (`+156.99 dB` noiseless / `+13.75 dB` noisy), exact `SO(3)` Wigner-D equivariance (`9.00e-16`), `+36.29 dB` global / `+31.77 dB` polar over Lat-Long DCT, `OOD AUC = 1.0000`, `10x10` + `8x8` SOS certs. |
+| [`PadicHenselLiftingMathlib.lean`](lean/RadonIntegralGeometry/PadicHenselLiftingMathlib.lean) + [`PadicHenselLiftingStandalone.lean`](lean/RadonIntegralGeometry/PadicHenselLiftingStandalone.lean) | 13 Mathlib4 / 23 Standalone | p-adic Hensel's Lemma & 3-step quadratic Newton lifting to $p^8$ precision ($\sqrt{2} \in \mathbb{Z}_7$ mod $7^8 = 5{,}764{,}801$ & $\sqrt{-1} \in \mathbb{Z}_5$ mod $5^8 = 390{,}625$ exact), `0/1,024` 7-adic ultrametric/isosceles violations, honest non-residue walls ($\sqrt{3} \notin \mathbb{Z}_7$, $\sqrt{2} \notin \mathbb{Z}_5$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -82,6 +88,7 @@ lean lean/RadonIntegralGeometry/John3DRadonStandalone.lean
 lean lean/RadonIntegralGeometry/HyperbolicHorocycleStandalone.lean
 lean lean/RadonIntegralGeometry/PadicTropicalRadonStandalone.lean
 lean lean/RadonIntegralGeometry/FunkRadonSphericalStandalone.lean
+lean lean/RadonIntegralGeometry/PadicHenselLiftingStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

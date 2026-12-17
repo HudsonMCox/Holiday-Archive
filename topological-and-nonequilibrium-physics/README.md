@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 22 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 11 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -39,6 +39,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── TemperleyLiebAnyonStandalone.lean
 │   │   ├── KdvHirotaSolitonMathlib.lean
 │   │   ├── KdvHirotaSolitonStandalone.lean
+│   │   ├── KitaevMajoranaChainMathlib.lean
+│   │   ├── KitaevMajoranaChainStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -54,6 +56,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── magnetic_laplacian_chiral_verifier.rs
 │   │       ├── temperley_lieb_anyon_verifier.rs
 │   │       ├── kdv_hirota_soliton_verifier.rs
+│   │       ├── kitaev_majorana_chain_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -65,6 +68,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── magnetic_laplacian_chiral_audit.json
 │   │       ├── temperley_lieb_anyon_audit.json
 │   │       ├── kdv_hirota_soliton_audit.json
+│   │       ├── kitaev_majorana_chain_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -76,11 +80,12 @@ topological-and-nonequilibrium-physics/
 │   ├── MAGNETIC_LAPLACIAN_CHIRAL_SPEC.md
 │   ├── TEMPERLEY_LIEB_ANYON_SPEC.md
 │   ├── KDV_HIROTA_SOLITON_SPEC.md
+│   ├── KITAEV_MAJORANA_CHAIN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (195 Mathlib4 + 230 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (209 Mathlib4 + 253 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -94,6 +99,7 @@ topological-and-nonequilibrium-physics/
 | [`MagneticLaplacianChiralMathlib.lean`](lean/TopologicalNoneqPhysics/MagneticLaplacianChiralMathlib.lean) + [`MagneticLaplacianChiralStandalone.lean`](lean/TopologicalNoneqPhysics/MagneticLaplacianChiralStandalone.lean) | 19 Mathlib4 / 23 Standalone | Directed Hermitian Magnetic Graph Laplacian $H^{(q)}$ & Aharonov–Bohm flux (`0.00e0–4.85e-17` $C_8$ spectrum err, `18/18 = 100%` chiral 3-cluster cyclic flow recovery with exact $2\pi/3$ phase lock where undirected Laplacian is blind, `2.35e-15` bidirectional control), `13` live proofs/disproofs, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TemperleyLiebAnyonMathlib.lean`](lean/TopologicalNoneqPhysics/TemperleyLiebAnyonMathlib.lean) + [`TemperleyLiebAnyonStandalone.lean`](lean/TopologicalNoneqPhysics/TemperleyLiebAnyonStandalone.lean) | 15 Mathlib4 / 23 Standalone | Non-Abelian Fibonacci anyons ($d=\phi$), unitary $F$-matrix (`F^2-I = 1.11e-16`), Yang–Baxter braiding (`1.57e-16`), and Temperley–Lieb $\mathrm{TL}_3(\phi)$ algebra (`0.00e0–4.44e-16` err) vs broken-pentagon $d=2.0$ control (`0.1982` Yang–Baxter violation), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KdvHirotaSolitonMathlib.lean`](lean/TopologicalNoneqPhysics/KdvHirotaSolitonMathlib.lean) + [`KdvHirotaSolitonStandalone.lean`](lean/TopologicalNoneqPhysics/KdvHirotaSolitonStandalone.lean) | 15 Mathlib4 / 23 Standalone | Integrable Korteweg–de Vries (`KdV`) Hirota 2-soliton elastic collision conserving Miura hierarchy (`I1=8.80e-12, I2=1.51e-15, I3=3.09e-15`), exact nonlinear phase shift (`124,442x` cleaner than linear superposition), honest dispersionless Burgers shock wall (`t* = 0.2165`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KitaevMajoranaChainMathlib.lean`](lean/TopologicalNoneqPhysics/KitaevMajoranaChainMathlib.lean) + [`KitaevMajoranaChainStandalone.lean`](lean/TopologicalNoneqPhysics/KitaevMajoranaChainStandalone.lean) | 14 Mathlib4 / 23 Standalone | 1D Kitaev $p$-wave topological superconductor: sweet-spot Majorana edge zero mode (`E_0 = 4.291e-17`, exact bulk gap `2.000000`), `5.96e4x` exponential topological splitting protection across `L = 6..18`, honest trivial phase wall (`mu = 3.0 > 2t`, zero sub-gap modes), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -117,6 +123,7 @@ lean lean/TopologicalNoneqPhysics/StochasticThermoStandalone.lean
 lean lean/TopologicalNoneqPhysics/MagneticLaplacianChiralStandalone.lean
 lean lean/TopologicalNoneqPhysics/TemperleyLiebAnyonStandalone.lean
 lean lean/TopologicalNoneqPhysics/KdvHirotaSolitonStandalone.lean
+lean lean/TopologicalNoneqPhysics/KitaevMajoranaChainStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
