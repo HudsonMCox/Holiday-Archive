@@ -18,6 +18,7 @@ LEAN_FILES=(
   "lean/PvsNP/Front1_VPvsVNP/Round3_LogHessianJointJ5.lean"
   "lean/PvsNP/Front1_VPvsVNP/Round4_KillingABP.lean"
   "lean/PvsNP/Front1_VPvsVNP/Round5_StrengthJacYoung.lean"
+  "lean/PvsNP/Front1_VPvsVNP/Round6_SingPencilOrderK.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round1_WeightDichotomy.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round2_RegularMaj2Barrier.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round3_WilliamsCappNewman.lean"

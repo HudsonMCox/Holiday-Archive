@@ -607,10 +607,27 @@
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
+      },
+      "r6_10b_false_n2_minus_2_le_2n_plus_1": {
+        "conjecture": "theorem r6_false_n2_minus_2_le_2n_plus_1 (n : \u211d) : n ^ 2 - 2 \u2264 2 * n + 1",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 24,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "lean_code_chars": 1340,
+          "core_steps_trained": 1294152,
+          "tokens_seen_by_core": 0
+        }
       }
     },
-    "verified_count": 9,
-    "total_count": 10
+    "verified_count": 10,
+    "total_count": 11
   },
   "elapsed_sec": 510.82
 }

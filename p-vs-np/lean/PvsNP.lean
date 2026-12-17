@@ -10,6 +10,7 @@ import PvsNP.Front1_VPvsVNP.Round2_FullPolyVeronese
 import PvsNP.Front1_VPvsVNP.Round3_LogHessianJointJ5
 import PvsNP.Front1_VPvsVNP.Round4_KillingABP
 import PvsNP.Front1_VPvsVNP.Round5_StrengthJacYoung
+import PvsNP.Front1_VPvsVNP.Round6_SingPencilOrderK
 import PvsNP.Front2_NEXPvsTC0.Round1_WeightDichotomy
 import PvsNP.Front2_NEXPvsTC0.Round2_RegularMaj2Barrier
 import PvsNP.Front2_NEXPvsTC0.Round3_WilliamsCappNewman

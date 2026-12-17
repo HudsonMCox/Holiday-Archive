@@ -11,20 +11,21 @@ Work is organized across **Foundation** suites plus **three parallel hard open s
 
 ---
 
-## 2. Formal Lean 4 Verification Summary (425 Live Gojo Theorems, `0 sorry`)
+## 2. Formal Lean 4 Verification Summary (441 Live Gojo Theorems, `0 sorry`)
 
-Every theorem across all **24 Lean 4 modules** in `lean/PvsNP/` was proved live by Gojo (`tokens_seen_by_core = 0`, zero hand-written proofs) and locally audited via `lake env lean` (`rc = 0`, `0` warnings, `0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only):
+Every theorem across all **25 Lean 4 modules** in `lean/PvsNP/` was proved live by Gojo (`tokens_seen_by_core = 0`, zero hand-written proofs) and locally audited via `lake env lean` (`rc = 0`, `0` warnings, `0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only):
 
 ### A. Foundation (`PvsNP.Foundation.*` — 7 Modules, 162 Theorems)
 - `PnPSubproblems.lean` (22), `FullPnPLadder.lean` (54), `HardPnPWalls.lean` (40): Formalized structural barriers (relativization, Razborov–Rudich natural proofs, algebrization), conditional separation bridges, exact $\Theta(n^5)$ padding-resilient `SPD_{n-2,1}` rank gap $4\binom{n}{2}\binom{n}{3}$, and `6×6` integer $LDL^T$ SOS positivity certificates.
 - `VPvsVNPWitness.lean` (10), `VPvsVNPNonFlat.lean` (12), `VPvsVNPAutonomous.lean` (12), `VPvsVNPCorank2.lean` (12): Cubic Koszul $p=2$ beating Mignon–Ressayre at $n=3$ (`85 > 72`, exact Grenet `m=7`); exact apolar Betti homological balance $\dim I_3 + \beta_{1,3} = N\dim I_2 + \beta_{0,3}$; exact $\mathrm{SL}_2\times\mathrm{SL}_2\times\mathrm{GL}_r$ Corank-2 orbit-dimension law $4Nr - r^2 - 6$; 12-var Cauchy–Binet $r=3$ identity; quantified 2-arg `¬ ∃` LSC and USC `VP ≠ VNP` separation templates; autonomous Gojo counterexample disproofs.
 
-### B. Front #1: `VP vs VNP` (`PvsNP.Front1_VPvsVNP.*` — 5 Modules, 80 Theorems)
+### B. Front #1: `VP vs VNP` (`PvsNP.Front1_VPvsVNP.*` — 6 Modules, 96 Theorems)
 - **`Round1_Corank3Plucker.lean` (18):** Complete stabilizer Lie algebra classification of all 3 maximal Atkinson–Lloyd/Dieudonné Corank-3 strata (`C3-Skew`: $2r^2+5r+9$, `C3-ZeroRow`: $(5r^2+r+24)/2$, `C3-Block22`: $r^2+2r+8$); 6-conjunct $\operatorname{adj}(A) = aa^T$; 9-var cross-product and 11-var Cramer gauge symmetries; 8-var $\mathrm{Gr}(2,4)$ Plücker quadric; $\mathrm{Sym}^2(\mathrm{Sym}^2) = \mathbb{S}_{(4)}\oplus\mathbb{S}_{(2,2)}$ plethysm.
 - **`Round2_FullPolyVeronese.lean` (16):** Exact $d=9$ threshold factorization $(d-8)(d^3+10d^2-61d+66) > 0$ permanently shattering `C3-ZeroRow` for all $m \to \infty$; degree-6 plethysm $\mathrm{Sym}^3(\mathrm{Sym}^2) = \mathbb{S}_{(6)}\oplus\mathbb{S}_{(4,2)}\oplus\mathbb{S}_{(2,2,2)}$; $5\binom{d+1}{6}$ 3×3 Plücker-Sylvester kernel; 9-var Desnanot–Jacobi Dodgson condensation identity.
 - **`Round3_LogHessianJointJ5.lean` (15):** Exact 3-conjunct Log-Hessian $z^p$ padding-decoupling identity; 12-var Jacobi Log-Hessian trace cancellation; 8-var 4-conjunct commutant kernel establishing $\operatorname{rk}([M_1,M_2]_{\log}(\mathrm{Det}_n)) = n^2 - n$; exact Joint $(J_4, J_5)$ Corank-2 coupling laws (`(r^2+4r)(N-1)-6` dense $D$, `5Nr-r-6` diag $D$, $J_5 \equiv 0$ at $r=2$).
 - **`Round4_KillingABP.lean` (15):** Exact $m^*(3) = 7$ matching Grenet $(1,3,3)$; `ABP-4` Hessian/Log-commutator ceiling $2m - 4$ proving $m^*(4) \ge 10 = n^2/2 + 2$; exact universal outer-width Catalecticant cap $h_2 \le k(2N-k+1)$; 12-var ABP matrix-product gauge invariance; Grenet geometric sum induction.
-- **`Round5_StrengthJacYoung.lean` (16):** 16-var Leibniz singular-locus Hessian rank $\le 2w_2$ identity; 8-var Pfaffian–Plücker vanishing explaining `sHrk(Det_4) = 4 < 8 = sHrk(Perm_4)`; **exact triple-bottleneck theorem pushing `m*(4)` to `13`** ($w_1,w_2,w_3 \ge 4 \implies m \ge 13$); Euler singular-Hessian nullity; quantified superpolynomial strength `VP ≠ VNP` separation.
+- **`Round5_StrengthJacYoung.lean` (16):** 16-var Leibniz singular-locus Hessian rank $\le 2w_2$ identity; 8-var Pfaffian–Plücker vanishing explaining `sHrk(Det_4) = 4 < 8 = sHrk(Perm_4)`; exact triple-bottleneck theorem pushing `m*(4)` to `13` ($w_1,w_2,w_3 \ge 4 \implies m \ge 13$); Euler singular-Hessian nullity; quantified superpolynomial strength `VP ≠ VNP` separation.
+- **`Round6_SingPencilOrderK.lean` (16):** `Finset.range` universal $n$-layer bound $n^2 - n + 1$; exact irreducibility identity $1 + 2n + (n-3)(n+1) = n^2 - 2$ beating $2\times$ Mignon–Ressayre; **exact `Perm_4` $m^*(4) \ge 14$ (only `1` short of Grenet `15`!) and `Perm_5` $m^*(5) \ge 23$** via DDF irreducibility of $\det(Q_{\mathrm{Perm}_n})$; 8-var $\det(B_1 B_2) = \det B_1 \det B_2$; 6-var Heron-type symmetric zero-diagonal $\det(Q_{\mathrm{Perm}_4})$ identity; cubic $\Omega(n^3)$ binomial-layer separation.
 
 ### C. Front #2: `NEXP ⊄ TC⁰` (`PvsNP.Front2_NEXPvsTC0.*` — 5 Modules, 78 Theorems)
 - **`Round1_WeightDichotomy.lean` (16):** Quantified Williams `#SAT` & spectral-$L_1$ `¬ ∃` non-containment bridges; Parseval + Markov weight-independent concentration; Peres depth-2 influence induction; Fibonacci Cassini margin identity; halfspace pruning soundness.
@@ -51,7 +52,7 @@ Every theorem across all **24 Lean 4 modules** in `lean/PvsNP/` was proved live 
 | **Front #1 (`VP vs VNP`)** | `C3-ZeroRow` fixed-$h_2 = 60$ quadratic Hessian syzygy gap vs `Perm_5` | `813` vs `20` (**`40.65×` gap**); `ver9 = 903/1035` vs `1035/1035` $\forall m$ |
 | **Front #1 (`VP vs VNP`)** | Grenet $7\times 7$ vs $z^4\mathrm{Perm}_3$ Log-Hessian match & $(X,z)$ decoupling | **`270/270` exact match**, **`270/270` zero $(X,z)$ block** |
 | **Front #1 (`VP vs VNP`)** | Log-Hessian Strassen commutator rank on $\mathrm{Det}_n$ vs $\mathrm{Perm}_n$ ($n=3,4,5$) | `6, 12, 20` (`cnull = n`) vs `8, 16, 24` |
-| **Front #1 (`VP vs VNP`)** | Killing-orthogonal ABP exact thresholds $m^*(3)$ & $m^*(4)$ | **`m*(3) = 7`** (exact Grenet), **`m*(4) >= 13`** (`(4,4,4)`, `2` short of Grenet `15`) |
+| **Front #1 (`VP vs VNP`)** | Killing-orthogonal ABP exact thresholds $m^*(3), m^*(4), m^*(5)$ | **`m*(3) = 7`**, **`m*(4) >= 14`** (DDF irred8, `1` short of Grenet `15`!), **`m*(5) >= 23`** (DDF irred15); universal **$n^2 - 2$** |
 | **Front #1 (`VP vs VNP`)** | Singular-locus Hessian rank `Perm_4` vs `Det_4` (rows `1,2 = 0`) | **`8` vs `4`** (**`2×` Pfaffian–Plücker gap**) |
 | **Front #2 (`NEXP ⊄ TC⁰`)** | Weight dichotomy on `#SAT` pruning ($n=14, k=16$) | Balanced `23.16%` vs Fibonacci `76.14%` (`3.29×` higher) |
 | **Front #2 (`NEXP ⊄ TC⁰`)** | Newman degree-4 rational `CAPP` error up to $n=14, k=56$ (`72/72` rows) | **`0.0000–0.1578 < 1/6`** (including all 24 adversarial GHR ladders) |
