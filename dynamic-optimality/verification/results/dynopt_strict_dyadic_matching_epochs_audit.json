@@ -1,0 +1,91 @@
+{
+  "module": "StrictDyadicMatchingAndEpochs.lean",
+  "mechanism": "Unconditional Three-Grid 1/6-padding LCA collision bound (matched_Ik <= 3*w3) + strict_unm <= 2*w2 + sided esc_sh <= w2",
+  "adaptive_discovery": {
+    "winning_family": "RationalConservation",
+    "mse": 1.41121529e-14,
+    "refutations": 1,
+    "lean_verified": true
+  },
+  "sos_certificates": [
+    {
+      "name": "strict_ik_collision_coercivity_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 155852184,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "within_scale_epoch_balance_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 2849363880,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "lca_single_side_exclusivity_right",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "lca_single_side_exclusivity_left",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "lca_padding_three_dyadic_band",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "unconditional_matched_ik_le_3w3",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "half_a_strict_ik_assembly",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "tight_ik_coll2_matched_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "strict_ik_plus_shield_escaping_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "strict_ik_plus_shield_phi2_row_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "strict_ik_plus_shield_greedy_32x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "tight_ik_coll2_greedy_26x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_strict_unm_single_w2",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_within_scale_single_epoch_uniqueness",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}
