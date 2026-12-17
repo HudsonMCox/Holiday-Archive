@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 42 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 44 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 21 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 22 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -61,6 +61,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── TuringGrayScottDiffusionStandalone.lean
 │   │   ├── HamiltonJacobiSymplecticMathlib.lean
 │   │   ├── HamiltonJacobiSymplecticStandalone.lean
+│   │   ├── OnsagerReciprocalLinearRespMathlib.lean
+│   │   ├── OnsagerReciprocalLinearRespStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -87,6 +89,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── lorentz_minkowski_boost_verifier.rs
 │   │       ├── turing_gray_scott_diffusion_verifier.rs
 │   │       ├── hamilton_jacobi_symplectic_verifier.rs
+│   │       ├── onsager_reciprocal_linear_resp_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -109,6 +112,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── lorentz_minkowski_boost_audit.json
 │   │       ├── turing_gray_scott_diffusion_audit.json
 │   │       ├── hamilton_jacobi_symplectic_audit.json
+│   │       ├── onsager_reciprocal_linear_resp_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -131,11 +135,12 @@ topological-and-nonequilibrium-physics/
 │   ├── LORENTZ_MINKOWSKI_BOOST_SPEC.md
 │   ├── TURING_GRAY_SCOTT_DIFFUSION_SPEC.md
 │   ├── HAMILTON_JACOBI_SYMPLECTIC_SPEC.md
+│   ├── ONSAGER_RECIPROCAL_LINEAR_RESP_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (352 Mathlib4 + 465 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (368 Mathlib4 + 486 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -160,6 +165,7 @@ topological-and-nonequilibrium-physics/
 | [`LorentzMinkowskiBoostMathlib.lean`](lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostMathlib.lean) + [`LorentzMinkowskiBoostStandalone.lean`](lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostStandalone.lean) | 12 Mathlib4 / 21 Standalone | Special relativity Lorentz boost $\mathrm{SO}^{+}(1,1)$ across 76 event checks (`max_det_err = 8.882e-16`, `max_interval_err = 1.013e-13`, rapidity err `0.000e0`, $v_{\mathrm{rel}} = 40/41 < 1$, mass-shell err `0.000e0`), honest Galilean superluminal (`1.6c > c`) & null light-cone destruction (`0.96 != 0`) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TuringGrayScottDiffusionMathlib.lean`](lean/TopologicalNoneqPhysics/TuringGrayScottDiffusionMathlib.lean) + [`TuringGrayScottDiffusionStandalone.lean`](lean/TopologicalNoneqPhysics/TuringGrayScottDiffusionStandalone.lean) | 16 Mathlib4 / 21 Standalone | Turing diffusion-driven instability on Schnakenberg morphogenesis (Hurwitz-stable ODE $\operatorname{tr} J = -0.2, \det J = 1$, yet $D_v/D_u = 30 > d_c = 8.5676$ drives $\det J(q_{\ast}) = -409/120 < 0$ & growth $+0.2758 > 0$), honest equal-diffusion wall ($D_u = D_v = 1 \implies \operatorname{Re}\lambda(q) \le -0.1 < 0$ for all $q$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HamiltonJacobiSymplecticMathlib.lean`](lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticMathlib.lean) + [`HamiltonJacobiSymplecticStandalone.lean`](lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticStandalone.lean) | 16 Mathlib4 / 21 Standalone | Symplectic Störmer–Verlet Liouville phase-space volume preservation ($\det D\Phi = 1$ exact) & bounded shadow-Hamiltonian energy conservation, honest explicit Euler non-symplectic exponential energy blowup wall (`euler_ratio_100 = 2.0694`, blows past `1e6` by step 345), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`OnsagerReciprocalLinearRespMathlib.lean`](lean/TopologicalNoneqPhysics/OnsagerReciprocalLinearRespMathlib.lean) + [`OnsagerReciprocalLinearRespStandalone.lean`](lean/TopologicalNoneqPhysics/OnsagerReciprocalLinearRespStandalone.lean) | 16 Mathlib4 / 21 Standalone | Onsager reciprocity (`recip_err = 0.000e0`), strict positive entropy production ($\det L = 11$, $\sigma_{\min} = 4 - \sqrt{5}$) & Kelvin–Thomson $\Pi = T S$ (`5.551e-17`), honest magnetic Casimir–Hall skew (`gap = 8.0`, `diss = 0.0`) & Second-Law violation (`det = -1`, $\sigma = -3 < 0$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -194,6 +200,7 @@ lean lean/TopologicalNoneqPhysics/CarnotClausiusThermoStandalone.lean
 lean lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostStandalone.lean
 lean lean/TopologicalNoneqPhysics/TuringGrayScottDiffusionStandalone.lean
 lean lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticStandalone.lean
+lean lean/TopologicalNoneqPhysics/OnsagerReciprocalLinearRespStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

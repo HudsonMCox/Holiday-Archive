@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 44 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 46 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 22 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 23 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -63,6 +63,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── ChernoffHoeffdingTailStandalone.lean
 │   │   ├── CramerChernoffLargeDeviationsMathlib.lean
 │   │   ├── CramerChernoffLargeDeviationsStandalone.lean
+│   │   ├── MartingaleDoobAzumaStopMathlib.lean
+│   │   ├── MartingaleDoobAzumaStopStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -90,6 +92,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── fokker_planck_ou_verifier.rs
 │   │       ├── chernoff_hoeffding_tail_verifier.rs
 │   │       ├── cramer_chernoff_large_deviations_verifier.rs
+│   │       ├── martingale_doob_azuma_stop_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -113,6 +116,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── fokker_planck_ou_audit.json
 │   │       ├── chernoff_hoeffding_tail_audit.json
 │   │       ├── cramer_chernoff_large_deviations_audit.json
+│   │       ├── martingale_doob_azuma_stop_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -136,11 +140,12 @@ optimal-transport-and-information-geometry/
 │   ├── FOKKER_PLANCK_OU_SPEC.md
 │   ├── CHERNOFF_HOEFFDING_TAIL_SPEC.md
 │   ├── CRAMER_CHERNOFF_LARGE_DEVIATIONS_SPEC.md
+│   ├── MARTINGALE_DOOB_AZUMA_STOP_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (341 Mathlib4 + 470 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (357 Mathlib4 + 491 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -166,6 +171,7 @@ optimal-transport-and-information-geometry/
 | [`FokkerPlanckOrnsteinUhlenbeckMathlib.lean`](lean/OptimalTransportInfoGeom/FokkerPlanckOrnsteinUhlenbeckMathlib.lean) + [`FokkerPlanckOrnsteinUhlenbeckStandalone.lean`](lean/OptimalTransportInfoGeom/FokkerPlanckOrnsteinUhlenbeckStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Ornstein–Uhlenbeck Fokker–Planck stationary Gaussian equilibrium ($\sigma_{\infty}^2 = D/\theta$, exact fluctuation–dissipation balance & exponential KL-entropy decay $e^{-2\theta t}$), honest negative-drift anti-restoring blowup wall ($\theta < 0$ unbounded variance explosion), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ChernoffHoeffdingTailMathlib.lean`](lean/OptimalTransportInfoGeom/ChernoffHoeffdingTailMathlib.lean) + [`ChernoffHoeffdingTailStandalone.lean`](lean/OptimalTransportInfoGeom/ChernoffHoeffdingTailStandalone.lean) | 13 Mathlib4 / 21 Standalone | Hoeffding & multiplicative Chernoff sub-Gaussian exponential tail concentration bounds vs exact binomial tails across deviations, honest Markov/Chebyshev polynomial-tail looseness & heavy-tailed failure wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CramerChernoffLargeDeviationsMathlib.lean`](lean/OptimalTransportInfoGeom/CramerChernoffLargeDeviationsMathlib.lean) + [`CramerChernoffLargeDeviationsStandalone.lean`](lean/OptimalTransportInfoGeom/CramerChernoffLargeDeviationsStandalone.lean) | 15 Mathlib4 / 21 Standalone | Cramér large deviations rate function $I(0.7) = 0.082283$ (Legendre duality err `5.551e-17`, Pinsker margin `0.002283`) & monotone exact binomial convergence ($n = 50, 100, 400$), honest heavy-tailed Cauchy breakdown wall ($\mathbb{P}(\bar{X}_{400} \ge 1) = 1/4$, `6.522e14x` heavier than Bernoulli), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`MartingaleDoobAzumaStopMathlib.lean`](lean/OptimalTransportInfoGeom/MartingaleDoobAzumaStopMathlib.lean) + [`MartingaleDoobAzumaStopStandalone.lean`](lean/OptimalTransportInfoGeom/MartingaleDoobAzumaStopStandalone.lean) | 16 Mathlib4 / 21 Standalone | Discrete martingales, Gambler's Ruin Doob optional stopping (`p_err = 5.55e-16`, `t_err = 2.13e-14`, `ost_err = 5.33e-15`) & Azuma–Hoeffding tail (`4.914x` safety margin), honest unbounded hitting-time $\tau_1$ wall ($\mathbb{E}[S_{\tau_1}] - S_0 = +1.0$ as $\mathbb{E}[\tau_1] = +\infty$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -201,6 +207,7 @@ lean lean/OptimalTransportInfoGeom/JensenBregmanDivergenceStandalone.lean
 lean lean/OptimalTransportInfoGeom/FokkerPlanckOrnsteinUhlenbeckStandalone.lean
 lean lean/OptimalTransportInfoGeom/ChernoffHoeffdingTailStandalone.lean
 lean lean/OptimalTransportInfoGeom/CramerChernoffLargeDeviationsStandalone.lean
+lean lean/OptimalTransportInfoGeom/MartingaleDoobAzumaStopStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

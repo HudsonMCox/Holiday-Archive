@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 28 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 30 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 14 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 15 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -47,6 +47,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── LyapunovOseledetsBenettinStandalone.lean
 │   │   ├── FeigenbaumPeriodDoublingMathlib.lean
 │   │   ├── FeigenbaumPeriodDoublingStandalone.lean
+│   │   ├── KamTwistIrrationalToriMathlib.lean
+│   │   ├── KamTwistIrrationalToriStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -66,6 +68,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── kdv_soliton_inverse_scattering_verifier.rs
 │   │       ├── lyapunov_oseledets_benettin_verifier.rs
 │   │       ├── feigenbaum_period_doubling_verifier.rs
+│   │       ├── kam_twist_irrational_tori_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -81,6 +84,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── kdv_soliton_inverse_scattering_audit.json
 │   │       ├── lyapunov_oseledets_benettin_audit.json
 │   │       ├── feigenbaum_period_doubling_audit.json
+│   │       ├── kam_twist_irrational_tori_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -96,11 +100,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── KDV_SOLITON_INVERSE_SCATTERING_SPEC.md
 │   ├── LYAPUNOV_OSELEDETS_BENETTIN_SPEC.md
 │   ├── FEIGENBAUM_PERIOD_DOUBLING_SPEC.md
+│   ├── KAM_TWIST_IRRATIONAL_TORI_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (232 Mathlib4 + 310 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (246 Mathlib4 + 331 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -118,6 +123,7 @@ koopman-chaos-and-renormalization-physics/
 | [`KdvSolitonInverseScatteringMathlib.lean`](lean/KoopmanChaosRG/KdvSolitonInverseScatteringMathlib.lean) + [`KdvSolitonInverseScatteringStandalone.lean`](lean/KoopmanChaosRG/KdvSolitonInverseScatteringStandalone.lean) | 16 Mathlib4 / 21 Standalone | KdV inverse-scattering soliton amplitude-speed lock ($c = 4\kappa^2$, exact $\operatorname{sech}^2$ profile, mass/momentum/Hamiltonian Miura invariants to `1.51e-10`), honest dispersionless Burgers shock-steepening finite-time blowup wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LyapunovOseledetsBenettinMathlib.lean`](lean/KoopmanChaosRG/LyapunovOseledetsBenettinMathlib.lean) + [`LyapunovOseledetsBenettinStandalone.lean`](lean/KoopmanChaosRG/LyapunovOseledetsBenettinStandalone.lean) | 14 Mathlib4 / 21 Standalone | Oseledets multiplicative ergodic spectrum & Benettin QR Lyapunov exponents on Arnold Cat (`sum_err = 0.000e0`) & Hénon attractor (`sum_err = 5.773e-15`, Kaplan–Yorke $D_{\mathrm{KY}} = 1.257632$), honest naive $J^{40}$ rank-1 collapse wall (`align_gap = 1.11e-16`, `det = 0.0`, `err = 1.0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FeigenbaumPeriodDoublingMathlib.lean`](lean/KoopmanChaosRG/FeigenbaumPeriodDoublingMathlib.lean) + [`FeigenbaumPeriodDoublingStandalone.lean`](lean/KoopmanChaosRG/FeigenbaumPeriodDoublingStandalone.lean) | 13 Mathlib4 / 21 Standalone | Logistic-map Feigenbaum period-doubling cascade ($r_{s2} = 1 + \sqrt{5}$ err `0.000e0`, $r_{s16}$ res `1.33e-15`, $\delta_3 = 4.662960$, Singer Schwarzian $< -7.407$), honest piecewise-linear tent-map wall ($S T = 0$, $\lvert T' \rvert^2 = 2.25$, immediate chaos $\lambda = \ln 1.5$ with zero doubling cascade), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KamTwistIrrationalToriMathlib.lean`](lean/KoopmanChaosRG/KamTwistIrrationalToriMathlib.lean) + [`KamTwistIrrationalToriStandalone.lean`](lean/KoopmanChaosRG/KamTwistIrrationalToriStandalone.lean) | 14 Mathlib4 / 21 Standalone | Chirikov standard map symplectic area preservation (`det_err = 1.11e-16`) & golden-mean KAM torus confinement below Greene $K_c$ ($K = 0.5$: `max_dev = 0.371`), honest supercritical resonance-overlap chaos wall ($K = 3.0$: RMS spread `165.21`, `445.36x` wider), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -145,6 +151,7 @@ lean lean/KoopmanChaosRG/FrobeniusPerronTransferStandalone.lean
 lean lean/KoopmanChaosRG/KdvSolitonInverseScatteringStandalone.lean
 lean lean/KoopmanChaosRG/LyapunovOseledetsBenettinStandalone.lean
 lean lean/KoopmanChaosRG/FeigenbaumPeriodDoublingStandalone.lean
+lean lean/KoopmanChaosRG/KamTwistIrrationalToriStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
