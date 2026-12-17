@@ -1,2 +1,4 @@
 import KoopmanChaosRG.KoopmanChaosMathlib
 import KoopmanChaosRG.KoopmanChaosStandalone
+import KoopmanChaosRG.RgCriticalMultigridMathlib
+import KoopmanChaosRG.RgCriticalMultigridStandalone

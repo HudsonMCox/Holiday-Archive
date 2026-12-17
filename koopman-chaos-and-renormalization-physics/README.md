@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 2 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 4 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 1 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 2 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -21,25 +21,31 @@ koopman-chaos-and-renormalization-physics/
 │   └── KoopmanChaosRG/
 │   │   ├── KoopmanChaosMathlib.lean
 │   │   ├── KoopmanChaosStandalone.lean
+│   │   ├── RgCriticalMultigridMathlib.lean
+│   │   ├── RgCriticalMultigridStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
 │   │   └── bin/
 │   │       ├── koopman_chaos_verifier.rs
+│   │       ├── rg_critical_multigrid_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
+│   │       ├── rg_critical_multigrid_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
+│   ├── RG_CRITICAL_MULTIGRID_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (28 Mathlib4 + 26 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (55 Mathlib4 + 52 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
 | [`KoopmanChaosMathlib.lean`](lean/KoopmanChaosRG/KoopmanChaosMathlib.lean) + [`KoopmanChaosStandalone.lean`](lean/KoopmanChaosRG/KoopmanChaosStandalone.lean) | 28 Mathlib4 / 26 Standalone | `CD-mpEDMD` + `ResDMD` unitary chaotic Koopman (`5.29e11x` tighter Duffing & `1.92e11x` tighter Chirikov 1,000-step energy conservation vs naive EDMD), Greene KAM breakup cusp (`K_c = 0.9716`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RgCriticalMultigridMathlib.lean`](lean/KoopmanChaosRG/RgCriticalMultigridMathlib.lean) + [`RgCriticalMultigridStandalone.lean`](lean/KoopmanChaosRG/RgCriticalMultigridStandalone.lean) | 27 Mathlib4 / 26 Standalone | Zero-fill-in algebraic Galerkin block-spin RG multigrid collapsing critical dynamical exponent from `z=2` (Jacobi) / `z=0.915` (CG) to exact `z=0.000` (`7` iters across `L=16..64` at `m^2=1e-6`, `28.4x` fewer iters, `2.81e-15` Galerkin err), Wilson–Fisher & 2D Migdal–Kadanoff RG, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -54,6 +60,7 @@ Or individually:
 - **Standalone Zero-Mathlib Lean 4 modules (Lean 4.36+):**
 ```bash
 lean lean/KoopmanChaosRG/KoopmanChaosStandalone.lean
+lean lean/KoopmanChaosRG/RgCriticalMultigridStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
