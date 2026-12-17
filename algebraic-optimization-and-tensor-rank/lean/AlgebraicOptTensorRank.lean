@@ -10,3 +10,5 @@ import AlgebraicOptTensorRank.RiemannianMatCompMathlib
 import AlgebraicOptTensorRank.RiemannianMatCompStandalone
 import AlgebraicOptTensorRank.MinPlusNetCalcMathlib
 import AlgebraicOptTensorRank.MinPlusNetCalcStandalone
+import AlgebraicOptTensorRank.MeraScaleNetMathlib
+import AlgebraicOptTensorRank.MeraScaleNetStandalone

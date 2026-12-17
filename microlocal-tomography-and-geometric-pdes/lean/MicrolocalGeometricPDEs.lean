@@ -12,3 +12,5 @@ import MicrolocalGeometricPDEs.PgaMotorGeomMathlib
 import MicrolocalGeometricPDEs.PgaMotorGeomStandalone
 import MicrolocalGeometricPDEs.ContactHerglotzMathlib
 import MicrolocalGeometricPDEs.ContactHerglotzStandalone
+import MicrolocalGeometricPDEs.HopfLaxHjbMathlib
+import MicrolocalGeometricPDEs.HopfLaxHjbStandalone

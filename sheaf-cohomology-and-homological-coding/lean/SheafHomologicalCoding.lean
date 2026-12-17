@@ -6,3 +6,5 @@ import SheafHomologicalCoding.HighDimExpandersMathlib
 import SheafHomologicalCoding.HighDimExpandersStandalone
 import SheafHomologicalCoding.TamoBargLrcMathlib
 import SheafHomologicalCoding.TamoBargLrcStandalone
+import SheafHomologicalCoding.HermitianAgCodesMathlib
+import SheafHomologicalCoding.HermitianAgCodesStandalone
