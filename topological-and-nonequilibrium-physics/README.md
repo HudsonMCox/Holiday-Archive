@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 8 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 10 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 4 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 5 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -27,6 +27,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── FloquetBerryHolonomyStandalone.lean
 │   │   ├── FokkerPlanckLangevinMathlib.lean
 │   │   ├── FokkerPlanckLangevinStandalone.lean
+│   │   ├── GenericMetriplecticMathlib.lean
+│   │   ├── GenericMetriplecticStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -36,21 +38,24 @@ topological-and-nonequilibrium-physics/
 │   │       ├── integrable_lax_toda_verifier.rs
 │   │       ├── floquet_berry_verifier.rs
 │   │       ├── fokker_planck_langevin_verifier.rs
+│   │       ├── generic_metriplectic_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
 │   │       ├── floquet_berry_audit.json
 │   │       ├── fokker_planck_langevin_audit.json
+│   │       ├── generic_metriplectic_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
 │   ├── FLOQUET_BERRY_HOLONOMY_SPEC.md
 │   ├── FOKKER_PLANCK_NONREV_SAMPLER_SPEC.md
+│   ├── GENERIC_METRIPLECTIC_THERMO_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (87 Mathlib4 + 92 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (105 Mathlib4 + 117 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -58,6 +63,7 @@ topological-and-nonequilibrium-physics/
 | [`IntegrableLaxTodaMathlib.lean`](lean/TopologicalNoneqPhysics/IntegrableLaxTodaMathlib.lean) + [`IntegrableLaxTodaStandalone.lean`](lean/TopologicalNoneqPhysics/IntegrableLaxTodaStandalone.lean) | 24 Mathlib4 / 24 Standalone | Shifted Wilkinson discrete-Toda QR eigensolver (`39.88x` wall speedup at `N=32`, `1.53e-16` Casimir invariance), exact Rutishauser QD-LR (`3.49e-16`), zero-dispersion 2-soliton head-on collision (`0.99999999` peak retention vs `0.6155` linear, `2.93e7x` `Tr(L^3)` FPU-beta separation), `OOD AUC = 0.9578`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FloquetBerryHolonomyMathlib.lean`](lean/TopologicalNoneqPhysics/FloquetBerryHolonomyMathlib.lean) + [`FloquetBerryHolonomyStandalone.lean`](lean/TopologicalNoneqPhysics/FloquetBerryHolonomyStandalone.lean) | 18 Mathlib4 / 21 Standalone | Kapitza high-frequency inverted-pendulum dynamic stabilizer (`40.89x` excursion cut, `0%` escape vs `100%` tumble), gauge-invariant Pancharatnam–Bargmann Berry holonomy (`3.11e-15` $U(1)$ scramble invariance, `5.05e14x` tighter than naive tracking, `0.00e0` QGT err), Floquet Magnus $\pi$-wall certifier (`5.89x` HF gain, `2.33e-15` commuting control), `OOD AUC = 0.8681`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FokkerPlanckLangevinMathlib.lean`](lean/TopologicalNoneqPhysics/FokkerPlanckLangevinMathlib.lean) + [`FokkerPlanckLangevinStandalone.lean`](lean/TopologicalNoneqPhysics/FokkerPlanckLangevinStandalone.lean) | 27 Mathlib4 / 26 Standalone | Divergence-free non-reversible antisymmetric curl-drift Langevin sampler preserving exact Gibbs invariance (`0.00e0` flux err) while lifting spectral gap `10.50x` at Jordan cusp $\gamma^{\ast}$, cutting Fokker–Planck KL `157.9x–6,908x`, and escaping deep Kramers wells (`204` vs `0` crossings, `12.6x` lower bias), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GenericMetriplecticMathlib.lean`](lean/TopologicalNoneqPhysics/GenericMetriplecticMathlib.lean) + [`GenericMetriplecticStandalone.lean`](lean/TopologicalNoneqPhysics/GenericMetriplecticStandalone.lean) | 18 Mathlib4 / 25 Standalone | Exact Gonzalez discrete-gradient GENERIC metriplectic integrator (`0.000e0` $L\nabla S$ & `1.24e-16` $M\nabla E$ degeneracy, `5.60e8x` tighter energy conservation than Coupled RK4 / `1.06e14x` vs naive damped RK4, `0/5,000` Second-Law violations & `1.25e6x` tighter on 8-node viscoelastic+Fourier lattice), `OOD AUC = 0.875`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -75,6 +81,7 @@ lean lean/TopologicalNoneqPhysics/TopologicalPhotonicsStandalone.lean
 lean lean/TopologicalNoneqPhysics/IntegrableLaxTodaStandalone.lean
 lean lean/TopologicalNoneqPhysics/FloquetBerryHolonomyStandalone.lean
 lean lean/TopologicalNoneqPhysics/FokkerPlanckLangevinStandalone.lean
+lean lean/TopologicalNoneqPhysics/GenericMetriplecticStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

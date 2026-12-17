@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 12 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 14 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 6 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 7 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -31,6 +31,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── LorentzianSparsifierStandalone.lean
 │   │   ├── DppSubmodularMathlib.lean
 │   │   ├── DppSubmodularStandalone.lean
+│   │   ├── LatticeVoronoiCvpMathlib.lean
+│   │   ├── LatticeVoronoiCvpStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -42,6 +44,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── bispectrum_mra_verifier.rs
 │   │       ├── lorentzian_sparsifier_verifier.rs
 │   │       ├── dpp_submodular_verifier.rs
+│   │       ├── lattice_voronoi_cvp_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -49,6 +52,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── bispectrum_mra_audit.json
 │   │       ├── lorentzian_sparsifier_audit.json
 │   │       ├── dpp_submodular_audit.json
+│   │       ├── lattice_voronoi_cvp_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -56,11 +60,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── BISPECTRUM_ORBIT_MRA_SPEC.md
 │   ├── LORENTZIAN_RAMANUJAN_SPARSIFIER_SPEC.md
 │   ├── DPP_SUBMODULAR_DIVERSITY_SPEC.md
+│   ├── LATTICE_VORONOI_CVP_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (135 Mathlib4 + 139 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (157 Mathlib4 + 163 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -70,6 +75,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`BispectrumMraMathlib.lean`](lean/HarmonicFramesPhaseless/BispectrumMraMathlib.lean) + [`BispectrumMraStandalone.lean`](lean/HarmonicFramesPhaseless/BispectrumMraStandalone.lean) | 22 Mathlib4 / 23 Standalone | Nyquist integer-shift gauge-locked cyclic/dihedral bispectrum MRA (`+18.1 dB` at `36x` noise `SNR = 0.028`, `5.58x` Einstein-from-noise suppression, motion-vector-free 2D tile fusion), `OOD AUC = 0.9012`, two `10x10` + `8x8` SOS certs. |
 | [`LorentzianSparsifierMathlib.lean`](lean/HarmonicFramesPhaseless/LorentzianSparsifierMathlib.lean) + [`LorentzianSparsifierStandalone.lean`](lean/HarmonicFramesPhaseless/LorentzianSparsifierStandalone.lean) | 22 Mathlib4 / 22 Standalone | Deterministic BSS dual-barrier `O(N)` sparsifier (`kappa = 3.87` vs `97.0` Leverage / `259.6` Uniform), `100%` deterministic MSS 2-lift Ramanujan expanders, `OOD AUC = 1.0000` on 32 unseen degree `5..12` polynomials, `10x10` + `8x8` SOS certs. |
 | [`DppSubmodularMathlib.lean`](lean/HarmonicFramesPhaseless/DppSubmodularMathlib.lean) + [`DppSubmodularStandalone.lean`](lean/HarmonicFramesPhaseless/DppSubmodularStandalone.lean) | 22 Mathlib4 / 22 Standalone | Fast `O(k^2 N)` Cholesky-DPP (`1.78e-15` log-det err) & exact Koteljanskii 3x3 submodular identity (`100%` orthogonal needle recall vs `0%` Top-k, `17.0x` larger volume, `0` negative-association violations across `4,560` pairs), periodic `T^2` blue-noise rays (`4.32x` lower quadrature error), `OOD AUC = 1.0000`, `10x10` + `8x8` SOS certs. |
+| [`LatticeVoronoiCvpMathlib.lean`](lean/HarmonicFramesPhaseless/LatticeVoronoiCvpMathlib.lean) + [`LatticeVoronoiCvpStandalone.lean`](lean/HarmonicFramesPhaseless/LatticeVoronoiCvpStandalone.lean) | 22 Mathlib4 / 24 Standalone | LLL + exact Schnorr–Euchner Voronoi-cell CVP collapsing orthogonality defect `2.68e9x` (`216.4x` lower MSE vs unreduced Babai / `334.8x` vs naive at `d=8`), Conway–Sloane algebraic $E_8$ quantizer (`64.3 ns/vec`, `+0.655 dB` / `1.1627x` lower MSE at unit covolume), `OOD AUC = 1.0000`, `10x10` + exact `8x8` $E_8$ Cartan + exact `6x6` $E_6$ SOS certs. |
 
 ---
 
@@ -89,6 +95,7 @@ lean lean/HarmonicFramesPhaseless/PhaseRetrievalStandalone.lean
 lean lean/HarmonicFramesPhaseless/BispectrumMraStandalone.lean
 lean lean/HarmonicFramesPhaseless/LorentzianSparsifierStandalone.lean
 lean lean/HarmonicFramesPhaseless/DppSubmodularStandalone.lean
+lean lean/HarmonicFramesPhaseless/LatticeVoronoiCvpStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
