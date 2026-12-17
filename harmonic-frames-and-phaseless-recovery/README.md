@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 30 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 34 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 15 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 17 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -49,6 +49,10 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── MinkowskiLatticePackingStandalone.lean
 │   │   ├── GaussLegendreQuadratureMathlib.lean
 │   │   ├── GaussLegendreQuadratureStandalone.lean
+│   │   ├── GershgorinBrauerOvalsMathlib.lean
+│   │   ├── GershgorinBrauerOvalsStandalone.lean
+│   │   ├── NyquistParsevalAliasingMathlib.lean
+│   │   ├── NyquistParsevalAliasingStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -69,6 +73,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── levinson_toeplitz_szego_verifier.rs
 │   │       ├── minkowski_lattice_packing_verifier.rs
 │   │       ├── gauss_legendre_quadrature_verifier.rs
+│   │       ├── gershgorin_brauer_ovals_verifier.rs
+│   │       ├── nyquist_parseval_aliasing_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -85,6 +91,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── levinson_toeplitz_szego_audit.json
 │   │       ├── minkowski_lattice_packing_audit.json
 │   │       ├── gauss_legendre_quadrature_audit.json
+│   │       ├── gershgorin_brauer_ovals_audit.json
+│   │       ├── nyquist_parseval_aliasing_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -101,11 +109,13 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── LEVINSON_TOEPLITZ_SZEGO_SPEC.md
 │   ├── MINKOWSKI_LATTICE_PACKING_SPEC.md
 │   ├── GAUSS_LEGENDRE_QUADRATURE_SPEC.md
+│   ├── GERSHGORIN_BRAUER_OVALS_SPEC.md
+│   ├── NYQUIST_PARSEVAL_ALIASING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (284 Mathlib4 + 336 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (312 Mathlib4 + 378 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -124,6 +134,8 @@ harmonic-frames-and-phaseless-recovery/
 | [`LevinsonToeplitzSzegoMathlib.lean`](lean/HarmonicFramesPhaseless/LevinsonToeplitzSzegoMathlib.lean) + [`LevinsonToeplitzSzegoStandalone.lean`](lean/HarmonicFramesPhaseless/LevinsonToeplitzSzegoStandalone.lean) | 15 Mathlib4 / 21 Standalone | Levinson–Durbin $O(N^2)$ SPD Toeplitz solver (`53.6x` speedup over dense $O(N^3)$ at `N=256`, `max_err = 5.61e-15`, `0` Schur-Cohn violations), exact Kac–Murdock–Szego determinant factorization (`0.262144`, `err = 0.00e0`), honest indefinite Toeplitz wall ($\lvert k_2\rvert = 6.8947 > 1, e_2 = -8.8421 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MinkowskiLatticePackingMathlib.lean`](lean/HarmonicFramesPhaseless/MinkowskiLatticePackingMathlib.lean) + [`MinkowskiLatticePackingStandalone.lean`](lean/HarmonicFramesPhaseless/MinkowskiLatticePackingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Minkowski Geometry of Numbers & Hermite sphere packings ($E_8$ `16.0x` denser than $\mathbb{Z}^8$, $D_4$ `2.0x`, $A_2$ `0.9069`), `0/500` Minkowski disk & Hermite $\gamma_2 = 2/\sqrt{3}$ violations under Lagrange–Gauss SVP, honest open-box $(-1,1)^2$ Vol $= 4 = 2^2\det(\mathbb{Z}^2)$ wall (`0` nonzero lattice points), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GaussLegendreQuadratureMathlib.lean`](lean/HarmonicFramesPhaseless/GaussLegendreQuadratureMathlib.lean) + [`GaussLegendreQuadratureStandalone.lean`](lean/HarmonicFramesPhaseless/GaussLegendreQuadratureStandalone.lean) | 16 Mathlib4 / 21 Standalone | Gauss–Legendre $2n - 1$ quadrature (`n = 8`: exact through degree 15 to `5.55e-17`, weight sum `2.0` err `0.00e0`, `0.00e0` error on $e^x$ = `1.60e14x` sharper than 8-point Trapezoid), honest degree-$2n = 16$ orthogonal-polynomial wall ($P_8(x)^2$: exact `2/17` vs GL `9.47e-32`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GershgorinBrauerOvalsMathlib.lean`](lean/HarmonicFramesPhaseless/GershgorinBrauerOvalsMathlib.lean) + [`GershgorinBrauerOvalsStandalone.lean`](lean/HarmonicFramesPhaseless/GershgorinBrauerOvalsStandalone.lean) | 13 Mathlib4 / 21 Standalone | Gershgorin circles & Brauer Cassini ovals (`0` viol on `6x6` SDD, $\lambda_{\min} = 5.4147 \ge \text{Brauer } 3.9324 > \text{Gershgorin } 3.1000$), Levy–Desplanques nonsingularity (`0/200` viol on random `5x5` SDD), honest weak-DD $C_4$ graph Laplacian singularity wall ($\lambda_{\min} = 2.22\mathrm{e-}16$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`NyquistParsevalAliasingMathlib.lean`](lean/HarmonicFramesPhaseless/NyquistParsevalAliasingMathlib.lean) + [`NyquistParsevalAliasingStandalone.lean`](lean/HarmonicFramesPhaseless/NyquistParsevalAliasingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Nyquist–Shannon bandlimited reconstruction ($f_{\max}=11, f_s=32 > 22$: `1.47e-14` off-grid err across 500 pts, `7.11e-15` Parseval $E = 52.0$ err), exact $f_s/2$ phase-blind boundary (`1.08e-14`), honest sub-Nyquist $f_s=16$ aliasing wall (`11 Hz -> 5 Hz`, err `1.1797` = `8.05e13x` worse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -152,6 +164,8 @@ lean lean/HarmonicFramesPhaseless/ChebyshevSpectralRungeStandalone.lean
 lean lean/HarmonicFramesPhaseless/LevinsonToeplitzSzegoStandalone.lean
 lean lean/HarmonicFramesPhaseless/MinkowskiLatticePackingStandalone.lean
 lean lean/HarmonicFramesPhaseless/GaussLegendreQuadratureStandalone.lean
+lean lean/HarmonicFramesPhaseless/GershgorinBrauerOvalsStandalone.lean
+lean lean/HarmonicFramesPhaseless/NyquistParsevalAliasingStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
