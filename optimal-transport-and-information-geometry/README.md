@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 22 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 11 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -39,6 +39,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── MeanFieldGameHjbStandalone.lean
 │   │   ├── QuantumFisherHeisenbergMathlib.lean
 │   │   ├── QuantumFisherHeisenbergStandalone.lean
+│   │   ├── MarkovPerronPagerankMathlib.lean
+│   │   ├── MarkovPerronPagerankStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -54,6 +56,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── causal_docalculus_iv_verifier.rs
 │   │       ├── mean_field_game_hjb_verifier.rs
 │   │       ├── quantum_fisher_heisenberg_verifier.rs
+│   │       ├── markov_perron_pagerank_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -65,6 +68,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── causal_docalculus_iv_audit.json
 │   │       ├── mean_field_game_hjb_audit.json
 │   │       ├── quantum_fisher_heisenberg_audit.json
+│   │       ├── markov_perron_pagerank_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -76,11 +80,12 @@ optimal-transport-and-information-geometry/
 │   ├── CAUSAL_DOCALCULUS_IV_SPEC.md
 │   ├── MEAN_FIELD_GAME_HJB_SPEC.md
 │   ├── QUANTUM_FISHER_HEISENBERG_SPEC.md
+│   ├── MARKOV_PERRON_PAGERANK_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (165 Mathlib4 + 218 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (180 Mathlib4 + 239 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -94,6 +99,7 @@ optimal-transport-and-information-geometry/
 | [`CausalDoCalculusIvMathlib.lean`](lean/OptimalTransportInfoGeom/CausalDoCalculusIvMathlib.lean) + [`CausalDoCalculusIvStandalone.lean`](lean/OptimalTransportInfoGeom/CausalDoCalculusIvStandalone.lean) | 17 Mathlib4 / 23 Standalone | Causal Do-Calculus: Simpson confounder reversal (`-0.30` naive wrong sign vs `+0.10` Pearl backdoor ATE, `err = 2.776e-17`), Balke–Pearl sharp IV polytope `[+0.15, +0.45]` (`3.33x` tighter than Manski width `1.0`, strictly certifying `ACE > 0`), honest weak-instrument collapse wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MeanFieldGameHjbMathlib.lean`](lean/OptimalTransportInfoGeom/MeanFieldGameHjbMathlib.lean) + [`MeanFieldGameHjbStandalone.lean`](lean/OptimalTransportInfoGeom/MeanFieldGameHjbStandalone.lean) | 15 Mathlib4 / 23 Standalone | Mean-Field Games (`MFG`) Lasry–Lions monotonicity uniqueness (`uniq_diff = 0.000e0`, `fp_res = 4.441e-16` from opposite extremes), congestion Price of Anarchy externality gap (`+0.013378`), honest anti-monotone pitchfork bifurcation wall (`gap = 0.985624`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`QuantumFisherHeisenbergMathlib.lean`](lean/OptimalTransportInfoGeom/QuantumFisherHeisenbergMathlib.lean) + [`QuantumFisherHeisenbergStandalone.lean`](lean/OptimalTransportInfoGeom/QuantumFisherHeisenbergStandalone.lean) | 12 Mathlib4 / 23 Standalone | Quantum Fisher Information (`QFI`) & Heisenberg $1/N$ metrology: GHZ $N=16$ saturating $F_Q = N^2 = 256$ (`16x` SQL gain), exact Pancharatnam–Berry Bloch octant geometric phase $\gamma = \pi/4$ (`0.00e0` err), honest dephasing wall collapsing GHZ below SQL (`8.19x` loss at $\eta=0.85$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`MarkovPerronPagerankMathlib.lean`](lean/OptimalTransportInfoGeom/MarkovPerronPagerankMathlib.lean) + [`MarkovPerronPagerankStandalone.lean`](lean/OptimalTransportInfoGeom/MarkovPerronPagerankStandalone.lean) | 15 Mathlib4 / 21 Standalone | Perron–Frobenius Markov mixing & Google PageRank (`alpha = 0.85`, Dobrushin $\tau_1 = 0.8500$, `0/120` contraction violations, `0.00e0` TV & stationary residual), lazy Ehrenfest reversible detailed balance (`0.00e0` exact), honest periodic 2-cycle wall (`TV = 1.0000` after 1,000 steps), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -117,6 +123,7 @@ lean lean/OptimalTransportInfoGeom/KalmanDareRiccatiStandalone.lean
 lean lean/OptimalTransportInfoGeom/CausalDoCalculusIvStandalone.lean
 lean lean/OptimalTransportInfoGeom/MeanFieldGameHjbStandalone.lean
 lean lean/OptimalTransportInfoGeom/QuantumFisherHeisenbergStandalone.lean
+lean lean/OptimalTransportInfoGeom/MarkovPerronPagerankStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
