@@ -1,0 +1,109 @@
+{
+  "module": "DualChannelRadonWilber2.lean",
+  "dual_channel_laws": {
+    "optimal_10x_ridge": "2*(t2a + t2b) - w3 - 2*w2 + 2*Delta_Phi2 <= 6 -> Greedy <= 10*OPT",
+    "pure_int_13x_law": "(t2a + t2b) - w3 - w2 + Delta_Phi2 <= 3 -> Greedy <= 13*OPT",
+    "sharp_13x_law": "(t2a + t2b) - w3 - 2*w2 + Delta_Phi2 <= 1 -> Greedy <= 13*OPT",
+    "sharp_14x_phi1_law": "(t2a + t2b) - w3 - 2*w2 + Delta_Phi1 <= 2 -> Greedy <= 14*OPT",
+    "zero_slack_16x_law": "(t2a + t2b) - 2*w3 - w2 + Delta_Phi2 <= 0 -> Greedy <= 16*OPT"
+  },
+  "verified_benchmarks": {
+    "bitrev_2048_w3_w2_phi2": 0,
+    "stair_1024_nopot_vs_phi2": [
+      1000,
+      0
+    ],
+    "intertwin_k320_nopot_vs_phi2": [
+      292,
+      0
+    ],
+    "exhaustive_n8_40320_w3_w2_phi2": 1,
+    "exhaustive_n8_40320_w3_2w2_phi1": 0,
+    "random_7050_up_to_n256_w3_w2_phi2": 1,
+    "random_7050_up_to_n256_w3_2w2_phi1": 0,
+    "direct_atk_n128_w3_w2_phi2": 3,
+    "direct_atk_n128_w3_2w2_phi2": 1,
+    "direct_atk_n128_2w3_w2_phi2": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "dual_channel_radon_wilber2_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 43140481120,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "three_grid_seamfree_balance_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 684647028,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "three_grid_radon_plus_wilber2_budget",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dual_channel_half_w3_w2_10x_opt_ridge",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dual_channel_w3_w2_phi2_telescope_global",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dual_channel_w3_w2_phi2_13x_opt_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dual_channel_w3_w2_phi2_tight_12x_opt_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dual_channel_w3_2w2_phi2_13x_opt_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dual_channel_w3_2w2_phi1_14x_opt_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dual_channel_zero_slack_2w3_w2_16x_opt_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dual_channel_general_parameterized_opt_master",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_single_grid_w1_seam_blindspot_vs_three_grid_w3",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_zero_potential_w3_on_stair1024_and_intertwin320",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "three_grid_row_sum_equals_three_shifts",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}
