@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 18 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 9 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -37,6 +37,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── SymbolicRllEntropyStandalone.lean
 │   │   ├── EllipticCurveHasseMathlib.lean
 │   │   ├── EllipticCurveHasseStandalone.lean
+│   │   ├── RamanujanPaleyExpanderMathlib.lean
+│   │   ├── RamanujanPaleyExpanderStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -51,6 +53,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── stabilizer_clifford_qec_verifier.rs
 │   │       ├── symbolic_rll_entropy_verifier.rs
 │   │       ├── elliptic_curve_hasse_verifier.rs
+│   │       ├── ramanujan_paley_expander_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -61,6 +64,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── stabilizer_clifford_qec_audit.json
 │   │       ├── symbolic_rll_entropy_audit.json
 │   │       ├── elliptic_curve_hasse_audit.json
+│   │       ├── ramanujan_paley_expander_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -71,11 +75,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── STABILIZER_CLIFFORD_QEC_SPEC.md
 │   ├── SYMBOLIC_RLL_ENTROPY_SPEC.md
 │   ├── ELLIPTIC_CURVE_HASSE_SPEC.md
+│   ├── RAMANUJAN_PALEY_EXPANDER_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (178 Mathlib4 + 215 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (191 Mathlib4 + 238 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -88,6 +93,7 @@ sheaf-cohomology-and-homological-coding/
 | [`StabilizerCliffordQecMathlib.lean`](lean/SheafHomologicalCoding/StabilizerCliffordQecMathlib.lean) + [`StabilizerCliffordQecStandalone.lean`](lean/SheafHomologicalCoding/StabilizerCliffordQecStandalone.lean) | 21 Mathlib4 / 23 Standalone | Gottesman–Knill $Sp(2n,\mathbb{F}_2)$ Clifford stabilizer algebra & exact QEC (`[[5,1,3]]` Laflamme `15/15` & `[[7,1,3]]` Steane `21/21` unique syndromes, `388.6x` faster than $2^n$ statevector at `n=16`, `29.21 us` at `n=64` with `0` symplectic errors, `[[4,1,3]]` Quantum Hamming wall), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SymbolicRllEntropyMathlib.lean`](lean/SheafHomologicalCoding/SymbolicRllEntropyMathlib.lean) + [`SymbolicRllEntropyStandalone.lean`](lean/SheafHomologicalCoding/SymbolicRllEntropyStandalone.lean) | 15 Mathlib4 / 23 Standalone | Symbolic Dynamics, Perron–Frobenius topological entropy ($\phi$ err `2.220e-16`), exact Shannon–Parry maximal-entropy Markov measure matching $h_{\mathrm{top}} = 0.694242$ bits to `1.110e-16` vs suboptimal uniform (`0.666667`), industrial `(1,3)`/`(2,7)`-RLL ACH capacity & `R=2/3` impossibility wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`EllipticCurveHasseMathlib.lean`](lean/SheafHomologicalCoding/EllipticCurveHasseMathlib.lean) + [`EllipticCurveHasseStandalone.lean`](lean/SheafHomologicalCoding/EllipticCurveHasseStandalone.lean) | 15 Mathlib4 / 23 Standalone | Elliptic curve group law $E(\mathbb{F}_p)$ & Hasse–Weil theorem (`46,656` exhaustive triples on $E(\mathbb{F}_{29})$ with `0` associativity/commutativity violations; `0` Hasse–Weil violations across `secp256k1` family $p=31..509$; honest singular cuspidal $\Delta=0$ wall), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RamanujanPaleyExpanderMathlib.lean`](lean/SheafHomologicalCoding/RamanujanPaleyExpanderMathlib.lean) + [`RamanujanPaleyExpanderStandalone.lean`](lean/SheafHomologicalCoding/RamanujanPaleyExpanderStandalone.lean) | 13 Mathlib4 / 23 Standalone | Paley Ramanujan expander $P(29)$ ($d=14$, exact $\lambda = (1+\sqrt{29})/2 = 3.192582$, `err = 1.33e-15` strictly below $2\sqrt{13} = 7.2111$), `0/144` Expander Mixing Lemma violations (`max ratio = 0.3727`), honest barbell bottleneck wall (`80.8x` worse spectral gap), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -110,6 +116,7 @@ lean lean/SheafHomologicalCoding/MatroidHodgeStandalone.lean
 lean lean/SheafHomologicalCoding/StabilizerCliffordQecStandalone.lean
 lean lean/SheafHomologicalCoding/SymbolicRllEntropyStandalone.lean
 lean lean/SheafHomologicalCoding/EllipticCurveHasseStandalone.lean
+lean lean/SheafHomologicalCoding/RamanujanPaleyExpanderStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
