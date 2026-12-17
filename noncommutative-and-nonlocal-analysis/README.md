@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 32 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 34 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 16 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 17 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -51,6 +51,8 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── HolderMinkowskiLpStandalone.lean
 │   │   ├── PoincareWirtingerSobolevMathlib.lean
 │   │   ├── PoincareWirtingerSobolevStandalone.lean
+│   │   ├── GelfandNaimarkCstarMathlib.lean
+│   │   ├── GelfandNaimarkCstarStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -72,6 +74,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── cauchy_residue_contour_verifier.rs
 │   │       ├── holder_minkowski_lp_verifier.rs
 │   │       ├── poincare_wirtinger_sobolev_verifier.rs
+│   │       ├── gelfand_naimark_cstar_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -89,6 +92,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── cauchy_residue_contour_audit.json
 │   │       ├── holder_minkowski_lp_audit.json
 │   │       ├── poincare_wirtinger_sobolev_audit.json
+│   │       ├── gelfand_naimark_cstar_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -106,11 +110,12 @@ noncommutative-and-nonlocal-analysis/
 │   ├── CAUCHY_RESIDUE_CONTOUR_SPEC.md
 │   ├── HOLDER_MINKOWSKI_LP_SPEC.md
 │   ├── POINCARE_WIRTINGER_SOBOLEV_SPEC.md
+│   ├── GELFAND_NAIMARK_CSTAR_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (270 Mathlib4 + 349 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (285 Mathlib4 + 370 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -130,6 +135,7 @@ noncommutative-and-nonlocal-analysis/
 | [`CauchyResidueContourMathlib.lean`](lean/NoncommutativeNonlocal/CauchyResidueContourMathlib.lean) + [`CauchyResidueContourStandalone.lean`](lean/NoncommutativeNonlocal/CauchyResidueContourStandalone.lean) | 16 Mathlib4 / 21 Standalone | Cauchy–Goursat contour vanishing (`1.961e-15`), Cauchy integral formula ($e^{0.5}$ err `9.072e-16`), Residue theorem (`sum = 3`, err `1.333e-15`) & Argument Principle (`N = 3`, err `2.851e-17`), honest pole-jump (`1.0` vs `1.26e-16`) & non-holomorphic $\bar{z}$ wall (`4.000000 != 0`, err `0.000e0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HolderMinkowskiLpMathlib.lean`](lean/NoncommutativeNonlocal/HolderMinkowskiLpMathlib.lean) + [`HolderMinkowskiLpStandalone.lean`](lean/NoncommutativeNonlocal/HolderMinkowskiLpStandalone.lean) | 16 Mathlib4 / 21 Standalone | Hölder inequality (`0/5` viol, exact $(3, 3/2)$ duality saturation err `7.105e-15`) & Minkowski triangle inequality (`0/6` viol across $p \in [1, 8]$, `min_margin = 2.935`), honest non-convex $L^{1/2}$ quasi-norm wall ($\lVert e_1 + e_2 \rVert_{1/2} = 4 > 2$ = exact `2.0x` triangle violation; `4.0x` in 4D), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PoincareWirtingerSobolevMathlib.lean`](lean/NoncommutativeNonlocal/PoincareWirtingerSobolevMathlib.lean) + [`PoincareWirtingerSobolevStandalone.lean`](lean/NoncommutativeNonlocal/PoincareWirtingerSobolevStandalone.lean) | 13 Mathlib4 / 21 Standalone | Sharp Poincaré–Wirtinger $H^1$ Sobolev inequality ($\int (u')^2 \ge \int u^2$ for zero-mean $2\pi$-periodic functions with exact first-harmonic saturation), honest non-zero-mean constant mode violation wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GelfandNaimarkCstarMathlib.lean`](lean/NoncommutativeNonlocal/GelfandNaimarkCstarMathlib.lean) + [`GelfandNaimarkCstarStandalone.lean`](lean/NoncommutativeNonlocal/GelfandNaimarkCstarStandalone.lean) | 15 Mathlib4 / 21 Standalone | Gelfand–Naimark $C^{\ast}$-algebra norm identity ($\lVert A^{\ast} A \rVert = \lVert A \rVert^2$ err `3.553e-15`), normal operator spectral radius ($\lVert N^8 \rVert^{1/8} = 5.0$, err `0.000e0`), honest nilpotent Jordan $J_4$ (`gap = 1.0`) & non-$C^{\ast}$ Frobenius norm (`gap = 2.0`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -159,6 +165,7 @@ lean lean/NoncommutativeNonlocal/BanachContractionStandalone.lean
 lean lean/NoncommutativeNonlocal/CauchyResidueContourStandalone.lean
 lean lean/NoncommutativeNonlocal/HolderMinkowskiLpStandalone.lean
 lean lean/NoncommutativeNonlocal/PoincareWirtingerSobolevStandalone.lean
+lean lean/NoncommutativeNonlocal/GelfandNaimarkCstarStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
