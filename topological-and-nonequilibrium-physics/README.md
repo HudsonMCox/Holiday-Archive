@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 40 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 42 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 20 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 21 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -59,6 +59,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── LorentzMinkowskiBoostStandalone.lean
 │   │   ├── TuringGrayScottDiffusionMathlib.lean
 │   │   ├── TuringGrayScottDiffusionStandalone.lean
+│   │   ├── HamiltonJacobiSymplecticMathlib.lean
+│   │   ├── HamiltonJacobiSymplecticStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -84,6 +86,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── carnot_clausius_thermo_verifier.rs
 │   │       ├── lorentz_minkowski_boost_verifier.rs
 │   │       ├── turing_gray_scott_diffusion_verifier.rs
+│   │       ├── hamilton_jacobi_symplectic_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -105,6 +108,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── carnot_clausius_thermo_audit.json
 │   │       ├── lorentz_minkowski_boost_audit.json
 │   │       ├── turing_gray_scott_diffusion_audit.json
+│   │       ├── hamilton_jacobi_symplectic_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -126,11 +130,12 @@ topological-and-nonequilibrium-physics/
 │   ├── CARNOT_CLAUSIUS_THERMO_SPEC.md
 │   ├── LORENTZ_MINKOWSKI_BOOST_SPEC.md
 │   ├── TURING_GRAY_SCOTT_DIFFUSION_SPEC.md
+│   ├── HAMILTON_JACOBI_SYMPLECTIC_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (336 Mathlib4 + 444 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (352 Mathlib4 + 465 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -154,6 +159,7 @@ topological-and-nonequilibrium-physics/
 | [`CarnotClausiusThermoMathlib.lean`](lean/TopologicalNoneqPhysics/CarnotClausiusThermoMathlib.lean) + [`CarnotClausiusThermoStandalone.lean`](lean/TopologicalNoneqPhysics/CarnotClausiusThermoStandalone.lean) | 12 Mathlib4 / 21 Standalone | Reversible Carnot cycle (`600K/300K`: $\eta_C = 0.500000$, err `0.000e0`, Clausius $\oint dQ/T = 0.000\mathrm{e}0$) & 100-pair Curzon–Ahlborn domination (`0/100` viol, min gap `0.155504`), honest irreversible mixing wall (`600K+300K -> 450K`: $\Delta S_{\mathrm{univ}} = \ln(9/8) = 0.117783$, err `2.78e-17`, `51.47 J` lost exergy), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LorentzMinkowskiBoostMathlib.lean`](lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostMathlib.lean) + [`LorentzMinkowskiBoostStandalone.lean`](lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostStandalone.lean) | 12 Mathlib4 / 21 Standalone | Special relativity Lorentz boost $\mathrm{SO}^{+}(1,1)$ across 76 event checks (`max_det_err = 8.882e-16`, `max_interval_err = 1.013e-13`, rapidity err `0.000e0`, $v_{\mathrm{rel}} = 40/41 < 1$, mass-shell err `0.000e0`), honest Galilean superluminal (`1.6c > c`) & null light-cone destruction (`0.96 != 0`) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TuringGrayScottDiffusionMathlib.lean`](lean/TopologicalNoneqPhysics/TuringGrayScottDiffusionMathlib.lean) + [`TuringGrayScottDiffusionStandalone.lean`](lean/TopologicalNoneqPhysics/TuringGrayScottDiffusionStandalone.lean) | 16 Mathlib4 / 21 Standalone | Turing diffusion-driven instability on Schnakenberg morphogenesis (Hurwitz-stable ODE $\operatorname{tr} J = -0.2, \det J = 1$, yet $D_v/D_u = 30 > d_c = 8.5676$ drives $\det J(q_{\ast}) = -409/120 < 0$ & growth $+0.2758 > 0$), honest equal-diffusion wall ($D_u = D_v = 1 \implies \operatorname{Re}\lambda(q) \le -0.1 < 0$ for all $q$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HamiltonJacobiSymplecticMathlib.lean`](lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticMathlib.lean) + [`HamiltonJacobiSymplecticStandalone.lean`](lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticStandalone.lean) | 16 Mathlib4 / 21 Standalone | Symplectic Störmer–Verlet Liouville phase-space volume preservation ($\det D\Phi = 1$ exact) & bounded shadow-Hamiltonian energy conservation, honest explicit Euler non-symplectic exponential energy blowup wall (`euler_ratio_100 = 2.0694`, blows past `1e6` by step 345), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -187,6 +193,7 @@ lean lean/TopologicalNoneqPhysics/QuantumTunnelingTransferStandalone.lean
 lean lean/TopologicalNoneqPhysics/CarnotClausiusThermoStandalone.lean
 lean lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostStandalone.lean
 lean lean/TopologicalNoneqPhysics/TuringGrayScottDiffusionStandalone.lean
+lean lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -58,6 +58,8 @@ LEAN_FILES=(
   "lean/AlgebraicOptTensorRank/CholeskyLdlInertiaStandalone.lean"
   "lean/AlgebraicOptTensorRank/BellmanOptimalControlLqrMathlib.lean"
   "lean/AlgebraicOptTensorRank/BellmanOptimalControlLqrStandalone.lean"
+  "lean/AlgebraicOptTensorRank/SvdEckartYoungLowRankMathlib.lean"
+  "lean/AlgebraicOptTensorRank/SvdEckartYoungLowRankStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -111,7 +113,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/AlgebraicOptTensorRank/SylvesterLyapunovStabilityStandalone.lean"
   "$LEAN_BIN" "lean/AlgebraicOptTensorRank/CholeskyLdlInertiaStandalone.lean"
   "$LEAN_BIN" "lean/AlgebraicOptTensorRank/BellmanOptimalControlLqrStandalone.lean"
-  echo "PASS: all 26 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/AlgebraicOptTensorRank/SvdEckartYoungLowRankStandalone.lean"
+  echo "PASS: all 27 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -127,7 +130,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/algebraic_optimization_and_tensor_rank_target
-  echo "PASS: All 26 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 27 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
