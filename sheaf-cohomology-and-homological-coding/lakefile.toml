@@ -1,6 +1,6 @@
 name = "sheaf_cohomology_and_homological_coding"
 version = "1.0.0"
-keywords = ["math", "sheaf-cohomology", "synchronization", "lean4"]
+keywords = ["math", "sheaf-cohomology", "high-dimensional-expanders", "homological-coding", "lean4"]
 defaultTargets = ["SheafHomologicalCoding"]
 
 [leanOptions]
