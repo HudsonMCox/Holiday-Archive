@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 64 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 66 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 32 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 33 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -83,6 +83,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── HofstadterButterflyHarperStandalone.lean
 │   │   ├── NekhoroshevExponentialStabMathlib.lean
 │   │   ├── NekhoroshevExponentialStabStandalone.lean
+│   │   ├── RuelleZetaSymbolicDynMathlib.lean
+│   │   ├── RuelleZetaSymbolicDynStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -120,6 +122,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── takens_delay_embedding_verifier.rs
 │   │       ├── hofstadter_butterfly_harper_verifier.rs
 │   │       ├── nekhoroshev_exponential_stab_verifier.rs
+│   │       ├── ruelle_zeta_symbolic_dyn_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -153,6 +156,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── takens_delay_embedding_audit.json
 │   │       ├── hofstadter_butterfly_harper_audit.json
 │   │       ├── nekhoroshev_exponential_stab_audit.json
+│   │       ├── ruelle_zeta_symbolic_dyn_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -186,11 +190,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── TAKENS_DELAY_EMBEDDING_SPEC.md
 │   ├── HOFSTADTER_BUTTERFLY_HARPER_SPEC.md
 │   ├── NEKHOROSHEV_EXPONENTIAL_STAB_SPEC.md
+│   ├── RUELLE_ZETA_SYMBOLIC_DYN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (504 Mathlib4 + 683 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (520 Mathlib4 + 703 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -226,6 +231,7 @@ koopman-chaos-and-renormalization-physics/
 | [`TakensDelayEmbeddingMathlib.lean`](lean/KoopmanChaosRG/TakensDelayEmbeddingMathlib.lean) + [`TakensDelayEmbeddingStandalone.lean`](lean/KoopmanChaosRG/TakensDelayEmbeddingStandalone.lean) | 16 Mathlib4 / 21 Standalone | Takens delay-coordinate embedding ($S^1$ in $\mathbb{R}^3$: `min_bilip = 0.8405`, FNN drops `88.61% -> 0.00%` from $m=1 \to 3$; quasi-periodic $T^2$ in $\mathbb{R}^5$ `min_gram_det = 1.644`), honest resonant delay $\tau = T/2 = \pi$ self-folding wall (`wall_dist = 9.16e-16` vs chord `2.000`, `wall_spd = 7.50e-32`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HofstadterButterflyHarperMathlib.lean`](lean/KoopmanChaosRG/HofstadterButterflyHarperMathlib.lean) + [`HofstadterButterflyHarperStandalone.lean`](lean/KoopmanChaosRG/HofstadterButterflyHarperStandalone.lean) | 16 Mathlib4 / 21 Standalone | Hofstadter butterfly & Harper–Aubry–André operator (Chambers Bloch determinant identities for $q=3, 4$ err `<= 2.67e-15`, exact $E=0$ Dirac node `0.000e0`), honest supercritical Aubry–André localization wall on Fibonacci $N=55$ ring ($\lambda=0.2 \to 2.5$ surges IPR `33.77x` from `0.0280` to `0.9461`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`NekhoroshevExponentialStabMathlib.lean`](lean/KoopmanChaosRG/NekhoroshevExponentialStabMathlib.lean) + [`NekhoroshevExponentialStabStandalone.lean`](lean/KoopmanChaosRG/NekhoroshevExponentialStabStandalone.lean) | 16 Mathlib4 / 20 Standalone | Nekhoroshev steep convex Hamiltonian stability ($\varepsilon=0.05, T=80$: Störmer–Verlet conserves $I_1+I_2$ to `2.13e-14`, traps action at exact $\sqrt{0.05}=0.2236068$ err `9.40e-9`), honest non-steep hyperbolic $H_{\mathrm{hyp}}$ secular runaway wall ($\Delta I_1 = \varepsilon T = 4.0000$ err `4.88e-12`, `17.89x` steep ceiling), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RuelleZetaSymbolicDynMathlib.lean`](lean/KoopmanChaosRG/RuelleZetaSymbolicDynMathlib.lean) + [`RuelleZetaSymbolicDynStandalone.lean`](lean/KoopmanChaosRG/RuelleZetaSymbolicDynStandalone.lean) | 16 Mathlib4 / 20 Standalone | Ruelle dynamical zeta function on Golden-Mean SFT (`0` orbit mismatches vs Lucas $L_n$ for $n=1..12$; Euler product $= (1-z-z^2)^{-1}$ err `<= 4.44e-16`; $h_{\mathrm{top}} = \ln\varphi$ err `0.000e0`), honest super-pole wall ($z=0.65 > 1/\varphi$: meromorphic `-13.79` vs divergent series `4.02e5`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -271,6 +277,7 @@ lean lean/KoopmanChaosRG/RosslerSpiralChaosStandalone.lean
 lean lean/KoopmanChaosRG/TakensDelayEmbeddingStandalone.lean
 lean lean/KoopmanChaosRG/HofstadterButterflyHarperStandalone.lean
 lean lean/KoopmanChaosRG/NekhoroshevExponentialStabStandalone.lean
+lean lean/KoopmanChaosRG/RuelleZetaSymbolicDynStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

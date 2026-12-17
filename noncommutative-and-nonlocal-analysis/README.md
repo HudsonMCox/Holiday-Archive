@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 64 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 66 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 32 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 33 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -83,6 +83,8 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── BakerCampbellHausdorffLieStandalone.lean
 │   │   ├── WedinSinThetaSubspaceMathlib.lean
 │   │   ├── WedinSinThetaSubspaceStandalone.lean
+│   │   ├── HoffmanWielandtSpectralMathlib.lean
+│   │   ├── HoffmanWielandtSpectralStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -120,6 +122,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── grothendieck_krivine_verifier.rs
 │   │       ├── baker_campbell_hausdorff_verifier.rs
 │   │       ├── wedin_sintheta_subspace_verifier.rs
+│   │       ├── hoffman_wielandt_spectral_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -153,6 +156,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── grothendieck_krivine_audit.json
 │   │       ├── baker_campbell_hausdorff_audit.json
 │   │       ├── wedin_sintheta_subspace_audit.json
+│   │       ├── hoffman_wielandt_spectral_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -186,11 +190,12 @@ noncommutative-and-nonlocal-analysis/
 │   ├── GROTHENDIECK_KRIVINE_CONST_SPEC.md
 │   ├── BAKER_CAMPBELL_HAUSDORFF_LIE_SPEC.md
 │   ├── WEDIN_SINTHETA_SUBSPACE_SPEC.md
+│   ├── HOFFMAN_WIELANDT_SPECTRAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (514 Mathlib4 + 680 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (530 Mathlib4 + 700 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -226,6 +231,7 @@ noncommutative-and-nonlocal-analysis/
 | [`GrothendieckKrivineConstMathlib.lean`](lean/NoncommutativeNonlocal/GrothendieckKrivineConstMathlib.lean) + [`GrothendieckKrivineConstStandalone.lean`](lean/NoncommutativeNonlocal/GrothendieckKrivineConstStandalone.lean) | 16 Mathlib4 / 20 Standalone | Grothendieck bilinear inequality & Krivine constant $K_K = \pi/(2\ln(1+\sqrt{2})) = 1.7822$ (CHSH SDP/cut ratio $\sqrt{2}$ err `2.22e-16`, margin `0.3680`, positive control `1.0000`), honest naive $K=1$ signed-cut gap wall (`+41.421%` SDP overshoot over $\pm 1$ optimum), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BakerCampbellHausdorffLieMathlib.lean`](lean/NoncommutativeNonlocal/BakerCampbellHausdorffLieMathlib.lean) + [`BakerCampbellHausdorffLieStandalone.lean`](lean/NoncommutativeNonlocal/BakerCampbellHausdorffLieStandalone.lean) | 16 Mathlib4 / 20 Standalone | Baker–Campbell–Hausdorff Lie formula (Heisenberg $\mathfrak{h}_3$ exact termination `err = 0.000e0`, $\mathfrak{so}(3)$ 4th-order Dynkin $O(\varepsilon^5)$ `gain = 2.06e7x` over naive $e^{X+Y}$, Jacobi err `4.71e-16`), honest large-rotation cut-locus radius wall ($\lVert X \rVert + \lVert Y \rVert > \pi \implies$ `wall_err = 1.044`, `z4_angle = 3.742`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`WedinSinThetaSubspaceMathlib.lean`](lean/NoncommutativeNonlocal/WedinSinThetaSubspaceMathlib.lean) + [`WedinSinThetaSubspaceStandalone.lean`](lean/NoncommutativeNonlocal/WedinSinThetaSubspaceStandalone.lean) | 16 Mathlib4 / 21 Standalone | Wedin $\sin\Theta$ rectangular singular-subspace perturbation ($3\times 2$ SVD `base_err = 0.000e0`, `0/6` viols across $\varepsilon \in [10^{-4}, 0.2]$, tight ratio `0.812..0.827`), honest near-degenerate singular-gap wall ($\delta = 10^{-4}, \lVert E \rVert = 10^{-3} \implies \sin\theta_V = 0.6892$, `689.2x` amplification), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HoffmanWielandtSpectralMathlib.lean`](lean/NoncommutativeNonlocal/HoffmanWielandtSpectralMathlib.lean) + [`HoffmanWielandtSpectralStandalone.lean`](lean/NoncommutativeNonlocal/HoffmanWielandtSpectralStandalone.lean) | 16 Mathlib4 / 20 Standalone | Hoffman–Wielandt normal spectral matching (`0/100` viols across random $4\times 4$ symmetric pairs, commuting saturation err `0.000e0`), honest non-normal $2\times 2$ shear breakdown wall ($\lVert A - B \rVert_F^2 = 1$ vs $\sum\lvert\Delta\lambda\rvert^2 = 200$, `200.0x` violation), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -271,6 +277,7 @@ lean lean/NoncommutativeNonlocal/PadeRationalApproximantStandalone.lean
 lean lean/NoncommutativeNonlocal/GrothendieckKrivineConstStandalone.lean
 lean lean/NoncommutativeNonlocal/BakerCampbellHausdorffLieStandalone.lean
 lean lean/NoncommutativeNonlocal/WedinSinThetaSubspaceStandalone.lean
+lean lean/NoncommutativeNonlocal/HoffmanWielandtSpectralStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
