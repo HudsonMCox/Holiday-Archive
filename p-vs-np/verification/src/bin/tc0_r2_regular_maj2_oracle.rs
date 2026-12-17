@@ -1,5 +1,5 @@
 // Round 2 Exact Regular/Balanced MAJ o MAJ (#SAT, Random-Restriction, PTF & Comm-Rank) Oracle
-// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Ground-Truth Evaluator for Holiday (:8799)
+// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Exact Numerical Verifier
 //
 // Targets the TRUE hard bottleneck identified in Round 1: regular/balanced-weight MAJ o MAJ
 // circuits (w_{j,i} in {-1,+1}, adversarial expander-like low-correlation rows, v_j in {-1,+1})

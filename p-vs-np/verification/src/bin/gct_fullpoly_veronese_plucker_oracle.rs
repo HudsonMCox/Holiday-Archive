@@ -1,5 +1,5 @@
 // Round 2 Exact F_101 Oracle: Full-Poly Jacobi Hessian Veronese/Plucker + 3x3 Minors (Lambda^3)
-// & High-Core Veronese (d=8,9) Assault on C3-ZeroRow, Corank-2, and General Full-Poly Det_m Slices!
+// & High-Core Veronese (d=8,9) Analysis on C3-ZeroRow, Corank-2, and General Full-Poly Det_m Slices!
 // =================================================================================================
 // PART A (ZERO JET TRUNCATION — Exact Full-Polynomial Hessians via Jacobi + Ryser):
 //   - Perm_3 vs Det_3 (N=9)
@@ -18,7 +18,7 @@
 //       * High-core Quadratic Veronese ver8 (max 666), plk8 (max 336), ver9 (max 1035)
 //       * Exact Unprojected Hessian-span dim I_2(H(W)) on degenerate fixed-h2 C3-ZeroRow & Corank-2!
 //
-// CLI active-query mode for Holiday /v2/unified/epistemic:
+// CLI active-query mode for verifier active-query mode:
 //   --query-r2 <m> <slice_rank_or_mode_param> [mode=fullpoly16|fullpoly10|zerorow|corank2] [seed=777]
 
 use std::collections::HashMap;
@@ -836,7 +836,7 @@ fn sample_full_det_hessians(nv: usize, m: usize, affine: bool, n_samples: usize,
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // CLI active-query mode for Holiday /v2/unified/epistemic:
+    // CLI active-query mode for verifier active-query mode:
     //   --query-r2 <m> <slice_rank> [mode=zerorow|corank2|fullpoly16] [seed=777]
     if args.len() >= 4 && args[1] == "--query-r2" {
         let m: usize = args[2].parse().unwrap_or(6).clamp(4, 14);
@@ -885,7 +885,7 @@ fn main() {
     // PART A: EXACT FULL-POLYNOMIAL HESSIAN VERONESE & PLUCKER RANKS
     // ---------------------------------------------------------------------
     println!("\n--- PART A: EXACT FULL-POLYNOMIAL JACOBI HESSIAN VERONESE & PLUCKER (NO JET TRUNCATION!) ---");
-    println!("Model                       |  N |  m | hrk | v5/120 | p5/50 | v6/231 | p6/105 | v7/406 | p7/196 | p3_5/50 | p3_6/175 | v3_4/220");
+    println!("Family                      |  N |  m | hrk | v5/120 | p5/50 | v6/231 | p6/105 | v7/406 | p7/196 | p3_5/50 | p3_6/175 | v3_4/220");
 
     let n_samp_a = 440usize;
 
@@ -989,7 +989,7 @@ fn main() {
     // PART B: CATCHING C3-ZEROROW & CORANK-2 PAST m >= 8 VIA HIGHER NONLINEAR INVARIANTS
     // ---------------------------------------------------------------------
     println!("\n--- PART B: HIGHER NONLINEAR INVARIANTS (plk3_5, plk3_6, ver3_4, ver8/666, plk8/336, ver9/1035, span_I2) ---");
-    println!("Model                       |  N |  h2 | hrk | p3_5/50 | p3_6/175 | v3_4/220 | v8/666 | p8/336 | v9/1035 | dim I_2(H(W))");
+    println!("Family                      |  N |  h2 | hrk | p3_5/50 | p3_6/175 | v3_4/220 | v8/666 | p8/336 | v9/1035 | dim I_2(H(W))");
 
     let run_part_b_row = |name: &str, poly: &Poly4, nv: usize, seed: u64| {
         let heval = FastHessEval::from_poly(poly, nv);

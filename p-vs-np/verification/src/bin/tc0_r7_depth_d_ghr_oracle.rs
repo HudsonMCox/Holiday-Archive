@@ -1,5 +1,5 @@
 // Round 7 Exact Depth-d (d = 2..5) TC^0_d & Adversarial Layer-2 GHR / Arbitrary-Weight TC^0_3 Oracle
-// Front #2 of P vs NP (NEXP not in TC^0) — Ground-Truth Evaluator for Dedicated Holiday (:8822)
+// Front #2 of P vs NP (NEXP not in TC^0) — Exact Numerical Verifier
 //
 // Stress-tests our Round 6 Universal TC^0_d Architecture (Layer-1 Laplace-Newman + Layers 2..d Smooth Poly)
 // against the TWO hardest remaining obstacles to NEXP not in TC^0:

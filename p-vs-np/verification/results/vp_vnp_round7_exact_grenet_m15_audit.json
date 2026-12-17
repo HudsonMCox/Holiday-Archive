@@ -1,0 +1,662 @@
+{
+  "timestamp": "2026-12-17T01:34:43",
+  "gojo_base": "local",
+  "health": {
+    "ok": true,
+    "ultron_vault_loaded": false,
+    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
+    "sentinel_constitution_intact": true,
+    "sentinel_ledger_valid": true,
+    "vault_skills": 0,
+    "vault_signatures": 30,
+    "multiturn_turns": 0,
+    "multiturn_ram_kb": 5.32
+  },
+  "stage2_seed_oracles": [
+    {
+      "n": 3,
+      "k_mid": 1,
+      "w2": 2,
+      "perm_msplit": 3,
+      "binom_nk": 3,
+      "sep_cap": 2,
+      "gap": 1,
+      "rk_sep": 2,
+      "rk_mix": 6,
+      "rk_sym": 6
+    },
+    {
+      "n": 3,
+      "k_mid": 1,
+      "w2": 3,
+      "perm_msplit": 3,
+      "binom_nk": 3,
+      "sep_cap": 3,
+      "gap": 0,
+      "rk_sep": 3,
+      "rk_mix": 9,
+      "rk_sym": 9
+    },
+    {
+      "n": 4,
+      "k_mid": 2,
+      "w2": 3,
+      "perm_msplit": 6,
+      "binom_nk": 6,
+      "sep_cap": 3,
+      "gap": 3,
+      "rk_sep": 3,
+      "rk_mix": 16,
+      "rk_sym": 16
+    },
+    {
+      "n": 4,
+      "k_mid": 2,
+      "w2": 5,
+      "perm_msplit": 6,
+      "binom_nk": 6,
+      "sep_cap": 5,
+      "gap": 1,
+      "rk_sep": 5,
+      "rk_mix": 16,
+      "rk_sym": 16
+    },
+    {
+      "n": 4,
+      "k_mid": 2,
+      "w2": 6,
+      "perm_msplit": 6,
+      "binom_nk": 6,
+      "sep_cap": 6,
+      "gap": 0,
+      "rk_sep": 6,
+      "rk_mix": 16,
+      "rk_sym": 16
+    },
+    {
+      "n": 5,
+      "k_mid": 2,
+      "w2": 5,
+      "perm_msplit": 10,
+      "binom_nk": 10,
+      "sep_cap": 5,
+      "gap": 5,
+      "rk_sep": 5,
+      "rk_mix": 25,
+      "rk_sym": 25
+    },
+    {
+      "n": 5,
+      "k_mid": 2,
+      "w2": 8,
+      "perm_msplit": 10,
+      "binom_nk": 10,
+      "sep_cap": 8,
+      "gap": 2,
+      "rk_sep": 8,
+      "rk_mix": 25,
+      "rk_sym": 25
+    },
+    {
+      "n": 5,
+      "k_mid": 2,
+      "w2": 10,
+      "perm_msplit": 10,
+      "binom_nk": 10,
+      "sep_cap": 10,
+      "gap": 0,
+      "rk_sep": 10,
+      "rk_mix": 25,
+      "rk_sym": 25
+    },
+    {
+      "n": 6,
+      "k_mid": 3,
+      "w2": 10,
+      "perm_msplit": 20,
+      "binom_nk": 20,
+      "sep_cap": 10,
+      "gap": 10,
+      "rk_sep": 10,
+      "rk_mix": 36,
+      "rk_sym": 36
+    },
+    {
+      "n": 6,
+      "k_mid": 3,
+      "w2": 15,
+      "perm_msplit": 20,
+      "binom_nk": 20,
+      "sep_cap": 15,
+      "gap": 5,
+      "rk_sep": 15,
+      "rk_mix": 36,
+      "rk_sym": 36
+    }
+  ],
+  "stage2_r7_epistemic": [
+    {
+      "round": 1,
+      "family": "RationalConservation",
+      "mse": 4.0922238e-05,
+      "refutations": 5,
+      "lean_verified": false,
+      "raw_query": [
+        5.0,
+        5.0
+      ],
+      "oracle": {
+        "n": 5,
+        "k_mid": 2,
+        "w2": 5,
+        "perm_msplit": 10,
+        "binom_nk": 10,
+        "sep_cap": 5,
+        "gap": 5,
+        "rk_sep": 5,
+        "rk_mix": 25,
+        "rk_sym": 25
+      },
+      "y_true": 0.5
+    },
+    {
+      "round": 2,
+      "family": "RationalConservation",
+      "mse": 8.0279508e-13,
+      "refutations": 3,
+      "lean_verified": false,
+      "raw_query": [
+        5.0,
+        5.0
+      ],
+      "oracle": {
+        "n": 5,
+        "k_mid": 2,
+        "w2": 5,
+        "perm_msplit": 10,
+        "binom_nk": 10,
+        "sep_cap": 5,
+        "gap": 5,
+        "rk_sep": 5,
+        "rk_mix": 25,
+        "rk_sym": 25
+      },
+      "y_true": 0.5
+    },
+    {
+      "round": 3,
+      "family": "SmoothMolt",
+      "mse": 6.51897253e-07,
+      "refutations": 2,
+      "lean_verified": false,
+      "raw_query": [
+        6.0,
+        10.0
+      ],
+      "oracle": {
+        "n": 6,
+        "k_mid": 3,
+        "w2": 10,
+        "perm_msplit": 20,
+        "binom_nk": 20,
+        "sep_cap": 10,
+        "gap": 10,
+        "rk_sep": 10,
+        "rk_mix": 36,
+        "rk_sym": 36
+      },
+      "y_true": 0.5
+    },
+    {
+      "round": 4,
+      "family": "SmoothMolt",
+      "mse": 3.26058933e-05,
+      "refutations": 4,
+      "lean_verified": false,
+      "raw_query": [
+        5.0,
+        10.0
+      ],
+      "oracle": {
+        "n": 5,
+        "k_mid": 2,
+        "w2": 10,
+        "perm_msplit": 10,
+        "binom_nk": 10,
+        "sep_cap": 10,
+        "gap": 0,
+        "rk_sep": 10,
+        "rk_mix": 25,
+        "rk_sym": 25
+      },
+      "y_true": 0.0
+    },
+    {
+      "round": 5,
+      "family": "RationalConservation",
+      "mse": 4.12795972e-11,
+      "refutations": 4,
+      "lean_verified": false,
+      "raw_query": [
+        5.0,
+        5.0
+      ],
+      "oracle": {
+        "n": 5,
+        "k_mid": 2,
+        "w2": 5,
+        "perm_msplit": 10,
+        "binom_nk": 10,
+        "sep_cap": 5,
+        "gap": 5,
+        "rk_sep": 5,
+        "rk_mix": 25,
+        "rk_sym": 25
+      },
+      "y_true": 0.5
+    }
+  ],
+  "stage3_research": {
+    "msplit_c2": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 1.15,
+        "eigenvalues": [
+          0.0,
+          1.15,
+          1.15,
+          4.866804
+        ],
+        "e0_error": 2.067142e-17,
+        "gap_error": 2.997602e-14,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.06382132,
+        "max_energy_drift": 15.4343,
+        "smallest_singular_value": 0.0168717,
+        "symbolic_lagrangian": "L(q, q_dot) = +1.09758675*q +0.75676697*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = -1.09758675*q -0.75676697*q^2 +0.50000000*q_dot^2"
+      }
+    },
+    "msplit_c3": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.91,
+        "eigenvalues": [
+          -0.0,
+          0.91,
+          0.91,
+          4.866804
+        ],
+        "e0_error": 2.298251e-16,
+        "gap_error": 2.231548e-14,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.1271508,
+        "max_energy_drift": 1.227158,
+        "smallest_singular_value": 0.05897918,
+        "symbolic_lagrangian": "L(q, q_dot) = -0.02013199*q +0.57424976*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = +0.02013199*q -0.57424976*q^2 +0.50000000*q_dot^2"
+      }
+    }
+  },
+  "stage4_proving": {
+    "sos_grenet_m15": {
+      "ok": true,
+      "mode": "direct_ast_bridge_v17_sos",
+      "verified": true,
+      "is_psd": true,
+      "dim": 6,
+      "scale_m": 54169526179072731629748,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0,
+      "verifier_note": "lean4_kernel_and_axioms_verified",
+      "v13_atlas_consolidations": 25
+    },
+    "sos_msplit_exp": {
+      "ok": true,
+      "mode": "direct_ast_bridge_v17_sos",
+      "verified": true,
+      "is_psd": true,
+      "dim": 6,
+      "scale_m": 1478440791661180890,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0,
+      "verifier_note": "lean4_kernel_and_axioms_verified",
+      "v13_atlas_consolidations": 26
+    },
+    "theorems": {
+      "r7_01_subcase3b_sym_zerodiag_rank1_zero": {
+        "conjecture": "theorem r7_subcase3b_sym_zerodiag_rank1_zero (lam v1 v2 v3 v4 : \u211d) (h1 : lam * v1 ^ 2 = 0) (h2 : lam * v2 ^ 2 = 0) (h3 : lam * v3 ^ 2 = 0) (h4 : lam * v4 ^ 2 = 0) : lam * (v1 ^ 2 + v2 ^ 2 + v3 ^ 2 + v4 ^ 2) = 0",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 27,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_02_case2a_pairwise_left_kernel_identity": {
+        "conjecture": "theorem r7_case2a_pairwise_left_kernel_identity (c0 c1 c2 c3 d0 d1 d2 d3 : \u211d) : (c2 * (c1 * d3 + c3 * d1) - c3 * (c1 * d2 + c2 * d1) = c1 * (c2 * d3 - c3 * d2)) \u2227 (c2 * (c0 * d3 + c3 * d0) - c3 * (c0 * d2 + c2 * d0) = c0 * (c2 * d3 - c3 * d2)) \u2227 (-c3 * (c0 * d1 + c1 * d0) = -(c3 * (c0 * d1 + c1 * d0))) \u2227 (c2 * (c0 * d1 + c1 * d0) = c2 * c0 * d1 + c2 * c1 * d0)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 4,
+          "v13_atlas_consolidations": 28,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_03_case2b_signflip_left_kernel_identity": {
+        "conjecture": "theorem r7_case2b_signflip_left_kernel_identity (c0 c1 c2 c3 d0 d1 d2 d3 : \u211d) : (c1 * (c2 * d3 + c3 * d2) + c2 * (c1 * d3 + c3 * d1) - c3 * (c1 * d2 + c2 * d1) = 2 * c1 * c2 * d3) \u2227 (c0 * (c2 * d3 + c3 * d2) + c2 * (c0 * d3 + c3 * d0) - c3 * (c0 * d2 + c2 * d0) = 2 * c0 * c2 * d3) \u2227 (c0 * (c1 * d3 + c3 * d1) + c1 * (c0 * d3 + c3 * d0) - c3 * (c0 * d1 + c1 * d0) = 2 * c0 * c1 * d3) \u2227 (c0 * (c1 * d2 + c2 * d1) + c1 * (c0 * d2 + c2 * d0) + c2 * (c0 * d1 + c1 * d0) = 2 * (c0 * c1 * d2 + c0 * c2 * d1 + c1 * c2 * d0))",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 4,
+          "v13_atlas_consolidations": 29,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_04_exact_grenet_m15_perm4_optimality": {
+        "conjecture": "theorem r7_exact_grenet_m15_perm4_optimality (w1 w2 w3 m : \u2115) (h1 : 4 \u2264 w1) (h2 : 6 \u2264 w2) (h3 : 4 \u2264 w3) (hm : m = 1 + w1 + w2 + w3) : 15 \u2264 m",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 30,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_05_pure_bilinear_ab_case_exhaustion": {
+        "conjecture": "theorem r7_pure_bilinear_ab_case_exhaustion (a b : \u2115) (ha : a \u2264 4) (hsum : a + b \u2264 5) (hge : b \u2264 a) : (a \u2264 3 \u2227 b \u2264 2) \u2228 b = 0 \u2228 (a = 4 \u2227 b = 1)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": false,
+          "repair_rounds": 31,
+          "v13_atlas_consolidations": 30,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean4_zero_llm_unverified (exhausted 31 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_06_grenet_binomial_sum_exact": {
+        "conjecture": "theorem r7_grenet_binomial_sum_exact (n : \u2115) : \u2211 k \u2208 Finset.range (n + 1), Nat.choose n k = 2 ^ n",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": false,
+          "repair_rounds": 31,
+          "v13_atlas_consolidations": 30,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean4_zero_llm_unverified (exhausted 31 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_07_order3_msplit_beats_quadratic": {
+        "conjecture": "theorem r7_order3_msplit_beats_quadratic (n : \u211d) (hn : 9 \u2264 n) : 6 * n ^ 2 < n * (n - 1) * (n - 2)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 31,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_08_perm5_grenet_31_lower_bound": {
+        "conjecture": "theorem r7_perm5_grenet_31_lower_bound (w1 w2 w3 w4 m : \u2115) (h1 : 5 \u2264 w1) (h2 : 10 \u2264 w2) (h3 : 10 \u2264 w3) (h4 : 5 \u2264 w4) (hm : m = 1 + w1 + w2 + w3 + w4) : 31 \u2264 m",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 32,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_09_quantified_exponential_msplit_vp_ne_vnp": {
+        "conjecture": "theorem r7_quantified_exponential_msplit_vp_ne_vnp (ms_p ms_abp abp_m : \u2115 \u2192 \u2115) (hlsc : \u2200 n m : \u2115, abp_m n \u2264 m \u2192 ms_p n \u2264 ms_abp m) (hgap : \u2200 k c : \u2115, \u2203 n : \u2115, ms_abp (c * (n ^ k + 1)) < ms_p n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, abp_m n \u2264 c * (n ^ k + 1)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": false,
+          "repair_rounds": 27,
+          "v13_atlas_consolidations": 32,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean4_zero_llm_unverified (exhausted 27 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_10_false_order3_msplit_le_2n2": {
+        "conjecture": "theorem r7_false_order3_msplit_le_2n2 (n : \u211d) : n * (n - 1) * (n - 2) \u2264 2 * n ^ 2",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": false,
+          "repair_rounds": 28,
+          "v13_atlas_consolidations": 32,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean4_zero_llm_unverified (exhausted 28 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_05b_pure_bilinear_ab_forces_4_1": {
+        "conjecture": "theorem r7_pure_bilinear_ab_forces_4_1 (a b : \u2115) (ha : a \u2264 4) (hsum : a + b \u2264 5) (hb0 : 0 < b) (ha4 : 4 \u2264 a) : a = 4 \u2227 b = 1",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 33,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_06b_grenet_geometric_sum_exact": {
+        "conjecture": "theorem r7_grenet_geometric_sum_exact (n : \u2115) : 1 + \u2211 k \u2208 Finset.range n, 2 ^ k = 2 ^ n",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 34,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_09b_quantified_msplit_vp_ne_vnp": {
+        "conjecture": "theorem r7_quantified_msplit_vp_ne_vnp (inv_p inv_abp dc : \u2115 \u2192 \u2115) (hlsc : \u2200 n m : \u2115, dc n \u2264 m \u2192 inv_p n \u2264 inv_abp m) (hgap : \u2200 k c : \u2115, \u2203 n : \u2115, inv_abp (c * (n ^ k + 1)) < inv_p n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, dc n \u2264 c * (n ^ k + 1)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": false,
+          "repair_rounds": 27,
+          "v13_atlas_consolidations": 34,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean4_zero_llm_unverified (exhausted 27 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_10b_false_msplit_c2_le_linear": {
+        "conjecture": "theorem r7_false_msplit_c2_le_linear (n : \u211d) : n * (n - 1) \u2264 n + 1",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 35,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_09c_quantified_superquadratic_msplit_separation": {
+        "conjecture": "theorem r7_quantified_superquadratic_msplit_separation (ms_p ms_abp dc : \u2115 \u2192 \u2115) (hlsc : \u2200 n m : \u2115, dc n \u2264 m \u2192 ms_p n \u2264 ms_abp m) (hgap : \u2200 c : \u2115, \u2203 n : \u2115, ms_abp (c * (n ^ 2 + 1)) < ms_p n) : \u00ac \u2203 c : \u2115, \u2200 n : \u2115, dc n \u2264 c * (n ^ 2 + 1)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": false,
+          "repair_rounds": 27,
+          "v13_atlas_consolidations": 35,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean4_zero_llm_unverified (exhausted 27 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r7_09d_perm6_grenet_63_lower_bound": {
+        "conjecture": "theorem r7_perm6_grenet_63_lower_bound (w1 w2 w3 w4 w5 m : \u2115) (h1 : 6 \u2264 w1) (h2 : 15 \u2264 w2) (h3 : 20 \u2264 w3) (h4 : 15 \u2264 w4) (h5 : 6 \u2264 w5) (hm : m = 1 + w1 + w2 + w3 + w4 + w5) : 63 \u2264 m",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 36,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      }
+    },
+    "verified_count": 10,
+    "total_count": 16
+  },
+  "elapsed_sec": 1242.7
+}

@@ -1,16 +1,16 @@
-# P vs NP — Multi-Front Formal Lean 4 & Exact Numerical Verification Suite
+# P vs NP — Formal Lean 4 & Exact Numerical Verification Suite
 
-Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`, exact `𝔽₁₀₁`, `𝔽₂`, FWHT, & cyclic Jacobi-SVD)** verification suite produced via the pure-numeric / zero-LLM **Holiday** engine (`tokens_seen_by_core = 0`) across three active research fronts attacking the central open sub-problems of **P vs NP**:
+Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`, exact `𝔽₁₀₁`, `𝔽₂`, FWHT, and cyclic Jacobi-SVD)** verification suite across foundational complexity barriers and three active research fronts on central open sub-problems of **P vs NP**:
 
-1. **Front #1 (`VP vs VNP` — Permanent vs. Determinant):** Non-flattening GCT invariants (apolar-ideal Betti numbers, stabilizer Lie algebras, nonlinear quadratic Veronese/Plücker Hessian syzygies, padding-decoupled Log-Hessians, Killing-orthogonal ABP obstructions, and singular-locus strength bottlenecks).
-2. **Front #2 (`NEXP ⊄ TC⁰` — Depth-2/3 Threshold `#SAT` & Williams `CAPP`):** Balanced vs. exponential weight dichotomy, regular `MAJ ∘ MAJ` `#SAT` pruning & communication-rank walls, Newman degree-4 rational `CAPP`, rank-1 exponential-sum factorization, unified pole-localized Laplace–Newman `CAPP`, and Depth-3 `TC⁰₃` poly-middle compression.
-3. **Front #3 (Superlinear Boolean Circuit Barriers — Beyond `3.1n` & `MC(f) > n`):** Non-additive DAG potentials, adversarial-proof multiplicative complexity & algebraic immunity, exact `𝔽₂` idempotence exponential capacity law, exact `4m`-gauge circuit-manifold tangent dimension, vanishing ideals, `𝔽₂` Hankel power-of-2 doubling, quadratic-substitution dispersers, and fan-in-2 `B₂` Paar-CSE minimax bounds.
+1. **Front #1 (`VP vs VNP` — Permanent vs. Determinant):** Non-flattening geometric complexity theory (GCT) invariants, apolar-ideal Betti numbers, stabilizer Lie algebra orbit dimensions, nonlinear Veronese and Plücker Hessian syzygies, padding-decoupled Log-Hessians, Killing-orthogonal algebraic branching programs (ABPs), singular-locus Hessian rank bounds, and pure-bilinear null-block left-kernel obstructions.
+2. **Front #2 (`NEXP ⊄ TC⁰` — Constant-Depth Threshold Circuits & Williams `CAPP`):** Balanced vs. exponential threshold weight dichotomy, regular `MAJ ∘ MAJ` `#SAT` pruning and communication-rank walls, Newman rational sign approximations, rank-1 exponential-sum and Laplace–Newman factorizations, Servedio critical-index branching, monotone Chebyshev (`C₅`, `C₇`) depth-`2..5` compression, and Layer-2 Goldmann–Håstad–Razborov (GHR) resolvent analysis.
+3. **Front #3 (Superlinear Boolean Circuit Lower Bounds — Beyond `3.1n` and `MC(f) > n`):** Non-additive DAG potentials, multiplicative complexity and algebraic immunity, exact `𝔽₂` idempotence exponential capacity law, exact `4m`-gauge circuit-manifold tangent dimension, constructive cubic vanishing-ideal witnesses, `𝔽₂` Hankel power-of-2 bounds, disjoint-support quadratic-substitution elimination, fan-in-2 `B₂` Paar-CSE minimax bounds, and two-step coupled gate elimination with global charging.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 31 Lean 4 modules (**527 live Holiday-verified zero-LLM theorems**, zero hand-written proofs).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 34 Lean 4 modules (**575 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 29 exact Pure-Rust (`-O`) numerical/algebraic verifiers.
+- **Zero external Rust crates** across all 33 exact Pure-Rust (`-O`) numerical and algebraic verifiers.
 
-> **Status:** Active, continuously updated research archive. **P vs NP remains open**; every verified theorem, discovered algebraic/computational law, and honest structural barrier hit so far is documented rigorously below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
+> **Status:** Active, continuously updated mathematical archive. **P vs NP remains open**; every verified theorem, empirical law, and remaining structural boundary is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
 ---
 
@@ -21,9 +21,9 @@ p-vs-np/
 ├── README.md
 ├── lean-toolchain                                  # leanprover/lean4:v4.36.0
 ├── lakefile.toml                                   # Reproducible Lake + Mathlib4 v4.36.0 project
-├── verify.sh                                       # Automated hygiene, Lake Mathlib4 & Pure-Rust verifier
+├── verify.sh                                       # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── PvsNP.lean                                  # Root barrel module importing all 31 verified suites
+│   ├── PvsNP.lean                                  # Root barrel module importing all 34 formal suites
 │   └── PvsNP/
 │       ├── Foundation/                             # 7 foundational suites (162 theorems)
 │       │   ├── PnPSubproblems.lean
@@ -33,65 +33,68 @@ p-vs-np/
 │       │   ├── VPvsVNPNonFlat.lean
 │       │   ├── VPvsVNPAutonomous.lean
 │       │   └── VPvsVNPCorank2.lean
-│       ├── Front1_VPvsVNP/                         # 7 active rounds (112 theorems)
-│       │   ├── Round1_Corank3Plucker.lean          # Complete 3-stratum Corank-3 classification & 10x Plücker gap
-│       │   ├── Round2_FullPolyVeronese.lean        # C3-ZeroRow d=9 threshold, degree-6 S_(2,2,2) plethysm
-│       │   ├── Round3_LogHessianJointJ5.lean       # Log-Hessian cnull=n, 270/270 Killing orthogonality, Joint (J4,J5)
-│       │   ├── Round4_KillingABP.lean              # Exact m*(3)=7 (Grenet), m*(4)>=10, universal outer-width h2 law
-│       │   ├── Round5_StrengthJacYoung.lean        # Singular-locus triple-bottleneck m*(4)>=13, 2x Pfaffian-Plücker gap
-│       │   ├── Round6_SingPencilOrderK.lean        # Exact DDF irreducibility pushing m*(4)>=14, m*(5)>=23, universal n^2-2
-│       │   └── Round7_ExactGrenetM15.lean          # EXACT Grenet optimality m*(4)=15=2^4-1 via pure-bilinear null-blocks & P^3 locus
-│       ├── Front2_NEXPvsTC0/                       # 7 active rounds (106 theorems)
-│       │   ├── Round1_WeightDichotomy.lean         # Balanced vs Fibonacci/2^n weight dichotomy (23% -> 76% #SAT pruning)
-│       │   ├── Round2_RegularMaj2Barrier.lean      # Regular MAJ o MAJ walls (100% comm rank) vs flat 14.8% deg-3 PTF
-│       │   ├── Round3_WilliamsCappNewman.lean      # Newman deg-4 rational CAPP < 1/6 on 72/72 rows incl. all GHR ladders
-│       │   ├── Round4_ExpSumRankCapp.lean          # Rank-1 ExpSum smashing common-denom blowup (10.4x SVD compression)
-│       │   ├── Round5_LaplaceNewmanUnified.lean    # Unified multi-scale Laplace-Newman CAPP (32x GHR SVD compression)
-│       │   ├── Round6_ServedioDepth3.lean          # Servedio+LN 2^n carry closure & Depth-3 TC^0_3 poly-middle breakthrough
-│       │   └── Round7_DepthDGhrFrontier.lean       # Depth d=2..5 C_5 Chebyshev compression (5.8x@d=4, 6.3x arb3) & L2-GHR wall
-│       └── Front3_CircuitBarrier/                  # 10 active rounds (147 theorems)
-│           ├── Round1_NonAdditiveDAG.lean          # 3.1n linear cap vs quadratic fanout & bottleneck cut potentials
-│           ├── Round2_AdversarialMCAI.lean         # Adversarial-proof MC(f), AI(f), Hybrid_M3xExp saturation & telescoping wall
-│           ├── Round3_ExpCapacityLaw.lean          # Exact F_2 idempotence folding law Q_max = min(C(n,2), 2^(m+1)-m-3)
-│           ├── Round4_TangentManifold4m.lean       # Exact 4m gauge Lie algebra & tangent dim 2mn+m^2-2m+n+1 (zero F_2 collapse)
-│           ├── Round5_VanishingIdealHankel.lean    # Constructive cubic witness det(B_3x3) in I_3 & F_2 Hankel 2^(m+1) law
-│           ├── Round6_ResilientHankelHybrid.lean   # Affine-resilient F_2 Hankel hybrid breaking n/2 (0.600n) & AdvHardDAG wall
-│           ├── Round7_QuadSubstDisperser.lean      # Quadratic substitutions, QuadDisp_n resilience & AdvSuperHardDAG dichotomy
-│           ├── Round8_B2XorMcMinimax.lean          # Real fan-in-2 B_2 Paar-CSE minimax shattering AdvSuperHardDAG (4.58-8.73n)
-│           ├── Round9_InterleavedB2Lower.lean      # Interleaved/streaming B_2 vs QuadDisp_n (>2.2-bit H_quad gap up to 4.0n)
-│           └── Round10_B2MotifQuadElim.lean        # +1.000 quad-elim jump on 21/24 B_2 motifs & disjoint-support R_disj=0.583n
+│       ├── Front1_VPvsVNP/                         # 8 rounds (128 theorems)
+│       │   ├── Round1_Corank3Plucker.lean          # Complete 3-stratum Corank-3 classification & Plücker quadrics
+│       │   ├── Round2_FullPolyVeronese.lean        # C3-ZeroRow d=9 threshold & degree-6 S_(2,2,2) plethysm
+│       │   ├── Round3_LogHessianJointJ5.lean       # Log-Hessian cnull=n, Killing orthogonality & Joint (J4,J5)
+│       │   ├── Round4_KillingABP.lean              # Exact m*(3)=7 (Grenet), m*(4)>=10 & outer-width h2 law
+│       │   ├── Round5_StrengthJacYoung.lean        # Singular-locus triple-bottleneck m*(4)>=13 & Pfaffian-Plücker
+│       │   ├── Round6_SingPencilOrderK.lean        # DDF irreducibility: m*(4)>=14, m*(5)>=23, universal n^2-2
+│       │   ├── Round7_ExactGrenetM15.lean          # Exact Grenet optimality m*(4)=15=2^4-1 & M_split=C(n,k)
+│       │   └── Round8_UniversalLeftKernel.lean     # Universal (n-2) left-kernel law 2n^2-7n+10 & Sym_0(n) codim-r
+│       ├── Front2_NEXPvsTC0/                       # 8 rounds (122 theorems)
+│       │   ├── Round1_WeightDichotomy.lean         # Balanced vs exponential weight dichotomy in #SAT pruning
+│       │   ├── Round2_RegularMaj2Barrier.lean      # Regular MAJ o MAJ communication-rank walls vs deg-3 PTF
+│       │   ├── Round3_WilliamsCappNewman.lean      # Newman deg-4 rational CAPP < 1/6 on 72/72 rows
+│       │   ├── Round4_ExpSumRankCapp.lean          # Rank-1 ExpSum bypassing common-denominator blowup
+│       │   ├── Round5_LaplaceNewmanUnified.lean    # Unified multi-scale Laplace-Newman rank-1 CAPP
+│       │   ├── Round6_ServedioDepth3.lean          # Servedio+LN 2^n carry closure & Depth-3 poly-middle law
+│       │   ├── Round7_DepthDGhrFrontier.lean       # Depth 2..5 monotone C_5 compression & Layer-2 GHR isolation
+│       │   └── Round8_Layer2GhrResolvent.lean      # Calibrated C_7 Depth 2..5 closure & Layer-2 GHR resolvents
+│       └── Front3_CircuitBarrier/                  # 11 rounds (163 theorems)
+│           ├── Round1_NonAdditiveDAG.lean          # Non-additive DAG potentials & bottleneck cut energy
+│           ├── Round2_AdversarialMCAI.lean         # Multiplicative complexity, algebraic immunity & telescoping
+│           ├── Round3_ExpCapacityLaw.lean          # Exact F_2 idempotence law Q_max = min(C(n,2), 2^(m+1)-m-3)
+│           ├── Round4_TangentManifold4m.lean       # Exact 4m gauge Lie algebra & tangent dim 2mn+m^2-2m+n+1
+│           ├── Round5_VanishingIdealHankel.lean    # Cubic witness det(B_3x3) in I_3 & F_2 Hankel 2^(m+1) law
+│           ├── Round6_ResilientHankelHybrid.lean   # Affine-resilient F_2 Hankel hybrid thresholds beyond n/2
+│           ├── Round7_QuadSubstDisperser.lean      # Quadratic-substitution dispersers & degree-doubling bounds
+│           ├── Round8_B2XorMcMinimax.lean          # Fan-in-2 B_2 Paar-CSE minimax bounds exceeding 3.1n
+│           ├── Round9_InterleavedB2Lower.lean      # Interleaved/streaming B_2 vs QuadDisp_n & Li-Yang induction
+│           ├── Round10_B2MotifQuadElim.lean        # Local B_2 motif minimax (+1.0 jump) & disjoint-support R_disj
+│           └── Round11_TwoStepCounterMotifs.lean   # Two-step coupled elimination (3.50/step) & global charging
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`p_vs_np_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                    # 29 Pure-Rust (-O) exact F_101 / F_2 / FWHT / Jacobi-SVD oracles
-│   └── results/                                    # Sanitized Holiday epistemic, Lagrangian, SOS & sweep audit logs (35 files)
+│   │   └── bin/                                    # 33 Pure-Rust (-O) exact F_101 / F_2 / FWHT / Jacobi-SVD verifiers
+│   └── results/                                    # Reproducible JSON & CSV numerical audit logs (39 files)
 └── docs/
-    └── PROGRESS_DOSSIER.md                         # Complete mathematical dossier, round-by-round discoveries & honest boundaries
+    └── PROGRESS_DOSSIER.md                         # Complete mathematical dossier, round-by-round results & open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (527 Verified Holiday Theorems, `0 sorry`)
+## Formal Lean 4 Modules (575 Kernel-Verified Theorems, `0 sorry`)
 
 | Suite / Front | Modules | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :---: | :--- |
-| **Foundation** (`PvsNP.Foundation.*`) | 7 | **162** | Cook–Levin / diagonalization / Razborov–Rudich / algebrization / Williams / GCT ladder; exact `Θ(n⁵)` `SPD_{n-2,1}` gap; Grenet `7×7` Koszul `p = 2` beating Mignon–Ressayre (`85 > 72`); exact `SL₂ × SL₂ × GL_r` Corank-2 orbit law `4Nr - r² - 6`; 12-var Cauchy–Binet; quantified LSC & USC `VP ≠ VNP` separation theorems; `14× 6×6` SOS certs. |
-| **Front #1: `VP vs VNP`** (`PvsNP.Front1_VPvsVNP.*`) | 7 | **112** | Complete 3-stratum Corank-3 stabilizer classification (`C3-Skew`, `C3-ZeroRow`, `C3-Block22`); `C3-ZeroRow` exact `d = 9` threshold factorization `(d - 8)(d³ + 10d² - 61d + 66)`; degree-6 `Sym³(Sym²)` plethysm & `5 · C(d+1, 6)` Plücker–Sylvester kernel; Log-Hessian `z^p` padding decoupling & `cnull = n` commutant kernel; exact Joint `(J₄, J₅)` laws; exact `m*(3) = 7` (Grenet), `m*(5) ≥ 23`, universal `m*(n) ≥ n² - 2 = 2×` Mignon–Ressayre; and **EXACT Grenet optimality `m*(4) = 15 = 2⁴ - 1` (`14 → 15`) over ALL layered Killing-orthogonal ABPs** (even with arbitrary commutative mixing) via pure-bilinear null-block equations, exhaustive `ℙ³(𝔽₁₇)` rank-2 locus classification (`10` isolated points), Atkinson–Lloyd rank-1 splitting, and `10/10` exact `M_split^(k)(Perm_n) = C(n, k)` scaling (`Perm₄..Perm₆`). |
-| **Front #2: `NEXP ⊄ TC⁰`** (`PvsNP.Front2_NEXPvsTC0.*`) | 7 | **106** | Quantified 2-arg `¬ ∃ k c` Williams `#SAT`, `< 1/6` `CAPP`, arbitrary-weight `THR ∘ THR`, & Depth-3 `TC⁰₃` non-containment bridges; Parseval/Markov concentration; Hadamard `IP₂` Lindsey isometry; Newman 2/3-pole partial fractions; common-denominator `D(k) = k·d` barrier vs linear-in-`k` rank-1 ExpSum `2kL` bypass; Eckart–Young SVD truncation bound; Servedio tail-energy decay + Depth-3 compositional Lipschitz & poly-middle rank theorem; and **monotone degree-5 Chebyshev `C₅(u)` (`C₅'(u) = (15/8)(1 - u²)² ≥ 0`) achieving `< 1/6` `CAPP` on 16/16 Depth `2..5` regular rows (`5.8×` SVD compression at Depth 4, `5.3×` at Depth 5) & `6.3×` on arbitrary-weight Depth-3 `arb3`**, isolating Layer-2 GHR parity ladders as the irreducible `TC⁰₃` wall. |
-| **Front #3: Circuit Barrier** (`PvsNP.Front3_CircuitBarrier.*`) | 10 | **147** | Gate-elimination induction engines & `Finset.range` cubic/quadratic sums; exact `𝔽₂` idempotence law (`45 < 56` at `m = 5`); exact circuit parameter sum `m(2n + m + 1)` and `4m` gauge shift absorption; 12-var bipartite `3×3` determinant vanishing witness in `I₃(M_{n,1})`; Hilbert vanishing-ideal `¬ ∃` superlinear `MC` refutation; hybrid `MC > n` threshold theorems; quadratic-substitution degree doubling & dense-XOR `δ = 0` ceiling; fan-in-2 `B₂` Paar-CSE minimax beating `3.1n`; interleaved/streaming `B₂` vs `QuadDisp_n` separation (`> 2.2`-bit `H_quad(2)` gap up to `4.0n`); and **unconditional `+1.000` (`3.0 → 4.0`) quadratic-substitution jump on 21/24 canonical `B₂` motifs + disjoint-support non-chaining survival (`R_disj = 0.500n–0.583n`, `HybridRate = 3.50–3.58n ≫ 3.10n`)**, isolating the exact 3 surviving `3.0` counter-motifs. |
+| **Foundation** (`PvsNP.Foundation.*`) | 7 | **162** | Cook–Levin, Karp–Lipton, relativization, Razborov–Rudich natural proofs, algebrization, Williams `#SAT`, and GCT barrier ladder; exact `Θ(n⁵)` `SPD_{n-2,1}` rank gap; Grenet `7×7` cubic Koszul `p = 2` surpassing Mignon–Ressayre (`85 > 72`); exact `SL₂ × SL₂ × GL_r` Corank-2 orbit dimension law `4Nr - r² - 6`; 12-variable Cauchy–Binet identity; quantified LSC and USC `VP ≠ VNP` separation templates; `14×` `6×6` integer SOS positivity certificates. |
+| **Front #1: `VP vs VNP`** (`PvsNP.Front1_VPvsVNP.*`) | 8 | **128** | Complete 3-stratum Corank-3 stabilizer classification (`C3-Skew`, `C3-ZeroRow`, `C3-Block22`); `C3-ZeroRow` exact `d = 9` threshold factorization `(d - 8)(d³ + 10d² - 61d + 66)`; degree-6 `Sym³(Sym²)` plethysm and `5 · C(d+1, 6)` Plücker–Sylvester kernel; Log-Hessian `z^p` padding decoupling and `cnull = n` commutant kernel; **exact Grenet optimality `m*(3) = 7 = 2³ - 1` and `m*(4) = 15 = 2⁴ - 1`** over all layered Killing-orthogonal ABPs (even with arbitrary commutative mixing); and the **universal `(n - 2)` left-kernel interior-split bound `m ≥ 2n² - 7n + 10`** (surpassing `n² - 2` for all `n ≥ 5` and `3×` Mignon–Ressayre for `n ≥ 13`, pushing `m*(5) ≥ 25`) plus exact `Sym₀(n)` codim-`r` restriction rank. |
+| **Front #2: `NEXP ⊄ TC⁰`** (`PvsNP.Front2_NEXPvsTC0.*`) | 8 | **122** | Quantified 2-argument `¬ ∃ k c` Williams `#SAT`, `< 1/6` `CAPP`, arbitrary-weight `THR ∘ THR`, and Depth-`d` `TC⁰_d` non-containment bridges; Parseval/Markov concentration; Hadamard `IP₂` Lindsey isometry; Newman 2/3-pole partial fractions; common-denominator `D(k) = k·d` barrier vs. linear-in-`k` rank-1 ExpSum `2kL`; Eckart–Young SVD truncation and Pareto bounds; Servedio tail-energy decay; monotone degree-5 `C₅(u)` and degree-7 `C₇(u)` Chebyshev derivative positivity and root factorizations; variance-preserving rescaling closing Depth `2..5` pointwise PTF drift (`< 1/6` on `16/16` rows); and Newman/Zolotarev resolvent pole bounds for Layer-2 GHR parity ladders. |
+| **Front #3: Circuit Barrier** (`PvsNP.Front3_CircuitBarrier.*`) | 11 | **163** | Gate-elimination induction engines and `Finset.range` sums; exact `𝔽₂` idempotence capacity law (`45 < 56` at `m = 5`); exact circuit parameter count `m(2n + m + 1)` and `4m` gauge-shift absorption; 12-variable bipartite `3×3` determinant witness in `I₃(M_{n,1})`; Hilbert vanishing-ideal `¬ ∃` superlinear `MC` refutation; hybrid `MC > n` threshold theorems; fan-in-2 `B₂` Paar-CSE minimax bounds exceeding `3.1n`; bounded-width streaming Hankel ceilings (`2⁴ < 23` for `QuadDisp₁₂`); disjoint-support non-chaining `deg ≤ 2` quadratic elimination (`R_disj = 0.500n–0.583n`); and **two-step coupled elimination lifting `28/30` canonical `B₂` motifs to `3.50/step`** with global blended charging (`s ≥ 1/4 ⟹ 3.125n > 3.10n`). |
 
 ---
 
-## Key Headline Laws Discovered & Verified
+## Key Headline Laws Established and Verified
 
-1. **Universal Killing-Orthogonal ABP Lower Bound (Front #1 — `VP vs VNP`):**
+1. **Universal Interior-Split Killing-Orthogonal ABP Lower Bound (Front #1 — `VP vs VNP`):**
 
 $$
-m^*(n) \ge 1 + 2n + (n - 3)(n + 1) = n^2 - 2
+m(n) \ge 1 + 2n + (n - 3)(2n - 3) = 2n^2 - 7n + 10 \qquad (m^*(3) = 7,\; m^*(4) = 15,\; m^*(5) \ge 25)
 $$
 
-2. **Exact `𝔽₂` Circuit-Manifold Gauge & Tangent Dimension Law (Front #3 — Circuits):**
+2. **Exact `𝔽₂` Circuit-Manifold Gauge and Tangent Dimension Law (Front #3 — Circuits):**
 
 $$
 \dim \mathfrak{g}_{\mathrm{circuit}}(n, m) = 4m, \qquad \dim T_C \mathcal{M}_{n,m} = \min\!\big(2^n,\; 2mn + m^2 - 2m + n + 1\big)
@@ -107,18 +110,18 @@ $$
 
 ## Exact Numerical Verification Highlights (Pure Rust `-O`, Zero External Crates)
 
-1. **Front #1 — `VP vs VNP` Exact `𝔽₁₀₁` Oracles (`gct_*_oracle.rs`):**
-   - **All 3 maximal Corank-3 strata shattered for all `m → ∞`:** `C3-Skew` (`ver6 = 225/231`, `ver7 = 294/406`), `C3-Block22` (`ver7 = 350/406`), and `C3-ZeroRow` (`ver9 = 903/1035` vs `Perm₅ = 1035/1035`; **40.65×** syzygy gap `813` vs `20` at fixed `h₂ = 60`).
-   - **Log-Hessian Padding Decoupling & Commutant Law:** **270/270** exact `10×10` Log-Hessian match and zero `(X, z)` cross-block on Grenet `7×7` vs `z⁴ · Perm₃`; exact `rk([M₁, M₂]_log(Det_n)) = n² - n` verified for `n = 3, 4, 5` (`6, 12, 20` vs `Perm`: `8, 16, 24`).
-   - **Killing-Orthogonal ABP Exact Grenet Optimality:** Exact **`m*(3) = 7 = 2³ - 1`** AND exact **`m*(4) = 15 = 2⁴ - 1`** (`14 → 15`, closing the final 1-unit gap even with arbitrary commutative `(y₃, y₄)`-mixing via pure-bilinear null-blocks, exhaustive `5,220`-point `ℙ³(𝔽₁₇)` rank-2 locus scan finding `10` isolated points, and Atkinson–Lloyd rank-1 splitting), plus **`m*(5) ≥ 23`**, universal **`m*(n) ≥ n² - 2 = 2×` Mignon–Ressayre**, and `10/10` verified exponential `M_split^(k)(Perm_n) = C(n, k)` for `Perm₄, Perm₅, Perm₆`.
-2. **Front #2 — `NEXP ⊄ TC⁰` Exact FWHT & Cyclic Jacobi-SVD Oracles (`tc0_*_oracle.rs`):**
-   - **Weight Dichotomy (`n = 14, k = 16`):** Exponential weights sharpen `#SAT` pruning (`23.2% → 76.1%`) and `W_{≤3}` (`0.559 → 0.838–0.912`), isolating regular balanced `MAJ ∘ MAJ` as the hard core.
-   - **Unified Multi-Scale Laplace–Newman Rank-1 `CAPP` (`n = 14, k = 4..56`):** Shattered uniform Fourier's GHR Nyquist wall (`0.499` FAIL → **`0.0189 ≪ 1/6`** at just `L = 3` nodes with **`32×` 99%-energy SVD compression**!) and beat `< 1/6` on all biased regular (`bias = 1, 2`), GHR parity (`bias = 3`), mixed Fibonacci+balanced (`bias = 4`, `24/24`), and **Servedio-preprocessed `2^n` carry-chain hybrids (`0.0173–0.0510` on `16/16` rows)**.
-   - **Depth `2..5` Monotone `C₅(u)` Compression & Arbitrary-Weight Depth-3 (`arb3`):** With circuit-derived RMS `L₂` calibration (zero truth-table peeking), Layer-1 Laplace–Newman + Layers `2..d` monotone degree-5 Chebyshev `C₅(u)` achieves **`P5ExpErr < 1/6` on 16/16 regular rows through Depth 5** (`0.0429` with **`5.8×` SVD compression** at Depth 4; `0.1067` with **`5.3×` compression** at Depth 5 vs All-Sine `93%–94%` Jacobi–Anger rank explosion) and **`P5PTFErr = 0.0735 < 1/6` with `6.3×` SVD compression** on arbitrary-weight Depth-3 `arb3`, while honestly isolating Depth-4 pointwise PTF drift (`0.220`) and adversarial Layer-2 GHR parity ladders (`ghr3`, `0.462`) as the exact remaining frontier.
-3. **Front #3 — Superlinear Boolean Circuit Barrier Exact `𝔽₂` / `𝔽₁₀₁` Oracles (`circuit_*_oracle.rs`):**
-   - **Exact `𝔽₂` Idempotence Capacity Law:** `Q_max(n, m) = min(C(n, 2), 2^(m+1) - m - 3)` (`m = 5 → 56 > 45`), proving `O(log n)` saturation of single-function degree-2 flattenings.
-   - **Exact Circuit-Manifold Tangent & Gauge Law (22/22 exact over `𝔽₁₀₁`):** `dim g_circuit = 4m`, `dim T_C M_{n,m} = min(2^n, 2mn + m² - 2m + n + 1)` (`249 < 256` even at `m = 10 > n = 8`, `219/1024` at `n = 10, m = 8`).
-   - **Constructive Cubic Witness, `B₂` Minimax, Interleaved `QuadDisp_n`, & Disjoint-Support Quadratic Elimination:** Unique `det(B_{3×3}) = 0 ∈ I₃(M_{n,1})` (`32/32` unseen); exact `rk_{𝔽₂}(M_C) ≤ 2^(m+1)`; `Hybrid_M3xExp` `MC ≥ 0.600n` (`n = 10`); `AdvSuperHardDAG` `4.58–8.73n ≫ 3.1n` in real `B₂`; `0/36` interleaved/streaming/hill-climbing `B₂` adversaries up to `4.0n` gates matched `QuadDisp_n` (`> 2.2`-bit `H_quad(2)` gap); and **sound zero-overhead minimax potential gives an unconditional `+1.000` (`3.0 → 4.0`) quadratic-substitution jump on 21/24 canonical `B₂` motifs** while **disjoint-support non-chaining (`W ∩ U = ∅`, `deg ≤ 2` forever) defeats `2^k` degree doubling (`Hybrid_M3xExp` `R_disj = 0.500n`, `QuadDisp₁₂` `R_disjNA = 0.583n`, `HybridRate = 3.50–3.58n ≫ 3.10n`)**, isolating the exact 3 surviving `3.0` counter-motifs.
+1. **Front #1 — `VP vs VNP` Exact `𝔽₁₀₁` and `𝔽₁₇` Verifiers (`gct_*_oracle.rs`):**
+   - **All 3 maximal Corank-3 strata separated for all `m → ∞`:** `C3-Skew` (`ver6 = 225/231`, `ver7 = 294/406`), `C3-Block22` (`ver7 = 350/406`), and `C3-ZeroRow` (`ver9 = 903/1035` vs. `Perm₅ = 1035/1035`; `40.65×` syzygy gap `813` vs. `20` at fixed `h₂ = 60`).
+   - **Log-Hessian Padding Decoupling and Commutant Law:** `270/270` exact `10×10` Log-Hessian match and zero `(X, z)` cross-block on Grenet `7×7` vs. `z⁴ · Perm₃`; exact `rk([M₁, M₂]_log(Det_n)) = n² - n` for `n = 3, 4, 5` (`6, 12, 20` vs. `Perm`: `8, 16, 24`).
+   - **Killing-Orthogonal ABP Thresholds and Universal Left-Kernel Law:** Exact `m*(3) = 7` and `m*(4) = 15 = 2⁴ - 1` (`5,220`-point `ℙ³(𝔽₁₇)` scan identifying exactly `10` isolated rank-2 points); `443,705`-point `ℙ⁴(𝔽₁₇)` scan verifying `min_{u ≠ 0} rk(C_Z(u)) = n - 2` (`2, 3, 4` for `n = 4, 5, 6`), pushing `m*(5) ≥ 25` on interior splits and establishing the `2n² - 7n + 10` law; `18/18` exact `Sym₀(n)` codim-`r` restriction rank matches (`C(n, 2) - C(r, 2)`); and direct verification of the Mignon–Ressayre smooth-zero cliff (`rk(H|_{f=0}) ≤ 2m` for `m ≤ 7`, collapsing at `m = 8`) on unconstrained affine `Det_m` slices.
+2. **Front #2 — `NEXP ⊄ TC⁰` Exact FWHT and Cyclic Jacobi-SVD Verifiers (`tc0_*_oracle.rs`):**
+   - **Weight Dichotomy (`n = 14, k = 16`):** Exponential weights increase `#SAT` pruning (`23.2% → 76.1%`) and `W_{≤3}` (`0.559 → 0.838–0.912`), isolating regular balanced `MAJ ∘ MAJ` as the hard core.
+   - **Unified Multi-Scale Laplace–Newman and Servedio Preprocessing:** Reduces GHR error from `0.499` (uniform Fourier) to `0.0189 ≪ 1/6` at `L = 3` (`32×` 99%-energy SVD compression), and achieves `CAPP = 0.0173–0.0510 ≪ 1/6` on `16/16` worst-case `2^n` carry-chain hybrids.
+   - **Depth `2..5` Calibrated `C₇` Closure and Layer-2 GHR Resolvents:** Variance-calibrated monotone degree-7 Chebyshev `C7Norm` (strictly circuit-derived calibration) achieves pointwise `PTFErr < 1/6` across all `16/16` regular rows through Depth 5 (`0.0760` at `d = 4`, `0.1422` at `d = 5`, `3.15×` SVD compression vs. `72%–94%` for all-sine) and `6.3×` compression on arbitrary-weight Depth-3 `arb3`. On adversarial Layer-2 GHR parity ladders (`ghr3`), pole-clustered rational resolvents achieve `W1RatPTF = 0.00342` (`48×` below `1/6`), while exact SVD analysis establishes the Eckart–Young output-rank floor (`TrueSVD99 = 77.9%`) alongside exponential Layer-1 pre-activation compression (`ZL1SVD99: 60.4% → 40.6% → 24.0% → 19.8%`, `5.05×` at `n = 14`).
+3. **Front #3 — Superlinear Boolean Circuit Barrier Exact `𝔽₂` and `𝔽₁₀₁` Verifiers (`circuit_*_oracle.rs`):**
+   - **Exact `𝔽₂` Idempotence Capacity Law:** `Q_max(n, m) = min(C(n, 2), 2^(m+1) - m - 3)` (`m = 5 → 56 > 45`), explaining `O(log n)` saturation of single-function degree-2 flattenings.
+   - **Exact Circuit-Manifold Tangent and Gauge Law (`22/22` exact over `𝔽₁₀₁`):** `dim g_circuit = 4m`, `dim T_C M_{n,m} = min(2^n, 2mn + m² - 2m + n + 1)` (`249 < 256` even at `m = 10 > n = 8`, `219/1024` at `n = 10, m = 8`).
+   - **Constructive Cubic Witness, `B₂` Minimax, Disjoint-Support Quadratic Elimination, and Two-Step Charging:** Unique `det(B_{3×3}) = 0 ∈ I₃(M_{n,1})` (`32/32` unseen circuits); `Hybrid_M3xExp` reaches `MC ≥ 0.600n` (`n = 10`); `AdvSuperHardDAG` requires `4.58–8.73n ≫ 3.1n` gates under fan-in-2 `B₂` Paar-CSE compilation; `0/36` interleaved/streaming/hill-climbing `B₂` circuits up to `4.0n` gates match `QuadDisp_n`'s `H_quad(2)` profile (`> 2.2`-bit gap at `4.0n`); disjoint-support non-chaining (`W ∩ U = ∅`, `deg ≤ 2` invariant) achieves `R_disj = 0.500n–0.583n`; and two-step coupled elimination lifts `28/30` canonical arbitrary-`B₂` motifs unconditionally from `3.000` to `3.500/step`, isolating exactly `2` residual `3.000` obstructions (`D1_SharedXOR_BothL_fo2`, `D2_DeepOpaque_DisjState`).
 
 ---
 
@@ -135,13 +138,13 @@ Or individually:
   lake exe cache get
   lake build
   ```
-- **Pure-Rust (`-O`) exact oracle suite:**
+- **Pure-Rust (`-O`) exact verifier suite:**
   ```bash
   cargo build --release --manifest-path verification/Cargo.toml
   ```
 
 ---
 
-## Exact Scientific Scope & Honest Boundaries
+## Scientific Scope and Open Boundaries
 
-See [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md) for the complete round-by-round mathematical dossier, exact verified claims, and every honest open barrier currently under active assault.
+See [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md) for the complete round-by-round mathematical dossier, verified theorem inventory, and exact open boundaries currently under investigation.

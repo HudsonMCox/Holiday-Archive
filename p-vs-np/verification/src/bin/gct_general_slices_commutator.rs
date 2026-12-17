@@ -7,7 +7,7 @@
 //   PART 2: EXACT CORANK-2 QUARTIC JETS J_4^{(k=2)}(x) = det(B_{2 x (m-2)}(x) * C_{(m-2) x 2}(x))
 //           (general Cauchy-Binet stratum, NO nilpotency!) compared head-to-head against
 //           Perm_4 (N=16) and Perm_5 (N=20) on (h2, beta03, beta13, stab_dim, orbit_dim, hess_rk, comm_rk).
-//   CLI query mode: `--query-corank2 <m> <slice_rank> [n_vars=20] [seed=777]` for Holiday closed-loop epistemic!
+//   CLI query mode: `--query-corank2 <m> <slice_rank> [n_vars=20] [seed=777]` for verifier closed-loop adaptive!
 
 use std::collections::HashMap;
 use std::env;
@@ -655,7 +655,7 @@ fn eval_hessian_j4(dmap: &HashMap<[u8; 4], i64>, n_vars: usize, x: &[i64]) -> Ve
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active closed-loop query mode for Holiday /v2/unified/epistemic on Corank-2 Det_m jets:
+    // Active closed-loop query mode for verifier active-query mode on Corank-2 Det_m jets:
     if args.len() >= 4 && args[1] == "--query-corank2" {
         let m: usize = args[2].parse().unwrap_or(8).clamp(4, 20);
         let srk: usize = args[3].parse().unwrap_or(12).clamp(2, 20);
@@ -682,7 +682,7 @@ fn main() {
     println!("=== GENERAL (NON-NILPOTENT) Det_m SLICES & CORANK-2 JETS ORACLE OVER F_101 ===");
 
     println!("\n--- PART 1: EXACT FULL-POLYNOMIAL JACOBI HESSIAN STRASSEN COMMUTATORS (NO JET TRUNCATION!) ---");
-    println!("Model                       |  N |  m | hess_rk | comm_rk | comm_null | dcomm_rk | comm_span");
+    println!("Family                      |  N |  m | hess_rk | comm_rk | comm_null | dcomm_rk | comm_span");
 
     // 1A. Perm_n vs Det_n (full polynomials, n = 3, 4, 5)
     for &n in &[3usize, 4, 5] {

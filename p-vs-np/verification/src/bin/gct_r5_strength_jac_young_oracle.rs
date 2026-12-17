@@ -16,7 +16,7 @@
 //   - kp1_pol (max 48), kp2_pol (max 160), kp3_pol (max 560): Koszul-Young flattenings of d_{z0} f_4
 //   - ky2_q (max 160): direct quartic Koszul-Young flattening Lambda^2(W) x V -> Lambda^3(W) x Sym^2(V*)
 //
-// CLI active-query mode for Holiday /v2/unified/epistemic:
+// CLI active-query mode for verifier active-query mode:
 //   --query-r5 <w2> <m> [mode=abp|strength] [seed=777]
 
 use std::collections::HashMap;
@@ -719,7 +719,7 @@ fn evaluate_r5(poly: &Poly4, nv: usize, x_sing: &[i64], sing_dim: usize, seed: u
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active CLI query mode for Holiday /v2/unified/epistemic:
+    // Active CLI query mode for verifier active-query mode:
     //   --query-r5 <w2> <m> [mode=abp|strength] [seed=777]
     if args.len() >= 4 && args[1] == "--query-r5" {
         let w2_raw: usize = args[2].parse().unwrap_or(3);
@@ -753,7 +753,7 @@ fn main() {
 
     let t0 = Instant::now();
     println!("=== ROUND 5: MIDDLE-LAYER STRENGTH w_2, JACOBIAN HILBERT h_Jac(4,5), SINGULAR HESSIAN & QUARTIC KOSZUL-YOUNG (F_101) ===");
-    println!("Model                     |  h2 | b03 | hJ4/256 | syz4 | hJ5/2176 | syz5 | sDim | sHrk | kp1/48 | kp2/160 | kp3/560 | ky2/160");
+    println!("Family                    |  h2 | b03 | hJ4/256 | syz4 | hJ5/2176 | syz5 | sDim | sHrk | kp1/48 | kp2/160 | kp3/560 | ky2/160");
 
     let print_row = |label: &str, r: &R5Metrics| {
         println!(

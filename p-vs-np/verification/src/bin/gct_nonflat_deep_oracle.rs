@@ -7,8 +7,8 @@
 //      - Congruence-invariant Strassen Commutator rank rk([H_0^{-1} H_a, H_0^{-1} H_b])
 //      - Quadratic Plucker / Veronese syzygy rank dim I_2(H(W)) inside Sym^2(H(W))
 //   3. Fixed-h_2 Degenerate Nilpotent-3 Det_m Slices vs Perm_5 Apolar Betti (beta_{0,3}, beta_{1,3})
-//      + CLI active-query mode (`--query-betti <m> <rank_u>`) so Holiday's closed-loop
-//        /v2/unified/epistemic can actively pick experiments and get exact F_101 ground truth!
+//      + CLI active-query mode (`--query-betti <m> <rank_u>`) so verifier's closed-loop
+//        active-query mode can actively pick experiments and get exact F_101 ground truth!
 
 use std::collections::HashMap;
 use std::env;
@@ -241,7 +241,7 @@ fn build_sub4_form(p: usize, q: usize, is_det: bool) -> Poly4 {
 //          [ 0      | 0    I_b  U_2 ]
 //          [ v      | 0    0    I_c ]   with a + b + c = m - 1.
 // Since U^3 = 0 identically, det(M(x)) = -u(x)^T U_1(x) U_2(x) v(x) EXACTLY (a pure degree-4 Det_m slice!).
-// Controlled by (m, b_mid, slice_rank) so Holiday can sweep both block partition and slice degeneracy.
+// Controlled by (m, b_mid, slice_rank) so verifier can sweep both block partition and slice degeneracy.
 fn build_det_nilp3_slice(n_vars: usize, m: usize, b_mid: usize, slice_rank: usize, seed: u64) -> Poly4 {
     let mut rng = Rng::new(seed);
     let rem_total = m.saturating_sub(1).max(3);
@@ -647,7 +647,7 @@ fn nonlinear_hessian_invariants(poly: &Poly4, n_vars: usize, seed: u64) -> (usiz
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active closed-loop query mode for Holiday /v2/unified/epistemic:
+    // Active closed-loop query mode for verifier active-query mode:
     //   --query-betti <m> <slice_rank> [n_vars=20] [seed=777]
     if args.len() >= 4 && args[1] == "--query-betti" {
         let m: usize = args[2].parse().unwrap_or(10).clamp(4, 30);

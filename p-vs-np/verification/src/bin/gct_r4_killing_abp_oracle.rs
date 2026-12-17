@@ -11,7 +11,7 @@
 //     (h2, beta03, beta13, stab_dim, orbit_dim, hess_rk, log_crk, ver8/666, dim_I2_H)
 //   Pinpoints the EXACT saturation threshold m*(4) for EVERY single invariant!
 //
-// CLI active-query mode for Holiday /v2/unified/epistemic:
+// CLI active-query mode for verifier active-query mode:
 //   --query-r4 <m> <w_mid> [n_deg=4] [seed=777]
 
 use std::collections::HashMap;
@@ -881,7 +881,7 @@ fn analyze_deg4(poly: &Poly4, nv: usize, seed: u64) -> Deg4Result {
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active CLI query mode for Holiday /v2/unified/epistemic:
+    // Active CLI query mode for verifier active-query mode:
     //   --query-r4 <m> <w_mid> [n_deg=4] [seed=777]
     if args.len() >= 4 && args[1] == "--query-r4" {
         let m: usize = args[2].parse().unwrap_or(9).clamp(4, 16);
@@ -927,7 +927,7 @@ fn main() {
     // PART A: DEGREE-3 (N=9) KILLING-ORTHOGONAL ABP (m=4..8 vs Perm_3 & Det_3)
     // ---------------------------------------------------------------------
     println!("\n--- PART A: DEGREE-3 (N=9) KILLING-ORTHOGONAL ABP f_3 = u^T B v (Grenet m=7: (1,3,3)) ---");
-    println!("Model                     |  m | (w1,w2)| hrk | kp2  | stab | orb | lcrk | lv6/231 | rp3_6 | lp3_6");
+    println!("Family                    |  m | (w1,w2)| hrk | kp2  | stab | orb | lcrk | lv6/231 | rp3_6 | lp3_6");
     analyze_deg3("Perm_3 (target, N=9)", 7, 3, 3, &build_perm_or_det_3(false), 9, 1001);
     analyze_deg3("Det_3  (N=9)",         3, 0, 0, &build_perm_or_det_3(true),  9, 1002);
 
@@ -947,7 +947,7 @@ fn main() {
     // PART B: DEGREE-4 (N=16) KILLING-ORTHOGONAL ABP (m=5..15 vs Perm_4, Grenet m=15)
     // ---------------------------------------------------------------------
     println!("\n--- PART B: DEGREE-4 (N=16) KILLING-ORTHOGONAL ABP f_4 = u^T B1 B2 v (Grenet m=15: (1,4,6,4)) ---");
-    println!("Model                       |  m | (w1,w2,w3)|  h2 | beta03 | beta13 | stab | orb | hrk | lcrk | v8/666 | dim_I2_H");
+    println!("Family                      |  m | (w1,w2,w3)|  h2 | beta03 | beta13 | stab | orb | hrk | lcrk | v8/666 | dim_I2_H");
 
     let print_d4 = |label: &str, m: usize, w1: usize, w2: usize, w3: usize, r: &Deg4Result| {
         let i2s = if r.dim_i2_h >= 0 { format!("{:8}", r.dim_i2_h) } else { " (h2>60)".to_string() };

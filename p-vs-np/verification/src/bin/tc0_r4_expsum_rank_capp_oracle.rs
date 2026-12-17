@@ -1,7 +1,7 @@
 // Round 4 Exact Rank-1 Exponential-Sum / Sinc-Quadrature Factorization & SVD Rank Oracle
-// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Ground-Truth Evaluator for Holiday (:8799)
+// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Exact Numerical Verifier
 //
-// Smashes Round 3's common-denominator product blowup (prod_j D_j -> deg k*d) by replacing each
+// Resolves Round 3's common-denominator product blowup (prod_j D_j -> deg k*d) by replacing each
 // bottom threshold gate with a T-node Fourier-Lanczos / sinc exponential sum:
 //   sgn(u) ~ sum_{l=1}^T c_l * sin(t_l * u)
 //          = sum_{l=1}^T c_l * Im(e^{-i t_l theta_j} * e^{i t_l w_{j,L}.x_L} * e^{i t_l w_{j,R}.x_R})

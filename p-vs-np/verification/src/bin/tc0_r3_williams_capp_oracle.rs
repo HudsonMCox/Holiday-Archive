@@ -1,5 +1,5 @@
 // Round 3 Exact Williams <1/6 CAPP (Chebyshev, Newman Rational, Fourier-PTF & F2/F3 Prob-Poly) Oracle
-// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Ground-Truth Evaluator for Holiday (:8799)
+// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Exact Numerical Verifier
 //
 // Tests adversarial BIASED-THRESHOLD regular MAJ o MAJ circuits across n in {8, 10, 12, 14}
 // and superlinear gate counts k in {4, n, 1.5n, 2n, 3n, 4n} under 3 strict regimes:

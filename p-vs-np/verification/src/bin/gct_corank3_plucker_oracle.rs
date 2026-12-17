@@ -19,7 +19,7 @@
 //   Benchmarked across Perm_4 vs Det_4 (N=16), Perm_5 vs Det_5 (N=20), Full-Poly Perm_5/Det_5 (N=25),
 //   Corank-2 Det_m, and all Corank-3 Det_m strata!
 //
-// CLI active-query mode for Holiday /v2/unified/epistemic:
+// CLI active-query mode for verifier active-query mode:
 //   --query-corank3 <m> <slice_rank> [n_vars=20] [seed=777] [mode=skew|zerorow|block22]
 
 use std::collections::HashMap;
@@ -797,7 +797,7 @@ fn exact_hessian_span_i2(poly: &Poly4, n_vars: usize, seed: u64) -> Option<(usiz
     Some((n_pairs, rk, n_pairs - rk))
 }
 
-fn eval_model_full(
+fn eval_family_full(
     poly: &Poly4,
     n_vars: usize,
     seed: u64,
@@ -853,7 +853,7 @@ fn main() {
         return;
     }
 
-    // Active closed-loop query mode for Holiday /v2/unified/epistemic:
+    // Active closed-loop query mode for verifier active-query mode:
     //   --query-corank3 <m> <slice_rank> [n_vars=20] [seed=777] [mode=skew|zerorow|block22]
     if args.len() >= 4 && args[1] == "--query-corank3" {
         let m: usize = args[2].parse().unwrap_or(6).clamp(4, 16);
@@ -911,7 +911,7 @@ fn main() {
             let seed = 41337 + (nv as u64) * 97 + (m as u64) * 31 + (srk as u64) * 7;
             let poly = build_corank3_det_jet(nv, m, srk, mode, seed);
             let (h2, b03, b13, stab, orb, hrk, crk, v6, _i2v6, p6, _i2p6, v7, p7, _) =
-                eval_model_full(&poly, nv, seed, false);
+                eval_family_full(&poly, nv, seed, false);
             println!(
                 "{:2} | {:2} | {:1} | {:3} | {:3} | {:6} | {:6} | {:4} | {:3} | {:3} | {:3} | {:8} | {:8} | {:8} | {:8}",
                 nv, m, m - 3, srk, h2, b03, b13, stab, orb, hrk, crk, v6, p6, v7, p7
@@ -920,7 +920,7 @@ fn main() {
     }
 
     println!("\n--- PART B: NONLINEAR QUADRATIC PLUCKER / VERONESE HESSIAN SYZYGIES I_2(H(W)) ---");
-    println!("Model                       |  N |  h2 | stab | orb | hrk | ver6/231 | plk6/105 | ver7/406 | plk7/196 | span_Ver / C(h2+1,2) | dim I_2(H(W))");
+    println!("Family                      |  N |  h2 | stab | orb | hrk | ver6/231 | plk6/105 | ver7/406 | plk7/196 | span_Ver / C(h2+1,2) | dim I_2(H(W))");
 
     // 1. Perm_4 vs Det_4 (N=16)
     for &(name, p, q, is_det) in &[
@@ -933,7 +933,7 @@ fn main() {
         let poly = build_sub4_form(p, q, is_det);
         let seed = 88001 + (nv as u64) * 13 + if is_det { 1 } else { 0 };
         let (h2, _b03, _b13, stab, orb, hrk, _crk, v6, _i2v6, p6, _i2p6, v7, p7, sp) =
-            eval_model_full(&poly, nv, seed, true);
+            eval_family_full(&poly, nv, seed, true);
         let (sp_str, i2_str) = match sp {
             Some((tot, rk, i2)) => (format!("{:4}/{:4}", rk, tot), format!("{:5}", i2)),
             None => ("    N/A  ".to_string(), "  N/A".to_string()),
@@ -949,7 +949,7 @@ fn main() {
         let seed = 91000 + (nv as u64) * 37 + (m as u64) * 11;
         let poly = build_corank2_det_jet(nv, m, nv, seed);
         let (h2, _b03, _b13, stab, orb, hrk, _crk, v6, _i2v6, p6, _i2p6, v7, p7, sp) =
-            eval_model_full(&poly, nv, seed, true);
+            eval_family_full(&poly, nv, seed, true);
         let (sp_str, i2_str) = match sp {
             Some((tot, rk, i2)) => (format!("{:4}/{:4}", rk, tot), format!("{:5}", i2)),
             None => ("  (h2>65)".to_string(), "  N/A".to_string()),
@@ -978,7 +978,7 @@ fn main() {
         let seed = 95000 + (nv as u64) * 53 + (m as u64) * 17;
         let poly = build_corank3_det_jet(nv, m, nv, mode, seed);
         let (h2, _b03, _b13, stab, orb, hrk, _crk, v6, _i2v6, p6, _i2p6, v7, p7, sp) =
-            eval_model_full(&poly, nv, seed, true);
+            eval_family_full(&poly, nv, seed, true);
         let (sp_str, i2_str) = match sp {
             Some((tot, rk, i2)) => (format!("{:4}/{:4}", rk, tot), format!("{:5}", i2)),
             None => ("  (h2>65)".to_string(), "  N/A".to_string()),

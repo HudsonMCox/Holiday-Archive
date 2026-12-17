@@ -17,7 +17,7 @@
 // PART B: RANK-<=2 LOCUS CODIMENSION & SYMMETRIC-CONSTRAINED ABP-4 vs GENERAL ABP-4 (w2=4,5,6)
 // PART C: EXPONENTIAL M_split^{(k)}(Q_{Perm_n}) = C(n, k) SCALING FOR Perm_4, Perm_5, Perm_6!
 //
-// CLI active-query mode for Holiday /v2/unified/epistemic:
+// CLI active-query mode for verifier active-query mode:
 //   --query-r7 <n> <w2> [seed=777]
 
 use std::env;
@@ -352,7 +352,7 @@ fn exact_msplit_perm_n_k(n: usize, k: usize) -> (usize, usize) {
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active CLI query mode for Holiday /v2/unified/epistemic:
+    // Active CLI query mode for verifier active-query mode:
     //   --query-r7 <n> <w2> [seed=777]
     if args.len() >= 4 && args[1] == "--query-r7" {
         let n_i: usize = args[2].parse().unwrap_or(4).clamp(3, 6);

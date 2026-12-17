@@ -1,5 +1,5 @@
 // Round 5 Unified Pole-Localized Laplace-Newman Rank-1 CAPP & Mixed-Weight Frontier Oracle
-// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Ground-Truth Evaluator for Holiday (:8822)
+// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Exact Numerical Verifier
 //
 // Unifies Round 3's Newman rational victory on GHR parity ladders with Round 4's linear-in-k
 // rank-1 bilinear factorization (ZERO common-denominator prod_j D_j blowup!):
@@ -114,7 +114,7 @@ fn solve_linear_system(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Vec<f64> {
 }
 
 /// Exact 1D Universal Multi-Scale Laplace-Newman Sine Quadrature (ZERO circuit/truth-table peeking!):
-///   Models the exact Laplace transform of Newman's rational sign:
+///   Encodes the exact Laplace transform of Newman's rational sign:
 ///     R_d(u) = sum_r alpha_r * u / (u^2 + beta_r^2) = sum_r alpha_r * int_0^inf e^{-beta_r t} sin(t u) dt
 ///   Discretizes t in [t_min, t_max] on a multi-scale grid (Chebyshev/log-spaced frequencies covering
 ///   both the global scale u ~ 1 and the pole-localized scale u ~ delta) and solves the universal 1D

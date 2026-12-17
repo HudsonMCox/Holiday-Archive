@@ -19,7 +19,7 @@
 //      - Perm_5: span_D3 = 10 (ten 2x2 sub-permanents), 5x25 flattening rank, 15x15x15 symmetric tensor rank,
 //      - Compared against ABP-5 (5,w2,w3,5) order-3 derivative span along L_2 and L_3!
 //
-// CLI active-query mode for Holiday /v2/unified/epistemic:
+// CLI active-query mode for verifier active-query mode:
 //   --query-r6 <m> <w_mid> [mode=perm5|perm4] [seed=777]
 
 use std::env;
@@ -635,7 +635,7 @@ where
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active CLI query mode for Holiday /v2/unified/epistemic:
+    // Active CLI query mode for verifier active-query mode:
     //   --query-r6 <m> <w_mid> [mode=perm5|perm4] [seed=777]
     if args.len() >= 4 && args[1] == "--query-r6" {
         let m: usize = args[2].parse().unwrap_or(21).clamp(9, 31);
@@ -715,7 +715,7 @@ fn main() {
     // PART B: PERM_5 (N=25, GRENET 31: (1,5,10,10,5)) & ORDER-2/ORDER-3 SINGULAR LOCI
     // ---------------------------------------------------------------------
     println!("\n--- PART B1: PERM_5 (N=25) ORDER-2 SINGULAR-LOCUS HESSIAN RANK & DEGREE-15 DET(Q_5) IRREDUCIBILITY ---");
-    println!("Model                      |  m | (w1,w2,w3,w4) | sDim | sHrk | q5_span | irred15/15 | deg5_fac/15 | ex_degs");
+    println!("Family                     |  m | (w1,w2,w3,w4) | sDim | sHrk | q5_span | irred15/15 | deg5_fac/15 | ex_degs");
 
     // Perm_5 baseline on L_2 = {rows 1,2 = 0} (15 free vars)
     {

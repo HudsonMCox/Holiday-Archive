@@ -10,7 +10,7 @@
 //!   3. Mod-3 Hamming Weight Indicator MOD3_n(x) = [sum x_i == 0 (mod 3)]
 //!      (exact 2-bit state transition DAG over B_2, truth-table verified for all n <= 12)
 //!   4. Deterministic Parameterized Shared-Fanout Non-Additive DAG(n, fanout_density, seed)
-//!      (models superlinear wire-sharing hubs & global cut-width bottlenecks)
+//!      (encodes superlinear wire-sharing hubs & global cut-width bottlenecks)
 //!
 //! Simulates exact adversarial gate-elimination trajectories over constant (x_i <- c)
 //! AND affine (x_i <- x_j XOR c) restrictions with full cascading B_2 truth-table
@@ -23,7 +23,7 @@
 //!
 //! CLI:
 //!   circuit_dag_barrier_oracle                                         (full sweep + trajectories + Gram)
-//!   circuit_dag_barrier_oracle --query-dag <n> <fanout_x10> [seed=777] (single-line JSON for Holiday loop)
+//!   circuit_dag_barrier_oracle --query-dag <n> <fanout_x10> [seed=777] (single-line JSON for verifier loop)
 
 use std::env;
 

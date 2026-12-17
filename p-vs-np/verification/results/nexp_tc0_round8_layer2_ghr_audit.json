@@ -1,0 +1,839 @@
+{
+  "timestamp": "2026-12-17T02:14:42",
+  "health": {
+    "ok": true,
+    "ultron_vault_loaded": false,
+    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
+    "sentinel_constitution_intact": true,
+    "sentinel_ledger_valid": true,
+    "vault_skills": 0,
+    "vault_signatures": 40,
+    "multiturn_turns": 0,
+    "multiturn_ram_kb": 5.32
+  },
+  "stage2_seed_points": [
+    {
+      "mode": "ghr3_pareto",
+      "n": 8,
+      "beta0": 0.6,
+      "mu_true": 0.510417,
+      "true_svd99": 0.8125,
+      "zl1_svd99": 0.604167,
+      "w1_ptf_err": 0.108073,
+      "w1_dis": 0.352865,
+      "w1_rk_99": 0.791667,
+      "w2_ptf_err": 0.160156,
+      "w2_dis": 0.352865,
+      "w2_rk_99": 0.770833,
+      "w3_ptf_err": 0.02474,
+      "w3_dis": 0.154948,
+      "w3_rk_99": 0.770833
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 8,
+      "beta0": 0.15,
+      "mu_true": 0.510417,
+      "true_svd99": 0.8125,
+      "zl1_svd99": 0.604167,
+      "w1_ptf_err": 0.053385,
+      "w1_dis": 0.347656,
+      "w1_rk_99": 0.770833,
+      "w2_ptf_err": 0.160156,
+      "w2_dis": 0.352865,
+      "w2_rk_99": 0.770833,
+      "w3_ptf_err": 0.02474,
+      "w3_dis": 0.154948,
+      "w3_rk_99": 0.770833
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 8,
+      "beta0": 0.04,
+      "mu_true": 0.510417,
+      "true_svd99": 0.8125,
+      "zl1_svd99": 0.604167,
+      "w1_ptf_err": 0.036458,
+      "w1_dis": 0.351562,
+      "w1_rk_99": 0.8125,
+      "w2_ptf_err": 0.160156,
+      "w2_dis": 0.352865,
+      "w2_rk_99": 0.770833,
+      "w3_ptf_err": 0.02474,
+      "w3_dis": 0.154948,
+      "w3_rk_99": 0.770833
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 10,
+      "beta0": 0.6,
+      "mu_true": 0.496094,
+      "true_svd99": 0.802083,
+      "zl1_svd99": 0.40625,
+      "w1_ptf_err": 0.084635,
+      "w1_dis": 0.416016,
+      "w1_rk_99": 0.770833,
+      "w2_ptf_err": 0.12207,
+      "w2_dis": 0.418945,
+      "w2_rk_99": 0.760417,
+      "w3_ptf_err": 0.010091,
+      "w3_dis": 0.254883,
+      "w3_rk_99": 0.791667
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 10,
+      "beta0": 0.15,
+      "mu_true": 0.496094,
+      "true_svd99": 0.802083,
+      "zl1_svd99": 0.40625,
+      "w1_ptf_err": 0.021159,
+      "w1_dis": 0.40918,
+      "w1_rk_99": 0.760417,
+      "w2_ptf_err": 0.12207,
+      "w2_dis": 0.418945,
+      "w2_rk_99": 0.760417,
+      "w3_ptf_err": 0.010091,
+      "w3_dis": 0.254883,
+      "w3_rk_99": 0.791667
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 10,
+      "beta0": 0.04,
+      "mu_true": 0.496094,
+      "true_svd99": 0.802083,
+      "zl1_svd99": 0.40625,
+      "w1_ptf_err": 0.013021,
+      "w1_dis": 0.408203,
+      "w1_rk_99": 0.770833,
+      "w2_ptf_err": 0.12207,
+      "w2_dis": 0.418945,
+      "w2_rk_99": 0.760417,
+      "w3_ptf_err": 0.010091,
+      "w3_dis": 0.254883,
+      "w3_rk_99": 0.791667
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 12,
+      "beta0": 0.3,
+      "mu_true": 0.504883,
+      "true_svd99": 0.776042,
+      "zl1_svd99": 0.239583,
+      "w1_ptf_err": 0.051595,
+      "w1_dis": 0.31722,
+      "w1_rk_99": 0.765625,
+      "w2_ptf_err": 0.107015,
+      "w2_dis": 0.322998,
+      "w2_rk_99": 0.75,
+      "w3_ptf_err": 0.007568,
+      "w3_dis": 0.218669,
+      "w3_rk_99": 0.776042
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 12,
+      "beta0": 0.08,
+      "mu_true": 0.504883,
+      "true_svd99": 0.776042,
+      "zl1_svd99": 0.239583,
+      "w1_ptf_err": 0.012207,
+      "w1_dis": 0.307454,
+      "w1_rk_99": 0.765625,
+      "w2_ptf_err": 0.107015,
+      "w2_dis": 0.322998,
+      "w2_rk_99": 0.75,
+      "w3_ptf_err": 0.007568,
+      "w3_dis": 0.218669,
+      "w3_rk_99": 0.776042
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 14,
+      "beta0": 0.6,
+      "mu_true": 0.500244,
+      "true_svd99": 0.778646,
+      "zl1_svd99": 0.197917,
+      "w1_ptf_err": 0.110636,
+      "w1_dis": 0.388428,
+      "w1_rk_99": 0.744792,
+      "w2_ptf_err": 0.093953,
+      "w2_dis": 0.388753,
+      "w2_rk_99": 0.747396,
+      "w3_ptf_err": 0.003459,
+      "w3_dis": 0.469727,
+      "w3_rk_99": 0.773438
+    },
+    {
+      "mode": "ghr3_pareto",
+      "n": 14,
+      "beta0": 0.04,
+      "mu_true": 0.500244,
+      "true_svd99": 0.778646,
+      "zl1_svd99": 0.197917,
+      "w1_ptf_err": 0.003418,
+      "w1_dis": 0.381429,
+      "w1_rk_99": 0.757812,
+      "w2_ptf_err": 0.093953,
+      "w2_dis": 0.388753,
+      "w2_rk_99": 0.747396,
+      "w3_ptf_err": 0.003459,
+      "w3_dis": 0.469727,
+      "w3_rk_99": 0.773438
+    }
+  ],
+  "stage2_epistemic_loop": [
+    {
+      "round": 1,
+      "family": "RationalConservation",
+      "mse": 2.02351549e-06,
+      "refutations": 1,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "raw_query": [
+        14.0,
+        0.04
+      ],
+      "oracle": {
+        "mode": "ghr3_pareto",
+        "n": 14,
+        "beta0": 0.04,
+        "mu_true": 0.49585,
+        "true_svd99": 0.773438,
+        "zl1_svd99": 0.177083,
+        "w1_ptf_err": 0.009888,
+        "w1_dis": 0.498088,
+        "w1_rk_99": 0.763021,
+        "w2_ptf_err": 0.116638,
+        "w2_dis": 0.498352,
+        "w2_rk_99": 0.739583,
+        "w3_ptf_err": 0.004171,
+        "w3_dis": 0.390198,
+        "w3_rk_99": 0.770833
+      },
+      "y_true_w1_ptf_err": 0.009888
+    },
+    {
+      "round": 2,
+      "family": "SmoothMolt",
+      "mse": 1.19907031e-05,
+      "refutations": 0,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "raw_query": [
+        8.0,
+        0.6
+      ],
+      "oracle": {
+        "mode": "ghr3_pareto",
+        "n": 8,
+        "beta0": 0.6,
+        "mu_true": 0.489583,
+        "true_svd99": 0.604167,
+        "zl1_svd99": 0.541667,
+        "w1_ptf_err": 0.080729,
+        "w1_dis": 0.296875,
+        "w1_rk_99": 0.729167,
+        "w2_ptf_err": 0.138021,
+        "w2_dis": 0.291667,
+        "w2_rk_99": 0.708333,
+        "w3_ptf_err": 0.027344,
+        "w3_dis": 0.196615,
+        "w3_rk_99": 0.729167
+      },
+      "y_true_w1_ptf_err": 0.080729
+    },
+    {
+      "round": 3,
+      "family": "SmoothMolt",
+      "mse": 2.63195948e-05,
+      "refutations": 1,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "raw_query": [
+        14.0,
+        0.04
+      ],
+      "oracle": {
+        "mode": "ghr3_pareto",
+        "n": 14,
+        "beta0": 0.04,
+        "mu_true": 0.501628,
+        "true_svd99": 0.773438,
+        "zl1_svd99": 0.161458,
+        "w1_ptf_err": 0.015116,
+        "w1_dis": 0.35789,
+        "w1_rk_99": 0.752604,
+        "w2_ptf_err": 0.111694,
+        "w2_dis": 0.367269,
+        "w2_rk_99": 0.739583,
+        "w3_ptf_err": 0.003825,
+        "w3_dis": 0.364665,
+        "w3_rk_99": 0.773438
+      },
+      "y_true_w1_ptf_err": 0.015116
+    },
+    {
+      "round": 4,
+      "family": "SmoothMolt",
+      "mse": 3.69888405e-08,
+      "refutations": 0,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "raw_query": [
+        8.0,
+        0.6
+      ],
+      "oracle": {
+        "mode": "ghr3_pareto",
+        "n": 8,
+        "beta0": 0.6,
+        "mu_true": 0.513021,
+        "true_svd99": 0.75,
+        "zl1_svd99": 0.520833,
+        "w1_ptf_err": 0.095052,
+        "w1_dis": 0.240885,
+        "w1_rk_99": 0.770833,
+        "w2_ptf_err": 0.139323,
+        "w2_dis": 0.246094,
+        "w2_rk_99": 0.770833,
+        "w3_ptf_err": 0.026042,
+        "w3_dis": 0.270833,
+        "w3_rk_99": 0.770833
+      },
+      "y_true_w1_ptf_err": 0.095052
+    },
+    {
+      "round": 5,
+      "family": "RationalConservation",
+      "mse": 1.86553157e-06,
+      "refutations": 0,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "raw_query": [
+        8.0,
+        0.6
+      ],
+      "oracle": {
+        "mode": "ghr3_pareto",
+        "n": 8,
+        "beta0": 0.6,
+        "mu_true": 0.505208,
+        "true_svd99": 0.8125,
+        "zl1_svd99": 0.583333,
+        "w1_ptf_err": 0.067708,
+        "w1_dis": 0.255208,
+        "w1_rk_99": 0.8125,
+        "w2_ptf_err": 0.11849,
+        "w2_dis": 0.272135,
+        "w2_rk_99": 0.8125,
+        "w3_ptf_err": 0.02474,
+        "w3_dis": 0.105469,
+        "w3_rk_99": 0.8125
+      },
+      "y_true_w1_ptf_err": 0.067708
+    }
+  ],
+  "stage3_research": {
+    "ghr3_pareto_raw": [
+      {
+        "beta0": 0.6,
+        "w1_ptf_err": 0.110636,
+        "w1_rk_99": 0.744792,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.5,
+        "w1_ptf_err": 0.092061,
+        "w1_rk_99": 0.744792,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.4,
+        "w1_ptf_err": 0.074788,
+        "w1_rk_99": 0.747396,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.3,
+        "w1_ptf_err": 0.057495,
+        "w1_rk_99": 0.747396,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.22,
+        "w1_ptf_err": 0.044149,
+        "w1_rk_99": 0.75,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.16,
+        "w1_ptf_err": 0.031576,
+        "w1_rk_99": 0.747396,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.12,
+        "w1_ptf_err": 0.023621,
+        "w1_rk_99": 0.747396,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.08,
+        "w1_ptf_err": 0.012594,
+        "w1_rk_99": 0.752604,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.06,
+        "w1_ptf_err": 0.008219,
+        "w1_rk_99": 0.752604,
+        "zl1_svd99": 0.197917
+      },
+      {
+        "beta0": 0.04,
+        "w1_ptf_err": 0.003418,
+        "w1_rk_99": 0.757812,
+        "zl1_svd99": 0.197917
+      }
+    ],
+    "ghr3_pareto_research": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.166667,
+        "eigenvalues": [
+          -0.0,
+          0.166667,
+          0.172317,
+          4.866804
+        ],
+        "e0_error": 1.196647e-14,
+        "gap_error": 7.355228e-15,
+        "commutant_dim": 10,
+        "iterations": 5
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.003042181,
+        "max_energy_drift": 0.1010595,
+        "smallest_singular_value": 0.02997151,
+        "symbolic_lagrangian": "L(q, q_dot) = -0.07904312*q +0.01396005*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = +0.07904312*q -0.01396005*q^2 +0.50000000*q_dot^2"
+      }
+    },
+    "c7norm_depth_pts": [
+      [
+        0.0,
+        0.5417
+      ],
+      [
+        0.25,
+        0.5417
+      ],
+      [
+        0.5,
+        0.4792
+      ],
+      [
+        0.75,
+        0.5417
+      ],
+      [
+        1.0,
+        0.4479
+      ],
+      [
+        1.25,
+        0.3542
+      ],
+      [
+        1.5,
+        0.4896
+      ],
+      [
+        1.75,
+        0.4479
+      ],
+      [
+        2.0,
+        0.3698
+      ],
+      [
+        2.25,
+        0.2708
+      ],
+      [
+        2.5,
+        0.3594
+      ],
+      [
+        2.75,
+        0.3906
+      ]
+    ],
+    "c7norm_depth_research": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.3177,
+        "eigenvalues": [
+          0.0,
+          0.3177,
+          0.3177,
+          4.866804
+        ],
+        "e0_error": 8.672331e-16,
+        "gap_error": 5.329071e-15,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.5687555,
+        "max_energy_drift": 0.8749544,
+        "smallest_singular_value": 0.3729546,
+        "symbolic_lagrangian": "L(q, q_dot) = -1.08702855*q +0.32387691*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = +1.08702855*q -0.32387691*q^2 +0.50000000*q_dot^2"
+      }
+    }
+  },
+  "stage4_proving": {
+    "gram_ghr_pareto_6x6": [
+      25,
+      9,
+      23,
+      18,
+      21,
+      23,
+      9,
+      11,
+      10,
+      8,
+      9,
+      11,
+      23,
+      10,
+      33,
+      22,
+      25,
+      28,
+      18,
+      8,
+      22,
+      24,
+      20,
+      23,
+      21,
+      9,
+      25,
+      20,
+      29,
+      26,
+      23,
+      11,
+      28,
+      23,
+      26,
+      35
+    ],
+    "gram_depth5_c7norm_6x6": [
+      29,
+      25,
+      25,
+      26,
+      16,
+      9,
+      25,
+      34,
+      27,
+      28,
+      17,
+      10,
+      25,
+      27,
+      33,
+      28,
+      17,
+      10,
+      26,
+      28,
+      28,
+      34,
+      18,
+      10,
+      16,
+      17,
+      17,
+      18,
+      17,
+      6,
+      9,
+      10,
+      10,
+      10,
+      6,
+      10
+    ],
+    "sos_ghr_pareto": {
+      "ok": true,
+      "mode": "direct_ast_bridge_v17_sos",
+      "verified": true,
+      "is_psd": true,
+      "dim": 6,
+      "scale_m": 425082856500900,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0,
+      "verifier_note": "lean4_kernel_and_axioms_verified",
+      "v13_atlas_consolidations": 34
+    },
+    "sos_depth5_c7norm": {
+      "ok": true,
+      "mode": "direct_ast_bridge_v17_sos",
+      "verified": true,
+      "is_psd": true,
+      "dim": 6,
+      "scale_m": 15297057807393320,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0,
+      "verifier_note": "lean4_kernel_and_axioms_verified",
+      "v13_atlas_consolidations": 35
+    },
+    "theorems": {
+      "r8_01_chebyshev_deg7_quadruple_root_factorization": {
+        "conjecture": "theorem r8_chebyshev_deg7_quadruple_root_factorization (u : \u211d) : 1 - (35 / 16 * u - 35 / 16 * u ^ 3 + 21 / 16 * u ^ 5 - 5 / 16 * u ^ 7) = (1 - u) ^ 4 * (5 * u ^ 3 + 20 * u ^ 2 + 29 * u + 16) / 16",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 36,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_02_chebyshev_deg7_monotone_deriv_identity": {
+        "conjecture": "theorem r8_chebyshev_deg7_monotone_deriv_identity (u : \u211d) (hu : u ^ 2 \u2264 1) : (35 / 16 - 105 / 16 * u ^ 2 + 105 / 16 * u ^ 4 - 35 / 16 * u ^ 6 = 35 / 16 * (1 - u ^ 2) ^ 3) \u2227 (0 \u2264 35 / 16 * (1 - u ^ 2) ^ 3)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 37,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_03_chebyshev_deg7_odd_symmetry": {
+        "conjecture": "theorem r8_chebyshev_deg7_odd_symmetry (u : \u211d) : (35 / 16 * u - 35 / 16 * u ^ 3 + 21 / 16 * u ^ 5 - 5 / 16 * u ^ 7) + (35 / 16 * (-u) - 35 / 16 * (-u) ^ 3 + 21 / 16 * (-u) ^ 5 - 5 / 16 * (-u) ^ 7) = 0",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 38,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_04_newman_resolvent_pole_unit_bound": {
+        "conjecture": "theorem r8_newman_resolvent_pole_unit_bound (u beta : \u211d) : (2 * beta * u) ^ 2 \u2264 (u ^ 2 + beta ^ 2) ^ 2",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 39,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_05_bulk_critical_band_williams_capp": {
+        "conjecture": "theorem r8_bulk_critical_band_williams_capp (capp_err bulk_err band_err eps_b eps_c : \u211d) (htri : capp_err \u2264 bulk_err + band_err) (hb : bulk_err \u2264 eps_b) (hc : band_err \u2264 eps_c) (hw : 6 * eps_b + 6 * eps_c < 1) : 6 * capp_err < 1",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 31,
+          "v13_atlas_consolidations": 46,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_06_variance_preserving_rescaling_identity": {
+        "conjecture": "theorem r8_variance_preserving_rescaling_identity (y y_norm g : \u211d) (hscale : y_norm * g = y) : y_norm ^ 2 * g ^ 2 = y ^ 2",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 40,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_07_eckart_young_pareto_floor": {
+        "conjecture": "theorem r8_eckart_young_pareto_floor (E_f E_approx E_rem delta : \u211d) (hsplit : E_approx + E_rem = E_f) (hfloor : delta \u2264 E_rem) : E_approx \u2264 E_f - delta",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 41,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_08_williams_nexp_not_in_tc0_c7norm": {
+        "conjecture": "theorem r8_williams_nexp_not_in_tc0_c7norm (tc0_d_size c7_time : \u2115 \u2192 \u2115) (hdiag : \u2200 n : \u2115, 2 ^ n \u2264 c7_time n * tc0_d_size n) (hsave : \u2200 k c : \u2115, \u2203 n : \u2115, c7_time n * (c * (n ^ k + 1)) < 2 ^ n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, tc0_d_size n \u2264 c * (n ^ k + 1)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 42,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_09_finset_dyadic_resolvent_pole_sum": {
+        "conjecture": "theorem r8_finset_dyadic_resolvent_pole_sum (m : \u2115) : (\u2211 r \u2208 Finset.range m, 2 ^ r) + 1 = 2 ^ m",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 43,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r8_10_false_ghr_output_rank_preservation_refutation": {
+        "conjecture": "theorem r8_false_ghr_output_rank_preservation_refutation (r k : \u211d) : 2 * r * k \u2264 r + k",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 44,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      }
+    },
+    "verified_count": 10,
+    "total_count": 10
+  },
+  "elapsed_sec": 522.25
+}

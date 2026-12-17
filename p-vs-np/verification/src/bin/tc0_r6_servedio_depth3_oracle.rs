@@ -1,5 +1,5 @@
 // Round 6 Exact Servedio Critical-Index + Laplace-Newman Closure & Depth-3 TC^0_3 Probe Oracle
-// Front #2 of P vs NP (NEXP not in TC^0) — Ground-Truth Evaluator for Dedicated Holiday (:8822)
+// Front #2 of P vs NP (NEXP not in TC^0) — Exact Numerical Verifier
 //
 // Part A (mode = servedio): Worst-Case 2^n Carry-Chain + GHR Hybrid THR o THR (dynamic range [2^{-n}, 1])
 //   - Raw Laplace-Newman (L=5) WITHOUT Servedio preprocessing (exposes 2^{-n} dynamic-range failure!)

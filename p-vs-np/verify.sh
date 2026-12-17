@@ -20,6 +20,7 @@ LEAN_FILES=(
   "lean/PvsNP/Front1_VPvsVNP/Round5_StrengthJacYoung.lean"
   "lean/PvsNP/Front1_VPvsVNP/Round6_SingPencilOrderK.lean"
   "lean/PvsNP/Front1_VPvsVNP/Round7_ExactGrenetM15.lean"
+  "lean/PvsNP/Front1_VPvsVNP/Round8_UniversalLeftKernel.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round1_WeightDichotomy.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round2_RegularMaj2Barrier.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round3_WilliamsCappNewman.lean"
@@ -27,6 +28,7 @@ LEAN_FILES=(
   "lean/PvsNP/Front2_NEXPvsTC0/Round5_LaplaceNewmanUnified.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round6_ServedioDepth3.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round7_DepthDGhrFrontier.lean"
+  "lean/PvsNP/Front2_NEXPvsTC0/Round8_Layer2GhrResolvent.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round1_NonAdditiveDAG.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round2_AdversarialMCAI.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round3_ExpCapacityLaw.lean"
@@ -37,6 +39,7 @@ LEAN_FILES=(
   "lean/PvsNP/Front3_CircuitBarrier/Round8_B2XorMcMinimax.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round9_InterleavedB2Lower.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round10_B2MotifQuadElim.lean"
+  "lean/PvsNP/Front3_CircuitBarrier/Round11_TwoStepCounterMotifs.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -74,7 +77,7 @@ fi
 echo "=== 3. Compiling Pure-Rust (-O) exact verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/p_vs_np_target
-  echo "PASS: All 29 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 33 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
