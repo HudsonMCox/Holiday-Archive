@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 30 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 32 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 15 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 16 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -49,6 +49,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── CliffordDiracSpinorStandalone.lean
 │   │   ├── MaxwellYeeFdtdCflMathlib.lean
 │   │   ├── MaxwellYeeFdtdCflStandalone.lean
+│   │   ├── Simplicial3ComplexDecMathlib.lean
+│   │   ├── Simplicial3ComplexDecStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -69,6 +71,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── willmore_elastic_surface_verifier.rs
 │   │       ├── clifford_dirac_spinor_verifier.rs
 │   │       ├── maxwell_yee_fdtd_cfl_verifier.rs
+│   │       ├── simplicial_3complex_dec_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -85,6 +88,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── willmore_elastic_surface_audit.json
 │   │       ├── clifford_dirac_spinor_audit.json
 │   │       ├── maxwell_yee_fdtd_cfl_audit.json
+│   │       ├── simplicial_3complex_dec_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -101,11 +105,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── WILLMORE_ELASTIC_SURFACE_SPEC.md
 │   ├── CLIFFORD_DIRAC_SPINOR_SPEC.md
 │   ├── MAXWELL_YEE_FDTD_CFL_SPEC.md
+│   ├── SIMPLICIAL_3COMPLEX_DEC_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (263 Mathlib4 + 347 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (279 Mathlib4 + 368 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -124,6 +129,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`WillmoreElasticSurfaceMathlib.lean`](lean/MicrolocalGeometricPDEs/WillmoreElasticSurfaceMathlib.lean) + [`WillmoreElasticSurfaceStandalone.lean`](lean/MicrolocalGeometricPDEs/WillmoreElasticSurfaceStandalone.lean) | 16 Mathlib4 / 23 Standalone | Willmore elastic surface bending energy $W = \int H^2 dA$: conformal sphere invariance ($W = 4\pi$, `err = 3.23e-7` across `R=0.5..3.0` vs prolate ellipsoid `+5.0334`), Marques–Neves Clifford torus global minimum ($R/r = \sqrt{2} \Rightarrow W = 2\pi^2 = 19.739209$, `err = 2.842e-14`), horn-torus blowup wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CliffordDiracSpinorMathlib.lean`](lean/MicrolocalGeometricPDEs/CliffordDiracSpinorMathlib.lean) + [`CliffordDiracSpinorStandalone.lean`](lean/MicrolocalGeometricPDEs/CliffordDiracSpinorStandalone.lean) | 14 Mathlib4 / 23 Standalone | Clifford algebra $\mathrm{Cl}(1, 3)$ Dirac gamma matrices (`0.00e0` across all 16 anticommutators, $(\gamma^5)^2 - I = 0.00\mathrm{e}0$, $\lbrace \gamma^5, \gamma^{\mu} \rbrace = 0.00\mathrm{e}0$), Feynman slash $(\not{p})^2 = m^2 I_4$ (`3.55e-15`), chiral projectors & honest tachyonic spacelike wall ($m^2 = -5.0 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MaxwellYeeFdtdCflMathlib.lean`](lean/MicrolocalGeometricPDEs/MaxwellYeeFdtdCflMathlib.lean) + [`MaxwellYeeFdtdCflStandalone.lean`](lean/MicrolocalGeometricPDEs/MaxwellYeeFdtdCflStandalone.lean) | 15 Mathlib4 / 23 Standalone | 2D Staggered Yee FDTD Maxwell solver preserving discrete $\nabla_h \cdot B = 0$ to `1.94e-15` across 400 steps on `24x24` grid with exact symplectic leapfrog stability at $S = 0.50, 0.70 < 1/\sqrt{2}$, honest super-CFL $S = 0.78$ exponential blowup wall (`1.286e62`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`Simplicial3ComplexDecMathlib.lean`](lean/MicrolocalGeometricPDEs/Simplicial3ComplexDecMathlib.lean) + [`Simplicial3ComplexDecStandalone.lean`](lean/MicrolocalGeometricPDEs/Simplicial3ComplexDecStandalone.lean) | 16 Mathlib4 / 21 Standalone | 3D Simplicial Discrete Exterior Calculus (`DEC`): triangulated 3-sphere $S^3 = \partial \Delta^4$ exact chain nilpotency $\partial_1 \partial_2 = 0, \partial_2 \partial_3 = 0$ (`0` err), Betti `(1, 0, 0, 1)` & $\chi = 0$, homological surgery $\Delta^3 \to S^2$ (`b_2: 0 -> 1`), honest unsigned-boundary wall (`max = 2`, `30` nonzero entries), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -152,6 +158,7 @@ lean lean/MicrolocalGeometricPDEs/NlsHirotaRogueStandalone.lean
 lean lean/MicrolocalGeometricPDEs/WillmoreElasticSurfaceStandalone.lean
 lean lean/MicrolocalGeometricPDEs/CliffordDiracSpinorStandalone.lean
 lean lean/MicrolocalGeometricPDEs/MaxwellYeeFdtdCflStandalone.lean
+lean lean/MicrolocalGeometricPDEs/Simplicial3ComplexDecStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
