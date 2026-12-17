@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 26 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 28 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 13 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 14 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -45,6 +45,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── ChebyshevSpectralRungeStandalone.lean
 │   │   ├── LevinsonToeplitzSzegoMathlib.lean
 │   │   ├── LevinsonToeplitzSzegoStandalone.lean
+│   │   ├── MinkowskiLatticePackingMathlib.lean
+│   │   ├── MinkowskiLatticePackingStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -63,6 +65,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── galois_lfsr_frobenius_verifier.rs
 │   │       ├── chebyshev_spectral_runge_verifier.rs
 │   │       ├── levinson_toeplitz_szego_verifier.rs
+│   │       ├── minkowski_lattice_packing_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -77,6 +80,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── galois_lfsr_frobenius_audit.json
 │   │       ├── chebyshev_spectral_runge_audit.json
 │   │       ├── levinson_toeplitz_szego_audit.json
+│   │       ├── minkowski_lattice_packing_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -91,11 +95,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── GALOIS_LFSR_FROBENIUS_SPEC.md
 │   ├── CHEBYSHEV_SPECTRAL_RUNGE_SPEC.md
 │   ├── LEVINSON_TOEPLITZ_SZEGO_SPEC.md
+│   ├── MINKOWSKI_LATTICE_PACKING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (253 Mathlib4 + 294 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (268 Mathlib4 + 315 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -112,6 +117,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`GaloisLfsrFrobeniusMathlib.lean`](lean/HarmonicFramesPhaseless/GaloisLfsrFrobeniusMathlib.lean) + [`GaloisLfsrFrobeniusStandalone.lean`](lean/HarmonicFramesPhaseless/GaloisLfsrFrobeniusStandalone.lean) | 15 Mathlib4 / 23 Standalone | Galois finite fields $\mathbb{F}_{2^m}$, primitive LFSR maximal $2^m-1$ periods (`31, 127, 1023, 4095`), ideal Golomb two-level autocorrelation (`R(0)=+127, R(tau)=-1` across all 126 shifts, `0` dev), AES $\mathbb{F}_{256}$ Frobenius (`0/65,536` violations), reducible `15.9x` collapse wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ChebyshevSpectralRungeMathlib.lean`](lean/HarmonicFramesPhaseless/ChebyshevSpectralRungeMathlib.lean) + [`ChebyshevSpectralRungeStandalone.lean`](lean/HarmonicFramesPhaseless/ChebyshevSpectralRungeStandalone.lean) | 15 Mathlib4 / 23 Standalone | Chebyshev–Lobatto spectral interpolation beating equispaced Runge explosion by `392.1x` at `N=16` and `31,499.0x` at `N=24` (`Leb = 2.98` vs `1.38e5`), exact minimax monic degree-8 equioscillation (`1/128`, `0.00e0` err, `128x` tighter than $x^8$), honest $\lvert x\rvert$ algebraic $O(1/N)$ wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LevinsonToeplitzSzegoMathlib.lean`](lean/HarmonicFramesPhaseless/LevinsonToeplitzSzegoMathlib.lean) + [`LevinsonToeplitzSzegoStandalone.lean`](lean/HarmonicFramesPhaseless/LevinsonToeplitzSzegoStandalone.lean) | 15 Mathlib4 / 21 Standalone | Levinson–Durbin $O(N^2)$ SPD Toeplitz solver (`53.6x` speedup over dense $O(N^3)$ at `N=256`, `max_err = 5.61e-15`, `0` Schur-Cohn violations), exact Kac–Murdock–Szego determinant factorization (`0.262144`, `err = 0.00e0`), honest indefinite Toeplitz wall ($\lvert k_2\rvert = 6.8947 > 1, e_2 = -8.8421 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`MinkowskiLatticePackingMathlib.lean`](lean/HarmonicFramesPhaseless/MinkowskiLatticePackingMathlib.lean) + [`MinkowskiLatticePackingStandalone.lean`](lean/HarmonicFramesPhaseless/MinkowskiLatticePackingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Minkowski Geometry of Numbers & Hermite sphere packings ($E_8$ `16.0x` denser than $\mathbb{Z}^8$, $D_4$ `2.0x`, $A_2$ `0.9069`), `0/500` Minkowski disk & Hermite $\gamma_2 = 2/\sqrt{3}$ violations under Lagrange–Gauss SVP, honest open-box $(-1,1)^2$ Vol $= 4 = 2^2\det(\mathbb{Z}^2)$ wall (`0` nonzero lattice points), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -138,6 +144,7 @@ lean lean/HarmonicFramesPhaseless/GroupTestingRipStandalone.lean
 lean lean/HarmonicFramesPhaseless/GaloisLfsrFrobeniusStandalone.lean
 lean lean/HarmonicFramesPhaseless/ChebyshevSpectralRungeStandalone.lean
 lean lean/HarmonicFramesPhaseless/LevinsonToeplitzSzegoStandalone.lean
+lean lean/HarmonicFramesPhaseless/MinkowskiLatticePackingStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

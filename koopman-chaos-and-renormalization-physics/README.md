@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 12 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 14 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 6 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 7 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -31,6 +31,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── BoseEinsteinCondensateStandalone.lean
 │   │   ├── WeylErgodicQmcMathlib.lean
 │   │   ├── WeylErgodicQmcStandalone.lean
+│   │   ├── LorenzLyapunovKaplanMathlib.lean
+│   │   ├── LorenzLyapunovKaplanStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -42,6 +44,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── euler_2d_arakawa_verifier.rs
 │   │       ├── bose_einstein_condensate_verifier.rs
 │   │       ├── weyl_ergodic_qmc_verifier.rs
+│   │       ├── lorenz_lyapunov_kaplan_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -49,6 +52,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── euler_2d_arakawa_audit.json
 │   │       ├── bose_einstein_condensate_audit.json
 │   │       ├── weyl_ergodic_qmc_audit.json
+│   │       ├── lorenz_lyapunov_kaplan_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -56,11 +60,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── EULER_2D_ARAKAWA_CASCADE_SPEC.md
 │   ├── BOSE_EINSTEIN_CONDENSATE_SPEC.md
 │   ├── WEYL_ERGODIC_QMC_SPEC.md
+│   ├── LORENZ_LYAPUNOV_KAPLAN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (115 Mathlib4 + 142 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (129 Mathlib4 + 163 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -70,6 +75,7 @@ koopman-chaos-and-renormalization-physics/
 | [`Euler2DArakawaCascadeMathlib.lean`](lean/KoopmanChaosRG/Euler2DArakawaCascadeMathlib.lean) + [`Euler2DArakawaCascadeStandalone.lean`](lean/KoopmanChaosRG/Euler2DArakawaCascadeStandalone.lean) | 17 Mathlib4 / 23 Standalone | 2D Incompressible Euler Arakawa Jacobian conserving discrete energy (`8.88e-16`) & enstrophy (`2.78e-15` = `1.12e15x` cleaner than naive), exact `2:1` Fjørtoft inverse-energy / forward-enstrophy dual cascade, honest 3D vortex-stretching `2,981x` blowup wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BoseEinsteinCondensateMathlib.lean`](lean/KoopmanChaosRG/BoseEinsteinCondensateMathlib.lean) + [`BoseEinsteinCondensateStandalone.lean`](lean/KoopmanChaosRG/BoseEinsteinCondensateStandalone.lean) | 13 Mathlib4 / 23 Standalone | 3D Bose–Einstein Condensation (`BEC`) exact polylogarithm $\mathrm{Li}_{3/2}(1) = \zeta(3/2) = 2.612375$ (`err = 8.88e-16`), macroscopic ground-state condensate fraction $1 - (T/T_c)^{3/2}$ (`7/8` at $T = T_c/4$), honest 2D Mermin–Wagner $\mathrm{Li}_1(z) = -\ln(1-z) \to +\infty$ no-BEC wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`WeylErgodicQmcMathlib.lean`](lean/KoopmanChaosRG/WeylErgodicQmcMathlib.lean) + [`WeylErgodicQmcStandalone.lean`](lean/KoopmanChaosRG/WeylErgodicQmcStandalone.lean) | 15 Mathlib4 / 21 Standalone | Weyl equidistribution & golden-ratio Kronecker QMC (`15.6x` lower star discrepancy & `9.0x` sharper quadrature of $e^x$ than Monte Carlo at `N=4096`, satisfying Koksma–Hlawka `2.226e-4 <= 1.032e-3`), honest rational rotation $\alpha = 3/7$ periodic trap wall (`238x` worse discrepancy `0.1430 >= 1/7`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`LorenzLyapunovKaplanMathlib.lean`](lean/KoopmanChaosRG/LorenzLyapunovKaplanMathlib.lean) + [`LorenzLyapunovKaplanStandalone.lean`](lean/KoopmanChaosRG/LorenzLyapunovKaplanStandalone.lean) | 14 Mathlib4 / 21 Standalone | Lorenz-63 strange attractor ($\rho = 28$): Lyapunov spectrum `(+0.91371, -0.01172, -14.56865)`, Liouville contraction sum `-13.666660` vs `-41/3` (`err = 6.21e-6`), Kaplan–Yorke fractal dimension $D_{\mathrm{KY}} = 2.06191 \in (2, 3)$, `2.42e7x` butterfly divergence, honest subcritical $\rho = 15 < 470/19$ control (`lam_max = -0.35890`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -89,6 +95,7 @@ lean lean/KoopmanChaosRG/SpinGlassTapOnsagerStandalone.lean
 lean lean/KoopmanChaosRG/Euler2DArakawaCascadeStandalone.lean
 lean lean/KoopmanChaosRG/BoseEinsteinCondensateStandalone.lean
 lean lean/KoopmanChaosRG/WeylErgodicQmcStandalone.lean
+lean lean/KoopmanChaosRG/LorenzLyapunovKaplanStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

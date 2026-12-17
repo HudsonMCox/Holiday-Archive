@@ -10,3 +10,5 @@ import KoopmanChaosRG.BoseEinsteinCondensateMathlib
 import KoopmanChaosRG.BoseEinsteinCondensateStandalone
 import KoopmanChaosRG.WeylErgodicQmcMathlib
 import KoopmanChaosRG.WeylErgodicQmcStandalone
+import KoopmanChaosRG.LorenzLyapunovKaplanMathlib
+import KoopmanChaosRG.LorenzLyapunovKaplanStandalone
