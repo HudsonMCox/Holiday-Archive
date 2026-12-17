@@ -18,7 +18,7 @@
 //       * High-core Quadratic Veronese ver8 (max 666), plk8 (max 336), ver9 (max 1035)
 //       * Exact Unprojected Hessian-span dim I_2(H(W)) on degenerate fixed-h2 C3-ZeroRow & Corank-2!
 //
-// CLI active-query mode for Gojo /v2/unified/epistemic:
+// CLI active-query mode for Holiday /v2/unified/epistemic:
 //   --query-r2 <m> <slice_rank_or_mode_param> [mode=fullpoly16|fullpoly10|zerorow|corank2] [seed=777]
 
 use std::collections::HashMap;
@@ -836,7 +836,7 @@ fn sample_full_det_hessians(nv: usize, m: usize, affine: bool, n_samples: usize,
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // CLI active-query mode for Gojo /v2/unified/epistemic:
+    // CLI active-query mode for Holiday /v2/unified/epistemic:
     //   --query-r2 <m> <slice_rank> [mode=zerorow|corank2|fullpoly16] [seed=777]
     if args.len() >= 4 && args[1] == "--query-r2" {
         let m: usize = args[2].parse().unwrap_or(6).clamp(4, 14);

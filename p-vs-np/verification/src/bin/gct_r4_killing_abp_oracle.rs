@@ -11,7 +11,7 @@
 //     (h2, beta03, beta13, stab_dim, orbit_dim, hess_rk, log_crk, ver8/666, dim_I2_H)
 //   Pinpoints the EXACT saturation threshold m*(4) for EVERY single invariant!
 //
-// CLI active-query mode for Gojo /v2/unified/epistemic:
+// CLI active-query mode for Holiday /v2/unified/epistemic:
 //   --query-r4 <m> <w_mid> [n_deg=4] [seed=777]
 
 use std::collections::HashMap;
@@ -881,7 +881,7 @@ fn analyze_deg4(poly: &Poly4, nv: usize, seed: u64) -> Deg4Result {
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active CLI query mode for Gojo /v2/unified/epistemic:
+    // Active CLI query mode for Holiday /v2/unified/epistemic:
     //   --query-r4 <m> <w_mid> [n_deg=4] [seed=777]
     if args.len() >= 4 && args[1] == "--query-r4" {
         let m: usize = args[2].parse().unwrap_or(9).clamp(4, 16);

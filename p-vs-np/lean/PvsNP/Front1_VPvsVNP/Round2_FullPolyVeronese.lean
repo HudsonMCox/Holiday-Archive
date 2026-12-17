@@ -1,7 +1,7 @@
 /-
-  GOJO VP vs VNP ROUND 2 MASTER (`GojoVPvsVNPRound2Master.lean`)
+  HOLIDAY VP vs VNP ROUND 2 MASTER (`HolidayVPvsVNPRound2Master.lean`)
   ==============================================================
-  Auto-assembled strictly from LIVE Gojo (`Gojo-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
+  Auto-assembled strictly from LIVE Holiday (`Holiday-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
   verification logs grounded in exact F_101 Round 2 measurements:
     - SHATTERED C3-ZeroRow (u v(x)^T + w z(x)^T) FOR ALL m -> infty:
         At the exact sharp threshold d >= 9, ver9(C3-ZeroRow) <= C(6*9-11, 2) = 903 < 1035 = ver9(Perm_5)
@@ -15,7 +15,7 @@
         generic full-poly GenLin Det_m (m >= 4) saturates all local projected Hessian LSC invariants,
         pinpointing padding-aware / representation-theoretic GCT invariants as the exact remaining wall.
 
-  Contents (16 Live Gojo Zero-LLM Theorems, ZERO hand-written proofs):
+  Contents (16 Live Holiday Zero-LLM Theorems, ZERO hand-written proofs):
     - Section I:   10 Mode-2 Big-Leap Zero-LLM Lean 4 + Mathlib4 Theorems
     - Section II:  2 Mode-1 DirectAstBridgeV17 6x6 Integer LDL^T SOS Positivity Certificates
     - Section III: 4 LagrangianExtractorV18 Auto-Synthesized Symplectic Conservation Theorems
@@ -26,21 +26,21 @@ import Mathlib.Tactic
 
 open scoped BigOperators
 
-namespace GojoVPvsVNPRound2Master
+namespace HolidayVPvsVNPRound2Master
 
-/-! ## SECTION I — 10 LIVE GOJO MODE-2 BIG-LEAP THEOREMS -/
+/-! ## SECTION I — 10 LIVE HOLIDAY MODE-2 BIG-LEAP THEOREMS -/
 
--- [LIVE GOJO - r2_02_plethysm_sym3_sym2_decomposition]
+-- [LIVE HOLIDAY - r2_02_plethysm_sym3_sym2_decomposition]
 /-- World-First Witness Engine [alg_ring] -/
 theorem r2_plethysm_sym3_sym2_decomposition (d : ℝ) : 15 * d * (d + 1) * (d ^ 2 + d + 2) * (d ^ 2 + d + 4) = d * (d + 1) * (d + 2) * (d + 3) * (d + 4) * (d + 5) + 9 * d ^ 2 * (d - 1) * (d + 1) * (d + 2) * (d + 3) + 5 * d ^ 2 * (d + 1) * (d - 1) ^ 2 * (d - 2) := by
   ring
 
--- [LIVE GOJO - r2_03_sym2_lambda3_plucker_kernel_identity]
+-- [LIVE HOLIDAY - r2_03_sym2_lambda3_plucker_kernel_identity]
 /-- World-First Witness Engine [alg_ring] -/
 theorem r2_sym2_lambda3_plucker_kernel_identity (d : ℝ) : 2 * d * (d - 1) * (d - 2) * (d ^ 3 - 3 * d ^ 2 + 2 * d + 6) - d ^ 2 * (d + 1) * (d - 1) ^ 2 * (d - 2) = (d + 1) * d * (d - 1) * (d - 2) * (d - 3) * (d - 4) := by
   ring
 
--- [LIVE GOJO - r2_04_laplace_3x3_cofactor_orthogonality]
+-- [LIVE HOLIDAY - r2_04_laplace_3x3_cofactor_orthogonality]
 theorem r2_laplace_3x3_cofactor_orthogonality (a1 a2 a3 b1 b2 b3 c1 c2 c3 : ℝ) : (b1 * (b2 * c3 - b3 * c2) - b2 * (b1 * c3 - b3 * c1) + b3 * (b1 * c2 - b2 * c1) = 0) ∧ (c1 * (a2 * c3 - a3 * c2) - c2 * (a1 * c3 - a3 * c1) + c3 * (a1 * c2 - a2 * c1) = 0) := by
   refine ⟨?_, ?_⟩
   ·
@@ -48,12 +48,12 @@ theorem r2_laplace_3x3_cofactor_orthogonality (a1 a2 a3 b1 b2 b3 c1 c2 c3 : ℝ)
   ·
     linarith
 
--- [LIVE GOJO - r2_05_desnanot_jacobi_3x3_identity]
+-- [LIVE HOLIDAY - r2_05_desnanot_jacobi_3x3_identity]
 /-- World-First Witness Engine [alg_ring] -/
 theorem r2_desnanot_jacobi_3x3_identity (a11 a12 a13 a21 a22 a23 a31 a32 a33 : ℝ) : (a11 * (a22 * a33 - a23 * a32) - a12 * (a21 * a33 - a23 * a31) + a13 * (a21 * a32 - a22 * a31)) * a22 = (a11 * a22 - a12 * a21) * (a22 * a33 - a23 * a32) - (a12 * a23 - a13 * a22) * (a21 * a32 - a22 * a31) := by
   ring
 
--- [LIVE GOJO - r2_06_zerorow_h2_universal_separation]
+-- [LIVE HOLIDAY - r2_06_zerorow_h2_universal_separation]
 theorem r2_zerorow_h2_universal_separation (n : ℝ) (hn : 6 ≤ n) : 4 * (6 * n ^ 2 - 12) < n ^ 2 * (n - 1) ^ 2 := by
   have _h1 : 0 < n ^ 2 := by nlinarith
   have _h2 : 16 ≤ (n - 1) ^ 2 := by nlinarith
@@ -61,7 +61,7 @@ theorem r2_zerorow_h2_universal_separation (n : ℝ) (hn : 6 ≤ n) : 4 * (6 * n
   have _h4 : 48 ≤ (n - 1) ^ 2 * (n - 2) := by nlinarith
   nlinarith
 
--- [LIVE GOJO - r2_07_block22_h2_universal_separation]
+-- [LIVE HOLIDAY - r2_07_block22_h2_universal_separation]
 theorem r2_block22_h2_universal_separation (n : ℝ) (hn : 5 ≤ n) : 4 * (4 * n ^ 2 - 2) < n ^ 2 * (n - 1) ^ 2 := by
   have _h1 : 0 < n ^ 2 := by nlinarith
   have _h2 : 16 ≤ (n - 1) ^ 2 := by nlinarith
@@ -69,19 +69,19 @@ theorem r2_block22_h2_universal_separation (n : ℝ) (hn : 5 ≤ n) : 4 * (4 * n
   have _h4 : 48 ≤ (n - 1) ^ 2 * (n - 2) := by nlinarith
   nlinarith
 
--- [LIVE GOJO - r2_08_padded_border_lsc_vp_ne_vnp]
+-- [LIVE HOLIDAY - r2_08_padded_border_lsc_vp_ne_vnp]
 theorem r2_padded_border_lsc_vp_ne_vnp (inv_p inv_d dc : ℕ → ℕ) (hpad : ∀ n m : ℕ, dc n ≤ m → inv_p n ≤ inv_d m) (hsep : ∀ k c : ℕ, ∃ n : ℕ, inv_d (c * (n ^ k + 1)) < inv_p n) : ¬ ∃ k c : ℕ, ∀ n : ℕ, dc n ≤ c * (n ^ k + 1) := by
   rintro ⟨k, c, h⟩
   obtain ⟨n, hn⟩ := hsep k c
   have _hu := hpad n _ (h n)
   omega
 
--- [LIVE GOJO - r2_09_corank2_sub_mignon_ressayre_gap]
+-- [LIVE HOLIDAY - r2_09_corank2_sub_mignon_ressayre_gap]
 /-- World-First Witness Engine [ineq_nlinarith] -/
 theorem r2_corank2_sub_mignon_ressayre_gap (n m : ℕ) (hsub : 4 * (m - 2) < n ^ 2) : 4 * n ^ 2 * (m - 2) + n ^ 2 ≤ n ^ 4 := by
   nlinarith
 
--- [LIVE GOJO - r2_10_false_zerorow_ver_dominates_ambient]
+-- [LIVE HOLIDAY - r2_10_false_zerorow_ver_dominates_ambient]
 /-- World-First Contrasting Counterexample Discovered & Kernel-Verified!
 Counterexample: [2] -> E(x*) = -48.0000 < 0 -/
 theorem r2_10_false_zerorow_ver_dominates_ambient_disproof : ¬ (∀ (d : ℝ), d * (d + 1) * (d ^ 2 + d + 2) ≤ 4 * (6 * d - 12) * (6 * d - 11)) := by
@@ -89,12 +89,12 @@ theorem r2_10_false_zerorow_ver_dominates_ambient_disproof : ¬ (∀ (d : ℝ), 
   have hcex := h (2 : ℝ)
   norm_num at hcex
 
--- [LIVE GOJO - r2_01b_zerorow_ver_threshold_factorization]
+-- [LIVE HOLIDAY - r2_01b_zerorow_ver_threshold_factorization]
 /-- World-First Witness Engine [alg_ring] -/
 theorem r2_zerorow_ver_threshold_factorization (d : ℝ) : d * (d + 1) * (d ^ 2 + d + 2) - 4 * (6 * d - 12) * (6 * d - 11) = (d - 8) * (d ^ 3 + 10 * d ^ 2 - 61 * d + 66) := by
   ring
 
-/-! ## SECTION II — 2 LIVE GOJO MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
+/-! ## SECTION II — 2 LIVE HOLIDAY MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
 
 namespace ZeroRowVer9SOS6
 -- Auto-compiled by Yggdrasil DirectAstBridgeV17 (Zero-LLM, Zero-Mathlib, Complete Proof)
@@ -120,7 +120,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_zerorow_ver9_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (48 * x_0 * x_0 + 16 * x_0 * x_1 + 14 * x_0 * x_2 + 18 * x_0 * x_3 + 12 * x_0 * x_4 + 10 * x_0 * x_5 + 16 * x_1 * x_0 + 44 * x_1 * x_1 + 14 * x_1 * x_2 + 16 * x_1 * x_3 + 10 * x_1 * x_4 + 9 * x_1 * x_5 + 14 * x_2 * x_0 + 14 * x_2 * x_1 + 42 * x_2 * x_2 + 14 * x_2 * x_3 + 11 * x_2 * x_4 + 8 * x_2 * x_5 + 18 * x_3 * x_0 + 16 * x_3 * x_1 + 14 * x_3 * x_2 + 52 * x_3 * x_3 + 15 * x_3 * x_4 + 12 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 11 * x_4 * x_2 + 15 * x_4 * x_3 + 38 * x_4 * x_4 + 10 * x_4 * x_5 + 10 * x_5 * x_0 + 9 * x_5 * x_1 + 8 * x_5 * x_2 + 12 * x_5 * x_3 + 10 * x_5 * x_4 + 36 * x_5 * x_5) := by
+theorem holiday_zerorow_ver9_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (48 * x_0 * x_0 + 16 * x_0 * x_1 + 14 * x_0 * x_2 + 18 * x_0 * x_3 + 12 * x_0 * x_4 + 10 * x_0 * x_5 + 16 * x_1 * x_0 + 44 * x_1 * x_1 + 14 * x_1 * x_2 + 16 * x_1 * x_3 + 10 * x_1 * x_4 + 9 * x_1 * x_5 + 14 * x_2 * x_0 + 14 * x_2 * x_1 + 42 * x_2 * x_2 + 14 * x_2 * x_3 + 11 * x_2 * x_4 + 8 * x_2 * x_5 + 18 * x_3 * x_0 + 16 * x_3 * x_1 + 14 * x_3 * x_2 + 52 * x_3 * x_3 + 15 * x_3 * x_4 + 12 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 11 * x_4 * x_2 + 15 * x_4 * x_3 + 38 * x_4 * x_4 + 10 * x_4 * x_5 + 10 * x_5 * x_0 + 9 * x_5 * x_1 + 8 * x_5 * x_2 + 12 * x_5 * x_3 + 10 * x_5 * x_4 + 36 * x_5 * x_5) := by
   have h_id : 36208219477164 * (48 * x_0 * x_0 + 16 * x_0 * x_1 + 14 * x_0 * x_2 + 18 * x_0 * x_3 + 12 * x_0 * x_4 + 10 * x_0 * x_5 + 16 * x_1 * x_0 + 44 * x_1 * x_1 + 14 * x_1 * x_2 + 16 * x_1 * x_3 + 10 * x_1 * x_4 + 9 * x_1 * x_5 + 14 * x_2 * x_0 + 14 * x_2 * x_1 + 42 * x_2 * x_2 + 14 * x_2 * x_3 + 11 * x_2 * x_4 + 8 * x_2 * x_5 + 18 * x_3 * x_0 + 16 * x_3 * x_1 + 14 * x_3 * x_2 + 52 * x_3 * x_3 + 15 * x_3 * x_4 + 12 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 11 * x_4 * x_2 + 15 * x_4 * x_3 + 38 * x_4 * x_4 + 10 * x_4 * x_5 + 10 * x_5 * x_0 + 9 * x_5 * x_1 + 8 * x_5 * x_2 + 12 * x_5 * x_3 + 10 * x_5 * x_4 + 36 * x_5 * x_5) = 3017351623097 * ((24 * x_0 + 8 * x_1 + 7 * x_2 + 9 * x_3 + 6 * x_4 + 5 * x_5) * (24 * x_0 + 8 * x_1 + 7 * x_2 + 9 * x_3 + 6 * x_4 + 5 * x_5)) + 104046607693 * ((116 * x_1 + 28 * x_2 + 30 * x_3 + 18 * x_4 + 17 * x_5) * (116 * x_1 + 28 * x_2 + 30 * x_3 + 18 * x_4 + 17 * x_5)) + 75450767 * ((4137 * x_2 + 735 * x_3 + 702 * x_4 + 431 * x_5) * (4137 * x_2 + 735 * x_3 + 702 * x_4 + 431 * x_5)) + 5615241 * ((16366 * x_3 + 3102 * x_4 + 2413 * x_5) * (16366 * x_3 + 3102 * x_4 + 2413 * x_5)) + 17139 * ((258172 * x_4 + 39519 * x_5) * (258172 * x_4 + 39519 * x_5)) + 1124514846298207 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 3017351623097 * ((24 * x_0 + 8 * x_1 + 7 * x_2 + 9 * x_3 + 6 * x_4 + 5 * x_5) * (24 * x_0 + 8 * x_1 + 7 * x_2 + 9 * x_3 + 6 * x_4 + 5 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -159,7 +159,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_plucker3_s222_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (50 * x_0 * x_0 + 15 * x_0 * x_1 + 18 * x_0 * x_2 + 14 * x_0 * x_3 + 12 * x_0 * x_4 + 10 * x_0 * x_5 + 15 * x_1 * x_0 + 42 * x_1 * x_1 + 14 * x_1 * x_2 + 12 * x_1 * x_3 + 10 * x_1 * x_4 + 8 * x_1 * x_5 + 18 * x_2 * x_0 + 14 * x_2 * x_1 + 46 * x_2 * x_2 + 16 * x_2 * x_3 + 12 * x_2 * x_4 + 11 * x_2 * x_5 + 14 * x_3 * x_0 + 12 * x_3 * x_1 + 16 * x_3 * x_2 + 40 * x_3 * x_3 + 11 * x_3 * x_4 + 9 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 12 * x_4 * x_2 + 11 * x_4 * x_3 + 35 * x_4 * x_4 + 8 * x_4 * x_5 + 10 * x_5 * x_0 + 8 * x_5 * x_1 + 11 * x_5 * x_2 + 9 * x_5 * x_3 + 8 * x_5 * x_4 + 33 * x_5 * x_5) := by
+theorem holiday_plucker3_s222_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (50 * x_0 * x_0 + 15 * x_0 * x_1 + 18 * x_0 * x_2 + 14 * x_0 * x_3 + 12 * x_0 * x_4 + 10 * x_0 * x_5 + 15 * x_1 * x_0 + 42 * x_1 * x_1 + 14 * x_1 * x_2 + 12 * x_1 * x_3 + 10 * x_1 * x_4 + 8 * x_1 * x_5 + 18 * x_2 * x_0 + 14 * x_2 * x_1 + 46 * x_2 * x_2 + 16 * x_2 * x_3 + 12 * x_2 * x_4 + 11 * x_2 * x_5 + 14 * x_3 * x_0 + 12 * x_3 * x_1 + 16 * x_3 * x_2 + 40 * x_3 * x_3 + 11 * x_3 * x_4 + 9 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 12 * x_4 * x_2 + 11 * x_4 * x_3 + 35 * x_4 * x_4 + 8 * x_4 * x_5 + 10 * x_5 * x_0 + 8 * x_5 * x_1 + 11 * x_5 * x_2 + 9 * x_5 * x_3 + 8 * x_5 * x_4 + 33 * x_5 * x_5) := by
   have h_id : 828720871465705635000 * (50 * x_0 * x_0 + 15 * x_0 * x_1 + 18 * x_0 * x_2 + 14 * x_0 * x_3 + 12 * x_0 * x_4 + 10 * x_0 * x_5 + 15 * x_1 * x_0 + 42 * x_1 * x_1 + 14 * x_1 * x_2 + 12 * x_1 * x_3 + 10 * x_1 * x_4 + 8 * x_1 * x_5 + 18 * x_2 * x_0 + 14 * x_2 * x_1 + 46 * x_2 * x_2 + 16 * x_2 * x_3 + 12 * x_2 * x_4 + 11 * x_2 * x_5 + 14 * x_3 * x_0 + 12 * x_3 * x_1 + 16 * x_3 * x_2 + 40 * x_3 * x_3 + 11 * x_3 * x_4 + 9 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 12 * x_4 * x_2 + 11 * x_4 * x_3 + 35 * x_4 * x_4 + 8 * x_4 * x_5 + 10 * x_5 * x_0 + 8 * x_5 * x_1 + 11 * x_5 * x_2 + 9 * x_5 * x_3 + 8 * x_5 * x_4 + 33 * x_5 * x_5) = 16574417429314112700 * ((50 * x_0 + 15 * x_1 + 18 * x_2 + 14 * x_3 + 12 * x_4 + 10 * x_5) * (50 * x_0 + 15 * x_1 + 18 * x_2 + 14 * x_3 + 12 * x_4 + 10 * x_5)) + 220992232390854836 * ((375 * x_1 + 86 * x_2 + 78 * x_3 + 64 * x_4 + 50 * x_5) * (375 * x_1 + 86 * x_2 + 78 * x_3 + 64 * x_4 + 50 * x_5)) + 6278010067636 * ((70402 * x_2 + 17196 * x_3 + 11648 * x_4 + 11725 * x_5) * (70402 * x_2 + 17196 * x_3 + 11648 * x_4 + 11725 * x_5)) + 20759004375 * ((1134088 * x_3 + 168663 * x_4 + 127871 * x_5) * (1134088 * x_3 + 168663 * x_4 + 127871 * x_5)) + 198005625 * ((11071469 * x_4 + 1199037 * x_5) * (11071469 * x_4 + 1199037 * x_5)) + 23650692095861295967500 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 16574417429314112700 * ((50 * x_0 + 15 * x_1 + 18 * x_2 + 14 * x_3 + 12 * x_4 + 10 * x_5) * (50 * x_0 + 15 * x_1 + 18 * x_2 + 14 * x_3 + 12 * x_4 + 10 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -174,7 +174,7 @@ theorem gojo_plucker3_s222_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (
   exact ultron_sos_cert_pos_of_mul 828720871465705635000 (50 * x_0 * x_0 + 15 * x_0 * x_1 + 18 * x_0 * x_2 + 14 * x_0 * x_3 + 12 * x_0 * x_4 + 10 * x_0 * x_5 + 15 * x_1 * x_0 + 42 * x_1 * x_1 + 14 * x_1 * x_2 + 12 * x_1 * x_3 + 10 * x_1 * x_4 + 8 * x_1 * x_5 + 18 * x_2 * x_0 + 14 * x_2 * x_1 + 46 * x_2 * x_2 + 16 * x_2 * x_3 + 12 * x_2 * x_4 + 11 * x_2 * x_5 + 14 * x_3 * x_0 + 12 * x_3 * x_1 + 16 * x_3 * x_2 + 40 * x_3 * x_3 + 11 * x_3 * x_4 + 9 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 12 * x_4 * x_2 + 11 * x_4 * x_3 + 35 * x_4 * x_4 + 8 * x_4 * x_5 + 10 * x_5 * x_0 + 8 * x_5 * x_1 + 11 * x_5 * x_2 + 9 * x_5 * x_3 + 8 * x_5 * x_4 + 33 * x_5 * x_5) (by decide) h_scaled
 end Plucker3S222SOS6
 
-/-! ## SECTION III — 4 LIVE GOJO LAGRANGIAN SYMPLECTIC CONSERVATION THEOREMS -/
+/-! ## SECTION III — 4 LIVE HOLIDAY LAGRANGIAN SYMPLECTIC CONSERVATION THEOREMS -/
 
 namespace ZeroRowVerCapLagrangian
 -- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
@@ -280,7 +280,7 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 end Plucker3S222Lagrangian
 
-/-! ## SECTION IV — AXIOM AUDIT FOR ALL LIVE GOJO THEOREMS -/
+/-! ## SECTION IV — AXIOM AUDIT FOR ALL LIVE HOLIDAY THEOREMS -/
 
 #print axioms r2_plethysm_sym3_sym2_decomposition
 #print axioms r2_sym2_lambda3_plucker_kernel_identity
@@ -292,11 +292,11 @@ end Plucker3S222Lagrangian
 #print axioms r2_corank2_sub_mignon_ressayre_gap
 #print axioms r2_10_false_zerorow_ver_dominates_ambient_disproof
 #print axioms r2_zerorow_ver_threshold_factorization
-#print axioms ZeroRowVer9SOS6.gojo_zerorow_ver9_sos6
-#print axioms Plucker3S222SOS6.gojo_plucker3_s222_sos6
+#print axioms ZeroRowVer9SOS6.holiday_zerorow_ver9_sos6
+#print axioms Plucker3S222SOS6.holiday_plucker3_s222_sos6
 #print axioms ZeroRowVerCapLagrangian.recovered_hamiltonian_symplectic_conservation
 #print axioms ZeroRowVerCapLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
 #print axioms Plucker3S222Lagrangian.recovered_hamiltonian_symplectic_conservation
 #print axioms Plucker3S222Lagrangian.quadratic_hamiltonian_symplectic_flow_conservation
 
-end GojoVPvsVNPRound2Master
+end HolidayVPvsVNPRound2Master

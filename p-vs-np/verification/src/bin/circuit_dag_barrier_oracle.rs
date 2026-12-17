@@ -23,7 +23,7 @@
 //!
 //! CLI:
 //!   circuit_dag_barrier_oracle                                         (full sweep + trajectories + Gram)
-//!   circuit_dag_barrier_oracle --query-dag <n> <fanout_x10> [seed=777] (single-line JSON for Gojo loop)
+//!   circuit_dag_barrier_oracle --query-dag <n> <fanout_x10> [seed=777] (single-line JSON for Holiday loop)
 
 use std::env;
 

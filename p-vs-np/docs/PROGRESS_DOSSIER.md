@@ -2,7 +2,7 @@
 
 ## 1. Overarching Problem & Architecture
 
-The **P vs NP** problem asks whether every language decidable in nondeterministic polynomial time is decidable in deterministic polynomial time. Rather than attempting a single-shot proof or re-proving textbook finite-$n$ checks, this archive documents an ongoing, multi-round autonomous research campaign driven strictly by the pure-numeric / zero-LLM **Gojo** engine (`tokens_seen_by_core = 0`), paired with zero-dependency Pure-Rust (`-O`) exact algebraic/computational oracles and local **Lean 4 + Mathlib4 (`v4.36.0`)** kernel verification (`0 sorry`, `0 warnings`, clean `#print axioms`).
+The **P vs NP** problem asks whether every language decidable in nondeterministic polynomial time is decidable in deterministic polynomial time. Rather than attempting a single-shot proof or re-proving textbook finite-$n$ checks, this archive documents an ongoing, multi-round autonomous research campaign driven strictly by the pure-numeric / zero-LLM **Holiday** engine (`tokens_seen_by_core = 0`), paired with zero-dependency Pure-Rust (`-O`) exact algebraic/computational oracles and local **Lean 4 + Mathlib4 (`v4.36.0`)** kernel verification (`0 sorry`, `0 warnings`, clean `#print axioms`).
 
 Work is organized across **Foundation** suites plus **three parallel hard open sub-frontiers**:
 1. **Front #1 (`VP vs VNP` — Valiant's Permanent vs. Determinant Conjecture):** Pushing beyond Mignon–Ressayre's $\Omega(n^2)$ flattening wall into non-flattening GCT invariants (apolar Betti numbers, stabilizer Lie algebras, nonlinear Veronese/Plücker Hessian syzygies, Log-Hessian Killing-orthogonality, Killing-orthogonal ABPs, and singular-locus strength bottlenecks).
@@ -11,13 +11,13 @@ Work is organized across **Foundation** suites plus **three parallel hard open s
 
 ---
 
-## 2. Formal Lean 4 Verification Summary (454 Live Gojo Theorems, `0 sorry`)
+## 2. Formal Lean 4 Verification Summary (469 Live Holiday Theorems, `0 sorry`)
 
-Every theorem across all **26 Lean 4 modules** in `lean/PvsNP/` was proved live by Gojo (`tokens_seen_by_core = 0`, zero hand-written proofs) and locally audited via `lake env lean` (`rc = 0`, `0` warnings, `0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only):
+Every theorem across all **27 Lean 4 modules** in `lean/PvsNP/` was proved live by Holiday (`tokens_seen_by_core = 0`, zero hand-written proofs) and locally audited via `lake env lean` (`rc = 0`, `0` warnings, `0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only):
 
 ### A. Foundation (`PvsNP.Foundation.*` — 7 Modules, 162 Theorems)
 - `PnPSubproblems.lean` (22), `FullPnPLadder.lean` (54), `HardPnPWalls.lean` (40): Formalized structural barriers (relativization, Razborov–Rudich natural proofs, algebrization), conditional separation bridges, exact $\Theta(n^5)$ padding-resilient `SPD_{n-2,1}` rank gap $4\binom{n}{2}\binom{n}{3}$, and `6×6` integer $LDL^T$ SOS positivity certificates.
-- `VPvsVNPWitness.lean` (10), `VPvsVNPNonFlat.lean` (12), `VPvsVNPAutonomous.lean` (12), `VPvsVNPCorank2.lean` (12): Cubic Koszul $p=2$ beating Mignon–Ressayre at $n=3$ (`85 > 72`, exact Grenet `m=7`); exact apolar Betti homological balance $\dim I_3 + \beta_{1,3} = N\dim I_2 + \beta_{0,3}$; exact $\mathrm{SL}_2\times\mathrm{SL}_2\times\mathrm{GL}_r$ Corank-2 orbit-dimension law $4Nr - r^2 - 6$; 12-var Cauchy–Binet $r=3$ identity; quantified 2-arg `¬ ∃` LSC and USC `VP ≠ VNP` separation templates; autonomous Gojo counterexample disproofs.
+- `VPvsVNPWitness.lean` (10), `VPvsVNPNonFlat.lean` (12), `VPvsVNPAutonomous.lean` (12), `VPvsVNPCorank2.lean` (12): Cubic Koszul $p=2$ beating Mignon–Ressayre at $n=3$ (`85 > 72`, exact Grenet `m=7`); exact apolar Betti homological balance $\dim I_3 + \beta_{1,3} = N\dim I_2 + \beta_{0,3}$; exact $\mathrm{SL}_2\times\mathrm{SL}_2\times\mathrm{GL}_r$ Corank-2 orbit-dimension law $4Nr - r^2 - 6$; 12-var Cauchy–Binet $r=3$ identity; quantified 2-arg `¬ ∃` LSC and USC `VP ≠ VNP` separation templates; autonomous Holiday counterexample disproofs.
 
 ### B. Front #1: `VP vs VNP` (`PvsNP.Front1_VPvsVNP.*` — 6 Modules, 96 Theorems)
 - **`Round1_Corank3Plucker.lean` (18):** Complete stabilizer Lie algebra classification of all 3 maximal Atkinson–Lloyd/Dieudonné Corank-3 strata (`C3-Skew`: $2r^2+5r+9$, `C3-ZeroRow`: $(5r^2+r+24)/2$, `C3-Block22`: $r^2+2r+8$); 6-conjunct $\operatorname{adj}(A) = aa^T$; 9-var cross-product and 11-var Cramer gauge symmetries; 8-var $\mathrm{Gr}(2,4)$ Plücker quadric; $\mathrm{Sym}^2(\mathrm{Sym}^2) = \mathbb{S}_{(4)}\oplus\mathbb{S}_{(2,2)}$ plethysm.
@@ -27,12 +27,13 @@ Every theorem across all **26 Lean 4 modules** in `lean/PvsNP/` was proved live 
 - **`Round5_StrengthJacYoung.lean` (16):** 16-var Leibniz singular-locus Hessian rank $\le 2w_2$ identity; 8-var Pfaffian–Plücker vanishing explaining `sHrk(Det_4) = 4 < 8 = sHrk(Perm_4)`; exact triple-bottleneck theorem pushing `m*(4)` to `13` ($w_1,w_2,w_3 \ge 4 \implies m \ge 13$); Euler singular-Hessian nullity; quantified superpolynomial strength `VP ≠ VNP` separation.
 - **`Round6_SingPencilOrderK.lean` (16):** `Finset.range` universal $n$-layer bound $n^2 - n + 1$; exact irreducibility identity $1 + 2n + (n-3)(n+1) = n^2 - 2$ beating $2\times$ Mignon–Ressayre; **exact `Perm_4` $m^*(4) \ge 14$ (only `1` short of Grenet `15`!) and `Perm_5` $m^*(5) \ge 23$** via DDF irreducibility of $\det(Q_{\mathrm{Perm}_n})$; 8-var $\det(B_1 B_2) = \det B_1 \det B_2$; 6-var Heron-type symmetric zero-diagonal $\det(Q_{\mathrm{Perm}_4})$ identity; cubic $\Omega(n^3)$ binomial-layer separation.
 
-### C. Front #2: `NEXP ⊄ TC⁰` (`PvsNP.Front2_NEXPvsTC0.*` — 5 Modules, 78 Theorems)
+### C. Front #2: `NEXP ⊄ TC⁰` (`PvsNP.Front2_NEXPvsTC0.*` — 6 Modules, 93 Theorems)
 - **`Round1_WeightDichotomy.lean` (16):** Quantified Williams `#SAT` & spectral-$L_1$ `¬ ∃` non-containment bridges; Parseval + Markov weight-independent concentration; Peres depth-2 influence induction; Fibonacci Cassini margin identity; halfspace pruning soundness.
 - **`Round2_RegularMaj2Barrier.lean` (16):** Polynomial-method batch-eval `#SAT` speedup; quantified regular-wire `NEXP ⊄ THR∘THR` bridge; 7-var Hadamard $\mathrm{IP}_2$ Lindsey isometry; communication-rank subadditivity induction; Kane–Williams quadratic restriction leaf-savings induction.
 - **`Round3_WilliamsCappNewman.lean` (15):** Williams `< 1/6` `CAPP` $\implies$ `NEXP ⊄ THR∘THR`; Newman degree-2/3 rational sign identities; Chebyshev degree-3 double-root factorization; common-denominator degree accumulation $D(k) = kd$ induction; multi-gate hybrid `CAPP` telescope.
 - **`Round4_ExpSumRankCapp.lean` (15):** Brahmagupta–Euler rank-1 complex exponential factorization; linear-in-$k$ rank accumulation $R(k) \le 2kT$ bypassing $\prod_j D_j$ blowup; cubic top-gate batch cost beating $2^n$; stable-rank Frobenius concentration.
 - **`Round5_LaplaceNewmanUnified.lean` (16):** 2-pole & 3-pole odd Newman/Zolotarev partial-fraction identities; linear-in-$k$ multi-scale rank $2kL$; dyadic pole-scale sum induction; Eckart–Young SVD truncation `< 1/6` `CAPP` triangle bound; 99%-energy tail bound.
+- **`Round6_ServedioDepth3.lean` (15):** Servedio critical-index tail-energy decay & leaf-error induction; leaf-probability `Finset.range` telescope; batch work beating brute force; quantified 2-arg `¬ ∃` arbitrary-weight `NEXP ⊄ THR∘THR` & Depth-3 `NEXP ⊄ TC⁰₃` separations; 3-layer compositional Lipschitz bound; poly-middle rank beating Jacobi–Anger sine explosion (`20.8% → 20.6%` zero rank growth across 30/30 Depth-3 architectures).
 
 ### D. Front #3: Superlinear Boolean Circuit Barrier (`PvsNP.Front3_CircuitBarrier.*` — 8 Modules, 118 Theorems)
 - **`Round1_NonAdditiveDAG.lean` (16):** Inductive linear gate-elimination engine; `Finset.range` quadratic & cubic sums; 4-node Cauchy–Schwarz wire-sharing SOS & exact 6-pair variance excess; hub quadratic-vs-linear separation; `HasDerivAt` bottleneck cut-energy growth.
@@ -58,7 +59,7 @@ Every theorem across all **26 Lean 4 modules** in `lean/PvsNP/` was proved live 
 | **Front #2 (`NEXP ⊄ TC⁰`)** | Weight dichotomy on `#SAT` pruning ($n=14, k=16$) | Balanced `23.16%` vs Fibonacci `76.14%` (`3.29×` higher) |
 | **Front #2 (`NEXP ⊄ TC⁰`)** | Newman degree-4 rational `CAPP` error up to $n=14, k=56$ (`72/72` rows) | **`0.0000–0.1578 < 1/6`** (including all 24 adversarial GHR ladders) |
 | **Front #2 (`NEXP ⊄ TC⁰`)** | Unified Multi-Scale Laplace–Newman `CAPP` on GHR ($n=14, k=28, L=3$) | **`0.0189 << 1/6`** (vs `0.499` uniform Fourier FAIL), **`21×–32×` SVD compression** |
-| **Front #2 (`NEXP ⊄ TC⁰`)** | Unified Laplace–Newman `CAPP` on mixed Fibonacci+balanced (`bias=4`, `24/24`) | **`0.0253–0.0787 << 1/6`** up to $n=14, k=56$ |
+| **Front #2 (`NEXP ⊄ TC⁰`)** | Servedio + Laplace–Newman on $2^n$ carry-chain hybrids (`16/16`) & Depth-3 `TC⁰₃` (`30/30`) | Carry `CAPP = 0.0173–0.0510 << 1/6`; Depth-3 poly-middle `CAPP = 0.019–0.110 < 1/6`, **`18.5%–29.7%` 99%-SVD rank** (`3.4×–5.4×` compression) |
 | **Front #3 (Circuits)** | Exact $\mathbb{F}_2$ idempotence capacity $Q_{\max}(n, m)$ at `n=12, m=5` | **`56`** $= 2^6 - 5 - 3$ (beats $\binom{10}{2} = 45$ by `+11`) |
 | **Front #3 (Circuits)** | Exact circuit-manifold tangent & gauge law over $\mathbb{F}_{101}$ (`22/22` exact) | `dim g = 4m`, `tang = 249 < 256` at `n=8, m=10 > n`; `219/1024` at `n=10, m=8` |
 | **Front #3 (Circuits)** | Constructive cubic witness in $I_3(\mathcal{M}_{n,1})$ (`32/32` unseen) | Unique `dim I_3 = 1/165` ($\det B_{3\times 3} = 0$), witnesses `Hybrid_M3xExp`, `IP_6`, `RandBool` OUT |

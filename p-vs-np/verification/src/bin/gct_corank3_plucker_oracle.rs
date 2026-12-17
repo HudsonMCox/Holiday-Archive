@@ -19,7 +19,7 @@
 //   Benchmarked across Perm_4 vs Det_4 (N=16), Perm_5 vs Det_5 (N=20), Full-Poly Perm_5/Det_5 (N=25),
 //   Corank-2 Det_m, and all Corank-3 Det_m strata!
 //
-// CLI active-query mode for Gojo /v2/unified/epistemic:
+// CLI active-query mode for Holiday /v2/unified/epistemic:
 //   --query-corank3 <m> <slice_rank> [n_vars=20] [seed=777] [mode=skew|zerorow|block22]
 
 use std::collections::HashMap;
@@ -853,7 +853,7 @@ fn main() {
         return;
     }
 
-    // Active closed-loop query mode for Gojo /v2/unified/epistemic:
+    // Active closed-loop query mode for Holiday /v2/unified/epistemic:
     //   --query-corank3 <m> <slice_rank> [n_vars=20] [seed=777] [mode=skew|zerorow|block22]
     if args.len() >= 4 && args[1] == "--query-corank3" {
         let m: usize = args[2].parse().unwrap_or(6).clamp(4, 16);

@@ -1,7 +1,7 @@
 /-
-  GOJO VP vs VNP GENERAL CORANK-2 & STRASSEN-COMMUTATOR MASTER (`GojoVPvsVNPCorank2Master.lean`)
+  HOLIDAY VP vs VNP GENERAL CORANK-2 & STRASSEN-COMMUTATOR MASTER (`HolidayVPvsVNPCorank2Master.lean`)
   ===============================================================================================
-  Auto-assembled strictly from LIVE UPGRADED Gojo (`Gojo-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
+  Auto-assembled strictly from LIVE UPGRADED Holiday (`Holiday-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
   verification logs grounded in exact F_101 measurements across general (non-nilpotent!) Det_m
   slices and corank-2 quartic jets J_4^(k=2) = det(B_{2 x (m-2)} C_{(m-2) x 2}):
     - Exact SL_2 x SL_2 x GL_r stabilizer law (r = m - 2 >= 3):
@@ -11,7 +11,7 @@
     - Exact full-poly Jacobi Hessian Strassen commutator map across Perm_3..5, Det_3..5,
       Grenet 7x7 (8/8 exact 10x10 Hessian match), and homogeneous GenLin Det_m (m = 4..16).
 
-  Contents (12 Live Gojo Zero-LLM Theorems, ZERO hand-written proofs):
+  Contents (12 Live Holiday Zero-LLM Theorems, ZERO hand-written proofs):
     - Section I:   6 Mode-2 Big-Leap Zero-LLM Lean 4 + Mathlib4 Theorems
     - Section II:  2 Mode-1 DirectAstBridgeV17 6x6 Integer LDL^T SOS Positivity Certificates
     - Section III: 4 LagrangianExtractorV18 Auto-Synthesized Symplectic Conservation Theorems
@@ -24,44 +24,44 @@ import Mathlib.Tactic
 
 open scoped BigOperators
 
-namespace GojoVPvsVNPCorank2Master
+namespace HolidayVPvsVNPCorank2Master
 
-/-! ## SECTION I — 6 LIVE UPGRADED-GOJO MODE-2 BIG-LEAP THEOREMS -/
+/-! ## SECTION I — 6 LIVE UPGRADED-HOLIDAY MODE-2 BIG-LEAP THEOREMS -/
 
--- [LIVE GOJO - c2_01_corank2_stabilizer_exact_formula]
+-- [LIVE HOLIDAY - c2_01_corank2_stabilizer_exact_formula]
 /-- World-First Witness Engine [alg_ring] -/
 theorem c2_corank2_stabilizer_exact_formula (N r : ℝ) : N ^ 2 - (N * (N - 4 * r) + r ^ 2 + 6) = 4 * N * r - r ^ 2 - 6 := by
   ring
 
--- [LIVE GOJO - c2_04_lsc_orbit_dim_vp_ne_vnp]
+-- [LIVE HOLIDAY - c2_04_lsc_orbit_dim_vp_ne_vnp]
 theorem c2_lsc_orbit_dim_vp_ne_vnp (orb_p orb_d dc : ℕ → ℕ) (hlsc : ∀ n m : ℕ, dc n ≤ m → orb_p n ≤ orb_d m) (hgap : ∀ k c : ℕ, ∃ n : ℕ, orb_d (c * (n ^ k + 1)) < orb_p n) : ¬ ∃ k c : ℕ, ∀ n : ℕ, dc n ≤ c * (n ^ k + 1) := by
   rintro ⟨k, c, h⟩
   obtain ⟨n, hn⟩ := hgap k c
   have _hu := hlsc n _ (h n)
   omega
 
--- [LIVE GOJO - c2_05_usc_apolar_betti_vp_ne_vnp]
+-- [LIVE HOLIDAY - c2_05_usc_apolar_betti_vp_ne_vnp]
 theorem c2_usc_apolar_betti_vp_ne_vnp (b_perm b_det dc : ℕ → ℕ) (husc : ∀ n m : ℕ, dc n ≤ m → b_det m ≤ b_perm n) (hgap : ∀ k c : ℕ, ∃ n : ℕ, b_perm n < b_det (c * (n ^ k + 1))) : ¬ ∃ k c : ℕ, ∀ n : ℕ, dc n ≤ c * (n ^ k + 1) := by
   rintro ⟨k, c, h⟩
   obtain ⟨n, hn⟩ := hgap k c
   have _hu := husc n _ (h n)
   omega
 
--- [LIVE GOJO - c2_08_quartic_compression_amgm_nonneg]
+-- [LIVE HOLIDAY - c2_08_quartic_compression_amgm_nonneg]
 theorem c2_quartic_compression_amgm_nonneg (p0 q0 : ℝ) (hp : 0 ≤ p0) (hq : 0 ≤ q0) : 16 * p0 ^ 2 * q0 ^ 2 ≤ (p0 + q0) ^ 4 := by
   nlinarith [sq_nonneg (p0 - q0), mul_nonneg (mul_nonneg (by assumption : 0 ≤ p0) (by assumption : 0 ≤ q0)) (sq_nonneg (p0 - q0))]
 
--- [LIVE GOJO - c2_09_corank2_cauchy_binet_12var]
+-- [LIVE HOLIDAY - c2_09_corank2_cauchy_binet_12var]
 /-- World-First Witness Engine [alg_ring] -/
 theorem c2_corank2_cauchy_binet_12var (b11 b12 b13 b21 b22 b23 c11 c12 c21 c22 c31 c32 : ℝ) : (b11 * c11 + b12 * c21 + b13 * c31) * (b21 * c12 + b22 * c22 + b23 * c32) - (b11 * c12 + b12 * c22 + b13 * c32) * (b21 * c11 + b22 * c21 + b23 * c31) = (b11 * b22 - b12 * b21) * (c11 * c22 - c12 * c21) + (b11 * b23 - b13 * b21) * (c11 * c32 - c12 * c31) + (b12 * b23 - b13 * b22) * (c21 * c32 - c22 * c31) := by
   ring
 
--- [LIVE GOJO - c2_10_skew_3x3_det_zero]
+-- [LIVE HOLIDAY - c2_10_skew_3x3_det_zero]
 /-- World-First Witness Engine [alg_ring] -/
 theorem c2_skew_3x3_det_zero (a b c : ℝ) : 0 * (0 * 0 - c * (-c)) - a * ((-a) * 0 - c * (-b)) + b * ((-a) * (-c) - 0 * (-b)) = 0 := by
   ring
 
-/-! ## SECTION II — 2 LIVE GOJO MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
+/-! ## SECTION II — 2 LIVE HOLIDAY MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
 
 namespace Corank2StratumSOS6
 -- Auto-compiled by Yggdrasil DirectAstBridgeV17 (Zero-LLM, Zero-Mathlib, Complete Proof)
@@ -87,7 +87,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_corank2_stratum_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (46 * x_0 * x_0 + 18 * x_0 * x_1 + 16 * x_0 * x_2 + 22 * x_0 * x_3 + 14 * x_0 * x_4 + 12 * x_0 * x_5 + 18 * x_1 * x_0 + 40 * x_1 * x_1 + 14 * x_1 * x_2 + 18 * x_1 * x_3 + 12 * x_1 * x_4 + 10 * x_1 * x_5 + 16 * x_2 * x_0 + 14 * x_2 * x_1 + 38 * x_2 * x_2 + 16 * x_2 * x_3 + 12 * x_2 * x_4 + 10 * x_2 * x_5 + 22 * x_3 * x_0 + 18 * x_3 * x_1 + 16 * x_3 * x_2 + 52 * x_3 * x_3 + 18 * x_3 * x_4 + 16 * x_3 * x_5 + 14 * x_4 * x_0 + 12 * x_4 * x_1 + 12 * x_4 * x_2 + 18 * x_4 * x_3 + 36 * x_4 * x_4 + 14 * x_4 * x_5 + 12 * x_5 * x_0 + 10 * x_5 * x_1 + 10 * x_5 * x_2 + 16 * x_5 * x_3 + 14 * x_5 * x_4 + 34 * x_5 * x_5) := by
+theorem holiday_corank2_stratum_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (46 * x_0 * x_0 + 18 * x_0 * x_1 + 16 * x_0 * x_2 + 22 * x_0 * x_3 + 14 * x_0 * x_4 + 12 * x_0 * x_5 + 18 * x_1 * x_0 + 40 * x_1 * x_1 + 14 * x_1 * x_2 + 18 * x_1 * x_3 + 12 * x_1 * x_4 + 10 * x_1 * x_5 + 16 * x_2 * x_0 + 14 * x_2 * x_1 + 38 * x_2 * x_2 + 16 * x_2 * x_3 + 12 * x_2 * x_4 + 10 * x_2 * x_5 + 22 * x_3 * x_0 + 18 * x_3 * x_1 + 16 * x_3 * x_2 + 52 * x_3 * x_3 + 18 * x_3 * x_4 + 16 * x_3 * x_5 + 14 * x_4 * x_0 + 12 * x_4 * x_1 + 12 * x_4 * x_2 + 18 * x_4 * x_3 + 36 * x_4 * x_4 + 14 * x_4 * x_5 + 12 * x_5 * x_0 + 10 * x_5 * x_1 + 10 * x_5 * x_2 + 16 * x_5 * x_3 + 14 * x_5 * x_4 + 34 * x_5 * x_5) := by
   have h_id : 3335389933953105 * (46 * x_0 * x_0 + 18 * x_0 * x_1 + 16 * x_0 * x_2 + 22 * x_0 * x_3 + 14 * x_0 * x_4 + 12 * x_0 * x_5 + 18 * x_1 * x_0 + 40 * x_1 * x_1 + 14 * x_1 * x_2 + 18 * x_1 * x_3 + 12 * x_1 * x_4 + 10 * x_1 * x_5 + 16 * x_2 * x_0 + 14 * x_2 * x_1 + 38 * x_2 * x_2 + 16 * x_2 * x_3 + 12 * x_2 * x_4 + 10 * x_2 * x_5 + 22 * x_3 * x_0 + 18 * x_3 * x_1 + 16 * x_3 * x_2 + 52 * x_3 * x_3 + 18 * x_3 * x_4 + 16 * x_3 * x_5 + 14 * x_4 * x_0 + 12 * x_4 * x_1 + 12 * x_4 * x_2 + 18 * x_4 * x_3 + 36 * x_4 * x_4 + 14 * x_4 * x_5 + 12 * x_5 * x_0 + 10 * x_5 * x_1 + 10 * x_5 * x_2 + 16 * x_5 * x_3 + 14 * x_5 * x_4 + 34 * x_5 * x_5) = 290033907300270 * ((23 * x_0 + 9 * x_1 + 8 * x_2 + 11 * x_3 + 7 * x_4 + 6 * x_5) * (23 * x_0 + 9 * x_1 + 8 * x_2 + 11 * x_3 + 7 * x_4 + 6 * x_5)) + 765260969130 * ((379 * x_1 + 89 * x_2 + 108 * x_3 + 75 * x_4 + 61 * x_5) * (379 * x_1 + 89 * x_2 + 108 * x_3 + 75 * x_4 + 61 * x_5)) + 3033609495 * ((5802 * x_2 + 1164 * x_3 + 1061 * x_4 + 868 * x_5) * (5802 * x_2 + 1164 * x_3 + 1061 * x_4 + 868 * x_5)) + 379764822 * ((18165 * x_3 + 4024 * x_4 + 3786 * x_5) * (18165 * x_3 + 4024 * x_4 + 3786 * x_5)) + 193874797 * ((21783 * x_4 + 5312 * x_5) * (21783 * x_4 + 5312 * x_5)) + 86914803498898760 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 290033907300270 * ((23 * x_0 + 9 * x_1 + 8 * x_2 + 11 * x_3 + 7 * x_4 + 6 * x_5) * (23 * x_0 + 9 * x_1 + 8 * x_2 + 11 * x_3 + 7 * x_4 + 6 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -126,7 +126,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_fullpoly_comm_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (44 * x_0 * x_0 + 16 * x_0 * x_1 + 20 * x_0 * x_2 + 14 * x_0 * x_3 + 12 * x_0 * x_4 + 14 * x_0 * x_5 + 16 * x_1 * x_0 + 38 * x_1 * x_1 + 16 * x_1 * x_2 + 12 * x_1 * x_3 + 10 * x_1 * x_4 + 12 * x_1 * x_5 + 20 * x_2 * x_0 + 16 * x_2 * x_1 + 48 * x_2 * x_2 + 18 * x_2 * x_3 + 14 * x_2 * x_4 + 16 * x_2 * x_5 + 14 * x_3 * x_0 + 12 * x_3 * x_1 + 18 * x_3 * x_2 + 36 * x_3 * x_3 + 12 * x_3 * x_4 + 14 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 14 * x_4 * x_2 + 12 * x_4 * x_3 + 32 * x_4 * x_4 + 10 * x_4 * x_5 + 14 * x_5 * x_0 + 12 * x_5 * x_1 + 16 * x_5 * x_2 + 14 * x_5 * x_3 + 10 * x_5 * x_4 + 34 * x_5 * x_5) := by
+theorem holiday_fullpoly_comm_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (44 * x_0 * x_0 + 16 * x_0 * x_1 + 20 * x_0 * x_2 + 14 * x_0 * x_3 + 12 * x_0 * x_4 + 14 * x_0 * x_5 + 16 * x_1 * x_0 + 38 * x_1 * x_1 + 16 * x_1 * x_2 + 12 * x_1 * x_3 + 10 * x_1 * x_4 + 12 * x_1 * x_5 + 20 * x_2 * x_0 + 16 * x_2 * x_1 + 48 * x_2 * x_2 + 18 * x_2 * x_3 + 14 * x_2 * x_4 + 16 * x_2 * x_5 + 14 * x_3 * x_0 + 12 * x_3 * x_1 + 18 * x_3 * x_2 + 36 * x_3 * x_3 + 12 * x_3 * x_4 + 14 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 14 * x_4 * x_2 + 12 * x_4 * x_3 + 32 * x_4 * x_4 + 10 * x_4 * x_5 + 14 * x_5 * x_0 + 12 * x_5 * x_1 + 16 * x_5 * x_2 + 14 * x_5 * x_3 + 10 * x_5 * x_4 + 34 * x_5 * x_5) := by
   have h_id : 1594761410786313 * (44 * x_0 * x_0 + 16 * x_0 * x_1 + 20 * x_0 * x_2 + 14 * x_0 * x_3 + 12 * x_0 * x_4 + 14 * x_0 * x_5 + 16 * x_1 * x_0 + 38 * x_1 * x_1 + 16 * x_1 * x_2 + 12 * x_1 * x_3 + 10 * x_1 * x_4 + 12 * x_1 * x_5 + 20 * x_2 * x_0 + 16 * x_2 * x_1 + 48 * x_2 * x_2 + 18 * x_2 * x_3 + 14 * x_2 * x_4 + 16 * x_2 * x_5 + 14 * x_3 * x_0 + 12 * x_3 * x_1 + 18 * x_3 * x_2 + 36 * x_3 * x_3 + 12 * x_3 * x_4 + 14 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 14 * x_4 * x_2 + 12 * x_4 * x_3 + 32 * x_4 * x_4 + 10 * x_4 * x_5 + 14 * x_5 * x_0 + 12 * x_5 * x_1 + 16 * x_5 * x_2 + 14 * x_5 * x_3 + 10 * x_5 * x_4 + 34 * x_5 * x_5) = 144978310071483 * ((22 * x_0 + 8 * x_1 + 10 * x_2 + 7 * x_3 + 6 * x_4 + 7 * x_5) * (22 * x_0 + 8 * x_1 + 10 * x_2 + 7 * x_3 + 6 * x_4 + 7 * x_5)) + 1638172995158 * ((177 * x_1 + 48 * x_2 + 38 * x_3 + 31 * x_4 + 38 * x_5) * (177 * x_1 + 48 * x_2 + 38 * x_3 + 31 * x_4 + 38 * x_5)) + 50148152913 * ((1078 * x_2 + 288 * x_3 + 207 * x_4 + 229 * x_5) * (1078 * x_2 + 288 * x_3 + 207 * x_4 + 229 * x_5)) + 22216273 * ((44393 * x_3 + 8242 * x_4 + 9683 * x_5) * (44393 * x_3 + 8242 * x_4 + 9683 * x_5)) + 286209 * ((376547 * x_4 + 35061 * x_5) * (376547 * x_4 + 35061 * x_5)) + 39687771858662004 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 144978310071483 * ((22 * x_0 + 8 * x_1 + 10 * x_2 + 7 * x_3 + 6 * x_4 + 7 * x_5) * (22 * x_0 + 8 * x_1 + 10 * x_2 + 7 * x_3 + 6 * x_4 + 7 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -141,7 +141,7 @@ theorem gojo_fullpoly_comm_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (
   exact ultron_sos_cert_pos_of_mul 1594761410786313 (44 * x_0 * x_0 + 16 * x_0 * x_1 + 20 * x_0 * x_2 + 14 * x_0 * x_3 + 12 * x_0 * x_4 + 14 * x_0 * x_5 + 16 * x_1 * x_0 + 38 * x_1 * x_1 + 16 * x_1 * x_2 + 12 * x_1 * x_3 + 10 * x_1 * x_4 + 12 * x_1 * x_5 + 20 * x_2 * x_0 + 16 * x_2 * x_1 + 48 * x_2 * x_2 + 18 * x_2 * x_3 + 14 * x_2 * x_4 + 16 * x_2 * x_5 + 14 * x_3 * x_0 + 12 * x_3 * x_1 + 18 * x_3 * x_2 + 36 * x_3 * x_3 + 12 * x_3 * x_4 + 14 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 14 * x_4 * x_2 + 12 * x_4 * x_3 + 32 * x_4 * x_4 + 10 * x_4 * x_5 + 14 * x_5 * x_0 + 12 * x_5 * x_1 + 16 * x_5 * x_2 + 14 * x_5 * x_3 + 10 * x_5 * x_4 + 34 * x_5 * x_5) (by decide) h_scaled
 end FullPolyCommSOS6
 
-/-! ## SECTION III — 4 LIVE GOJO LAGRANGIAN SYMPLECTIC CONSERVATION THEOREMS -/
+/-! ## SECTION III — 4 LIVE HOLIDAY LAGRANGIAN SYMPLECTIC CONSERVATION THEOREMS -/
 
 namespace Corank2OrbitLagrangian
 -- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
@@ -247,7 +247,7 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 end Corank2StabLagrangian
 
-/-! ## SECTION IV — AXIOM AUDIT FOR ALL LIVE GOJO THEOREMS -/
+/-! ## SECTION IV — AXIOM AUDIT FOR ALL LIVE HOLIDAY THEOREMS -/
 
 #print axioms c2_corank2_stabilizer_exact_formula
 #print axioms c2_lsc_orbit_dim_vp_ne_vnp
@@ -255,11 +255,11 @@ end Corank2StabLagrangian
 #print axioms c2_quartic_compression_amgm_nonneg
 #print axioms c2_corank2_cauchy_binet_12var
 #print axioms c2_skew_3x3_det_zero
-#print axioms Corank2StratumSOS6.gojo_corank2_stratum_sos6
-#print axioms FullPolyCommSOS6.gojo_fullpoly_comm_sos6
+#print axioms Corank2StratumSOS6.holiday_corank2_stratum_sos6
+#print axioms FullPolyCommSOS6.holiday_fullpoly_comm_sos6
 #print axioms Corank2OrbitLagrangian.recovered_hamiltonian_symplectic_conservation
 #print axioms Corank2OrbitLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
 #print axioms Corank2StabLagrangian.recovered_hamiltonian_symplectic_conservation
 #print axioms Corank2StabLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
 
-end GojoVPvsVNPCorank2Master
+end HolidayVPvsVNPCorank2Master

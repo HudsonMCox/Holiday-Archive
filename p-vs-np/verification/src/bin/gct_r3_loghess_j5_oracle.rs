@@ -20,7 +20,7 @@
 //   across N = 16, 17, 20, 24 and m = 4..10 (both general D and rank-constrained/diagonal D),
 //   compared head-to-head against (1+z)*Perm_4 (N=17) and Perm_5(E_{55}+X) (N=24) & Perm_5(N=20)!
 //
-// CLI active-query mode for Gojo /v2/unified/epistemic:
+// CLI active-query mode for Holiday /v2/unified/epistemic:
 //   --query-r3 <m> <param> [mode=joint20|joint17|logdet10|logdet16] [seed=777]
 
 use std::env;
@@ -782,7 +782,7 @@ fn grad_perm5_at_e55(x24: &[i64]) -> (Vec<i64>, Vec<i64>) {
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active CLI query mode for Gojo /v2/unified/epistemic:
+    // Active CLI query mode for Holiday /v2/unified/epistemic:
     //   --query-r3 <m> <srk_or_diag> [mode=joint20|joint20diag|joint17|logdet10] [seed=777]
     if args.len() >= 4 && args[1] == "--query-r3" {
         let m: usize = args[2].parse().unwrap_or(6).clamp(4, 14);

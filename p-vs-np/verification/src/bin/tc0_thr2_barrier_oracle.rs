@@ -1,5 +1,5 @@
 // Exact THR o THR (#SAT Pruning, Walsh-Fourier Spectrum & Correlation Barrier) Oracle
-// Front #2 of P vs NP (NEXP not subset of TC^0) — Ground-Truth Evaluator for Gojo (:8799)
+// Front #2 of P vs NP (NEXP not subset of TC^0) — Ground-Truth Evaluator for Holiday (:8799)
 //
 // Evaluates exact Boolean truth tables on n in {6, 8, 10, 12, 14} inputs for depth-2 linear
 // threshold circuits THR o THR with k hidden gates (k = 2..16) across three weight regimes:

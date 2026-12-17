@@ -7,7 +7,7 @@
 //   PART 2: EXACT CORANK-2 QUARTIC JETS J_4^{(k=2)}(x) = det(B_{2 x (m-2)}(x) * C_{(m-2) x 2}(x))
 //           (general Cauchy-Binet stratum, NO nilpotency!) compared head-to-head against
 //           Perm_4 (N=16) and Perm_5 (N=20) on (h2, beta03, beta13, stab_dim, orbit_dim, hess_rk, comm_rk).
-//   CLI query mode: `--query-corank2 <m> <slice_rank> [n_vars=20] [seed=777]` for Gojo closed-loop epistemic!
+//   CLI query mode: `--query-corank2 <m> <slice_rank> [n_vars=20] [seed=777]` for Holiday closed-loop epistemic!
 
 use std::collections::HashMap;
 use std::env;
@@ -655,7 +655,7 @@ fn eval_hessian_j4(dmap: &HashMap<[u8; 4], i64>, n_vars: usize, x: &[i64]) -> Ve
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    // Active closed-loop query mode for Gojo /v2/unified/epistemic on Corank-2 Det_m jets:
+    // Active closed-loop query mode for Holiday /v2/unified/epistemic on Corank-2 Det_m jets:
     if args.len() >= 4 && args[1] == "--query-corank2" {
         let m: usize = args[2].parse().unwrap_or(8).clamp(4, 20);
         let srk: usize = args[3].parse().unwrap_or(12).clamp(2, 20);

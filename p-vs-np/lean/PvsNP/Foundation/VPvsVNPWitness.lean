@@ -1,7 +1,7 @@
 /-
-  GOJO VP vs VNP WITNESS HUNT MASTER (`GojoVPvsVNPWitnessMaster.lean`)
+  HOLIDAY VP vs VNP WITNESS HUNT MASTER (`HolidayVPvsVNPWitnessMaster.lean`)
   ====================================================================
-  Auto-assembled strictly from LIVE Gojo (`Gojo-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
+  Auto-assembled strictly from LIVE Holiday (`Holiday-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
   verification logs grounded in exact F_101 compiled-Rust measurements comparing
   Mulmuley-Sohoni padded z^{m-n} Perm_n against actual (n^2+1)-variable Det_m slices (m > n):
     - Exact Grenet 7x7 symbolic & F_101 check: Det_7(A_Grenet(X,z)) == z^4 Perm_3(X)
@@ -10,7 +10,7 @@
     - OOD TTT generalization n=3,4 -> unseen n=5,6: OOD AUC = 1.0000
     - Exact machine-precision Koszul p=2 Lagrangian (rms = 2.46e-15)
 
-  Contents (10 Live Gojo Zero-LLM Theorems, ZERO hand-written proofs):
+  Contents (10 Live Holiday Zero-LLM Theorems, ZERO hand-written proofs):
     - Section I:   4 Mode-2 Zero-LLM Lean 4 + Mathlib4 Theorems
     - Section II:  2 Mode-1 DirectAstBridgeV17 6x6 Integer LDL^T SOS Positivity Certificates
     - Section III: 4 LagrangianExtractorV18 Auto-Synthesized Symplectic Conservation Theorems
@@ -19,28 +19,28 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
-namespace GojoVPvsVNPWitnessMaster
+namespace HolidayVPvsVNPWitnessMaster
 
-/-! ## SECTION I — 4 LIVE GOJO MODE-2 VP vs VNP WITNESS-HUNT THEOREMS -/
+/-! ## SECTION I — 4 LIVE HOLIDAY MODE-2 VP vs VNP WITNESS-HUNT THEOREMS -/
 
--- [LIVE GOJO - vpvnp_02_cubic_koszul_beats_mr_at_n3]
+-- [LIVE HOLIDAY - vpvnp_02_cubic_koszul_beats_mr_at_n3]
 theorem vpvnp_cubic_koszul_beats_mr_at_n3 (dc_c1 : ℕ) (h_obstr : dc_c1 ≤ 6 → 85 ≤ 72) : 7 ≤ dc_c1 := by
   omega
 
--- [LIVE GOJO - vpvnp_03_cat2_quartic_implies_quadratic_dc]
+-- [LIVE HOLIDAY - vpvnp_03_cat2_quartic_implies_quadratic_dc]
 theorem vpvnp_cat2_quartic_implies_quadratic_dc (n m : ℕ) (hperm : n ^ 4 ≤ m ^ 2) : n ^ 2 ≤ m := by
   nlinarith
 
--- [LIVE GOJO - vpvnp_06_schur_complement_corank1_identity]
+-- [LIVE HOLIDAY - vpvnp_06_schur_complement_corank1_identity]
 theorem vpvnp_schur_complement_corank1_identity (u v w U : ℝ) (h1 : 1 + U ≠ 0) : (1 + U) * w - u * v = (1 + U) * (w - u * v / (1 + U)) := by
   grind
 
--- [LIVE GOJO - vpvnp_07_quartic_cat2_exact_formula]
+-- [LIVE HOLIDAY - vpvnp_07_quartic_cat2_exact_formula]
 theorem vpvnp_quartic_cat2_exact_formula (p q : ℝ) : (p * (p - 1) / 2) * (q * (q - 1) / 2) = p * (p - 1) * q * (q - 1) / 4 := by
   ring
 
 
-/-! ## SECTION II — 2 LIVE GOJO MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
+/-! ## SECTION II — 2 LIVE HOLIDAY MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
 
 namespace KoszulP2SOS6
 -- Auto-compiled by Yggdrasil DirectAstBridgeV17 (Zero-LLM, Zero-Mathlib, Complete Proof)
@@ -66,7 +66,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_vpvnp_koszul_p2_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (46 * x_0 * x_0 + 18 * x_0 * x_1 + 22 * x_0 * x_2 + 16 * x_0 * x_3 + 12 * x_0 * x_4 + 14 * x_0 * x_5 + 18 * x_1 * x_0 + 38 * x_1 * x_1 + 16 * x_1 * x_2 + 14 * x_1 * x_3 + 10 * x_1 * x_4 + 12 * x_1 * x_5 + 22 * x_2 * x_0 + 16 * x_2 * x_1 + 44 * x_2 * x_2 + 20 * x_2 * x_3 + 14 * x_2 * x_4 + 16 * x_2 * x_5 + 16 * x_3 * x_0 + 14 * x_3 * x_1 + 20 * x_3 * x_2 + 36 * x_3 * x_3 + 12 * x_3 * x_4 + 14 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 14 * x_4 * x_2 + 12 * x_4 * x_3 + 28 * x_4 * x_4 + 10 * x_4 * x_5 + 14 * x_5 * x_0 + 12 * x_5 * x_1 + 16 * x_5 * x_2 + 14 * x_5 * x_3 + 10 * x_5 * x_4 + 32 * x_5 * x_5) := by
+theorem holiday_vpvnp_koszul_p2_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (46 * x_0 * x_0 + 18 * x_0 * x_1 + 22 * x_0 * x_2 + 16 * x_0 * x_3 + 12 * x_0 * x_4 + 14 * x_0 * x_5 + 18 * x_1 * x_0 + 38 * x_1 * x_1 + 16 * x_1 * x_2 + 14 * x_1 * x_3 + 10 * x_1 * x_4 + 12 * x_1 * x_5 + 22 * x_2 * x_0 + 16 * x_2 * x_1 + 44 * x_2 * x_2 + 20 * x_2 * x_3 + 14 * x_2 * x_4 + 16 * x_2 * x_5 + 16 * x_3 * x_0 + 14 * x_3 * x_1 + 20 * x_3 * x_2 + 36 * x_3 * x_3 + 12 * x_3 * x_4 + 14 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 14 * x_4 * x_2 + 12 * x_4 * x_3 + 28 * x_4 * x_4 + 10 * x_4 * x_5 + 14 * x_5 * x_0 + 12 * x_5 * x_1 + 16 * x_5 * x_2 + 14 * x_5 * x_3 + 10 * x_5 * x_4 + 32 * x_5 * x_5) := by
   have h_id : 250383695870386650 * (46 * x_0 * x_0 + 18 * x_0 * x_1 + 22 * x_0 * x_2 + 16 * x_0 * x_3 + 12 * x_0 * x_4 + 14 * x_0 * x_5 + 18 * x_1 * x_0 + 38 * x_1 * x_1 + 16 * x_1 * x_2 + 14 * x_1 * x_3 + 10 * x_1 * x_4 + 12 * x_1 * x_5 + 22 * x_2 * x_0 + 16 * x_2 * x_1 + 44 * x_2 * x_2 + 20 * x_2 * x_3 + 14 * x_2 * x_4 + 16 * x_2 * x_5 + 16 * x_3 * x_0 + 14 * x_3 * x_1 + 20 * x_3 * x_2 + 36 * x_3 * x_3 + 12 * x_3 * x_4 + 14 * x_3 * x_5 + 12 * x_4 * x_0 + 10 * x_4 * x_1 + 14 * x_4 * x_2 + 12 * x_4 * x_3 + 28 * x_4 * x_4 + 10 * x_4 * x_5 + 14 * x_5 * x_0 + 12 * x_5 * x_1 + 16 * x_5 * x_2 + 14 * x_5 * x_3 + 10 * x_5 * x_4 + 32 * x_5 * x_5) = 21772495293077100 * ((23 * x_0 + 9 * x_1 + 11 * x_2 + 8 * x_3 + 6 * x_4 + 7 * x_5) * (23 * x_0 + 9 * x_1 + 11 * x_2 + 8 * x_3 + 6 * x_4 + 7 * x_5)) + 61158694643475 * ((356 * x_1 + 85 * x_2 + 89 * x_3 + 61 * x_4 + 75 * x_5) * (356 * x_1 + 85 * x_2 + 89 * x_3 + 61 * x_4 + 75 * x_5)) + 249185115465 * ((5645 * x_2 + 1869 * x_3 + 1245 * x_4 + 1379 * x_5) * (5645 * x_2 + 1869 * x_3 + 1245 * x_4 + 1379 * x_5)) + 1255998260 * ((70629 * x_3 + 11810 * x_4 + 13929 * x_5) * (70629 * x_3 + 11810 * x_4 + 13929 * x_5)) + 9244252 * ((766975 * x_4 + 95226 * x_5) * (766975 * x_4 + 95226 * x_5)) + 5800035848417426148 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 21772495293077100 * ((23 * x_0 + 9 * x_1 + 11 * x_2 + 8 * x_3 + 6 * x_4 + 7 * x_5) * (23 * x_0 + 9 * x_1 + 11 * x_2 + 8 * x_3 + 6 * x_4 + 7 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -105,7 +105,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_vpvnp_quartic_cat2_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (52 * x_0 * x_0 + 20 * x_0 * x_1 + 26 * x_0 * x_2 + 18 * x_0 * x_3 + 14 * x_0 * x_4 + 16 * x_0 * x_5 + 20 * x_1 * x_0 + 42 * x_1 * x_1 + 18 * x_1 * x_2 + 16 * x_1 * x_3 + 12 * x_1 * x_4 + 14 * x_1 * x_5 + 26 * x_2 * x_0 + 18 * x_2 * x_1 + 48 * x_2 * x_2 + 22 * x_2 * x_3 + 16 * x_2 * x_4 + 18 * x_2 * x_5 + 18 * x_3 * x_0 + 16 * x_3 * x_1 + 22 * x_3 * x_2 + 40 * x_3 * x_3 + 14 * x_3 * x_4 + 16 * x_3 * x_5 + 14 * x_4 * x_0 + 12 * x_4 * x_1 + 16 * x_4 * x_2 + 14 * x_4 * x_3 + 30 * x_4 * x_4 + 12 * x_4 * x_5 + 16 * x_5 * x_0 + 14 * x_5 * x_1 + 18 * x_5 * x_2 + 16 * x_5 * x_3 + 12 * x_5 * x_4 + 34 * x_5 * x_5) := by
+theorem holiday_vpvnp_quartic_cat2_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (52 * x_0 * x_0 + 20 * x_0 * x_1 + 26 * x_0 * x_2 + 18 * x_0 * x_3 + 14 * x_0 * x_4 + 16 * x_0 * x_5 + 20 * x_1 * x_0 + 42 * x_1 * x_1 + 18 * x_1 * x_2 + 16 * x_1 * x_3 + 12 * x_1 * x_4 + 14 * x_1 * x_5 + 26 * x_2 * x_0 + 18 * x_2 * x_1 + 48 * x_2 * x_2 + 22 * x_2 * x_3 + 16 * x_2 * x_4 + 18 * x_2 * x_5 + 18 * x_3 * x_0 + 16 * x_3 * x_1 + 22 * x_3 * x_2 + 40 * x_3 * x_3 + 14 * x_3 * x_4 + 16 * x_3 * x_5 + 14 * x_4 * x_0 + 12 * x_4 * x_1 + 16 * x_4 * x_2 + 14 * x_4 * x_3 + 30 * x_4 * x_4 + 12 * x_4 * x_5 + 16 * x_5 * x_0 + 14 * x_5 * x_1 + 18 * x_5 * x_2 + 16 * x_5 * x_3 + 12 * x_5 * x_4 + 34 * x_5 * x_5) := by
   have h_id : 280974642067985697 * (52 * x_0 * x_0 + 20 * x_0 * x_1 + 26 * x_0 * x_2 + 18 * x_0 * x_3 + 14 * x_0 * x_4 + 16 * x_0 * x_5 + 20 * x_1 * x_0 + 42 * x_1 * x_1 + 18 * x_1 * x_2 + 16 * x_1 * x_3 + 12 * x_1 * x_4 + 14 * x_1 * x_5 + 26 * x_2 * x_0 + 18 * x_2 * x_1 + 48 * x_2 * x_2 + 22 * x_2 * x_3 + 16 * x_2 * x_4 + 18 * x_2 * x_5 + 18 * x_3 * x_0 + 16 * x_3 * x_1 + 22 * x_3 * x_2 + 40 * x_3 * x_3 + 14 * x_3 * x_4 + 16 * x_3 * x_5 + 14 * x_4 * x_0 + 12 * x_4 * x_1 + 16 * x_4 * x_2 + 14 * x_4 * x_3 + 30 * x_4 * x_4 + 12 * x_4 * x_5 + 16 * x_5 * x_0 + 14 * x_5 * x_1 + 18 * x_5 * x_2 + 16 * x_5 * x_3 + 12 * x_5 * x_4 + 34 * x_5 * x_5) = 21613434005229669 * ((26 * x_0 + 10 * x_1 + 13 * x_2 + 9 * x_3 + 7 * x_4 + 8 * x_5) * (26 * x_0 + 10 * x_1 + 13 * x_2 + 9 * x_3 + 7 * x_4 + 8 * x_5)) + 193842457446006 * ((223 * x_1 + 52 * x_2 + 59 * x_3 + 43 * x_4 + 51 * x_5) * (223 * x_1 + 52 * x_2 + 59 * x_3 + 43 * x_4 + 51 * x_5)) + 170520499851 * ((7389 * x_2 + 2427 * x_3 + 1663 * x_4 + 1822 * x_5) * (7389 * x_2 + 2427 * x_3 + 1663 * x_4 + 1822 * x_5)) + 6665977994 * ((34227 * x_3 + 6101 * x_4 + 7022 * x_5) * (34227 * x_3 + 6101 * x_4 + 7022 * x_5)) + 4760158 * ((1149703 * x_4 + 170662 * x_5) * (1149703 * x_4 + 170662 * x_5)) + 6632288309197562544 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 21613434005229669 * ((26 * x_0 + 10 * x_1 + 13 * x_2 + 9 * x_3 + 7 * x_4 + 8 * x_5) * (26 * x_0 + 10 * x_1 + 13 * x_2 + 9 * x_3 + 7 * x_4 + 8 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -121,7 +121,7 @@ theorem gojo_vpvnp_quartic_cat2_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int)
 end QuarticCat2SOS6
 
 
-/-! ## SECTION III — 4 LIVE GOJO LagrangianExtractorV18 SYMPLECTIC CONSERVATION THEOREMS -/
+/-! ## SECTION III — 4 LIVE HOLIDAY LagrangianExtractorV18 SYMPLECTIC CONSERVATION THEOREMS -/
 
 namespace KoszulP2Lagrangian
 -- Symbolic Lagrangian: L(q, q_dot) = +0.15000000*q +0.02500000*q^2 +0.50000000*q_dot^2
@@ -229,16 +229,16 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 end QuarticCat2Lagrangian
 
-end GojoVPvsVNPWitnessMaster
+end HolidayVPvsVNPWitnessMaster
 
--- AXIOM AUDIT (10 Live Gojo VP vs VNP Theorems)
-#print axioms GojoVPvsVNPWitnessMaster.vpvnp_cubic_koszul_beats_mr_at_n3
-#print axioms GojoVPvsVNPWitnessMaster.vpvnp_cat2_quartic_implies_quadratic_dc
-#print axioms GojoVPvsVNPWitnessMaster.vpvnp_schur_complement_corank1_identity
-#print axioms GojoVPvsVNPWitnessMaster.vpvnp_quartic_cat2_exact_formula
-#print axioms GojoVPvsVNPWitnessMaster.KoszulP2SOS6.gojo_vpvnp_koszul_p2_sos6
-#print axioms GojoVPvsVNPWitnessMaster.QuarticCat2SOS6.gojo_vpvnp_quartic_cat2_sos6
-#print axioms GojoVPvsVNPWitnessMaster.KoszulP2Lagrangian.recovered_hamiltonian_symplectic_conservation
-#print axioms GojoVPvsVNPWitnessMaster.KoszulP2Lagrangian.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms GojoVPvsVNPWitnessMaster.QuarticCat2Lagrangian.recovered_hamiltonian_symplectic_conservation
-#print axioms GojoVPvsVNPWitnessMaster.QuarticCat2Lagrangian.quadratic_hamiltonian_symplectic_flow_conservation
+-- AXIOM AUDIT (10 Live Holiday VP vs VNP Theorems)
+#print axioms HolidayVPvsVNPWitnessMaster.vpvnp_cubic_koszul_beats_mr_at_n3
+#print axioms HolidayVPvsVNPWitnessMaster.vpvnp_cat2_quartic_implies_quadratic_dc
+#print axioms HolidayVPvsVNPWitnessMaster.vpvnp_schur_complement_corank1_identity
+#print axioms HolidayVPvsVNPWitnessMaster.vpvnp_quartic_cat2_exact_formula
+#print axioms HolidayVPvsVNPWitnessMaster.KoszulP2SOS6.holiday_vpvnp_koszul_p2_sos6
+#print axioms HolidayVPvsVNPWitnessMaster.QuarticCat2SOS6.holiday_vpvnp_quartic_cat2_sos6
+#print axioms HolidayVPvsVNPWitnessMaster.KoszulP2Lagrangian.recovered_hamiltonian_symplectic_conservation
+#print axioms HolidayVPvsVNPWitnessMaster.KoszulP2Lagrangian.quadratic_hamiltonian_symplectic_flow_conservation
+#print axioms HolidayVPvsVNPWitnessMaster.QuarticCat2Lagrangian.recovered_hamiltonian_symplectic_conservation
+#print axioms HolidayVPvsVNPWitnessMaster.QuarticCat2Lagrangian.quadratic_hamiltonian_symplectic_flow_conservation

@@ -1,9 +1,9 @@
 /-
-  GOJO BOOLEAN CIRCUIT ROUND 7 QUADRATIC-SUBSTITUTION MASTER (`GojoCircuitRound7Master.lean`)
+  HOLIDAY BOOLEAN CIRCUIT ROUND 7 QUADRATIC-SUBSTITUTION MASTER (`HolidayCircuitRound7Master.lean`)
   ===========================================================================================
   Front #3 of P vs NP (Round 7) — Quadratic Substitutions vs AdvHardDAG & AdvSuperHardDAG
   + Quadratic-Substitution-Resilient F_2 Hankel Rank (Li-Yang / Golovnev-Kulikov Frontier)
-  Auto-assembled strictly from LIVE DEDICATED Gojo (`Gojo-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
+  Auto-assembled strictly from LIVE DEDICATED Holiday (`Holiday-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
   verification logs grounded in exact compiled Rust oracle (`circuit_r7_quad_subst_oracle.rs`):
     - Quadratic substitutions beat linear on LocalDAG (up to 3.333), DenseRandDAG (up to 2.333),
       and AdvHardDAG at m=6 (1.167 vs 1.000), yet dense-XOR AdvSuperHardDAG (fanout-1 bottom
@@ -14,7 +14,7 @@
       substitutions (Hq(4)=1.585 at n=10, 2.585 at n=12), yielding MC_d50 = 0.700n (n=10) &
       0.667n (n=12), 100% sound on IP_n!
 
-  Contents (16 Live Gojo Zero-LLM Theorems, ZERO hand-written proofs):
+  Contents (16 Live Holiday Zero-LLM Theorems, ZERO hand-written proofs):
     - Section I:   10 Mode-2 Big-Leap Zero-LLM Lean 4 + Mathlib4 Theorems
     - Section II:  2 Mode-1 DirectAstBridgeV17 6x6 Integer LDL^T SOS Positivity Certificates
     - Section III: 4 LagrangianExtractorV18 Auto-Synthesized Symplectic Conservation Theorems
@@ -29,60 +29,60 @@ open scoped BigOperators
 set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false
 
-namespace GojoCircuitRound7Master
+namespace HolidayCircuitRound7Master
 
-/-! ## SECTION I — 10 LIVE GOJO MODE-2 BIG-LEAP THEOREMS -/
+/-! ## SECTION I — 10 LIVE HOLIDAY MODE-2 BIG-LEAP THEOREMS -/
 
--- [LIVE GOJO - r7_01_quad_subst_degree_doubling_bound]
+-- [LIVE HOLIDAY - r7_01_quad_subst_degree_doubling_bound]
 /-- World-First Witness Engine [ineq_nlinarith] -/
 theorem r7_quad_subst_degree_doubling_bound (df dq df_after : ℕ) (hdq : dq ≤ 2) (hsub : df_after ≤ dq * df) : df_after ≤ 2 * df := by
   nlinarith
 
--- [LIVE GOJO - r7_02_fanout_pigeonhole_shared_gate_forcing]
+-- [LIVE HOLIDAY - r7_02_fanout_pigeonhole_shared_gate_forcing]
 /-- World-First Witness Engine [discrete_omega] -/
 theorem r7_fanout_pigeonhole_shared_gate_forcing (n m wires : ℕ) (hm : n < m) (hin : 2 * m ≤ wires) (hcap : wires ≤ n + m) : False := by
   omega
 
--- [LIVE GOJO - r7_03_quad_hybrid_mc_breaks_n_at_delta50]
+-- [LIVE HOLIDAY - r7_03_quad_hybrid_mc_breaks_n_at_delta50]
 /-- World-First Witness Engine [discrete_omega] -/
 theorem r7_quad_hybrid_mc_breaks_n_at_delta50 (n m k : ℕ) (hhyb : n + 2 * k ≤ 2 * m) (hk : n < 2 * k) : n < m := by
   omega
 
--- [LIVE GOJO - r7_04_quad_resilient_dominates_affine_monotone]
+-- [LIVE HOLIDAY - r7_04_quad_resilient_dominates_affine_monotone]
 /-- World-First Witness Engine [ineq_nlinarith] -/
 theorem r7_quad_resilient_dominates_affine_monotone (hq ha m : ℕ) (hsub : hq ≤ ha) (haff : ha ≤ m) : hq ≤ m := by
   nlinarith
 
--- [LIVE GOJO - r7_05_quantified_superlinear_mc_from_quad_subst]
+-- [LIVE HOLIDAY - r7_05_quantified_superlinear_mc_from_quad_subst]
 theorem r7_quantified_superlinear_mc_from_quad_subst (MC Q : ℕ → ℕ) (hbridge : ∀ n m : ℕ, MC n ≤ m → Q n ≤ 3 * m) (hsuper : ∀ c b : ℕ, ∃ n : ℕ, 3 * (c * n + b) < Q n) : ¬ ∃ c b : ℕ, ∀ n : ℕ, MC n ≤ c * n + b := by
   rintro ⟨k, c, h⟩
   obtain ⟨n, hn⟩ := hsuper k c
   have _hu := hbridge n _ (h n)
   omega
 
--- [LIVE GOJO - r7_06_iterated_quad_elim_range_sum]
+-- [LIVE HOLIDAY - r7_06_iterated_quad_elim_range_sum]
 theorem r7_iterated_quad_elim_range_sum (k : ℕ) : 2 * (∑ j ∈ Finset.range k, (3 * j + 2)) = k * (3 * k + 1) := by
   induction k with
   | zero => simp
   | succ k ih => rw [Finset.sum_range_succ]; nlinarith
 
--- [LIVE GOJO - r7_07_quad_subst_gate_kill_algebraic_identity]
+-- [LIVE HOLIDAY - r7_07_quad_subst_gate_kill_algebraic_identity]
 /-- World-First Witness Engine [nullstellensatz_linear_combination] -/
 theorem r7_quad_subst_gate_kill_algebraic_identity (xp L g0 v : ℝ) (hsub : xp = L + g0) : (xp - L - g0) * v = 0 := by
   linear_combination (v) * hsub
 
--- [LIVE GOJO - r7_08_dense_xor_adv_escape_delta0_ceiling]
+-- [LIVE HOLIDAY - r7_08_dense_xor_adv_escape_delta0_ceiling]
 /-- World-First Witness Engine [ineq_nlinarith] -/
 theorem r7_dense_xor_adv_escape_delta0_ceiling (n k hq : ℝ) (hhq : 2 * hq ≤ n - k) (hk : k ≤ n) : hq + k ≤ n := by
   nlinarith
 
--- [LIVE GOJO - r7_09_quad_elim_rate3_induction]
+-- [LIVE HOLIDAY - r7_09_quad_elim_rate3_induction]
 theorem r7_quad_elim_rate3_induction (f : ℕ → ℕ) (hstep : ∀ j : ℕ, 2 * f j + 3 ≤ 2 * f (j + 1)) (k : ℕ) : 2 * f 0 + 3 * k ≤ 2 * f k := by
   induction k with
   | zero => simp_all
   | succ k ih => have _hs := hstep k; nlinarith
 
--- [LIVE GOJO - r7_10_false_quad_degree_preservation_shortcut]
+-- [LIVE HOLIDAY - r7_10_false_quad_degree_preservation_shortcut]
 /-- World-First Contrasting Counterexample Discovered & Kernel-Verified!
 Counterexample: [-2] -> E(x*) = -12.0000 < 0 -/
 theorem r7_10_false_quad_degree_preservation_shortcut_disproof : ¬ (∀ (d : ℝ), 2 * d ^ 2 ≤ 3 * d + 2) := by
@@ -90,7 +90,7 @@ theorem r7_10_false_quad_degree_preservation_shortcut_disproof : ¬ (∀ (d : �
   have hcex := h (-2 : ℝ)
   norm_num at hcex
 
-/-! ## SECTION II — 2 LIVE GOJO MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
+/-! ## SECTION II — 2 LIVE HOLIDAY MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
 
 namespace QuadElimAmortSOS6
 -- Auto-compiled by Yggdrasil DirectAstBridgeV17 (Zero-LLM, Zero-Mathlib, Complete Proof)
@@ -116,7 +116,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_quad_elim_amort_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (391 * x_0 * x_0 + 386 * x_0 * x_1 + 291 * x_0 * x_2 + 297 * x_0 * x_3 + 156 * x_0 * x_4 + 156 * x_0 * x_5 + 386 * x_1 * x_0 + 406 * x_1 * x_1 + 298 * x_1 * x_2 + 304 * x_1 * x_3 + 159 * x_1 * x_4 + 159 * x_1 * x_5 + 291 * x_2 * x_0 + 298 * x_2 * x_1 + 243 * x_2 * x_2 + 236 * x_2 * x_3 + 122 * x_2 * x_4 + 124 * x_2 * x_5 + 297 * x_3 * x_0 + 304 * x_3 * x_1 + 236 * x_3 * x_2 + 254 * x_3 * x_3 + 126 * x_3 * x_4 + 127 * x_3 * x_5 + 156 * x_4 * x_0 + 159 * x_4 * x_1 + 122 * x_4 * x_2 + 126 * x_4 * x_3 + 80 * x_4 * x_4 + 66 * x_4 * x_5 + 156 * x_5 * x_0 + 159 * x_5 * x_1 + 124 * x_5 * x_2 + 127 * x_5 * x_3 + 66 * x_5 * x_4 + 80 * x_5 * x_5) := by
+theorem holiday_quad_elim_amort_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (391 * x_0 * x_0 + 386 * x_0 * x_1 + 291 * x_0 * x_2 + 297 * x_0 * x_3 + 156 * x_0 * x_4 + 156 * x_0 * x_5 + 386 * x_1 * x_0 + 406 * x_1 * x_1 + 298 * x_1 * x_2 + 304 * x_1 * x_3 + 159 * x_1 * x_4 + 159 * x_1 * x_5 + 291 * x_2 * x_0 + 298 * x_2 * x_1 + 243 * x_2 * x_2 + 236 * x_2 * x_3 + 122 * x_2 * x_4 + 124 * x_2 * x_5 + 297 * x_3 * x_0 + 304 * x_3 * x_1 + 236 * x_3 * x_2 + 254 * x_3 * x_3 + 126 * x_3 * x_4 + 127 * x_3 * x_5 + 156 * x_4 * x_0 + 159 * x_4 * x_1 + 122 * x_4 * x_2 + 126 * x_4 * x_3 + 80 * x_4 * x_4 + 66 * x_4 * x_5 + 156 * x_5 * x_0 + 159 * x_5 * x_1 + 124 * x_5 * x_2 + 127 * x_5 * x_3 + 66 * x_5 * x_4 + 80 * x_5 * x_5) := by
   have h_id : 25146364570989531400888500 * (391 * x_0 * x_0 + 386 * x_0 * x_1 + 291 * x_0 * x_2 + 297 * x_0 * x_3 + 156 * x_0 * x_4 + 156 * x_0 * x_5 + 386 * x_1 * x_0 + 406 * x_1 * x_1 + 298 * x_1 * x_2 + 304 * x_1 * x_3 + 159 * x_1 * x_4 + 159 * x_1 * x_5 + 291 * x_2 * x_0 + 298 * x_2 * x_1 + 243 * x_2 * x_2 + 236 * x_2 * x_3 + 122 * x_2 * x_4 + 124 * x_2 * x_5 + 297 * x_3 * x_0 + 304 * x_3 * x_1 + 236 * x_3 * x_2 + 254 * x_3 * x_3 + 126 * x_3 * x_4 + 127 * x_3 * x_5 + 156 * x_4 * x_0 + 159 * x_4 * x_1 + 122 * x_4 * x_2 + 126 * x_4 * x_3 + 80 * x_4 * x_4 + 66 * x_4 * x_5 + 156 * x_5 * x_0 + 159 * x_5 * x_1 + 124 * x_5 * x_2 + 127 * x_5 * x_3 + 66 * x_5 * x_4 + 80 * x_5 * x_5) = 64312952866980898723500 * ((391 * x_0 + 386 * x_1 + 291 * x_2 + 297 * x_3 + 156 * x_4 + 156 * x_5) * (391 * x_0 + 386 * x_1 + 291 * x_2 + 297 * x_3 + 156 * x_4 + 156 * x_5)) + 6596200294049322946 * ((9750 * x_1 + 4192 * x_2 + 4222 * x_3 + 1953 * x_4 + 1953 * x_5) * (9750 * x_1 + 4192 * x_2 + 4222 * x_3 + 1953 * x_4 + 1953 * x_5)) + 48503297005553189 * ((106348 * x_2 + 50293 * x_3 + 18282 * x_4 + 28032 * x_5) * (106348 * x_2 + 50293 * x_3 + 18282 * x_4 + 28032 * x_5)) + 117970966410375 * ((2004337 * x_3 + 379390 * x_4 + 385152 * x_5) * (2004337 * x_3 + 379390 * x_4 + 385152 * x_5)) + 101356290750 * ((61890467 * x_4 + 4349679 * x_5) * (61890467 * x_4 + 4349679 * x_5)) + 363898617844850737893816000 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 64312952866980898723500 * ((391 * x_0 + 386 * x_1 + 291 * x_2 + 297 * x_3 + 156 * x_4 + 156 * x_5) * (391 * x_0 + 386 * x_1 + 291 * x_2 + 297 * x_3 + 156 * x_4 + 156 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -155,7 +155,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_quad_resilience_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (413 * x_0 * x_0 + 362 * x_0 * x_1 + 340 * x_0 * x_2 + 281 * x_0 * x_3 + 254 * x_0 * x_4 + 373 * x_0 * x_5 + 362 * x_1 * x_0 + 337 * x_1 * x_1 + 306 * x_1 * x_2 + 253 * x_1 * x_3 + 228 * x_1 * x_4 + 339 * x_1 * x_5 + 340 * x_2 * x_0 + 306 * x_2 * x_1 + 298 * x_2 * x_2 + 238 * x_2 * x_3 + 215 * x_2 * x_4 + 317 * x_2 * x_5 + 281 * x_3 * x_0 + 253 * x_3 * x_1 + 238 * x_3 * x_2 + 207 * x_3 * x_3 + 178 * x_3 * x_4 + 262 * x_3 * x_5 + 254 * x_4 * x_0 + 228 * x_4 * x_1 + 215 * x_4 * x_2 + 178 * x_4 * x_3 + 173 * x_4 * x_4 + 233 * x_4 * x_5 + 373 * x_5 * x_0 + 339 * x_5 * x_1 + 317 * x_5 * x_2 + 262 * x_5 * x_3 + 233 * x_5 * x_4 + 368 * x_5 * x_5) := by
+theorem holiday_quad_resilience_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (413 * x_0 * x_0 + 362 * x_0 * x_1 + 340 * x_0 * x_2 + 281 * x_0 * x_3 + 254 * x_0 * x_4 + 373 * x_0 * x_5 + 362 * x_1 * x_0 + 337 * x_1 * x_1 + 306 * x_1 * x_2 + 253 * x_1 * x_3 + 228 * x_1 * x_4 + 339 * x_1 * x_5 + 340 * x_2 * x_0 + 306 * x_2 * x_1 + 298 * x_2 * x_2 + 238 * x_2 * x_3 + 215 * x_2 * x_4 + 317 * x_2 * x_5 + 281 * x_3 * x_0 + 253 * x_3 * x_1 + 238 * x_3 * x_2 + 207 * x_3 * x_3 + 178 * x_3 * x_4 + 262 * x_3 * x_5 + 254 * x_4 * x_0 + 228 * x_4 * x_1 + 215 * x_4 * x_2 + 178 * x_4 * x_3 + 173 * x_4 * x_4 + 233 * x_4 * x_5 + 373 * x_5 * x_0 + 339 * x_5 * x_1 + 317 * x_5 * x_2 + 262 * x_5 * x_3 + 233 * x_5 * x_4 + 368 * x_5 * x_5) := by
   have h_id : 921942401077087912137630 * (413 * x_0 * x_0 + 362 * x_0 * x_1 + 340 * x_0 * x_2 + 281 * x_0 * x_3 + 254 * x_0 * x_4 + 373 * x_0 * x_5 + 362 * x_1 * x_0 + 337 * x_1 * x_1 + 306 * x_1 * x_2 + 253 * x_1 * x_3 + 228 * x_1 * x_4 + 339 * x_1 * x_5 + 340 * x_2 * x_0 + 306 * x_2 * x_1 + 298 * x_2 * x_2 + 238 * x_2 * x_3 + 215 * x_2 * x_4 + 317 * x_2 * x_5 + 281 * x_3 * x_0 + 253 * x_3 * x_1 + 238 * x_3 * x_2 + 207 * x_3 * x_3 + 178 * x_3 * x_4 + 262 * x_3 * x_5 + 254 * x_4 * x_0 + 228 * x_4 * x_1 + 215 * x_4 * x_2 + 178 * x_4 * x_3 + 173 * x_4 * x_4 + 233 * x_4 * x_5 + 373 * x_5 * x_0 + 339 * x_5 * x_1 + 317 * x_5 * x_2 + 262 * x_5 * x_3 + 233 * x_5 * x_4 + 368 * x_5 * x_5) = 2232306055876726179510 * ((413 * x_0 + 362 * x_1 + 340 * x_2 + 281 * x_3 + 254 * x_4 + 373 * x_5) * (413 * x_0 + 362 * x_1 + 340 * x_2 + 281 * x_3 + 254 * x_4 + 373 * x_5)) + 274340181378484230 * ((8137 * x_1 + 3298 * x_2 + 2767 * x_3 + 2216 * x_4 + 4981 * x_5) * (8137 * x_1 + 3298 * x_2 + 2767 * x_3 + 2216 * x_4 + 4981 * x_5)) + 937019260236805 * ((120918 * x_2 + 32164 * x_3 + 30279 * x_4 + 41023 * x_5) * (120918 * x_2 + 32164 * x_3 + 30279 * x_4 + 41023 * x_5)) + 20207723728118 * ((754615 * x_3 + 143118 * x_4 + 167668 * x_5) * (754615 * x_3 + 143118 * x_4 + 167668 * x_5)) + 29025338097 * ((21046073 * x_4 + (-2222267) * x_5) * (21046073 * x_4 + (-2222267) * x_5)) + 19601486731735391358298710 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 2232306055876726179510 * ((413 * x_0 + 362 * x_1 + 340 * x_2 + 281 * x_3 + 254 * x_4 + 373 * x_5) * (413 * x_0 + 362 * x_1 + 340 * x_2 + 281 * x_3 + 254 * x_4 + 373 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -170,7 +170,7 @@ theorem gojo_quad_resilience_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <=
   exact ultron_sos_cert_pos_of_mul 921942401077087912137630 (413 * x_0 * x_0 + 362 * x_0 * x_1 + 340 * x_0 * x_2 + 281 * x_0 * x_3 + 254 * x_0 * x_4 + 373 * x_0 * x_5 + 362 * x_1 * x_0 + 337 * x_1 * x_1 + 306 * x_1 * x_2 + 253 * x_1 * x_3 + 228 * x_1 * x_4 + 339 * x_1 * x_5 + 340 * x_2 * x_0 + 306 * x_2 * x_1 + 298 * x_2 * x_2 + 238 * x_2 * x_3 + 215 * x_2 * x_4 + 317 * x_2 * x_5 + 281 * x_3 * x_0 + 253 * x_3 * x_1 + 238 * x_3 * x_2 + 207 * x_3 * x_3 + 178 * x_3 * x_4 + 262 * x_3 * x_5 + 254 * x_4 * x_0 + 228 * x_4 * x_1 + 215 * x_4 * x_2 + 178 * x_4 * x_3 + 173 * x_4 * x_4 + 233 * x_4 * x_5 + 373 * x_5 * x_0 + 339 * x_5 * x_1 + 317 * x_5 * x_2 + 262 * x_5 * x_3 + 233 * x_5 * x_4 + 368 * x_5 * x_5) (by decide) h_scaled
 end QuadResilienceSOS6
 
-/-! ## SECTION III — 4 LIVE GOJO LAGRANGIAN SYMPLECTIC CONSERVATION THEOREMS -/
+/-! ## SECTION III — 4 LIVE HOLIDAY LAGRANGIAN SYMPLECTIC CONSERVATION THEOREMS -/
 
 namespace QuadHybridDelta50Lagrangian
 -- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
@@ -276,7 +276,7 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 end QuadDispResilienceLagrangian
 
-/-! ## SECTION IV — AXIOM AUDIT FOR ALL LIVE GOJO THEOREMS -/
+/-! ## SECTION IV — AXIOM AUDIT FOR ALL LIVE HOLIDAY THEOREMS -/
 
 #print axioms r7_quad_subst_degree_doubling_bound
 #print axioms r7_fanout_pigeonhole_shared_gate_forcing
@@ -288,11 +288,11 @@ end QuadDispResilienceLagrangian
 #print axioms r7_dense_xor_adv_escape_delta0_ceiling
 #print axioms r7_quad_elim_rate3_induction
 #print axioms r7_10_false_quad_degree_preservation_shortcut_disproof
-#print axioms QuadElimAmortSOS6.gojo_quad_elim_amort_sos6
-#print axioms QuadResilienceSOS6.gojo_quad_resilience_sos6
+#print axioms QuadElimAmortSOS6.holiday_quad_elim_amort_sos6
+#print axioms QuadResilienceSOS6.holiday_quad_resilience_sos6
 #print axioms QuadHybridDelta50Lagrangian.recovered_hamiltonian_symplectic_conservation
 #print axioms QuadHybridDelta50Lagrangian.quadratic_hamiltonian_symplectic_flow_conservation
 #print axioms QuadDispResilienceLagrangian.recovered_hamiltonian_symplectic_conservation
 #print axioms QuadDispResilienceLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
 
-end GojoCircuitRound7Master
+end HolidayCircuitRound7Master

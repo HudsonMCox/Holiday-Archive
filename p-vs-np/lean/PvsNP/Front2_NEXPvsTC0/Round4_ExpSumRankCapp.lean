@@ -1,8 +1,8 @@
 /-
-  GOJO NEXP not in TC^0 ROUND 4 — RANK-1 EXPONENTIAL-SUM FACTORIZATION & SVD BARRIER MASTER
-  (`GojoNEXPvsTC0Round4Master.lean`)
+  HOLIDAY NEXP not in TC^0 ROUND 4 — RANK-1 EXPONENTIAL-SUM FACTORIZATION & SVD BARRIER MASTER
+  (`HolidayNEXPvsTC0Round4Master.lean`)
   =========================================================================================
-  Auto-assembled strictly from LIVE Gojo (`Gojo-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
+  Auto-assembled strictly from LIVE Holiday (`Holiday-Zero-LLM-Engine`, `tokens_seen_by_core = 0`)
   verification logs grounded in exact compiled Rust rank-1 Fourier-Lanczos exponential-sum
   factorization and exact Jacobi-SVD measurements across n in {8, 10, 12, 14} and k in {4..56}:
     - Zero Common-Denominator Blowup: Every bottom gate splits into <= 2T real rank-1 terms
@@ -18,7 +18,7 @@
       * On adversarial GHR parity ladders (bias=3), SVD rank stays tiny (3.9%-15.6%), while
         Fourier-Lanczos requires T >= 6 (Nyquist threshold) to push ExpPTFErr below 1/6 (0.135).
 
-  Contents (15 Live Gojo Zero-LLM Theorems, ZERO hand-written proofs):
+  Contents (15 Live Holiday Zero-LLM Theorems, ZERO hand-written proofs):
     - Section I:   9 Mode-2 Big-Leap Zero-LLM Lean 4 + Mathlib4 Theorems (incl. live counterexample disproof)
     - Section II:  2 Mode-1 DirectAstBridgeV17 6x6 Integer LDL^T SOS Positivity Certificates
     - Section III: 4 LagrangianExtractorV18 Auto-Synthesized Symplectic Conservation Theorems
@@ -31,26 +31,26 @@ import Mathlib.Tactic
 
 open scoped BigOperators
 
-namespace GojoNEXPvsTC0Round4Master
+namespace HolidayNEXPvsTC0Round4Master
 
-/-! ## SECTION I — 9 LIVE GOJO MODE-2 BIG-LEAP THEOREMS -/
+/-! ## SECTION I — 9 LIVE HOLIDAY MODE-2 BIG-LEAP THEOREMS -/
 
--- [LIVE GOJO - r4_02_complex_exp_rank1_modulus_identity]
+-- [LIVE HOLIDAY - r4_02_complex_exp_rank1_modulus_identity]
 /-- World-First Witness Engine [alg_ring] -/
 theorem r4_complex_exp_rank1_modulus_identity (cL sL cR sR : ℝ) : (cL * cR - sL * sR) ^ 2 + (sL * cR + cL * sR) ^ 2 = (cL ^ 2 + sL ^ 2) * (cR ^ 2 + sR ^ 2) := by
   ring
 
--- [LIVE GOJO - r4_03_linear_in_k_rank_accumulation]
+-- [LIVE HOLIDAY - r4_03_linear_in_k_rank_accumulation]
 theorem r4_linear_in_k_rank_accumulation (R : ℕ → ℕ) (T : ℕ) (h0 : R 0 = 0) (hstep : ∀ j : ℕ, R (j + 1) ≤ R j + 2 * T) (k : ℕ) : R k ≤ k * (2 * T) := by
   induction k with
   | zero => simp_all
   | succ k ih => have _hs := hstep k; nlinarith
 
--- [LIVE GOJO - r4_04_tensor_top_batch_eval_beats_bruteforce]
+-- [LIVE HOLIDAY - r4_04_tensor_top_batch_eval_beats_bruteforce]
 theorem r4_tensor_top_batch_eval_beats_bruteforce (r R_top H : ℝ) (hH : 0 < H) (hrk : R_top ≤ r ^ 3 + r) (hsub : 2 * (r ^ 3 + r) < H) : (2 * R_top) * H < H * H := by
   nlinarith
 
--- [LIVE GOJO - r4_05_williams_expsum_nexp_not_in_thr2]
+-- [LIVE HOLIDAY - r4_05_williams_expsum_nexp_not_in_thr2]
 theorem r4_williams_expsum_nexp_not_in_thr2 (thr2_wires expsum_time : ℕ → ℕ) (hdiag : ∀ n : ℕ, 2 ^ n ≤ expsum_time n * thr2_wires n) (hsave : ∀ k c : ℕ, ∃ n : ℕ, expsum_time n * (c * (n ^ k + 1)) < 2 ^ n) : ¬ ∃ k c : ℕ, ∀ n : ℕ, thr2_wires n ≤ c * (n ^ k + 1) := by
   rintro ⟨k, c, h⟩
   obtain ⟨n, hn⟩ := hsave k c
@@ -58,21 +58,21 @@ theorem r4_williams_expsum_nexp_not_in_thr2 (thr2_wires expsum_time : ℕ → �
   have _hu2 := h n
   nlinarith
 
--- [LIVE GOJO - r4_06_quadrature_lipschitz_error_composition]
+-- [LIVE HOLIDAY - r4_06_quadrature_lipschitz_error_composition]
 theorem r4_quadrature_lipschitz_error_composition (err_tot err_top err_bot eps_bot L_Q : ℝ) (htri : err_tot ≤ err_top + L_Q * err_bot) (hbot : err_bot ≤ eps_bot) (hL : 0 ≤ L_Q) (hbudget : 6 * (err_top + L_Q * eps_bot) < 1) : 6 * err_tot < 1 := by
   nlinarith [sq_nonneg err_tot]
 
--- [LIVE GOJO - r4_08_finset_expsum_refinement_telescope]
+-- [LIVE HOLIDAY - r4_08_finset_expsum_refinement_telescope]
 theorem r4_finset_expsum_refinement_telescope (E : ℕ → ℝ) (T : ℕ) : (∑ t ∈ Finset.range T, (E t - E (t + 1))) = E 0 - E T := by
   induction T with
   | zero => simp
   | succ k ih => rw [Finset.sum_range_succ, ih]; ring
 
--- [LIVE GOJO - r4_09_expsum_rank_beats_product_blowup]
+-- [LIVE HOLIDAY - r4_09_expsum_rank_beats_product_blowup]
 theorem r4_expsum_rank_beats_product_blowup (k T d : ℕ) (hk : 1 ≤ k) (hd : 2 * T < d) : 2 * k * T < k * d := by
   nlinarith
 
--- [LIVE GOJO - r4_10_false_nested_phase_rank_shortcut_refutation]
+-- [LIVE HOLIDAY - r4_10_false_nested_phase_rank_shortcut_refutation]
 /-- World-First Contrasting Counterexample Discovered & Kernel-Verified!
 Counterexample: [-2, -2] -> E(x*) = -8.0000 < 0 -/
 theorem r4_10_false_nested_phase_rank_shortcut_refutation_disproof : ¬ (∀ (r s : ℝ), r * s ≤ r + s) := by
@@ -80,11 +80,11 @@ theorem r4_10_false_nested_phase_rank_shortcut_refutation_disproof : ¬ (∀ (r 
   have hcex := h (-2 : ℝ) (-2 : ℝ)
   norm_num at hcex
 
--- [LIVE GOJO - r4_07b_stable_rank_frobenius_concentration]
+-- [LIVE HOLIDAY - r4_07b_stable_rank_frobenius_concentration]
 theorem r4_stable_rank_frobenius_concentration (F2 lam1 r H : ℝ) (hlam : 0 < lam1) (hfr : F2 ≤ r * lam1) (hrH : r < H) : F2 < H * lam1 := by
   nlinarith
 
-/-! ## SECTION II — 2 LIVE GOJO MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
+/-! ## SECTION II — 2 LIVE HOLIDAY MODE-1 6x6 INTEGER LDL^T SOS CERTIFICATES -/
 
 namespace ExpSumRankCompressionSOS6
 -- Auto-compiled by Yggdrasil DirectAstBridgeV17 (Zero-LLM, Zero-Mathlib, Complete Proof)
@@ -110,7 +110,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_expsum_rank_compression_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (70 * x_0 * x_0 + 65 * x_0 * x_1 + 65 * x_0 * x_2 + 26 * x_0 * x_3 + 24 * x_0 * x_4 + 13 * x_0 * x_5 + 65 * x_1 * x_0 + 71 * x_1 * x_1 + 65 * x_1 * x_2 + 26 * x_1 * x_3 + 25 * x_1 * x_4 + 13 * x_1 * x_5 + 65 * x_2 * x_0 + 65 * x_2 * x_1 + 71 * x_2 * x_2 + 26 * x_2 * x_3 + 25 * x_2 * x_4 + 13 * x_2 * x_5 + 26 * x_3 * x_0 + 26 * x_3 * x_1 + 26 * x_3 * x_2 + 21 * x_3 * x_3 + 13 * x_3 * x_4 + 7 * x_3 * x_5 + 24 * x_4 * x_0 + 25 * x_4 * x_1 + 25 * x_4 * x_2 + 13 * x_4 * x_3 + 18 * x_4 * x_4 + 7 * x_4 * x_5 + 13 * x_5 * x_0 + 13 * x_5 * x_1 + 13 * x_5 * x_2 + 7 * x_5 * x_3 + 7 * x_5 * x_4 + 10 * x_5 * x_5) := by
+theorem holiday_expsum_rank_compression_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (70 * x_0 * x_0 + 65 * x_0 * x_1 + 65 * x_0 * x_2 + 26 * x_0 * x_3 + 24 * x_0 * x_4 + 13 * x_0 * x_5 + 65 * x_1 * x_0 + 71 * x_1 * x_1 + 65 * x_1 * x_2 + 26 * x_1 * x_3 + 25 * x_1 * x_4 + 13 * x_1 * x_5 + 65 * x_2 * x_0 + 65 * x_2 * x_1 + 71 * x_2 * x_2 + 26 * x_2 * x_3 + 25 * x_2 * x_4 + 13 * x_2 * x_5 + 26 * x_3 * x_0 + 26 * x_3 * x_1 + 26 * x_3 * x_2 + 21 * x_3 * x_3 + 13 * x_3 * x_4 + 7 * x_3 * x_5 + 24 * x_4 * x_0 + 25 * x_4 * x_1 + 25 * x_4 * x_2 + 13 * x_4 * x_3 + 18 * x_4 * x_4 + 7 * x_4 * x_5 + 13 * x_5 * x_0 + 13 * x_5 * x_1 + 13 * x_5 * x_2 + 7 * x_5 * x_3 + 7 * x_5 * x_4 + 10 * x_5 * x_5) := by
   have h_id : 292901184751070 * (70 * x_0 * x_0 + 65 * x_0 * x_1 + 65 * x_0 * x_2 + 26 * x_0 * x_3 + 24 * x_0 * x_4 + 13 * x_0 * x_5 + 65 * x_1 * x_0 + 71 * x_1 * x_1 + 65 * x_1 * x_2 + 26 * x_1 * x_3 + 25 * x_1 * x_4 + 13 * x_1 * x_5 + 65 * x_2 * x_0 + 65 * x_2 * x_1 + 71 * x_2 * x_2 + 26 * x_2 * x_3 + 25 * x_2 * x_4 + 13 * x_2 * x_5 + 26 * x_3 * x_0 + 26 * x_3 * x_1 + 26 * x_3 * x_2 + 21 * x_3 * x_3 + 13 * x_3 * x_4 + 7 * x_3 * x_5 + 24 * x_4 * x_0 + 25 * x_4 * x_1 + 25 * x_4 * x_2 + 13 * x_4 * x_3 + 18 * x_4 * x_4 + 7 * x_4 * x_5 + 13 * x_5 * x_0 + 13 * x_5 * x_1 + 13 * x_5 * x_2 + 7 * x_5 * x_3 + 7 * x_5 * x_4 + 10 * x_5 * x_5) = 4184302639301 * ((70 * x_0 + 65 * x_1 + 65 * x_2 + 26 * x_3 + 24 * x_4 + 13 * x_5) * (70 * x_0 + 65 * x_1 + 65 * x_2 + 26 * x_3 + 24 * x_4 + 13 * x_5)) + 140412840245 * ((149 * x_1 + 65 * x_2 + 26 * x_3 + 38 * x_4 + 13 * x_5) * (149 * x_1 + 65 * x_2 + 26 * x_3 + 38 * x_4 + 13 * x_5)) + 55115320470 * ((214 * x_2 + 26 * x_3 + 38 * x_4 + 13 * x_5) * (214 * x_2 + 26 * x_3 + 38 * x_4 + 13 * x_5)) + 93955526 * ((5827 * x_3 + 1833 * x_4 + 1041 * x_5) * (5827 * x_3 + 1833 * x_4 + 1041 * x_5)) + 1116010 * ((45041 * x_4 + 9329 * x_5) * (45041 * x_4 + 9329 * x_5)) + 1989876004678380 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 4184302639301 * ((70 * x_0 + 65 * x_1 + 65 * x_2 + 26 * x_3 + 24 * x_4 + 13 * x_5) * (70 * x_0 + 65 * x_1 + 65 * x_2 + 26 * x_3 + 24 * x_4 + 13 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -149,7 +149,7 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inl hm0 => omega
     | inr hq0 => rw [hq0]
 
-theorem gojo_nested_phase_svd_barrier_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (28 * x_0 * x_0 + 23 * x_0 * x_1 + 27 * x_0 * x_2 + 32 * x_0 * x_3 + 32 * x_0 * x_4 + 18 * x_0 * x_5 + 23 * x_1 * x_0 + 29 * x_1 * x_1 + 28 * x_1 * x_2 + 34 * x_1 * x_3 + 34 * x_1 * x_4 + 19 * x_1 * x_5 + 27 * x_2 * x_0 + 28 * x_2 * x_1 + 40 * x_2 * x_2 + 41 * x_2 * x_3 + 41 * x_2 * x_4 + 23 * x_2 * x_5 + 32 * x_3 * x_0 + 34 * x_3 * x_1 + 41 * x_3 * x_2 + 70 * x_3 * x_3 + 64 * x_3 * x_4 + 36 * x_3 * x_5 + 32 * x_4 * x_0 + 34 * x_4 * x_1 + 41 * x_4 * x_2 + 64 * x_4 * x_3 + 69 * x_4 * x_4 + 35 * x_4 * x_5 + 18 * x_5 * x_0 + 19 * x_5 * x_1 + 23 * x_5 * x_2 + 36 * x_5 * x_3 + 35 * x_5 * x_4 + 27 * x_5 * x_5) := by
+theorem holiday_nested_phase_svd_barrier_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (28 * x_0 * x_0 + 23 * x_0 * x_1 + 27 * x_0 * x_2 + 32 * x_0 * x_3 + 32 * x_0 * x_4 + 18 * x_0 * x_5 + 23 * x_1 * x_0 + 29 * x_1 * x_1 + 28 * x_1 * x_2 + 34 * x_1 * x_3 + 34 * x_1 * x_4 + 19 * x_1 * x_5 + 27 * x_2 * x_0 + 28 * x_2 * x_1 + 40 * x_2 * x_2 + 41 * x_2 * x_3 + 41 * x_2 * x_4 + 23 * x_2 * x_5 + 32 * x_3 * x_0 + 34 * x_3 * x_1 + 41 * x_3 * x_2 + 70 * x_3 * x_3 + 64 * x_3 * x_4 + 36 * x_3 * x_5 + 32 * x_4 * x_0 + 34 * x_4 * x_1 + 41 * x_4 * x_2 + 64 * x_4 * x_3 + 69 * x_4 * x_4 + 35 * x_4 * x_5 + 18 * x_5 * x_0 + 19 * x_5 * x_1 + 23 * x_5 * x_2 + 36 * x_5 * x_3 + 35 * x_5 * x_4 + 27 * x_5 * x_5) := by
   have h_id : 15913935877988148 * (28 * x_0 * x_0 + 23 * x_0 * x_1 + 27 * x_0 * x_2 + 32 * x_0 * x_3 + 32 * x_0 * x_4 + 18 * x_0 * x_5 + 23 * x_1 * x_0 + 29 * x_1 * x_1 + 28 * x_1 * x_2 + 34 * x_1 * x_3 + 34 * x_1 * x_4 + 19 * x_1 * x_5 + 27 * x_2 * x_0 + 28 * x_2 * x_1 + 40 * x_2 * x_2 + 41 * x_2 * x_3 + 41 * x_2 * x_4 + 23 * x_2 * x_5 + 32 * x_3 * x_0 + 34 * x_3 * x_1 + 41 * x_3 * x_2 + 70 * x_3 * x_3 + 64 * x_3 * x_4 + 36 * x_3 * x_5 + 32 * x_4 * x_0 + 34 * x_4 * x_1 + 41 * x_4 * x_2 + 64 * x_4 * x_3 + 69 * x_4 * x_4 + 35 * x_4 * x_5 + 18 * x_5 * x_0 + 19 * x_5 * x_1 + 23 * x_5 * x_2 + 36 * x_5 * x_3 + 35 * x_5 * x_4 + 27 * x_5 * x_5) = 568354852785291 * ((28 * x_0 + 23 * x_1 + 27 * x_2 + 32 * x_3 + 32 * x_4 + 18 * x_5) * (28 * x_0 + 23 * x_1 + 27 * x_2 + 32 * x_3 + 32 * x_4 + 18 * x_5)) + 2008321034577 * ((283 * x_1 + 163 * x_2 + 216 * x_3 + 216 * x_4 + 118 * x_5) * (283 * x_1 + 163 * x_2 + 216 * x_3 + 216 * x_4 + 118 * x_5)) + 18725604052 * ((3003 * x_2 + 1613 * x_3 + 1613 * x_4 + 910 * x_5) * (3003 * x_2 + 1613 * x_3 + 1613 * x_4 + 910 * x_5)) + 72089156 * ((73511 * x_3 + 55493 * x_4 + 31486 * x_5) * (73511 * x_3 + 55493 * x_4 + 31486 * x_5)) + 309036 * ((700513 * x_4 + 115405 * x_5) * (700513 * x_4 + 115405 * x_5)) + 126476026574421888 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 568354852785291 * ((28 * x_0 + 23 * x_1 + 27 * x_2 + 32 * x_3 + 32 * x_4 + 18 * x_5) * (28 * x_0 + 23 * x_1 + 27 * x_2 + 32 * x_3 + 32 * x_4 + 18 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -164,7 +164,7 @@ theorem gojo_nested_phase_svd_barrier_sos6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 
   exact ultron_sos_cert_pos_of_mul 15913935877988148 (28 * x_0 * x_0 + 23 * x_0 * x_1 + 27 * x_0 * x_2 + 32 * x_0 * x_3 + 32 * x_0 * x_4 + 18 * x_0 * x_5 + 23 * x_1 * x_0 + 29 * x_1 * x_1 + 28 * x_1 * x_2 + 34 * x_1 * x_3 + 34 * x_1 * x_4 + 19 * x_1 * x_5 + 27 * x_2 * x_0 + 28 * x_2 * x_1 + 40 * x_2 * x_2 + 41 * x_2 * x_3 + 41 * x_2 * x_4 + 23 * x_2 * x_5 + 32 * x_3 * x_0 + 34 * x_3 * x_1 + 41 * x_3 * x_2 + 70 * x_3 * x_3 + 64 * x_3 * x_4 + 36 * x_3 * x_5 + 32 * x_4 * x_0 + 34 * x_4 * x_1 + 41 * x_4 * x_2 + 64 * x_4 * x_3 + 69 * x_4 * x_4 + 35 * x_4 * x_5 + 18 * x_5 * x_0 + 19 * x_5 * x_1 + 23 * x_5 * x_2 + 36 * x_5 * x_3 + 35 * x_5 * x_4 + 27 * x_5 * x_5) (by decide) h_scaled
 end NestedPhaseSvdBarrierSOS6
 
-/-! ## SECTION III — 4 LIVE GOJO LAGRANGIAN SYMPLECTIC CONSERVATION THEOREMS -/
+/-! ## SECTION III — 4 LIVE HOLIDAY LAGRANGIAN SYMPLECTIC CONSERVATION THEOREMS -/
 
 namespace ExpSumSvdRankLagrangian
 -- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
@@ -270,7 +270,7 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 end ExpSumQ3CappLagrangian
 
-/-! ## SECTION IV — AXIOM AUDIT FOR ALL LIVE GOJO THEOREMS -/
+/-! ## SECTION IV — AXIOM AUDIT FOR ALL LIVE HOLIDAY THEOREMS -/
 
 #print axioms r4_complex_exp_rank1_modulus_identity
 #print axioms r4_linear_in_k_rank_accumulation
@@ -281,11 +281,11 @@ end ExpSumQ3CappLagrangian
 #print axioms r4_expsum_rank_beats_product_blowup
 #print axioms r4_10_false_nested_phase_rank_shortcut_refutation_disproof
 #print axioms r4_stable_rank_frobenius_concentration
-#print axioms ExpSumRankCompressionSOS6.gojo_expsum_rank_compression_sos6
-#print axioms NestedPhaseSvdBarrierSOS6.gojo_nested_phase_svd_barrier_sos6
+#print axioms ExpSumRankCompressionSOS6.holiday_expsum_rank_compression_sos6
+#print axioms NestedPhaseSvdBarrierSOS6.holiday_nested_phase_svd_barrier_sos6
 #print axioms ExpSumSvdRankLagrangian.recovered_hamiltonian_symplectic_conservation
 #print axioms ExpSumSvdRankLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
 #print axioms ExpSumQ3CappLagrangian.recovered_hamiltonian_symplectic_conservation
 #print axioms ExpSumQ3CappLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
 
-end GojoNEXPvsTC0Round4Master
+end HolidayNEXPvsTC0Round4Master

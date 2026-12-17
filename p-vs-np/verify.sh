@@ -24,6 +24,7 @@ LEAN_FILES=(
   "lean/PvsNP/Front2_NEXPvsTC0/Round3_WilliamsCappNewman.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round4_ExpSumRankCapp.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round5_LaplaceNewmanUnified.lean"
+  "lean/PvsNP/Front2_NEXPvsTC0/Round6_ServedioDepth3.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round1_NonAdditiveDAG.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round2_AdversarialMCAI.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round3_ExpCapacityLaw.lean"

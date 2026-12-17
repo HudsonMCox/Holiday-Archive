@@ -1,5 +1,5 @@
 // Round 5 Unified Pole-Localized Laplace-Newman Rank-1 CAPP & Mixed-Weight Frontier Oracle
-// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Ground-Truth Evaluator for Gojo (:8822)
+// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Ground-Truth Evaluator for Holiday (:8822)
 //
 // Unifies Round 3's Newman rational victory on GHR parity ladders with Round 4's linear-in-k
 // rank-1 bilinear factorization (ZERO common-denominator prod_j D_j blowup!):

@@ -1,5 +1,5 @@
 // Round 4 Exact Rank-1 Exponential-Sum / Sinc-Quadrature Factorization & SVD Rank Oracle
-// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Ground-Truth Evaluator for Gojo (:8799)
+// Front #2 of P vs NP (NEXP not in TC^0 / THR o THR) — Ground-Truth Evaluator for Holiday (:8799)
 //
 // Smashes Round 3's common-denominator product blowup (prod_j D_j -> deg k*d) by replacing each
 // bottom threshold gate with a T-node Fourier-Lanczos / sinc exponential sum:
