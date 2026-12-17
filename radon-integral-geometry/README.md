@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 24 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 26 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 12 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 13 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -43,6 +43,8 @@ radon-integral-geometry/
 │   │   ├── PoissonJacobiThetaStandalone.lean
 │   │   ├── VandermondeLagrangeInterpMathlib.lean
 │   │   ├── VandermondeLagrangeInterpStandalone.lean
+│   │   ├── FrobeniusCoinChickenMcnuggetMathlib.lean
+│   │   ├── FrobeniusCoinChickenMcnuggetStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -60,6 +62,7 @@ radon-integral-geometry/
 │   │       ├── radon_projection_slice_verifier.rs
 │   │       ├── poisson_jacobi_theta_verifier.rs
 │   │       ├── vandermonde_lagrange_interp_verifier.rs
+│   │       ├── frobenius_coin_mcnugget_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -73,6 +76,7 @@ radon-integral-geometry/
 │   │       ├── radon_projection_slice_audit.json
 │   │       ├── poisson_jacobi_theta_audit.json
 │   │       ├── vandermonde_lagrange_interp_audit.json
+│   │       ├── frobenius_coin_mcnugget_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -86,11 +90,12 @@ radon-integral-geometry/
 │   ├── RADON_PROJECTION_SLICE_SPEC.md
 │   ├── POISSON_JACOBI_THETA_SPEC.md
 │   ├── VANDERMONDE_LAGRANGE_INTERP_SPEC.md
+│   ├── FROBENIUS_COIN_MCNUGGET_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (210 Mathlib4 + 260 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (226 Mathlib4 + 281 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -106,6 +111,7 @@ radon-integral-geometry/
 | [`RadonProjectionSliceMathlib.lean`](lean/RadonIntegralGeometry/RadonProjectionSliceMathlib.lean) + [`RadonProjectionSliceStandalone.lean`](lean/RadonIntegralGeometry/RadonProjectionSliceStandalone.lean) | 16 Mathlib4 / 21 Standalone | 2D Radon Fourier Projection-Slice theorem (`128` angle-frequency checks: max err `5.329e-15`; Helgason mass err `6.217e-15`), honest $60^\circ$ limited-angle missing-wedge blind-spot wall (`33.33%` Fourier wedge: ghost mode `k = (0, 6)` has `2.030e-9` captured energy, `99.999999%` invisible), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PoissonJacobiThetaMathlib.lean`](lean/RadonIntegralGeometry/PoissonJacobiThetaMathlib.lean) + [`PoissonJacobiThetaStandalone.lean`](lean/RadonIntegralGeometry/PoissonJacobiThetaStandalone.lean) | 13 Mathlib4 / 21 Standalone | Poisson summation & Jacobi theta modular inversion ($\theta(t) = t^{-1/2}\theta(1/t)$ across `10` scales: max rel err `2.809e-16`, $\theta(1) = 1.086435$), honest Lorentzian tail-truncation wall (10-term dual Poisson err `8.882e-16` beats 100-term naive sum err `0.019900` by `2.24e13x` with `10x` fewer terms), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`VandermondeLagrangeInterpMathlib.lean`](lean/RadonIntegralGeometry/VandermondeLagrangeInterpMathlib.lean) + [`VandermondeLagrangeInterpStandalone.lean`](lean/RadonIntegralGeometry/VandermondeLagrangeInterpStandalone.lean) | 16 Mathlib4 / 21 Standalone | Vandermonde determinant product (`det = 68.872594`, rel err `3.508e-15`), Lagrange partition of unity (`1.776e-15`) & degree-5 exact recovery (`1.421e-14`), honest coalescing duplicate-node singularity (`det_dup = 0.000e0`) & 12-node equispaced conditioning explosion ($\kappa_\infty(V_{12}) = 3.174 \times 10^9$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`FrobeniusCoinChickenMcnuggetMathlib.lean`](lean/RadonIntegralGeometry/FrobeniusCoinChickenMcnuggetMathlib.lean) + [`FrobeniusCoinChickenMcnuggetStandalone.lean`](lean/RadonIntegralGeometry/FrobeniusCoinChickenMcnuggetStandalone.lean) | 16 Mathlib4 / 21 Standalone | Sylvester two-coin Frobenius number $g(a,b) = ab - a - b$, exact non-representable count $(a-1)(b-1)/2$, Chicken McNugget triple $g(6,9,20) = 43$ & exact DP reachability certification, honest non-coprime $\gcd(a,b) > 1$ infinite-gap wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -131,6 +137,7 @@ lean lean/RadonIntegralGeometry/GaussQuadraticReciprocityStandalone.lean
 lean lean/RadonIntegralGeometry/RadonProjectionSliceStandalone.lean
 lean lean/RadonIntegralGeometry/PoissonJacobiThetaStandalone.lean
 lean lean/RadonIntegralGeometry/VandermondeLagrangeInterpStandalone.lean
+lean lean/RadonIntegralGeometry/FrobeniusCoinChickenMcnuggetStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

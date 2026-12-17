@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 48 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 24 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -67,6 +67,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── LegendreGaussLobattoCollocationStandalone.lean
 │   │   ├── GramSchmidtCgsMgsMathlib.lean
 │   │   ├── GramSchmidtCgsMgsStandalone.lean
+│   │   ├── KramersKronigHilbertMathlib.lean
+│   │   ├── KramersKronigHilbertStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -96,6 +98,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── gibbs_fejer_fourier_verifier.rs
 │   │       ├── legendre_gauss_lobatto_verifier.rs
 │   │       ├── gram_schmidt_cgs_mgs_verifier.rs
+│   │       ├── kramers_kronig_hilbert_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -121,6 +124,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── gibbs_fejer_fourier_audit.json
 │   │       ├── legendre_gauss_lobatto_audit.json
 │   │       ├── gram_schmidt_cgs_mgs_audit.json
+│   │       ├── kramers_kronig_hilbert_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -146,11 +150,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── GIBBS_FEJER_FOURIER_SPEC.md
 │   ├── LEGENDRE_GAUSS_LOBATTO_SPEC.md
 │   ├── GRAM_SCHMIDT_CGS_MGS_SPEC.md
+│   ├── KRAMERS_KRONIG_HILBERT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (409 Mathlib4 + 525 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (424 Mathlib4 + 546 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -178,6 +183,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`GibbsFejerFourierMathlib.lean`](lean/HarmonicFramesPhaseless/GibbsFejerFourierMathlib.lean) + [`GibbsFejerFourierStandalone.lean`](lean/HarmonicFramesPhaseless/GibbsFejerFourierStandalone.lean) | 13 Mathlib4 / 21 Standalone | Wilbraham–Gibbs persistent Fourier overshoot (`1.178980` = `8.949%` of jump across $N = 50, 200, 1000$, err `8.333e-8`) vs Fejér Cesàro kernel positivity (`0/1,999` viol, max `0.998408 <= 1`), honest $L^\infty$ vs $L^2$ convergence wall ($\lVert S_{1000} - f \rVert_\infty \ge 0.17898$ while $L^2$ tail $= 1.986\mathrm{e-}4$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LegendreGaussLobattoCollocationMathlib.lean`](lean/HarmonicFramesPhaseless/LegendreGaussLobattoCollocationMathlib.lean) + [`LegendreGaussLobattoCollocationStandalone.lean`](lean/HarmonicFramesPhaseless/LegendreGaussLobattoCollocationStandalone.lean) | 13 Mathlib4 / 21 Standalone | Legendre–Gauss–Lobatto (`LGL`) spectral quadrature (`max_quad_err = 1.665e-16` through degree $2N-1=23$), Summation-by-Parts $W D + D^T W = B$ (`3.331e-16`) & $e^x$ collocation (`8.06e-13`), honest Runge equispaced explosion wall (`257.21` vs LGL `0.00756` = `34,027x` sharper), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GramSchmidtCgsMgsMathlib.lean`](lean/HarmonicFramesPhaseless/GramSchmidtCgsMgsMathlib.lean) + [`GramSchmidtCgsMgsStandalone.lean`](lean/HarmonicFramesPhaseless/GramSchmidtCgsMgsStandalone.lean) | 12 Mathlib4 / 21 Standalone | Kahan–Parlett reorthogonalized CGS2 vs MGS vs CGS on Hilbert $H_6$ (`5.672e-16` vs MGS `2.724e-10` vs CGS `7.131e-5` = `1.257e11x` sharper; recon `1.02e-16`), honest Hilbert $H_8$ CGS collapse wall (`1.4376` vs CGS2 `5.998e-16` = `2.40e15x` sharper), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KramersKronigHilbertMathlib.lean`](lean/HarmonicFramesPhaseless/KramersKronigHilbertMathlib.lean) + [`KramersKronigHilbertStandalone.lean`](lean/HarmonicFramesPhaseless/KramersKronigHilbertStandalone.lean) | 15 Mathlib4 / 21 Standalone | Causal Kramers–Kronig Hilbert dispersion relations on Lorentzian/Drude susceptibilities, exact Hilbert transform anti-involution $\mathcal{H}^2 = -I$ & Paley–Wiener causality, honest acausal Gaussian dispersion violation wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -215,6 +221,7 @@ lean lean/HarmonicFramesPhaseless/WeylPerturbationPseudospectrumStandalone.lean
 lean lean/HarmonicFramesPhaseless/GibbsFejerFourierStandalone.lean
 lean lean/HarmonicFramesPhaseless/LegendreGaussLobattoCollocationStandalone.lean
 lean lean/HarmonicFramesPhaseless/GramSchmidtCgsMgsStandalone.lean
+lean lean/HarmonicFramesPhaseless/KramersKronigHilbertStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

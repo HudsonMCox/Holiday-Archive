@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 52 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 26 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -69,6 +69,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── SylvesterLyapunovStabilityStandalone.lean
 │   │   ├── CholeskyLdlInertiaMathlib.lean
 │   │   ├── CholeskyLdlInertiaStandalone.lean
+│   │   ├── BellmanOptimalControlLqrMathlib.lean
+│   │   ├── BellmanOptimalControlLqrStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -99,6 +101,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── courant_fischer_interlacing_verifier.rs
 │   │       ├── sylvester_lyapunov_stability_verifier.rs
 │   │       ├── cholesky_ldl_inertia_verifier.rs
+│   │       ├── bellman_lqr_riccati_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -125,6 +128,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── courant_fischer_interlacing_audit.json
 │   │       ├── sylvester_lyapunov_stability_audit.json
 │   │       ├── cholesky_ldl_inertia_audit.json
+│   │       ├── bellman_lqr_riccati_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -151,11 +155,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── COURANT_FISCHER_INTERLACING_SPEC.md
 │   ├── SYLVESTER_LYAPUNOV_STABILITY_SPEC.md
 │   ├── CHOLESKY_LDL_INERTIA_SPEC.md
+│   ├── BELLMAN_LQR_RICCATI_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (422 Mathlib4 + 548 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (437 Mathlib4 + 569 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -184,6 +189,7 @@ algebraic-optimization-and-tensor-rank/
 | [`CourantFischerInterlacingMathlib.lean`](lean/AlgebraicOptTensorRank/CourantFischerInterlacingMathlib.lean) + [`CourantFischerInterlacingStandalone.lean`](lean/AlgebraicOptTensorRank/CourantFischerInterlacingStandalone.lean) | 14 Mathlib4 / 21 Standalone | Courant–Fischer min–max variational principle (`max_cf_err = 8.882e-16`), strict Cauchy interlacing across all 5 principal `4x4` submatrices (`min_margin = 0.00419`), Weyl rank-1 trace shift (`4.885e-15`), honest non-normal defective shear (`+6.0` FOV overshoot & `464.16x` Puiseux split) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SylvesterLyapunovStabilityMathlib.lean`](lean/AlgebraicOptTensorRank/SylvesterLyapunovStabilityMathlib.lean) + [`SylvesterLyapunovStabilityStandalone.lean`](lean/AlgebraicOptTensorRank/SylvesterLyapunovStabilityStandalone.lean) | 15 Mathlib4 / 21 Standalone | Continuous-time Lyapunov equation $A^T P + P A = -Q$ for Hurwitz system (`res = 0.000e0`, exact $P = \frac{1}{4}[[5,1],[1,1]]$, $\det P = 1/4$, `0/500` energy-decay viol, deriv err `8.882e-16`), honest unstable RHP pole wall ($\det P_u = -1/4 < 0$ indefinite, trajectory blows up to `300.68`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CholeskyLdlInertiaMathlib.lean`](lean/AlgebraicOptTensorRank/CholeskyLdlInertiaMathlib.lean) + [`CholeskyLdlInertiaStandalone.lean`](lean/AlgebraicOptTensorRank/CholeskyLdlInertiaStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Cholesky $A = L L^T$ & $L D L^T$ inertia factorization on SPD systems with Sylvester leading-minor positivity & determinant identity, honest indefinite negative-pivot Cholesky breakdown wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BellmanOptimalControlLqrMathlib.lean`](lean/AlgebraicOptTensorRank/BellmanOptimalControlLqrMathlib.lean) + [`BellmanOptimalControlLqrStandalone.lean`](lean/AlgebraicOptTensorRank/BellmanOptimalControlLqrStandalone.lean) | 15 Mathlib4 / 21 Standalone | Infinite-horizon LQR Bellman dynamic programming & algebraic Riccati fixed point ($P > 0$, closed-loop Schur stabilization & exact quadratic cost optimality), honest uncontrollable unstable mode Riccati divergence wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -222,6 +228,7 @@ lean lean/AlgebraicOptTensorRank/SchurComplementInertiaStandalone.lean
 lean lean/AlgebraicOptTensorRank/CourantFischerInterlacingStandalone.lean
 lean lean/AlgebraicOptTensorRank/SylvesterLyapunovStabilityStandalone.lean
 lean lean/AlgebraicOptTensorRank/CholeskyLdlInertiaStandalone.lean
+lean lean/AlgebraicOptTensorRank/BellmanOptimalControlLqrStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
