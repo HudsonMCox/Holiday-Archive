@@ -10,11 +10,15 @@
 
 ### Wall A: Critical Slowing Down ($m^2 \to 0$, Correlation Length $\xi = 1/m \to \infty$)
 On a periodic $L \times L$ 2D Euclidean $\phi^4$ lattice field operator with heterogeneous background condensate:
-$$(A u)_{i,j} = \left(4 + m^2 + \tfrac{1}{2}\lambda \phi_0(i,j)^2\right) u_{i,j} - u_{i-1,j} - u_{i+1,j} - u_{i,j-1} - u_{i,j+1},$$
+
+$$
+(A u)_{i,j} = \left(4 + m^2 + \tfrac{1}{2}\lambda \phi_0(i,j)^2\right) u_{i,j} - u_{i-1,j} - u_{i+1,j} - u_{i,j-1} - u_{i,j+1},
+$$
+
 as $m^2 \to 10^{-6}$, the condition number scales as $\kappa(L, m^2) = \frac{4 + m^2}{\lambda_{\min} + m^2} \sim O(L^2)$ (or $O(1/m^2)$). Local relaxation (Damped Jacobi) suffers **$z = 2$ critical slowing down** (stalling at residual `1.06e-1` after 500 iterations on $L=64$), and unpreconditioned Conjugate Gradient suffers **$z \approx 1$ slowing down** (`56 -> 112 -> 199` iterations across $L = 16, 32, 64$).
 
 ### Wall B: Scale-Invariant Kadanoff–Wilson Galerkin RG Multigrid (`z = 0.000`) & Wilson–Fisher RG Flow
-Constructing the **exact algebraic Galerkin hierarchy** $A_{l+1} = P_l^T A_l P_l$ with bilinear Kadanoff–Wilson block-spin prolongation $P_l$ preserves the 9-point periodic stencil with **zero fill-in** across all RG scales $L \to L/2 \to \dots \to 2$, inherits exact SPD coercivity, and satisfies the exact $A$-orthogonal Pythagorean energy drop $\|e - P e_c^*\|_A^2 = \|e\|_A^2 - \|P e_c^*\|_A^2$. Coupled with symmetric 4-color Gauss–Seidel smoothing and an exact $2 \times 2$ coarsest-torus zero-mode solve, **`RG-MG-PCG` collapses the critical dynamical exponent from $z = 2$ (Jacobi) / $z = 0.915$ (Plain CG) to exact $z = 0.000$**:
+Constructing the **exact algebraic Galerkin hierarchy** $A_{l+1} = P_l^T A_l P_l$ with bilinear Kadanoff–Wilson block-spin prolongation $P_l$ preserves the 9-point periodic stencil with **zero fill-in** across all RG scales $L \to L/2 \to \dots \to 2$, inherits exact SPD coercivity, and satisfies the exact $A$-orthogonal Pythagorean energy drop $\lVert e - P e_c^{st}\rVert_A^2 = \lVert e\rVert_A^2 - \lVert P e_c^{st}\rVert_A^2$. Coupled with symmetric 4-color Gauss–Seidel smoothing and an exact $2 \times 2$ coarsest-torus zero-mode solve, **`RG-MG-PCG` collapses the critical dynamical exponent from $z = 2$ (Jacobi) / $z = 0.915$ (Plain CG) to exact $z = 0.000$**:
 
 | Lattice Regime ($\lambda = 0.5$, tol $= 10^{-12}$) | Damped Jacobi | Plain CG | `RG-MG-PCG` | Iter Speedup | Wall Speedup | Galerkin Energy Identity Error |
 |---|---|---|---|---|---|---|
@@ -25,7 +29,7 @@ Constructing the **exact algebraic Galerkin hierarchy** $A_{l+1} = P_l^T A_l P_l
 | **Honest Heavily-Gapped Control ($L = 64, m^2 = 10.0$)** | Fast | **`11` iters** (`0.20 ms`) | `4` iters (`0.91 ms`) | No slowing down | CG wins locally | Honest control |
 
 ### Non-Perturbative RG Fixed-Point Verification
-- **Wilson–Fisher $\varepsilon$-Expansion Flow** ($\frac{dg}{d\ell} = \varepsilon g - c g^2$, $\varepsilon = 1.0, c = 1.5 \implies g^* = 2/3$): RK4 matches closed-form analytical flow $g(\ell) = \frac{g^*}{1 + (g^*/g_0 - 1)e^{-\varepsilon \ell}}$ to **`1.89e-15`** (from weak UV $g_0 = 0.05$) and **`1.09e-14`** (from strong UV $g_0 = 5.0$).
+- **Wilson–Fisher $\varepsilon$-Expansion Flow** ($\frac{dg}{d\ell} = \varepsilon g - c g^2$, $\varepsilon = 1.0, c = 1.5 \implies g^{st} = 2/3$): RK4 matches closed-form analytical flow $g(\ell) = \frac{g^{st}}{1 + (g^{st}/g_0 - 1)e^{-\varepsilon \ell}}$ to **`1.89e-15`** (from weak UV $g_0 = 0.05$) and **`1.09e-14`** (from strong UV $g_0 = 5.0$).
 - **Exact 1D Ising Decimation** ($t' = \tanh(K') = \tanh^2(K) = t^2$): Strictly contracts $t_n = t^{2^n} \to 0$ for all $t \in (0, 1)$, proving no finite-$T$ phase transition in 1D.
 - **Exact 2D Ising $b=2$ Migdal–Kadanoff RG** ($t' = \frac{4t^2}{(1+t^2)^2}$): Exact algebraic fixed-point factorization $(1+t^2)^2 - 4t = (t-1)(t^3 + t^2 + 3t - 1) = 0$ yields $t_c^{\text{MK}} = 0.2955977425220848$ (`fixed_point_err = 5.55e-17`), sharply separating disordered ($t_c - 0.01 \to 1.35\times 10^{-6}$) from ordered ferromagnetic ($t_c + 0.01 \to 0.9998$) phases.
 
@@ -52,8 +56,8 @@ All discovery, operator synthesis, OOD TTT classification, and formal proving ra
 Compiled via `lake env lean HolidayRgCriticalMultigridMaster.lean` (exit 0, 0 warnings, all 25 `#print axioms` clean):
 - **16 Core RG & Critical Multigrid Theorems (13 live Holiday Mode 2 + 3 direct Mathlib4 corollaries):**
   1. `galerkin_coarse_grid_spd_inheritance` (exact $x^T (P^T A P) x = (Px)^T A (Px) \ge 0$)
-  2. `galerkin_a_orthogonal_pythagorean_identity` ($\|e - P e_c\|_A^2 + \|P e_c\|_A^2 = \|e\|_A^2$)
-  3. `galerkin_coarse_energy_monotone_drop` ($\|e - P e_c\|_A^2 \le \|e\|_A^2$)
+  2. `galerkin_a_orthogonal_pythagorean_identity` ($\lVert e - P e_c\rVert_A^2 + \lVert P e_c\rVert_A^2 = \lVert e\rVert_A^2$)
+  3. `galerkin_coarse_energy_monotone_drop` ($\lVert e - P e_c\rVert_A^2 \le \lVert e\rVert_A^2$)
   4. `damped_jacobi_high_freq_smoothing_bound` ($\omega = 2/3, r \in [1/2, 1] \implies (1 - \frac{2}{3}r)^2 \le \frac{4}{9}$)
   5. `lattice_laplacian_dirichlet_energy_nonneg` (4-site periodic Laplacian Dirichlet energy $\ge 0$)
   6. `kadanoff_block_spin_orthonormal_conservation` (exact $2\times 2$ block-spin $L^2$ conservation)
@@ -62,7 +66,7 @@ Compiled via `lake env lean HolidayRgCriticalMultigridMaster.lean` (exit 0, 0 wa
   9. `wilson_fisher_beta_factorization` ($-\varepsilon g + c g^2 = g (c g - \varepsilon)$)
   10. `wilson_fisher_beta_hasDerivAt` (analytic `HasDerivAt`: $\beta'(g) = -\varepsilon + 2 c g$)
   11. `wilson_fisher_gradient_potential_hasDerivAt` (analytic `HasDerivAt` Zamolodchikov potential $V'(g) = \beta(g)$)
-  12. `wilson_fisher_ir_fixed_point_stability` ($\beta'(g^*) = +\varepsilon > 0$ IR-attractive vs $\beta'(0) = -\varepsilon < 0$ UV-repulsive)
+  12. `wilson_fisher_ir_fixed_point_stability` ($\beta'(g^{st}) = +\varepsilon > 0$ IR-attractive vs $\beta'(0) = -\varepsilon < 0$ UV-repulsive)
   13. `wilson_fisher_basin_attraction_signs` ($0 < g \land c g < \varepsilon \implies \varepsilon g - c g^2 > 0$)
   14. `ising_1d_decimation_tanh_squared_identity` (exact hyperbolic $\tanh K' = \tanh^2 K$)
   15. `ising_1d_decimation_strict_contraction` ($0 < t < 1 \implies 0 < t^2 < t$)

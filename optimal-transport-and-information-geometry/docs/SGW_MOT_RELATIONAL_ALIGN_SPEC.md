@@ -13,7 +13,11 @@
    - Canonicalize both point clouds (zero-padded to 8D if $d < 8$) into their intrinsic principal eigenframes via symmetric $8\times 8$ Jacobi eigensolve + 3rd-moment skewness orientation.
    - Project along all 120 zero-multiply dyadic $E_8$ 7-design directions.
    - On each 1D slice, evaluate exact **1D GW in $O(N \log N)$** via the exact centered-moment expansion
-     $$\mathrm{GW}_2^2(x,y;\sigma) = 2 m_4(x) + 6 m_2(x)^2 + 2 m_4(y) + 6 m_2(y)^2 - 4 m_2(x)m_2(y) - 4 \mathbb{E}[x^2 y_\sigma^2] - 8 \mathbb{E}[x y_\sigma]^2$$
+
+     $$
+     \mathrm{GW}_2^2(x,y;\sigma) = 2 m_4(x) + 6 m_2(x)^2 + 2 m_4(y) + 6 m_2(y)^2 - 4 m_2(x)m_2(y) - 4 \mathbb{E}[x^2 y_\sigma^2] - 8 \mathbb{E}[x y_\sigma]^2
+     $$
+
      and the exact **Sorting-vs-Antisorting optimum** $\min(\sigma_{\mathrm{id}}, \sigma_{\mathrm{rev}})$ (which exhibits a sharp `NonSmoothCusp` when correlation changes sign).
    - Achieves **`4.552e-14`** exact invariance under arbitrary $O(8)$ reflections ($\det = -1$), translations, and $d_1=5 \to d_2=8$ embeddings at **`123.7×` speedup** over $O(N^4)$ GW ($N = 160$).
 
@@ -31,12 +35,12 @@ Backed LIVE by `verification/src/bin/sgw_mot_oracle.rs` (`rustc -O`), archived i
 
 | Holiday Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
 |---|---|---|
-| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D Strassen convex-order surface `[s_r, \theta, \sigma] \mapsto \mathrm{slack}` (5 rounds) | Identified **`NonSmoothCusp`** on 4/5 rounds (`mse = 2.15e-7`, 3–5 refutations/round) pinpointing the exact $s_r = 1.0$ Strassen feasibility barrier |
-| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D 1D-GW sorting-vs-antisorting gap `[\theta, \sigma] \mapsto |\mathrm{GW}_{\mathrm{asc}} - \mathrm{GW}_{\mathrm{desc}}|` (4 rounds) | Identified **`NonSmoothCusp`** (`mse = 1.97e-5`) and autonomously probed $\theta = 1.570 \approx \pi/2$ |
+| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D Strassen convex-order surface $[s_r, \theta, \sigma] \mapsto \mathrm{slack}$ (5 rounds) | Identified **`NonSmoothCusp`** on 4/5 rounds (`mse = 2.15e-7`, 3–5 refutations/round) pinpointing the exact $s_r = 1.0$ Strassen feasibility barrier |
+| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D 1D-GW sorting-vs-antisorting gap $[\theta, \sigma] \mapsto \lvert \mathrm{GW}_{\mathrm{asc}} - \mathrm{GW}_{\mathrm{desc}}\rvert$ (4 rounds) | Identified **`NonSmoothCusp`** (`mse = 1.97e-5`) and autonomously probed $\theta = 1.570 \approx \pi/2$ |
 | `POST /v2/unified/borges` | 10-realm relational/permutation/coding mining (`batch_size = 128, top_k = 6`) | Executed all 10 realms (`ok = true, tokens_seen_by_core = 0`) |
-| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target SGW relational kernel preconditioner (`E_0 = 0, \Delta = 0.25`) | Synthesized exact operator (`e0_err = 4.40e-16`, `gap_err = 2.44e-15`, `commutant_dim = 10`) |
-| `POST /api/ultron/research` (`LagrangianExtractorV18`) | 12-point `[t, q(t), \dot{q}(t)]` Martingale variance-relaxation bridge | Extracted closed-form continuous Lagrangian (`el_rms = 9.33e-3`) |
-| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless OOD Strassen feasibility on unseen heavy/light tails ($\alpha \in \{2.1, 6, 10\}$) | Honest empirical finding: `OOD AUC = 0.76` (inverted polarity) when nuisance tail-index $\alpha$ varies orthogonally to Strassen feasibility, confirming Strassen's theorem depends strictly on potential/variance ratios rather than tail index |
+| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target SGW relational kernel preconditioner ($E_0 = 0, \Delta = 0.25$) | Synthesized exact operator (`e0_err = 4.40e-16`, `gap_err = 2.44e-15`, `commutant_dim = 10`) |
+| `POST /api/ultron/research` (`LagrangianExtractorV18`) | 12-point $[t, q(t), \dot{q}(t)]$ Martingale variance-relaxation bridge | Extracted closed-form continuous Lagrangian (`el_rms = 9.33e-3`) |
+| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless OOD Strassen feasibility on unseen heavy/light tails ($\alpha \in \lbrace 2.1, 6, 10\rbrace$) | Honest empirical finding: `OOD AUC = 0.76` (inverted polarity) when nuisance tail-index $\alpha$ varies orthogonally to Strassen feasibility, confirming Strassen's theorem depends strictly on potential/variance ratios rather than tail index |
 | `POST /api/ultron/prove` (Mode 1 SOS) | **`10×10`** coupled SGW+MOT (`dim=10`), **`8×8`** $E_8$-SGW frame (`dim=8`), **`6×6`** Strassen potential (`dim=6`) | **3/3 exact `rationalization_error = 0.0`** integer $LDL^T$ SOS certificates (`lean4_kernel_and_axioms_verified`) |
 | `POST /api/ultron/prove` (Mode 2 Mathlib4) | Live Zero-LLM Lean 4 + Mathlib4 conjectures + 1 false variance-shrinking martingale conjecture | **14 live-proved theorems** + **1 kernel-verified counterexample disproof** (`(y1=2, y2=-2) => E = -16 < 0`) |
 

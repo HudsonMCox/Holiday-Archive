@@ -13,17 +13,32 @@
 ### 2.1 Wall A — Exact $\mathbb{F}_2$ Hypergraph-Product Chain Complex & $PG(2,4)$-Lifted $H^2$ Meta-Check Single-Shot Healing
 1. **Tillich–Zémor Hypergraph-Product CSS Complex (`HypergraphProductCss`)**:
    Given sparse binary check matrices $H_1 \in \mathbb{F}_2^{r_1 \times n_1}$ and $H_2 \in \mathbb{F}_2^{r_2 \times n_2}$:
-   $$H_X = \begin{bmatrix} H_1 \otimes I_{n_2} & \mid & I_{r_1} \otimes H_2^T \end{bmatrix}, \qquad H_Z = \begin{bmatrix} I_{n_1} \otimes H_2 & \mid & H_1^T \otimes I_{r_2} \end{bmatrix}.$$
+
+   $$
+   H_X = \begin{bmatrix} H_1 \otimes I_{n_2} & \mid & I_{r_1} \otimes H_2^T \end{bmatrix}, \qquad H_Z = \begin{bmatrix} I_{n_1} \otimes H_2 & \mid & H_1^T \otimes I_{r_2} \end{bmatrix}.
+   $$
+
    - Exact chain-complex orthogonality: $H_X H_Z^T = (H_1 \otimes H_2^T) + (H_1 \otimes H_2^T) = 0 \pmod 2$.
    - Exact Künneth homology dimension: $k = \dim H_1(C_\bullet) = k_1 k_2 + k_1^T k_2^T$.
-   - Instantiated with the **Singer Projective Plane $PG(2,4)$ incidence matrix** ($D = \{0, 1, 4, 14, 16\} \pmod{21}$: $21 \times 21$, $d_v = d_c = 5$, **0 4-cycles**, $\operatorname{rank}_{\mathbb{F}_2} = 10$, $k_1 = 11$, $d = 6$, optimal Gram $H_{21}^T H_{21} = 4 I_{21} + J_{21}$ with spectral gap $25 - 4 = 21$):
-     $$PG(2,4) \times PG(2,4) \implies N = 882,\; m_X = m_Z = 441,\; k = 242\text{ (exact Künneth match)},\; \max w_{\text{row}} = 10.$$
+   - Instantiated with the **Singer Projective Plane $PG(2,4)$ incidence matrix** ($D = \lbrace 0, 1, 4, 14, 16\rbrace \pmod{21}$: $21 \times 21$, $d_v = d_c = 5$, **0 4-cycles**, $\operatorname{rank}_{\mathbb{F}_2} = 10$, $k_1 = 11$, $d = 6$, optimal Gram $H_{21}^T H_{21} = 4 I_{21} + J_{21}$ with spectral gap $25 - 4 = 21$):
+
+     $$
+     PG(2,4) \times PG(2,4) \implies N = 882,\; m_X = m_Z = 441,\; k = 242\text{ (exact Künneth match)},\; \max w_{\text{row}} = 10.
+     $$
 
 2. **$PG(2,4)$-Lifted $H^2$ Meta-Check Single-Shot Chain Complex (`HomologicalSingleShotEcc`)**:
    Let $H_0 \in \mathbb{F}_2^{11 B \times N}$ be a zero-4-cycle $(d_v = 5)$ PEG expander data check matrix and $G_{21} \in \mathbb{F}_2^{21 \times 11}$ be the systematic generator matrix of $PG(2,4)$ ($H_{21} G_{21} = 0 \pmod 2$). Define the 3-term homological complex $C_0 \xrightarrow{H_{\text{ss}}} C_1 \xrightarrow{M_{\text{ss}}} C_2$:
-   $$H_{\text{ss}} = (I_B \otimes G_{21}) H_0, \qquad M_{\text{ss}} = I_B \otimes H_{21}, \qquad M_{\text{ss}} H_{\text{ss}} = (I_B \otimes H_{21} G_{21}) H_0 \equiv 0 \pmod 2.$$
+
+   $$
+   H_{\text{ss}} = (I_B \otimes G_{21}) H_0, \qquad M_{\text{ss}} = I_B \otimes H_{21}, \qquad M_{\text{ss}} H_{\text{ss}} = (I_B \otimes H_{21} G_{21}) H_0 \equiv 0 \pmod 2.
+   $$
+
    - Under simultaneous data bit-flips $e$ AND syndrome measurement corruption $\eta$, $s_{\text{noisy}} = H_{\text{ss}} e \oplus \eta$, the $H^2$ meta-syndrome isolates measurement noise exactly:
-     $$\mu = M_{\text{ss}} s_{\text{noisy}} = M_{\text{ss}} \eta \pmod 2.$$
+
+     $$
+     \mu = M_{\text{ss}} s_{\text{noisy}} = M_{\text{ss}} \eta \pmod 2.
+     $$
+
    - **Deterministic Weight-1/2 Single-Shot Theorem on $PG(2,4)$**: Because $PG(2,4)$ has $d_v = 5$ and zero 4-cycles (any two bits share at most 1 meta-check), every corrupted syndrome bit in a weight-$\le 2$ block error has $\ge 4$ unsatisfied meta-checks (`gain = 2*4 - 5 = +3 > 0`), whereas every clean syndrome bit has $\le 2$ unsatisfied meta-checks (`gain <= -1 < 0`). Exhaustively verified on all $\binom{21}{1} + \binom{21}{2} = 231/231$ patterns (`100.00%` exact healing in $\le 2$ flips, zero re-reads!).
 
 ### 2.2 Wall B — Sipser–Spielman Expander Decoding & Sharp $\gamma = 3/4$ Trapping-Set Cusp
@@ -42,7 +57,7 @@ For a $(d_v, d_c)$-regular Tanner graph where every error support $|S| \le \alph
 | `POST /v2/unified/epistemic` (3D) | `[gamma, error_p, syn_q] -> cusp_margin` (5 rounds) | Pinpointed **`NonSmoothCusp`** in 3/5 rounds (`MSE = 3.76e-7`) |
 | `POST /v2/unified/borges` | 2 runs × 10 realms (`batch_size=64, top_k=6`) | Harvested **`6` verified optimal `coding_theory` linear codes** (`3 + 3` verified hits, `6` near misses) |
 | `POST /api/ultron/research` | `LagrangianExtractorV18` + `InverseWorldDesignerV18` on Fano $PG(2,2)$ & Singer $PG(2,4)$ descent | Synthesized Fano gap `2.0` (`gap_err = 5.55e-14`) & Singer gap `4.0` (`gap_err = 1.40e-13`) + continuous Hamiltonians & Lean 4 symplectic proofs |
-| `POST /api/ultron/predict` (`ttt=true`) | Dimensionless OOD Expander vs Trapping-Set Tanner classification (trained $N \in \{24..44\} \to$ unseen $N \in \{80..220\}$) | **`raw_AUC = 1.0000`, `Acc = 1.0000` (`20/20`)**: Expander `[0.8521..0.9926]` vs Trapping-Set `[0.0825..0.4933]` |
+| `POST /api/ultron/predict` (`ttt=true`) | Dimensionless OOD Expander vs Trapping-Set Tanner classification (trained $N \in \lbrace 24..44\rbrace \to$ unseen $N \in \lbrace 80..220\rbrace$) | **`raw_AUC = 1.0000`, `Acc = 1.0000` (`20/20`)**: Expander `[0.8521..0.9926]` vs Trapping-Set `[0.0825..0.4933]` |
 | `POST /api/ultron/prove` (Mode 1 SOS) | `10×10` Petersen, `10×10` $PG(2,4)$, `8×8` HGP $L_1$, `6×6` Fano Syndrome Gram | **4/4 live-verified**, exact integer $LDL^T$ certs, **`rationalization_error = 0.0`** |
 | `POST /api/ultron/prove` (Mode 2 Lean 4) | 18 direct Zero-LLM Mathlib4 conjectures (16 true + 2 false) | **16/18 live-verified** (`14 true` incl. `ZMod 2` chain orthogonality & `HasDerivAt` + **`2 kernel-verified disproofs`**) |
 

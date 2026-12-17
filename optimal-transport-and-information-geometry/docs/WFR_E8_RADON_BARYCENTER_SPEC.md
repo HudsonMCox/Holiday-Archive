@@ -13,12 +13,20 @@ Round 1 established balanced 2-marginal 4D 24-cell Radon-OT and MTW curvature re
    Classical balanced Wasserstein ($W_2$) and balanced Sliced Wasserstein require normalizing total mass to 1. When total mass changes across frames or heads (e.g., a disoccluded background lobe or flash spike appearing at separation $d > \frac{\pi}{2}\delta$), balanced $W_2$ drags a fraction $\frac{\varepsilon}{1+\varepsilon}$ of foreground mass across empty space, creating severe ghosting (`0.5228` phantom corridor mass) and $O(d^2)$ distortion.
    **Solution — Cone-Lifted Unbalanced WFR Radon-Sliced Transport:**
    Lift weighted 1D Radon particles $(x, m)$ onto the metric cone $\mathcal{C}(\mathbb{R})$ with squared cone distance
-   $$d_{\mathrm{WFR},\delta}^2\bigl((x_1, m_1),(x_2, m_2)\bigr) = \delta^2 \Bigl(m_1 + m_2 - 2\sqrt{m_1 m_2}\cos\!\bigl(\min\bigl(\tfrac{|x_1-x_2|}{\delta}, \tfrac{\pi}{2}\bigr)\bigr)\Bigr).$$
+
+   $$
+   d_{\mathrm{WFR},\delta}^2\bigl((x_1, m_1),(x_2, m_2)\bigr) = \delta^2 \Bigl(m_1 + m_2 - 2\sqrt{m_1 m_2}\cos\!\bigl(\min\bigl(\tfrac{|x_1-x_2|}{\delta}, \tfrac{\pi}{2}\bigr)\bigr)\Bigr).
+   $$
+
    - Beyond the exact critical cutoff $|x_1 - x_2| \ge \frac{\pi}{2}\delta$, $\cos(\pi/2) = 0$ eliminates all cross-term transport (pure local Fisher–Rao birth/death, **`0.000000` phantom corridor mass**).
    - For short-range balanced shifts ($|x_1 - x_2| \ll \delta, m_1 = m_2$), $\cos(d/\delta) \approx 1 - d^2/(2\delta^2)$ recovers exact balanced $W_2^2 = m d^2$ to `2.08e-4` relative error.
 2. **Wall B — Zero-Multiply 8D $E_8$ Spherical 7-Design (`L = 120`) & $O(K L N \log N)$ Multi-Marginal Barycenters:**
    Scaling from 4D 24-cell ($L=12$, 5-design) to correlated 8D heavy-tailed tensors by naive $2\times 4\text{D}$ block tiling misses all cross-block correlations (`0..3` $\leftrightarrow$ `4..7`). The **8D $E_8$ Root System** ($56$ Type-I $D_8$ roots $e_i \pm e_j$ + $64$ Type-II even-parity half-integer roots $\frac{1}{2}(+1, s_1,\dots,s_7)$, total $L = 120$ projective lines = $240$ roots) forms an **exact spherical 7-design on $S^7$** matching isotropic moments of degrees **2, 4, AND 6**:
-   $$\frac{1}{120}\sum_{\ell=1}^{120}(\theta_\ell\cdot u)^2 = \frac{1}{8}\|u\|^2,\quad \frac{1}{120}\sum_{\ell=1}^{120}(\theta_\ell\cdot u)^4 = \frac{3}{80}\|u\|^4,\quad \frac{1}{120}\sum_{\ell=1}^{120}(\theta_\ell\cdot u)^6 = \frac{1}{64}\|u\|^6.$$
+
+   $$
+   \frac{1}{120}\sum_{\ell=1}^{120}(\theta_\ell\cdot u)^2 = \frac{1}{8}\|u\|^2,\quad \frac{1}{120}\sum_{\ell=1}^{120}(\theta_\ell\cdot u)^4 = \frac{3}{80}\|u\|^4,\quad \frac{1}{120}\sum_{\ell=1}^{120}(\theta_\ell\cdot u)^6 = \frac{1}{64}\|u\|^6.
+   $$
+
    Every unnormalized $E_8$ root has uniform norm $\sqrt{2}$ and entries strictly in `{0, +-1, +-0.5}`, enabling **100% zero-multiply dyadic Radon projection** with exact inverse frame constant $d/L = 8/120 = 1/15$ (`1/30` in raw $\sqrt{2}$-scaled coordinates) and exact $O(K L N \log N)$ multi-marginal barycentering (vs $O(N^K)$ multi-marginal tensor OT, `> 600×` cheaper at $K=4, N=128$).
 
 ---
@@ -29,12 +37,12 @@ Backed LIVE by `verification/src/bin/wfr_e8_barycenter_oracle.rs` (`rustc -O`), 
 
 | Holiday Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
 |---|---|---|
-| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D WFR cutoff surface `[d/\delta, m_{\text{ratio}}, \alpha] \mapsto W_2^2/\mathrm{WFR}^2$ (5 rounds) | Identified `NonSmoothCusp` + `RationalConservation` (`mse = 2.14e-13`, 4–7 refutations/round) across the exact $\pi\delta/2$ transport-to-teleportation barrier |
-| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D 8D $E_8$ variance collapse `[\alpha, \log_{10}\kappa] \mapsto \log_{10}(\mathrm{Var}_{\mathrm{MC120}}/\mathrm{Var}_{E_8})` (4 rounds) | Converged on `SmoothMolt` (`mse = 1.55e-12`), exploring up to **`574.8×` variance collapse vs MC-120** and **`67.2×` vs tiled $2\times 4\text{D}$ 24-cell** |
+| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D WFR cutoff surface $[d/\delta, m_{\text{ratio}}, \alpha] \mapsto W_2^2/\mathrm{WFR}^2$ (5 rounds) | Identified `NonSmoothCusp` + `RationalConservation` (`mse = 2.14e-13`, 4–7 refutations/round) across the exact $\pi\delta/2$ transport-to-teleportation barrier |
+| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D 8D $E_8$ variance collapse $[\alpha, \log_{10}\kappa] \mapsto \log_{10}(\mathrm{Var}_{\mathrm{MC120}}/\mathrm{Var}_{E_8})$ (4 rounds) | Converged on `SmoothMolt` (`mse = 1.55e-12`), exploring up to **`574.8×` variance collapse vs MC-120** and **`67.2×` vs tiled $2\times 4\text{D}$ 24-cell** |
 | `POST /v2/unified/borges` | 10-realm combinatorial & algebraic mining (`batch_size = 128, top_k = 6`) | Executed all 10 realms (`ok = true, tokens_seen_by_core = 0`) |
-| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target spectral operator matching exact $E_8$ inverse frame gap `E_0 = 0, \Delta = d/L = 8/120 = 1/15` | Synthesized exact operator (`e0_err = 1.14e-14`, `gap_err = 6.95e-15`, `commutant_dim = 10`) |
-| `POST /api/ultron/research` (`LagrangianExtractorV18`) | 12-point `[t, r(t), \dot{r}(t)]` WFR cone-geodesic trajectory | Extracted closed-form coupled transport + Fisher–Rao Lagrangian (`el_rms = 9.90e-3`) |
-| `POST /api/ultron/predict` (`ttt: true`) | Bounded dimensionless invariants `[u/(1+u), \cos(\min(u,\pi/2)), (m_r-1)/m_r, \min(1, 2u/\pi)]` (`n_ctx = 32` $m_r \le 2.25$, `n_qry = 33` unseen $m_r \in \{3, 5, 8\}$) | Achieved **`OOD AUC = 1.0000`** and **`OOD Accuracy = 100.0%`** classifying transport vs Fisher–Rao teleportation regimes |
+| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target spectral operator matching exact $E_8$ inverse frame gap $E_0 = 0, \Delta = d/L = 8/120 = 1/15$ | Synthesized exact operator (`e0_err = 1.14e-14`, `gap_err = 6.95e-15`, `commutant_dim = 10`) |
+| `POST /api/ultron/research` (`LagrangianExtractorV18`) | 12-point $[t, r(t), \dot{r}(t)]$ WFR cone-geodesic trajectory | Extracted closed-form coupled transport + Fisher–Rao Lagrangian (`el_rms = 9.90e-3`) |
+| `POST /api/ultron/predict` (`ttt: true`) | Bounded dimensionless invariants $[u/(1+u), \cos(\min(u,\pi/2)), (m_r-1)/m_r, \min(1, 2u/\pi)]$ (`n_ctx = 32` $m_r \le 2.25$, `n_qry = 33` unseen $m_r \in \lbrace 3, 5, 8\rbrace$) | Achieved **`OOD AUC = 1.0000`** and **`OOD Accuracy = 100.0%`** classifying transport vs Fisher–Rao teleportation regimes |
 | `POST /api/ultron/prove` (Mode 1 SOS) | **`10×10`** coupled $E_8$+WFR cone (`dim=10`), **`8×8`** $E_8$ 7-design (`dim=8`), **`6×6`** barycenter (`dim=6`) | **3/3 exact `rationalization_error = 0.0`** integer $LDL^T$ SOS certificates (`lean4_kernel_and_axioms_verified`) |
 | `POST /api/ultron/prove` (Mode 2 Mathlib4) | Live Zero-LLM Lean 4 + Mathlib4 conjectures + 1 false balanced-$W_2$ conjecture | **13 live-proved theorems** + **1 kernel-verified counterexample disproof** (`(eps=2, sep=-2) => E = -6 < 0`) |
 

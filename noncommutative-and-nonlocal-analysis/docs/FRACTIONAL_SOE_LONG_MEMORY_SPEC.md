@@ -68,7 +68,7 @@ Measured directly from `benchmark_fractional_soe_vs_baselines()` compiled with `
 | Long-horizon tail MSE (`t ∈ [2, 40]`): Markov vs SOE | `1.801e-02` vs **`5.661e-17`** (**`+145.03 dB`** PSNR gain) |
 | Honest negative control: constant signal Caputo derivative | **`0.0` (exact)** |
 | Riesz spectral semigroup error / energy monotone | `4.441e-16` / **`true`** |
-| Far-field tail mass ($|x| \ge 16$): Riesz $\beta=1$ vs Gaussian $\beta=2$ | **`0.127869`** vs `4.428e-07` (**`288,800×`**) |
+| Far-field tail mass ($\lvert x\rvert \ge 16$): Riesz $\beta=1$ vs Gaussian $\beta=2$ | **`0.127869`** vs `4.428e-07` (**`288,800×`**) |
 | Runtime `a_phys_numeric_op` audit delta | `4` |
 
 ---

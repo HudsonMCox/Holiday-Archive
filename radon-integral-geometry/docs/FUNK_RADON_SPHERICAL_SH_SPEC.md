@@ -10,19 +10,31 @@
 
 ### Wall A — The Funk–Radon & Lambertian Odd-Parity Nullspace Wall
 1. **Funk–Radon Great-Circle Transform** $\mathcal{F}[f](\omega) = \int_{\omega^\perp \cap S^2} f(\eta)\,ds(\eta)$ has exact Funk–Hecke eigenvalues:
-   $$\lambda_\ell^{\text{Funk}} = 2\pi P_\ell(0) = \begin{cases} 0 & \ell \text{ odd}, \\ 2\pi (-1)^{\ell/2} \frac{(\ell-1)!!}{\ell!!} & \ell \text{ even}. \end{cases}$$
+
+   $$
+   \lambda_\ell^{\text{Funk}} = 2\pi P_\ell(0) = \begin{cases} 0 & \ell \text{ odd}, \\ 2\pi (-1)^{\ell/2} \frac{(\ell-1)!!}{\ell!!} & \ell \text{ even}. \end{cases}
+   $$
+
    Every odd spherical harmonic ($\ell = 1, 3, 5, \dots$) lies identically in $\ker(\mathcal{F})$. On a 50% odd-energy spherical radiance field, pure Funk inversion stalls at **`3.01 dB`** (`0.7071` relative $L^2$ error) even at **zero noise**!
 2. **Lambertian Diffuse Irradiance Transform** $\mathcal{L}[f](\omega) = \int_{S^2} \max(0, \omega \cdot \eta) f(\eta)\,d\eta$ has exact Ramamoorthi–Hanrahan eigenvalues $A_0 = \pi$, $A_1 = \frac{2\pi}{3}$, $A_2 = \frac{\pi}{4}$, $A_{2k+1} = 0$ for **all odd $\ell \ge 3$**, and $O(\ell^{-5/2})$ decay for even $\ell$. Pure irradiance inversion collapses to **`11.01 dB`** on mixed-parity probes.
 3. **Lat-Long 2D DCT Polar Pinching:** Standard equirectangular 2D DCT wastes spectral budget oversampling the collapsed metric around the poles ($\sin\theta \to 0$) and breaks $SO(3)$ rotational equivariance.
 
 ### Wall B — Holiday's Parity-Complete Funk + Hemisphere Hybrid Operator & $SO(3)$ Wigner-$D$ Engine
 1. **Exact Complementary Parity:** The **Hemisphere-Radon Transform** $\mathcal{H}[f](\omega) = \int_{\omega\cdot\eta \ge 0} f(\eta)\,d\eta$ has exact eigenvalues:
-   $$\lambda_\ell^{\text{Hemi}} = 2\pi \int_0^1 P_\ell(t)\,dt = \begin{cases} 2\pi & \ell = 0, \\ 0 & \ell \ge 2 \text{ even}, \\ 2\pi \frac{P_{\ell-1}(0) - P_{\ell+1}(0)}{2\ell+1} \neq 0 & \ell \text{ odd}. \end{cases}$$
+
+   $$
+   \lambda_\ell^{\text{Hemi}} = 2\pi \int_0^1 P_\ell(t)\,dt = \begin{cases} 2\pi & \ell = 0, \\ 0 & \ell \ge 2 \text{ even}, \\ 2\pi \frac{P_{\ell-1}(0) - P_{\ell+1}(0)}{2\ell+1} \neq 0 & \ell \text{ odd}. \end{cases}
+   $$
+
    Consequently, BOTH hybrid normal operators:
-   $$E_\ell(\alpha) = (\lambda_\ell^{\text{Funk}})^2 + \alpha (\lambda_\ell^{\text{Hemi}})^2 > 0, \qquad L_\ell(\alpha) = A_\ell^2 + \alpha (\lambda_\ell^{\text{Hemi}})^2 > 0$$
+
+   $$
+   E_\ell(\alpha) = (\lambda_\ell^{\text{Funk}})^2 + \alpha (\lambda_\ell^{\text{Hemi}})^2 > 0, \qquad L_\ell(\alpha) = A_\ell^2 + \alpha (\lambda_\ell^{\text{Hemi}})^2 > 0
+   $$
+
    are **strictly positive at EVERY degree $\ell \ge 0$** for any $\alpha > 0$, completely eliminating the parity nullspace!
 2. **Sobolev–Wiener Regularizer:** Under additive sensor noise $\sigma > 0$, Holiday's degree-adaptive damping $\gamma_\ell = \gamma_0 (1+\ell^2)(2\ell+1)$ stabilizes high-$\ell$ spectral amplification while preserving odd-parity reconstruction.
-3. **Exact $SO(3)$ Wigner-$D$ Spectral Rotation:** Precomputing the orthogonal $(2\ell+1)\times(2\ell+1)$ real Wigner-$D$ blocks $D^{(\ell)}(R) \in O(2\ell+1)$ yields $O(L^3)$ rotation in spectral space with exact equivariance $\|D(R)\mathcal{F}[f] - \mathcal{F}[D(R)f]\|_2 < 10^{-15}$ and exact Parseval energy conservation.
+3. **Exact $SO(3)$ Wigner-$D$ Spectral Rotation:** Precomputing the orthogonal $(2\ell+1)\times(2\ell+1)$ real Wigner-$D$ blocks $D^{(\ell)}(R) \in O(2\ell+1)$ yields $O(L^3)$ rotation in spectral space with exact equivariance $\lVert D(R)\mathcal{F}[f] - \mathcal{F}[D(R)f]\rVert_2 < 10^{-15}$ and exact Parseval energy conservation.
 
 ---
 

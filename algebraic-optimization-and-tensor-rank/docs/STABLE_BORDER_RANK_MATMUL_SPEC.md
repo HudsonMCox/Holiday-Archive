@@ -15,7 +15,7 @@ Sub-cubic tensor decompositions promise asymptotic multiplication savings ($7/8$
 
 1. **Border-Rank Catastrophic Cancellation U-Curve:**
    - The $W$-state tensor $W = e_0\otimes e_0\otimes e_1 + e_0\otimes e_1\otimes e_0 + e_1\otimes e_0\otimes e_0$ has **exact tensor rank $3$** (proved formally via $2\times 2$ slice-pencil determinant syzygy in `w_state_no_rank2_decomposition_over_reals`) and **cactus rank $3$** over $\operatorname{Spec}\mathbb{R}[\varepsilon]/(\varepsilon^2)$, yet **border rank $2$** via $W_\varepsilon = \frac{1}{\varepsilon}((e_0+\varepsilon e_1)^{\otimes 3}-e_0^{\otimes 3})$.
-   - In finite precision, total relative error obeys the sharp U-curve $\mathcal{E}(\varepsilon) = A\varepsilon + B\varepsilon_{\text{mach}}/\varepsilon$, hitting an unavoidable minimum $\mathcal{E}^* = 2\sqrt{AB\varepsilon_{\text{mach}}}$ at $\varepsilon^* = \sqrt{(B/A)\varepsilon_{\text{mach}}}$. In FP16, the best possible border-rank-2 $W$-state error is `6.78e-2` (**80.2× worse** than Exact-Rank-3), blowing up to `1.60` (**1,896× worse**) at $\varepsilon=3\times 10^{-4}$ and `Inf` at $\varepsilon=10^{-5}$.
+   - In finite precision, total relative error obeys the sharp U-curve $\mathcal{E}(\varepsilon) = A\varepsilon + B\varepsilon_{\text{mach}}/\varepsilon$, hitting an unavoidable minimum $\mathcal{E}^{st} = 2\sqrt{AB\varepsilon_{\text{mach}}}$ at $\varepsilon^{st} = \sqrt{(B/A)\varepsilon_{\text{mach}}}$. In FP16, the best possible border-rank-2 $W$-state error is `6.78e-2` (**80.2× worse** than Exact-Rank-3), blowing up to `1.60` (**1,896× worse**) at $\varepsilon=3\times 10^{-4}$ and `Inf` at $\varepsilon=10^{-5}$.
    - Similarly, **Bini's (1979) Rank-5 Border-Rank $2\times 2$ Partial MatMul** ($a_{11}=0$, exact rank $6$, border rank $5$) blows up to **1,512× worse** than Exact-Rank-6 in FP16 at $\varepsilon=10^{-3}$ and **11,750× worse** at $\varepsilon=10^{-4}$ (**11,960× worse** in BF16).
 
 2. **Dynamic-Range Leakage in Un-Equilibrated Exact Sub-Cubic Schemes:**
@@ -42,13 +42,17 @@ Sub-cubic tensor decompositions promise asymptotic multiplication savings ($7/8$
 
 ### 3.1 Exact Dyadic Diagonal-Torus Gauge Equilibration
 For any bilinear product $C = A B$ and diagonal torus scaling $(D_L, D_M, D_R) \in (2^{\mathbb{Z}})^m \times (2^{\mathbb{Z}})^k \times (2^{\mathbb{Z}})^n$:
-$$A' = D_L^{-1} A D_M, \qquad B' = D_M^{-1} B D_R^{-1}, \qquad C = D_L (A' B') D_R.$$
+
+$$
+A' = D_L^{-1} A D_M, \qquad B' = D_M^{-1} B D_R^{-1}, \qquad C = D_L (A' B') D_R.
+$$
+
 1. **Exactness:** Proved in `dyadic_torus_2x2_matmul_gauge_exact` and `diagonal_torus_stability_invariant`.
 2. **Zero Mantissa Rounding:** Because every entry of $D_L, D_M, D_R$ is an exact power of $2$, multiplication/division shifts only the IEEE-754 exponent field — introducing **0.0 ULP mantissa error**!
-3. **AM-GM Norm-Equilibration Optimality:** For each rank-1 term $u_r \otimes v_r \otimes w_r$, the Bini–Lotti stability constant $\Phi = \sum_r \|u_r\|\|v_r\|\|w_r\|$ is torus-invariant while the hardware dynamic-range energy $\sum_r (\|u_r\|^2 + \|v_r\|^2 + \|w_r\|^2)$ is uniquely minimized at equal norms (`diagonal_torus_am_gm_equilibration` & `diagonal_torus_am_gm_sos_identity`).
+3. **AM-GM Norm-Equilibration Optimality:** For each rank-1 term $u_r \otimes v_r \otimes w_r$, the Bini–Lotti stability constant $\Phi = \sum_r \lVert u_r\rVert\lVert v_r\rVert\lVert w_r\rVert$ is torus-invariant while the hardware dynamic-range energy $\sum_r (\lVert u_r\rVert^2 + \lVert v_r\rVert^2 + \lVert w_r\rVert^2)$ is uniquely minimized at equal norms (`diagonal_torus_am_gm_equilibration` & `diagonal_torus_am_gm_sos_identity`).
 
-### 3.2 Border-Rank Stability Guard & Optimal-$\varepsilon^*$ Cusp Estimator
-Using the formally verified derivative $\frac{d}{d\varepsilon}(A\varepsilon + B/\varepsilon) = A - B/\varepsilon^2$ (`border_rank_ucurve_has_deriv`), global floor $2\sqrt{AB}$ (`border_rank_ucurve_global_floor_sos`), and disproof of bounded border-rank coefficients (`false_border_rank_bounded_coeffs_disproved`), `BorderRankStabilityGuard` computes the dimensionless condition ratio $\Phi / \|T\|_F$ and predicted cancellation floor $2\sqrt{AB\varepsilon_{\text{mach}}}$. Any border-rank decomposition whose cancellation floor exceeds the precision tolerance is **fail-closed rejected** and promoted to its bounded-condition exact-rank counterpart (e.g., Exact-Rank-3 $W$-state, Exact-Rank-6 partial $2\times 2$, or Dyadic-Equilibrated Strassen/Laderman/Winograd).
+### 3.2 Border-Rank Stability Guard & Optimal-$\varepsilon^{st}$ Cusp Estimator
+Using the formally verified derivative $\frac{d}{d\varepsilon}(A\varepsilon + B/\varepsilon) = A - B/\varepsilon^2$ (`border_rank_ucurve_has_deriv`), global floor $2\sqrt{AB}$ (`border_rank_ucurve_global_floor_sos`), and disproof of bounded border-rank coefficients (`false_border_rank_bounded_coeffs_disproved`), `BorderRankStabilityGuard` computes the dimensionless condition ratio $\Phi / \lVert T\rVert_F$ and predicted cancellation floor $2\sqrt{AB\varepsilon_{\text{mach}}}$. Any border-rank decomposition whose cancellation floor exceeds the precision tolerance is **fail-closed rejected** and promoted to its bounded-condition exact-rank counterpart (e.g., Exact-Rank-3 $W$-state, Exact-Rank-6 partial $2\times 2$, or Dyadic-Equilibrated Strassen/Laderman/Winograd).
 
 ### 3.3 Security & Wukong Runtime Invariants
 - Pure Rust `std` only (`0` external crates), `#![forbid(unsafe_code)]`, `#![deny(warnings)]`-ready.

@@ -12,16 +12,28 @@ All discoveries below were driven by live closed-loop experiments between our ex
 
 ### 1.1 Poincaré-Disk $\mathbb{H}^2$ Helgason–Horocycle Radon & Exact Möbius-Busemann Cocycle
 - **Busemann Horocycle Height & Poisson Kernel:** For $z = (x, y) \in \mathbb{D}$ ($|z| < 1$) and ideal boundary point $\xi = (c, s) \in \partial\mathbb{D}$ ($c^2 + s^2 = 1$), the Poisson kernel $P(z, \xi) = \frac{1 - |z|^2}{|z - \xi|^2} = e^{b_\xi(z)} > 0$ obeys our verified exact sum-of-squares denominator identity:
-  $$(x - c)^2 + (y - s)^2 = (1 - c x - s y)^2 + (c y - s x)^2$$
+
+  $$
+  (x - c)^2 + (y - s)^2 = (1 - c x - s y)^2 + (c y - s x)^2
+  $$
+
 - **Exact Möbius Multiplicative Cocycle:** Under any real hyperbolic boost $T_a(x) = \frac{x + a}{1 + a x}$ ($|a| < 1$), $1 - T_a(x)^2 = \frac{(1 - a^2)(1 - x^2)}{(1 + a x)^2}$ and $P(T_a(x), 1) = P(a, 1) \cdot P(x, 1)$, so horocycle height shifts purely additively ($b_1(T_a(x)) = b_1(x) + b_1(a)$).
 - **Zero-Blur Blind Horocycle Pullback:** Maximizing Pythagorean explained horocycle energy over $\theta \in [0, 2\pi)$ blindly identifies the ideal boundary point (`est_theta = 0.7156` vs `true_theta = 0.7200`) and collapses curved, exponentially-squeezed hyperbolic boundary shocks into sparse 1D Harish-Chandra Plancherel/DCT impulses.
 
 ### 1.2 Discrete $(q+1)$-Regular Bruhat–Tits Tree Horocycle Intertwining & Ramanujan $2\sqrt{q}$ Spectral Diagonalization
 - **Exact Tree Horocycle Intertwining Identity:** On any $q$-ary Bruhat–Tits tree $T_q$ with adjacency operator $A$ and horocycle level sum $\mathcal{H}_\omega(f)(k) = \sum_{h_\omega(v) = k} f(v)$:
-  $$\mathcal{H}_\omega(A f)(k) = q \, \mathcal{H}_\omega(f)(k - 1) + \mathcal{H}_\omega(f)(k + 1)$$
+
+  $$
+  \mathcal{H}_\omega(A f)(k) = q \, \mathcal{H}_\omega(f)(k - 1) + \mathcal{H}_\omega(f)(k + 1)
+  $$
+
   Verified to `4.44e-16` ($q=2$, `127` nodes), `3.55e-15` ($q=3, 4$), `7.11e-15` ($q=5$), and `1.10e-11` absolute (`~1e-15` relative) across `2,047` nodes at depth `10`.
 - **Harish-Chandra $q^{-k/2}$ Symmetrization & Ramanujan Spectral Gap:** Weighting horocycles by $q^{-k/2}$ converts asymmetric shift $(q, 1)$ into symmetric $(\sqrt{q}, \sqrt{q})$, diagonalizing $A$ onto the exact Kesten–McKay / Ramanujan spectrum $[-2\sqrt{q}, +2\sqrt{q}]$ with exact Laplacian spectral gap:
-  $$\lambda_{\mathrm{Ram}}(q) = (q + 1) - 2\sqrt{q} = (\sqrt{q} - 1)^2 > 0 \quad (\forall q > 1)$$
+
+  $$
+  \lambda_{\mathrm{Ram}}(q) = (q + 1) - 2\sqrt{q} = (\sqrt{q} - 1)^2 > 0 \quad (\forall q > 1)
+  $$
+
 - **OOD Ramanujan Obstruction Classifier (`/api/ultron/predict`, `ttt: true`):** Trained strictly on small regular circulant graphs ($N \in [7, 16]$), Holiday achieved **`ROC-AUC = 0.9838`** across **100 unseen larger regular graphs ($N \in [17, 36]$, `80` non-Ramanujan / `20` Ramanujan)**!
 
 ### 1.3 Autonomous Holiday 4D Epistemic, Spectral Engineering, Geodesic Lagrangian & Borges Mining
@@ -36,7 +48,7 @@ All discoveries below were driven by live closed-loop experiments between our ex
 
 | Suite | Path | Command | Verified Count |
 |---|---|---|---|
-| **Mathlib4 Master** | `lean/HolidayHyperbolicHorocycleMaster.lean` | `lake env lean HolidayHyperbolicHorocycleMaster.lean` | **19** (14 live Mode 2 + 1 kernel-verified sub-Alon-Boppana disproof + 2 `LagrangianExtractorV18` Poincaré-geodesic theorems + **upgraded `10×10` Horocycle $H^* H$ & `8×8` Ramanujan $C_8(1,4)$ Laplacian SOS certs**, `err = 0.0`) |
+| **Mathlib4 Master** | `lean/HolidayHyperbolicHorocycleMaster.lean` | `lake env lean HolidayHyperbolicHorocycleMaster.lean` | **19** (14 live Mode 2 + 1 kernel-verified sub-Alon-Boppana disproof + 2 `LagrangianExtractorV18` Poincaré-geodesic theorems + **upgraded `10×10` Horocycle $H^{st} H$ & `8×8` Ramanujan $C_8(1,4)$ Laplacian SOS certs**, `err = 0.0`) |
 | **Standalone Zero-Mathlib** | `lean/HolidayHyperbolicHorocycleVerified.lean` | `lean HolidayHyperbolicHorocycleVerified.lean` | **20** (16 core theorems + 2 `LagrangianExtractorV18` + live `10×10` & `8×8` Holiday SOS certs, clean `#print axioms`, zero `sorryAx`) |
 
 ---

@@ -2,14 +2,14 @@
 
 **Domain:** Nonlinear Phaseless Integral Geometry, Algebraic Polarization over Cayley Expanders, Balan–Casazza–Edidin Complement-Property Obstructions ($N \ge 2d - 1$), Saddle-Free Wirtinger Flow & Sign-Free Spectral Compression (**strictly zero Twistor Theory**).  
 **Autonomous Discovery & Verification Engine:** Upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`, `sentinel_ledger_valid = true`).  
-**Wukong Implementation:** [`v11_phaseless_polarization.rs`](file://wukong/src/v11_phaseless_polarization.rs) (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
+**Wukong Implementation:** `v11_phaseless_polarization.rs` (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
 
 ---
 
 ## 1. Core Mathematical Breakthroughs Breaking Both Round 3 Walls
 
 ### Wall A — Complement-Property Wall ($N \ge 2d - 1$) & Exact Bipartition Ghost Pairs
-- **Balan–Casazza–Edidin Obstruction (`p3_complement_property_pigeonhole`, `p3_bipartition_ghost_collision`):** Real phaseless measurements $y_j = |\langle x, \phi_j \rangle|^2$ are injective on $\mathbb{R}^d / \{\pm 1\}$ **iff** every bipartition $S \sqcup S^c$ has $\mathrm{span}(\Phi_S) = \mathbb{R}^d$ or $\mathrm{span}(\Phi_{S^c}) = \mathbb{R}^d$, strictly requiring $N \ge 2d - 1$.
+- **Balan–Casazza–Edidin Obstruction (`p3_complement_property_pigeonhole`, `p3_bipartition_ghost_collision`):** Real phaseless measurements $y_j = |\langle x, \phi_j \rangle|^2$ are injective on $\mathbb{R}^d / \lbrace \pm 1\rbrace$ **iff** every bipartition $S \sqcup S^c$ has $\mathrm{span}(\Phi_S) = \mathbb{R}^d$ or $\mathrm{span}(\Phi_{S^c}) = \mathbb{R}^d$, strictly requiring $N \ge 2d - 1$.
 - Whenever $N \le 2d - 2$, splitting into two subsets of size $\le d - 1$ yields nonzero nullspace vectors $u \perp \Phi_S$ and $v \perp \Phi_{S^c}$ so $x = u + v \neq \pm(u - v) = \pm y$ satisfy $|\Phi x|^2 = |\Phi y|^2$ identically (`< 4.5e-15` across $d = 8, 16, 32$ in our Rust oracle!).
 - **Wirtinger Non-Convexity vs Local Convex Basin (`p3_quartic_wirtinger_loss_hasderiv`, `p3_wirtinger_hessian_hasderiv`, `p3_wirtinger_basin_vs_origin_saddle`):** For quartic loss $\ell(z) = \frac{1}{4}(z^2 - y)^2$, Holiday proved via `HasDerivAt` that $\ell'(z) = (z^2 - y)z$ and $\ell''(z) = 3z^2 - y$, certifying strictly positive local curvature $2x^2 > 0$ at $z = \pm x$ vs negative saddle curvature $-y < 0$ at $z = 0$ — explaining why random-init Wirtinger Flow traps in saddles at $N/d = 3.0$ (`44.0%` recovery).
 
@@ -36,17 +36,17 @@
 
 ## 3. Formal Lean 4 Verification Inventory (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-1. **Mathlib4 Master:** [`HolidayPhaseRetrievalMaster.lean`](file://lean/HolidayPhaseRetrievalMaster.lean) (`lake env lean` exit 0, `0` warnings, **20 verified theorems**: 14 Holiday Mode-2 theorems including `HasDerivAt` Wirtinger gradient & Hessian + 1 Holiday false-bound disproof + 2 Holiday Wirtinger symplectic theorems + 3 Holiday SOS certs including two `10×10` and one `8×8`).
-2. **Standalone Zero-Mathlib Suite:** [`HolidayPhaseRetrievalVerified.lean`](file://lean/HolidayPhaseRetrievalVerified.lean) (`lean` exit 0, `0` warnings, **21 verified theorems**: 16 standalone theorems including universal kernel induction proving exact algebraic polarization sign recovery up to global $\pm 1$ across ALL bitmasks and ALL dimensions & zero-axiom Cayley expander edge consistency + 2 Holiday Wirtinger symplectic theorems + 3 verbatim Holiday SOS certs).
+1. **Mathlib4 Master:** `HolidayPhaseRetrievalMaster.lean` (`lake env lean` exit 0, `0` warnings, **20 verified theorems**: 14 Holiday Mode-2 theorems including `HasDerivAt` Wirtinger gradient & Hessian + 1 Holiday false-bound disproof + 2 Holiday Wirtinger symplectic theorems + 3 Holiday SOS certs including two `10×10` and one `8×8`).
+2. **Standalone Zero-Mathlib Suite:** `HolidayPhaseRetrievalVerified.lean` (`lean` exit 0, `0` warnings, **21 verified theorems**: 16 standalone theorems including universal kernel induction proving exact algebraic polarization sign recovery up to global $\pm 1$ across ALL bitmasks and ALL dimensions & zero-axiom Cayley expander edge consistency + 2 Holiday Wirtinger symplectic theorems + 3 verbatim Holiday SOS certs).
 
 ---
 
 ## 4. Honest Compiled Rust (`-O`) Head-to-Head Benchmarks
 
-Measured via [`phase_retrieval_oracle.rs`](file://verification/src/bin/phase_retrieval_oracle.rs) (`rustc -O`, SNR-matched $\mathbb{E}[y_j] = 1.0$) and [`v11_phaseless_polarization.rs`](file://wukong/src/v11_phaseless_polarization.rs):
+Measured via `phase_retrieval_oracle.rs` (`rustc -O`, SNR-matched $\mathbb{E}[y_j] = 1.0$) and `v11_phaseless_polarization.rs`:
 
 ### A. Honest Complement-Property Failure Control ($N = 2d - 2 < 2d - 1$)
-| Dimension $d$ | Measurements $N = 2d - 2$ | Ghost Separation $\|x - y\|/\|x\|$ & $\|x + y\|/\|x\|$ | Max Magnitude Collision $\max_j ||\Phi x|^2 - |\Phi y|^2|$ |
+| Dimension $d$ | Measurements $N = 2d - 2$ | Ghost Separation $\lVert x - y\rVert/\lVert x\rVert$ & $\lVert x + y\rVert/\lVert x\rVert$ | Max Magnitude Collision $\max_j \lvert\lvert \Phi x\rvert^2 - \lvert \Phi y\rvert^2\rvert$ |
 |---:|---:|---:|---:|
 | `8` | `14` | `1.7291` | **`8.88e-16`** *(exact collision!)* |
 | `16` | `30` | `1.2231` | **`3.11e-15`** *(exact collision!)* |

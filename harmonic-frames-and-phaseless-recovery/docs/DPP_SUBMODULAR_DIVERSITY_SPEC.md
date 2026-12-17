@@ -13,11 +13,19 @@
 2. **Uniform Random Ray Sampling Clumping:** Uniform sampling on $[0, 1)^2$ suffers Poisson clumping (`min_ray_dist = 0.0833`) and high Monte-Carlo integration variance (`0.0900`).
 
 ### Wall B — Exact Koteljanskii Submodular Log-Det Algebra & Fast Cholesky-Incremental DPP (`O(k^2 N)`)
-1. **The Algebraic Engine of Submodular $\log\det$ (Exact Koteljanskii Identity):** For every symmetric $3\times 3$ matrix $M = \begin{pmatrix} a & b & d \\ b & c & e \\ d & e & f \end{pmatrix}$:
-   $$(ac - b^2)(cf - e^2) - c \cdot \det(M) = (cd - be)^2 \ge 0$$
-   proving unconditionally that $\log\det(M_{\{1,2,3\}}) - \log\det(M_{\{2,3\}}) \le \log\det(M_{\{1,2\}}) - \log\det(M_{\{2\}})$ (exact submodularity!).
+1. **The Algebraic Engine of Submodular $\log\det$ (Exact Koteljanskii Identity):** For every symmetric $3\times 3$ matrix $`M = \begin{pmatrix} a & b & d \\ b & c & e \\ d & e & f \end{pmatrix}`$:
+
+   $$
+   (ac - b^2)(cf - e^2) - c \cdot \det(M) = (cd - be)^2 \ge 0
+   $$
+
+   proving unconditionally that $\log\det(M_{\lbrace 1,2,3\rbrace}) - \log\det(M_{\lbrace 2,3\rbrace}) \le \log\det(M_{\lbrace 1,2\rbrace}) - \log\det(M_{\lbrace 2\rbrace})$ (exact submodularity!).
 2. **Unconditional Orthogonal-Needle Volume Dominance Theorem:** For ANY cluster norm $c > 0$ (even $c = 10^6$!) and ANY orthogonal needle of norm $s \ge 1$:
-   $$\det(I + L_{\text{cluster+needle}}) - \det(I + L_{\text{2 duplicates}}) = (1 + c^2)(1 + s^2) - (1 + 2c^2) = s^2 + c^2(s^2 - 1) > 0.$$
+
+   $$
+   \det(I + L_{\text{cluster+needle}}) - \det(I + L_{\text{2 duplicates}}) = (1 + c^2)(1 + s^2) - (1 + 2c^2) = s^2 + c^2(s^2 - 1) > 0.
+   $$
+
    DPP **provably prefers the orthogonal needle over the duplicate** regardless of how large the cluster norm is!
 3. **Fast Cholesky-Incremental Greedy DPP MAP (`O(k^2 N)` / `O(k N (d + k))`):** Maintaining only the incremental Schur-complement diagonal variances $d_i^2 \leftarrow d_i^2 - e_i^2$ eliminates $O(k^3)$ re-factorization, matches exact $k \times k$ Cholesky $\log\det(I + L_S)$ to **`1.78e-15`**, runs in **`0.018 ms`** (`N = 96, k = 12`), and achieves $(1 - 1/e)$ optimal submodular coverage via Nemhauser–Wolsey contraction.
 4. **Periodic Bochner-Fourier 2D Blue-Noise DPP Ray Sampler:** Using a strictly PSD periodic cosine-Fourier Gaussian kernel on the 2-torus $T^2 = [0,1)^2$ eliminates boundary clumping, yielding **`1.41×` wider minimum ray spacing** AND **`4.32×` lower Monte-Carlo quadrature error** than uniform random sampling!

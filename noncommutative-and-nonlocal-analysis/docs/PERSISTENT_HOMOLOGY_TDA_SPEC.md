@@ -17,11 +17,19 @@ Lossy spectral compression (2D DCT / Haar / naive quantization) smears narrow sa
    Over a Freudenthal triangulation of a $W \times H$ scalar field, sparse $\mathbb{F}_2$ boundary reduction (`low(j)` pivot clearing) satisfies exact nilpotency $\partial_1 \circ \partial_2 = 0 \pmod 2$ on every 2-simplex and exact Euler–Poincaré conservation $V - E + F = \beta_0 - \beta_1 + \beta_2$ across every filtration level.
 2. **Bottleneck Stability & Certified Zero-Tear Compression:**
    By the Bottleneck Stability Theorem,
-   $$d_B(\mathrm{dgm}(f), \mathrm{dgm}(\hat{f})) \le \|f - \hat{f}\|_\infty.$$
-   Consequently, any persistence bar $(b, d)$ with lifetime $d - b > 2\|f - \hat{f}\|_\infty$ is guaranteed to survive without topological tearing. Isolating critical $H_0/H_1$ simplex vertices + top-$L_\infty$ anchors and harmonically inpainting the smooth background before low-frequency 2D DCT certifies a tight $L_\infty$ bound (`0.0345` vs `1.2070` for naive DCT at strict equal byte budget), achieving **`0` topological tears** where naive DCT destroys `4/4` features!
+
+   $$
+   d_B(\mathrm{dgm}(f), \mathrm{dgm}(\hat{f})) \le \|f - \hat{f}\|_\infty.
+   $$
+
+   Consequently, any persistence bar $(b, d)$ with lifetime $d - b > 2\lVert f - \hat{f}\rVert_\infty$ is guaranteed to survive without topological tearing. Isolating critical $H_0/H_1$ simplex vertices + top-$L_\infty$ anchors and harmonically inpainting the smooth background before low-frequency 2D DCT certifies a tight $L_\infty$ bound (`0.0345` vs `1.2070` for naive DCT at strict equal byte budget), achieving **`0` topological tears** where naive DCT destroys `4/4` features!
 3. **2D Bifiltration Signed-Barcode Möbius Inversion (Carlsson–Zomorodian Obstruction):**
    When two distinct 1-cycles $C_1$ born at $(1,0)$ and $C_2$ born at $(0,1)$ become homologous at $(1,1)$ via an $\mathbb{F}_2$ 2-chain, the 2D rank invariant $R((0,0)\!\to\!(1,1)) = 0$, $R((1,0)\!\to\!(1,1)) = 1$, $R((0,1)\!\to\!(1,1)) = 1$, $R((1,1)\!\to\!(1,1)) = 1$ yields an exact **negative signed multiplicity**:
-   $$m((1,1),(1,1)) = R(1,1) - R(1,0) - R(0,1) + R(0,0) = -1 < 0,$$
+
+   $$
+   m((1,1),(1,1)) = R(1,1) - R(1,0) - R(0,1) + R(0,0) = -1 < 0,
+   $$
+
    proving non-interval-decomposability.
 
 ---
@@ -72,7 +80,7 @@ Measured directly from `benchmark_persistent_homology_vs_dct()` compiled with `r
 Additional exact algebraic & negative-control checks:
 - Exact $\mathbb{F}_2$ boundary nilpotency violations ($\partial_1 \circ \partial_2 = 0 \pmod 2$): **`0`**
 - Exact Euler–Poincaré mismatches across 11 filtration thresholds: **`0`**
-- Exact Bottleneck stability violations ($d_B \le \|f-g\|_\infty$) across 20 perturbations: **`0/20`** (`max d_B(H0)/L_inf = 0.9974`, `max d_B(H1)/L_inf = 0.9938`)
+- Exact Bottleneck stability violations ($d_B \le \lVert f-g\rVert_\infty$) across 20 perturbations: **`0/20`** (`max d_B(H0)/L_inf = 0.9974`, `max d_B(H1)/L_inf = 0.9938`)
 - 2D Bifiltration Signed-Barcode Möbius multiplicity `m((1,1),(1,1))`: **`-1`** (Carlsson–Zomorodian obstruction)
 - Honest negative control (flat constant $8\times 8$ field): **`0` finite bars, exact `betti = [1, 0, 0]`** (`flat_control_zero_finite_bars = true`)
 - Runtime `a_phys_numeric_op` audit delta: **`73`**

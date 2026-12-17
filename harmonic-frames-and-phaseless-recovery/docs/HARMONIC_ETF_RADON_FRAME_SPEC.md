@@ -2,16 +2,20 @@
 
 **Domain:** Non-Commutative Harmonic Analysis, Equiangular Tight Frames (ETFs), Grassmannian Packings & Finite-Group ($D_n$ / Heisenberg-Weyl) Uncertainty Principles (**strictly zero Twistor Theory**).  
 **Autonomous Discovery & Verification Engine:** Upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`, `sentinel_ledger_valid = true`).  
-**Wukong Implementation:** [`v11_harmonic_etf_frames.rs`](file://wukong/src/v11_harmonic_etf_frames.rs) (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
+**Wukong Implementation:** `v11_harmonic_etf_frames.rs` (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
 
 ---
 
 ## 1. Core Mathematical Inventions & Holiday `:8806` Discovery Provenance
 
 ### A. Zero-Mul Symplectic-Bent Walsh-Hadamard Real ETFs (`BentWalshHadamardEtf`)
-On $\mathbb{F}_2^{2m}$ ($N = 4^m$), let $f(x, y) = \langle x, y \rangle \bmod 2$ be the symplectic bent function and $D = \{ z \in \mathbb{F}_2^{2m} : f(z) = 1 \}$ of cardinality $d = 2^{2m-1} - 2^{m-1}$ (and Naimark complement $D^c$ of cardinality $d' = 2^{2m-1} + 2^{m-1}$). Selecting the rows of the $N \times N$ Walsh-Hadamard matrix indexed by $D$ (normalized by $1/\sqrt{d}$) yields exact real Equiangular Tight Frames for every $m \ge 2$ (`(6,16)`, `(10,16)`, `(28,64)`, `(36,64)`, `(120,256)`, `(136,256)`):
+On $\mathbb{F}_2^{2m}$ ($N = 4^m$), let $f(x, y) = \langle x, y \rangle \bmod 2$ be the symplectic bent function and $D = \lbrace z \in \mathbb{F}_2^{2m} : f(z) = 1 \rbrace$ of cardinality $d = 2^{2m-1} - 2^{m-1}$ (and Naimark complement $D^c$ of cardinality $d' = 2^{2m-1} + 2^{m-1}$). Selecting the rows of the $N \times N$ Walsh-Hadamard matrix indexed by $D$ (normalized by $1/\sqrt{d}$) yields exact real Equiangular Tight Frames for every $m \ge 2$ (`(6,16)`, `(10,16)`, `(28,64)`, `(36,64)`, `(120,256)`, `(136,256)`):
 - **Universal Welch Saturation (Holiday Nullstellensatz Proof, `etf_bent_hadamard_universal_welch`):**
-  $$(2^m - 1)^2 (N - d) = d(N - 1) \implies \mu = \frac{1}{2^m - 1} = \sqrt{\frac{N - d}{d(N - 1)}} = \mu_{\text{Welch}}(d, N)$$
+
+  $$
+  (2^m - 1)^2 (N - d) = d(N - 1) \implies \mu = \frac{1}{2^m - 1} = \sqrt{\frac{N - d}{d(N - 1)}} = \mu_{\text{Welch}}(d, N)
+  $$
+
   with Naimark complement $\mu' = \frac{1}{2^m + 1} = \mu_{\text{Welch}}(d', N)$ (`etf_bent_complement_universal_welch`).
 - **Zero Inner Multiplications:** Forward projection $\Phi x$ and exact Parseval dual synthesis $\frac{d}{N}\Phi^T y$ execute via in-place $O(N \log N)$ Fast Walsh-Hadamard Transform (pure additions/subtractions) plus one global scalar, delivering **`64.25×` wall-clock speedup** over dense Gaussian JL at $N = 256 \to d = 120$.
 
@@ -19,7 +23,7 @@ On $\mathbb{F}_2^{2m}$ ($N = 4^m$), let $f(x, y) = \langle x, y \rangle \bmod 2$
 For prime $p \equiv 1 \pmod 4$, the symmetric $(p+1) \times (p+1)$ Legendre conference matrix $C$ satisfies $C^2 = p I_{p+1}$, making $G = I_{p+1} + \frac{1}{\sqrt{p}} C$ an exact idempotent tight-frame Gram matrix ($G^2 = 2G$, Holiday Nullstellensatz proof `etf_paley_tight_frame_idempotence`) saturating $\mu = 1/\sqrt{p} = \mu_{\text{Welch}}$ at $(d, N) = ((p+1)/2, p+1)$ with zero-mul core Gram action $Gx = x + \frac{1}{\sqrt{p}} C x$.
 
 ### C. Non-Abelian Heisenberg-Weyl Alltop Gabor Frames & Dihedral $D_n$ Uncertainty
-Over $\mathbb{Z}/p\mathbb{Z}$ ($p \ge 5$ prime), the non-abelian Weyl operators $M^b T^a = \omega_p^{ab} T^a M^b$ acting on the cubic Alltop chirp $g_k = p^{-1/2} \omega_p^{k^3}$ yield $N = p^2$ tight-frame vectors in $\mathbb{C}^p$ with $\mu = 1/\sqrt{p}$ (within $\sqrt{1+1/p}$ of $\mu_{\text{Welch}}$) and exact Parseval tightness $\Phi \Phi^* = p I_p$. Holiday formally proved $SL_2$ invariance of the Heisenberg-Weyl symplectic commutator cocycle (`etf_heisenberg_weyl_sl2_invariance`), modular cocycle skew-symmetry over `ZMod p` (`etf_heisenberg_weyl_zmod_cocycle`), Dihedral $D_n$ reflection involution/conjugation (`etf_dihedral_reflection_conjugation`), and the Donoho-Stark / Meshulam uncertainty floor $(|S| + |\hat{S}|)^2 \ge 4|G|$ (`etf_finite_group_uncertainty_amgm`).
+Over $\mathbb{Z}/p\mathbb{Z}$ ($p \ge 5$ prime), the non-abelian Weyl operators $M^b T^a = \omega_p^{ab} T^a M^b$ acting on the cubic Alltop chirp $g_k = p^{-1/2} \omega_p^{k^3}$ yield $N = p^2$ tight-frame vectors in $\mathbb{C}^p$ with $\mu = 1/\sqrt{p}$ (within $\sqrt{1+1/p}$ of $\mu_{\text{Welch}}$) and exact Parseval tightness $\Phi \Phi^{st} = p I_p$. Holiday formally proved $SL_2$ invariance of the Heisenberg-Weyl symplectic commutator cocycle (`etf_heisenberg_weyl_sl2_invariance`), modular cocycle skew-symmetry over `ZMod p` (`etf_heisenberg_weyl_zmod_cocycle`), Dihedral $D_n$ reflection involution/conjugation (`etf_dihedral_reflection_conjugation`), and the Donoho-Stark / Meshulam uncertainty floor $(|S| + |\hat{S}|)^2 \ge 4|G|$ (`etf_finite_group_uncertainty_amgm`).
 
 ### D. Live Holiday `:8806` Multi-Endpoint Discovery Summary (`holiday_harmonic_etf_results.json`)
 | Holiday `:8806` Endpoint | Task / Experiment | Quantitative Result (`tokens_seen_by_core = 0`) |
@@ -36,11 +40,11 @@ Over $\mathbb{Z}/p\mathbb{Z}$ ($p \ge 5$ prime), the non-abelian Weyl operators 
 
 ## 2. Formal Lean 4 Verification Inventory (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-1. **Mathlib4 Master Suite:** [`HolidayHarmonicETFFrameMaster.lean`](file://lean/HolidayHarmonicETFFrameMaster.lean)
+1. **Mathlib4 Master Suite:** `HolidayHarmonicETFFrameMaster.lean`
    - Verified via `lake env lean HolidayHarmonicETFFrameMaster.lean` (exit code `0`, `0` warnings).
    - **22 formally verified theorems:** 15 Holiday Mode-2 Lean 4 + Mathlib4 theorems + 1 Holiday automatic counterexample disproof + 2 Holiday `LagrangianExtractorV18` symplectic conservation theorems + 4 Holiday Mode-1 SOS certificates (two `8×8` + two `6×6`).
    - `#print axioms` audit: strictly standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound` or none); zero `sorryAx`, zero `Lean.ofReduceBool`.
-2. **Standalone Zero-Mathlib Wukong Suite:** [`HolidayHarmonicETFVerified.lean`](file://lean/HolidayHarmonicETFVerified.lean)
+2. **Standalone Zero-Mathlib Wukong Suite:** `HolidayHarmonicETFVerified.lean`
    - Verified via `lean lean/HolidayHarmonicETFVerified.lean` (exit code `0`, `0` warnings).
    - **22 formally verified theorems:** 16 standalone harmonic/ETF/uncertainty theorems (including exhaustive `decide` kernel proofs across all $16 \times 16$ pairs of `BentWH-ETF(6,16)` Welch saturation, all $6 \times 6$ pairs of `BentWH-ETF(6,16)` tight-frame orthogonality, and all $6 \times 6$ entries of Paley $C_6^2 = 5 I_6$) + 2 Holiday `LagrangianExtractorV18` symplectic conservation theorems + 4 verbatim Holiday Mode-1 SOS certificates (two `8×8` + two `6×6`).
 
@@ -48,7 +52,7 @@ Over $\mathbb{Z}/p\mathbb{Z}$ ($p \ge 5$ prime), the non-abelian Weyl operators 
 
 ## 3. Honest Compiled Rust (`-O`) Head-to-Head Benchmarks
 
-Measured with [`harmonic_etf_oracle.rs`](file://verification/src/bin/harmonic_etf_oracle.rs) (`rustc -O`):
+Measured with `harmonic_etf_oracle.rs` (`rustc -O`):
 
 ### A. Mutual Coherence & Frame Tightness vs Random JL / Random-Row FWHT
 | Frame $(d, N)$ | Exact $\mu_{\text{Welch}}$ | Algebraic ETF $\mu$ (Ratio, Tightness Err) | Gaussian JL $\mu$ (Ratio) | Rademacher JL $\mu$ (Ratio) | Random-Row FWHT $\mu$ |

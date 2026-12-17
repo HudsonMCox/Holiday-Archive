@@ -18,8 +18,8 @@ All discoveries below were driven by live closed-loop experiments between our ex
 - **OOD Ultrametric vs Euclidean Regime Classification (`/api/ultron/predict`, `ttt: true`):** Trained strictly on $N = 32$ (`24` signals), Holiday achieved **`100.0%` OOD separation** (`|AUC - 0.5| = 0.5000`, `ROC-AUC = 1.0000` on Euclidean polarity / `0.0000` inverted) across **60 unseen larger scales ($N = 64, 128, 256$)**.
 
 ### 1.2 Zero-Mul Tropical Max-Plus Radon ($k$-DOP Legendre–Fenchel Envelope)
-- **Idempotent Tropical Radon:** $\mathcal{R}_{\mathrm{trop}}[f](v) = \sup_x (\langle v, x\rangle - f(x)) = f^*(v)$ obeys exact monotonicity, subadditivity, shift equivariance, Fenchel–Young ($f(x) + f^*(v) \ge \langle v, x\rangle$), and Fenchel–Moreau biconjugate ordering ($f^{**} \le f$, strictly strict on non-convex double-well $f(x) = (x^2 - 1)^2$ at $x = 0$ where $f(0) - f^{**}(0) = 1$).
-- **Zero-Multiplication 26-DOP RT-BVH Hulls:** Restricting tropical normals to $v \in \{-1, 0, +1\}^3$ evaluates both hull construction and point-in-hull culling with **STRICTLY ZERO MULTIPLICATIONS** (pure add/sub/max), slashing oriented-beam bounding volume by **`28.57×`** over AABB (`96.50%` false-positive rejection!).
+- **Idempotent Tropical Radon:** $\mathcal{R}_{\mathrm{trop}}[f](v) = \sup_x (\langle v, x\rangle - f(x)) = f^{st}(v)$ obeys exact monotonicity, subadditivity, shift equivariance, Fenchel–Young ($f(x) + f^{st}(v) \ge \langle v, x\rangle$), and Fenchel–Moreau biconjugate ordering ($f^{*\ast} \le f$, strictly strict on non-convex double-well $f(x) = (x^2 - 1)^2$ at $x = 0$ where $f(0) - f^{*\ast}(0) = 1$).
+- **Zero-Multiplication 26-DOP RT-BVH Hulls:** Restricting tropical normals to $v \in \lbrace -1, 0, +1\rbrace^3$ evaluates both hull construction and point-in-hull culling with **STRICTLY ZERO MULTIPLICATIONS** (pure add/sub/max), slashing oriented-beam bounding volume by **`28.57×`** over AABB (`96.50%` false-positive rejection!).
 
 ### 1.3 Autonomous Holiday 4D Epistemic, Spectral Engineering, Lax-Oleinik Lagrangian & Borges Mining
 - **Upgraded 4D Closed-Loop Discovery (`/v2/unified/epistemic`, `d_in = 4`):** Across `[padic_alpha, tree_depth, tropical_dirs, aspect]`, Holiday converged on **`RationalConservation`** (`mse = 1.93e-05`, up to `6` refutations).
@@ -51,4 +51,4 @@ Measured via compiled `rustc -O` execution of `benchmark_padic_tropical_radon()`
 | **Uniform-Random White Noise** (Negative Control) | **Kozyrev 2-Adic Codec** | `raw_bypass` (`<= 1.0×`) | Exact bit-identical | Honest raw bypass (`R^2 < 0.70` gate) |
 | **RT-BVH Oriented Beam Culling** (`aspect = 4.0`) | Axis-Aligned AABB (6-DOP) | 100.0% box vol | 0% rejected | — |
 | | **Zero-Mul Tropical Radon 26-DOP** | **3.50% box vol** (`0` muls!) | **`96.50%` rejected** | **`28.57×` tighter convex hull** |
-| **Fenchel–Moreau Non-Convex Double-Well** (`(x^2-1)^2`) | Discrete Legendre–Fenchel | $x = 0$ | $f(0) - f^{**}(0) = 1.000$ | Matches Lean 4 kernel disproof |
+| **Fenchel–Moreau Non-Convex Double-Well** (`(x^2-1)^2`) | Discrete Legendre–Fenchel | $x = 0$ | $f(0) - f^{*\ast}(0) = 1.000$ | Matches Lean 4 kernel disproof |

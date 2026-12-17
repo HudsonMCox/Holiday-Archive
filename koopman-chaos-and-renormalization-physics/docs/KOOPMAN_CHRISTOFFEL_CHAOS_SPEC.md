@@ -8,7 +8,7 @@
 
 ## 1. Scientific Problem & Baseline Failure Exposed (Stage 1 Blind Rust Oracle)
 
-Classical Dynamic Mode Decomposition (DMD) and Extended DMD (`K_EDMD = G^{-1} A`) assume the Koopman operator $\mathcal{K} g = g \circ T$ possesses a finite discrete point spectrum. On measure-preserving nonlinear and chaotic Hamiltonian systems (Chirikov Standard Map, nonlinear Duffing frequency-shear oscillator, Arnold Cat Map), the true Koopman operator is **unitary** ($\mathcal{K}^* \mathcal{K} = I$ on $L^2(\mu)$) and exhibits a **continuous spectral measure** $d\nu_g(\theta)$.
+Classical Dynamic Mode Decomposition (DMD) and Extended DMD (`K_EDMD = G^{-1} A`) assume the Koopman operator $\mathcal{K} g = g \circ T$ possesses a finite discrete point spectrum. On measure-preserving nonlinear and chaotic Hamiltonian systems (Chirikov Standard Map, nonlinear Duffing frequency-shear oscillator, Arnold Cat Map), the true Koopman operator is **unitary** ($\mathcal{K}^{st} \mathcal{K} = I$ on $L^2(\mu)$) and exhibits a **continuous spectral measure** $d\nu_g(\theta)$.
 
 Finite Galerkin truncation breaks unitarity ($K_{\text{EDMD}}^T G K_{\text{EDMD}} \ne G$) and hallucinates spurious interior eigenvalues ($|\lambda| < 1$ or $|\lambda| > 1$):
 
@@ -43,19 +43,35 @@ All discovery, inverse operator design, OOD TTT classification, and formal provi
 
 ### 3.1 Measure-Preserving Polar/Cayley-Unitary Koopman (`MeasurePreservingKoopman` / `mpEDMD`)
 Given snapshot matrices $\Psi_X, \Psi_Y \in \mathbb{R}^{M \times d}$, form empirical Grams:
-$$G = \frac{1}{M} \Psi_X^T \Psi_X, \quad A = \frac{1}{M} \Psi_X^T \Psi_Y, \quad L = \frac{1}{M} \Psi_Y^T \Psi_Y.$$
+
+$$
+G = \frac{1}{M} \Psi_X^T \Psi_X, \quad A = \frac{1}{M} \Psi_X^T \Psi_Y, \quad L = \frac{1}{M} \Psi_Y^T \Psi_Y.
+$$
+
 In $G$-orthonormal coordinates, $M = G^{-1/2} A G^{-1/2}$. Computing the Newton–Schulz-polished orthogonal polar factor $U = \operatorname{Polar}(M)$ ($U^T U = I$ to $< 10^{-15}$) yields the exact $G$-unitary Koopman operator:
-$$K_{\text{mp}} = G^{-1/2} U G^{1/2} \implies K_{\text{mp}}^T G K_{\text{mp}} = G.$$
-Long-horizon physics jumps $K_{\text{mp}}^T g$ execute in $O(d^3 \log T)$ via binary exponentiation with zero artificial energy decay or blow-up. For continuous-time skew-symmetric generators $A^T = -A$, `cayley_unitary_from_skew` computes $U = (I - A)^{-1}(I + A)$ satisfying $\|U v\|_2^2 = \|v\|_2^2$ identically.
+
+$$
+K_{\text{mp}} = G^{-1/2} U G^{1/2} \implies K_{\text{mp}}^T G K_{\text{mp}} = G.
+$$
+
+Long-horizon physics jumps $K_{\text{mp}}^T g$ execute in $O(d^3 \log T)$ via binary exponentiation with zero artificial energy decay or blow-up. For continuous-time skew-symmetric generators $A^T = -A$, `cayley_unitary_from_skew` computes $U = (I - A)^{-1}(I + A)$ satisfying $\lVert U v\rVert_2^2 = \lVert v\rVert_2^2$ identically.
 
 ### 3.2 Exact ResDMD Pseudospectrum Certification (`resdmd_residual_complex`)
 For any candidate complex eigenpair $(\lambda, g)$ with $\lambda = \lambda_r + i \lambda_i$ and $g = g_r + i g_i$, the exact infinite-dimensional residual is certified without truncating the codomain:
-$$\operatorname{res}^2(\lambda, g) = \frac{g^* (L - \bar{\lambda} A - \lambda A^T + |\lambda|^2 G) g}{g^* G g} = \frac{\|\Pi \mathcal{K} g - \lambda g\|^2 + \|(I - \Pi)\mathcal{K} g\|^2}{\|g\|^2} \ge 0.$$
-By the **Galerkin–Pythagorean ResDMD Decomposition** (formally verified in Lean 4), even when a spurious finite-dimensional EDMD eigenpair has zero projected residual ($\Pi \mathcal{K} g = \lambda g$), its true infinite-dimensional ResDMD residual equals the orthogonal leakage $\|(I - \Pi)\mathcal{K} g\| > 0$.
+
+$$
+\operatorname{res}^2(\lambda, g) = \frac{g^* (L - \bar{\lambda} A - \lambda A^T + |\lambda|^2 G) g}{g^* G g} = \frac{\|\Pi \mathcal{K} g - \lambda g\|^2 + \|(I - \Pi)\mathcal{K} g\|^2}{\|g\|^2} \ge 0.
+$$
+
+By the **Galerkin–Pythagorean ResDMD Decomposition** (formally verified in Lean 4), even when a spurious finite-dimensional EDMD eigenpair has zero projected residual ($\Pi \mathcal{K} g = \lambda g$), its true infinite-dimensional ResDMD residual equals the orthogonal leakage $\lVert (I - \Pi)\mathcal{K} g\rVert > 0$.
 
 ### 3.3 Christoffel–Darboux Spectral Measure & Szegő–Verblunsky OPUC Closure (`ChristoffelDarbouxMeasure`)
 From Fejér-windowed (guaranteed Bochner–Herglotz Toeplitz PSD) autocorrelation moments $c_k = \langle \mathcal{K}^k g, g \rangle$, Levinson–Durbin recursion computes the Szegő OPUC Verblunsky reflection coefficients $|\alpha_k| < 1$ and prediction variances $\rho_k^2 = c_0 \prod_{j=0}^{k-1}(1 - |\alpha_j|^2) > 0$. The diagonal **Christoffel–Darboux Kernel** on the unit circle is:
-$$K_n(e^{i\theta}, e^{i\theta}) = \sum_{k=0}^n |\varphi_k(e^{i\theta})|^2 = \mathbf{e}(\theta)^* T_n^{-1} \mathbf{e}(\theta) > 0, \qquad \rho_{\text{CD}}(\theta) = \frac{n + 1}{K_n(e^{i\theta}, e^{i\theta})}.$$
+
+$$
+K_n(e^{i\theta}, e^{i\theta}) = \sum_{k=0}^n |\varphi_k(e^{i\theta})|^2 = \mathbf{e}(\theta)^* T_n^{-1} \mathbf{e}(\theta) > 0, \qquad \rho_{\text{CD}}(\theta) = \frac{n + 1}{K_n(e^{i\theta}, e^{i\theta})}.
+$$
+
 Normalized spectral entropy of $\rho_{\text{CD}}(\theta)$ cleanly detects the Chirikov KAM-to-chaos continuous-spectrum transition: **`0.6164` (KAM, $K=0.30$) $\to$ `0.8645` (Critical, $K_c=0.9716$) $\to$ `0.9449` (Chaos, $K=2.50$)**, with 100% Schur stability (`|alpha_k| < 1`).
 
 ---

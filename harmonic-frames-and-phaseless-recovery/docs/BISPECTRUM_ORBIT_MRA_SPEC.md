@@ -2,7 +2,7 @@
 
 **Domain:** Orbit-Invariant Harmonic Analysis, Cyclic ($\mathbb{Z}_N$, $\mathbb{Z}_H \times \mathbb{Z}_W$) & Dihedral ($D_N$) 3rd-Order Bispectrum Invariants, Bandeira–Rigollet–Weed Multi-Reference Alignment (MRA) $O(\sigma^6)$ Barrier & Motion-Vector-Free Tile Fusion (**strictly zero Twistor Theory**).  
 **Autonomous Discovery & Verification Engine:** Upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`, `sentinel_ledger_valid = true`).  
-**Wukong Implementation:** [`v11_bispectrum_orbit_mra.rs`](file://wukong/src/v11_bispectrum_orbit_mra.rs) (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
+**Wukong Implementation:** `v11_bispectrum_orbit_mra.rs` (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
 
 ---
 
@@ -14,7 +14,11 @@
 
 ### Wall B — Exact Bispectrum Invariant Algebra, Nyquist Integer-Shift Gauge Lock & Motion-Vector-Free Fusion
 - **Exact Cyclic & Dihedral $D_N$ Invariance (`b4_bispectrum_complex_shift_invariance`, `dihedral_reflection_conjugates_bispectrum`):**
-  $$B_x(k_1, k_2) = \hat{x}(k_1)\hat{x}(k_2)\overline{\hat{x}((k_1 + k_2)\bmod N)}$$
+
+  $$
+  B_x(k_1, k_2) = \hat{x}(k_1)\hat{x}(k_2)\overline{\hat{x}((k_1 + k_2)\bmod N)}
+  $$
+
   is **exact to `< 1.42e-14`** under all cyclic shifts $R_s \in \mathbb{Z}_N$. Under reflection in $D_N$, $B_{\text{refl}(x)} = \overline{B_x}$ (`max|Re B(rx) - Re B(x)| = 3.80e-14`), separating the **Dihedral-invariant real part** $\mathrm{Re}(B_x)$ from the **odd chirality invariant** $\mathrm{Im}(B_x)$ (`max|Im B| = 4.300`).
 - **Exact Noise Unbiasedness & $O(\sigma^6)$ Scaling (`b4_zero_mean_noise_third_moment`, `b4_mra_sigma6_scaling_64x`):**
   For zero-mean isotropic Gaussian noise $\epsilon_m \sim \mathcal{N}(0, \sigma^2 I_N)$, $\mathbb{E}[\epsilon^3] = 0$ makes every interior bispectrum frequency ($k_1, k_2, k_1 + k_2 \not\equiv 0$) **100% unbiased** without even knowing $\sigma$, while the 3 DC boundary lines obey exact debiasing $-N\sigma^2 \bar{\mu}_0 (\delta_{k_1,0}+\delta_{k_2,0}+\delta_{k_1+k_2,0})$.
@@ -39,16 +43,16 @@
 
 ## 3. Formal Lean 4 Verification Inventory (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-1. **Mathlib4 Master:** [`HolidayBispectrumMraMaster.lean`](file://lean/HolidayBispectrumMraMaster.lean) (`lake env lean` exit 0, `0` warnings, **20 verified theorems**: 14 theorems including complex shift-invariance over `ℂ` & `HasDerivAt` for `1 - cos(theta - beta)` + 1 Holiday counterexample disproof + 2 Holiday phase-closure symplectic theorems + 3 Holiday SOS certs including two `10×10` and one `8×8`).
-2. **Standalone Zero-Mathlib Suite:** [`HolidayBispectrumMraVerified.lean`](file://lean/HolidayBispectrumMraVerified.lean) (`lean` exit 0, `0` warnings, **21 verified theorems**: 16 standalone theorems including universal inductive proof of Frequency-Marching Phase Uniqueness for ALL $k \in \mathbb{N}$ + exact Gaussian-integer complex shift-invariance & Dihedral reflection conjugation + 2 Holiday phase-closure symplectic theorems + 3 verbatim Holiday SOS certs).
+1. **Mathlib4 Master:** `HolidayBispectrumMraMaster.lean` (`lake env lean` exit 0, `0` warnings, **20 verified theorems**: 14 theorems including complex shift-invariance over `ℂ` & `HasDerivAt` for `1 - cos(theta - beta)` + 1 Holiday counterexample disproof + 2 Holiday phase-closure symplectic theorems + 3 Holiday SOS certs including two `10×10` and one `8×8`).
+2. **Standalone Zero-Mathlib Suite:** `HolidayBispectrumMraVerified.lean` (`lean` exit 0, `0` warnings, **21 verified theorems**: 16 standalone theorems including universal inductive proof of Frequency-Marching Phase Uniqueness for ALL $k \in \mathbb{N}$ + exact Gaussian-integer complex shift-invariance & Dihedral reflection conjugation + 2 Holiday phase-closure symplectic theorems + 3 verbatim Holiday SOS certs).
 
 ---
 
 ## 4. Honest Compiled Rust (`-O`) Head-to-Head Benchmarks
 
-Measured via [`bispectrum_mra_oracle.rs`](file://verification/src/bin/bispectrum_mra_oracle.rs) (`rustc -O`) and [`v11_bispectrum_orbit_mra.rs`](file://wukong/src/v11_bispectrum_orbit_mra.rs):
+Measured via `bispectrum_mra_oracle.rs` (`rustc -O`) and `v11_bispectrum_orbit_mra.rs`:
 
-### A. 1D Low-SNR Multi-Reference Alignment ($N = 16$, $\|x\|_2 = 1$, Per-Entry $\text{SNR} = 1/(16\sigma^2)$)
+### A. 1D Low-SNR Multi-Reference Alignment ($N = 16$, $\lVert x\rVert_2 = 1$, Per-Entry $\text{SNR} = 1/(16\sigma^2)$)
 | Noise $\sigma$ (Per-Entry SNR) | Samples $M$ | Bispectrum MRA Orbit Err (PSNR, Time) | Naive Cross-Correlation Alignment | Gain |
 |---|---:|---|---:|---:|
 | `0.00` (Noiseless) | `1` | **`1.87e-15` (`160.0 dB`)** | exact (trivial at 0 noise) | Exact |
@@ -58,8 +62,8 @@ Measured via [`bispectrum_mra_oracle.rs`](file://verification/src/bin/bispectrum
 | **`1.50` (`SNR = 0.028` — `36×` noise!)** | `30,000` | **`0.3156` (`10.0 dB`, `40.4 ms`)** | `2.5375` (`-8.1 dB`) | **`+18.1 dB`** |
 
 ### B. Honest Pure-Noise Null Control ($x = 0$, $\sigma = 1.0$, $M = 4,000$)
-- **Bispectrum MRA Reconstructed Norm $\| \hat{x} \|_2$:** **`0.3265`** (decays toward `0` as $M$ grows — no hallucinated template!)
-- **Naive Cross-Correlation Reconstructed Norm $\| \hat{x} \|_2$:** **`1.8204`** (**`5.58×` larger hallucinated Einstein-from-noise phantom!**)
+- **Bispectrum MRA Reconstructed Norm $\lVert \hat{x} \rVert_2$:** **`0.3265`** (decays toward `0` as $M$ grows — no hallucinated template!)
+- **Naive Cross-Correlation Reconstructed Norm $\lVert \hat{x} \rVert_2$:** **`1.8204`** (**`5.58×` larger hallucinated Einstein-from-noise phantom!**)
 
 ### C. Motion-Vector-Free 2D Shifted $8 \times 8$ Tile Fusion ($M = 8,000$, $\sigma = 0.45$, Pixel $\text{SNR} = 0.077$)
 - **2D Cyclic Bispectrum (3 generators, ZERO optical flow):** `orbit_err = 0.4419` (**`7.1 dB`**)

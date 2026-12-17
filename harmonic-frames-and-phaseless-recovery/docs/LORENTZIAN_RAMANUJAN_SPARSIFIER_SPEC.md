@@ -15,11 +15,22 @@
 
 ### Wall B — Deterministic BSS Dual-Barrier Shift & MSS Interlacing-Family Ramanujan 2-Lifts
 1. **Exact Batson–Spielman–Srivastava (BSS) Dual-Barrier Sparsifier:** Embedding edges into isotropic vectors $v_e = \sqrt{w_e} L^{+/2} b_e \in \mathbb{R}^{N-1}$ ($\sum_e v_e v_e^T = I_{N-1}$) and advancing upper/lower resolvent barriers $\Phi^u(A) = \mathrm{Tr}((uI - A)^{-1})$, $\Phi_\ell(A) = \mathrm{Tr}((A - \ell I)^{-1})$ with exact parameters:
-   $$\delta_L = 1, \quad \varepsilon_L = \frac{1}{\sqrt{d}}, \quad \delta_U = \frac{\sqrt{d}+1}{\sqrt{d}-1}, \quad \varepsilon_U = \frac{\sqrt{d}-1}{\sqrt{d}(\sqrt{d}+1)}$$
+
+   $$
+   \delta_L = 1, \quad \varepsilon_L = \frac{1}{\sqrt{d}}, \quad \delta_U = \frac{\sqrt{d}+1}{\sqrt{d}-1}, \quad \varepsilon_U = \frac{\sqrt{d}-1}{\sqrt{d}(\sqrt{d}+1)}
+   $$
+
    satisfies the exact conservation identity $\frac{1}{\delta_U} + \varepsilon_U = \frac{1}{\delta_L} - \varepsilon_L = 1 - \frac{1}{\sqrt{d}}$, guaranteeing at EVERY step an edge with $L_A(v_e) \ge U_A(v_e) > 0$. After $q = \lceil d(N-1) \rceil$ steps ($O(dN)$ edges), the relative condition number is **deterministically bounded** by the exact **Ramanujan limit**:
-   $$\kappa\left(L_{\text{dense}}^{+/2} L_{\text{sparse}} L_{\text{dense}}^{+/2}\right) \le \left(\frac{\sqrt{d}+1}{\sqrt{d}-1}\right)^2.$$
-2. **MSS Interlacing-Family 2-Lift Ramanujan Builder:** Under the orthogonal block transform $H = \frac{1}{\sqrt{2}}\begin{pmatrix}I & I \\ I & -I\end{pmatrix}$, $\mathrm{spec}(\text{2-lift}(A, s)) = \mathrm{spec}(A) \cup \mathrm{spec}(A_s)$. Deterministically choosing edge signs $s_e \in \{+1, -1\}$ via conditional spectral-barrier + 4th-moment interlacing potential builds **100% Ramanujan 2-lifts** ($\rho(A_s) \le 2\sqrt{d-1}$) whose characteristic polynomials satisfy strict **Lorentzian / Newton log-concavity**:
-   $$e_k^2 \ge \frac{k+1}{k}\frac{n-k+1}{n-k} e_{k-1} e_{k+1} \qquad \forall k = 1, \dots, n-1.$$
+
+   $$
+   \kappa\left(L_{\text{dense}}^{+/2} L_{\text{sparse}} L_{\text{dense}}^{+/2}\right) \le \left(\frac{\sqrt{d}+1}{\sqrt{d}-1}\right)^2.
+   $$
+
+2. **MSS Interlacing-Family 2-Lift Ramanujan Builder:** Under the orthogonal block transform $`H = \frac{1}{\sqrt{2}}\begin{pmatrix}I & I \\ I & -I\end{pmatrix}`$, $\mathrm{spec}(\text{2-lift}(A, s)) = \mathrm{spec}(A) \cup \mathrm{spec}(A_s)$. Deterministically choosing edge signs $s_e \in \lbrace +1, -1\rbrace$ via conditional spectral-barrier + 4th-moment interlacing potential builds **100% Ramanujan 2-lifts** ($\rho(A_s) \le 2\sqrt{d-1}$) whose characteristic polynomials satisfy strict **Lorentzian / Newton log-concavity**:
+
+   $$
+   e_k^2 \ge \frac{k+1}{k}\frac{n-k+1}{n-k} e_{k-1} e_{k+1} \qquad \forall k = 1, \dots, n-1.
+   $$
 
 ---
 

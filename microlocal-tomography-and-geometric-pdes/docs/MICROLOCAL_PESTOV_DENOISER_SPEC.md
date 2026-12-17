@@ -1,10 +1,10 @@
 # Microlocal Analysis, Curved Attenuated Non-Abelian $SU(2)$ Geodesic X-Ray Tomography & Deformed Carleman-Pestov 1-SPP Ray-Tracing Denoiser Specification
 
-**Module:** [`v11_microlocal_pestov_denoiser.rs`](file://wukong/src/v11_microlocal_pestov_denoiser.rs)  
-**Mathlib4 Master Proof Suite:** [`HolidayMicrolocalPestovMaster.lean`](file://lean/HolidayMicrolocalPestovMaster.lean) (`18` theorems: `17` live Holiday Mode 2 theorems + `1` kernel-verified disproof, `0` warnings, `0 sorry`)  
-**Standalone Zero-Mathlib Proof Suite:** [`HolidayMicrolocalPestovVerified.lean`](file://lean/HolidayMicrolocalPestovVerified.lean) (`21` theorems: `16` core theorems + `2` `LagrangianExtractorV18` symplectic conservation theorems + `3` Holiday Mode 1 SOS certs including `8×8` and two `6×6`, `0` warnings, `0 sorry`)  
+**Module:** `v11_microlocal_pestov_denoiser.rs`  
+**Mathlib4 Master Proof Suite:** `HolidayMicrolocalPestovMaster.lean` (`18` theorems: `17` live Holiday Mode 2 theorems + `1` kernel-verified disproof, `0` warnings, `0 sorry`)  
+**Standalone Zero-Mathlib Proof Suite:** `HolidayMicrolocalPestovVerified.lean` (`21` theorems: `16` core theorems + `2` `LagrangianExtractorV18` symplectic conservation theorems + `3` Holiday Mode 1 SOS certs including `8×8` and two `6×6`, `0` warnings, `0 sorry`)  
 **Discovery Engine:** Dedicated upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core == 0`)  
-**Campaign Artifact:** [`holiday_microlocal_pestov_results.json`](file://verification/src/bin/holiday_microlocal_pestov_results.json)
+**Campaign Artifact:** `holiday_microlocal_pestov_results.json`
 
 ---
 
@@ -12,10 +12,13 @@
 
 ### 1.1 Conjugate-Point & $SU(2)$-Attenuation Collapse of Classical Pestov Energy
 On a Riemannian 2-manifold $(M, g)$ with unit sphere bundle $SM$, geodesic flow $X$, vertical derivative $V$, sectional curvature $\kappa$, real attenuation $\alpha$, and non-Abelian skew-Hermitian gauge connection $A = \sum_{a=1}^3 A_a \frac{i\sigma_a}{2} \in \mathfrak{su}(2)$ with Yang-Mills curvature $|F_A| = \gamma$, the coupled unweighted Pestov quadratic form on Dirichlet mode $\mu_1 = (\pi / L)^2$ takes the exact $2\times 2$ Hermitian block form:
-$$M_0(\kappa, \alpha, \gamma) = \begin{pmatrix} \mu_1 & -\alpha - i\gamma \\ -\alpha + i\gamma & \mu_1 - \kappa \end{pmatrix}, \qquad \lambda_{\min}^{(0)}(\kappa, \alpha, \gamma) = \mu_1 - \frac{\kappa}{2} - \sqrt{\left(\frac{\kappa}{2}\right)^2 + \alpha^2 + \gamma^2}.$$
+
+$$
+M_0(\kappa, \alpha, \gamma) = \begin{pmatrix} \mu_1 & -\alpha - i\gamma \\ -\alpha + i\gamma & \mu_1 - \kappa \end{pmatrix}, \qquad \lambda_{\min}^{(0)}(\kappa, \alpha, \gamma) = \mu_1 - \frac{\kappa}{2} - \sqrt{\left(\frac{\kappa}{2}\right)^2 + \alpha^2 + \gamma^2}.
+$$
 
 **Exact Failure Mechanism:**
-- Whenever $\kappa + (\alpha^2 + \gamma^2)/\mu_1 \ge \mu_1$ (approaching/crossing the conjugate point $\kappa = \pi^2/L^2$ or under strong attenuation/gauge twist), $\lambda_{\min}^{(0)} \le 0$ and the classical unweighted Pestov energy **loses coercivity** (confirmed both numerically by [`microlocal_pestov_oracle.rs`](file://verification/src/bin/microlocal_pestov_oracle.rs) and formally disproved by Holiday's counterexample hunter `flat_pestov_unbounded_curvature_disproof`).
+- Whenever $\kappa + (\alpha^2 + \gamma^2)/\mu_1 \ge \mu_1$ (approaching/crossing the conjugate point $\kappa = \pi^2/L^2$ or under strong attenuation/gauge twist), $\lambda_{\min}^{(0)} \le 0$ and the classical unweighted Pestov energy **loses coercivity** (confirmed both numerically by `microlocal_pestov_oracle.rs` and formally disproved by Holiday's counterexample hunter `flat_pestov_unbounded_curvature_disproof`).
 - Standard unweighted flat-geodesic backprojection (FBP) in supercritical curved attenuated $SU(2)$ X-ray tomography degrades to `13.19 dB` (`RMSE = 0.2191`) at $(\kappa, \alpha, \gamma) = (12.0, 2.0, 2.5)$.
 - In 1-SPP ray-traced graphics, standard 2D isotropic À-Trous bilateral denoisers blur across curved silhouettes and thin grazing shadow filaments (`FilMSE = 0.071181`, `PSNR = 22.81 dB`, `SSIM = 0.8432`) whenever 1-spp noise overwhelms the isotropic luminance edge-stopper.
 
@@ -25,9 +28,17 @@ $$M_0(\kappa, \alpha, \gamma) = \begin{pmatrix} \mu_1 & -\alpha - i\gamma \\ -\a
 
 ### 2.1 Carleman-Deformed Pestov Commutator Identity & Schur-Complement Positivity
 Conjugating the transport field by the Carleman exponential weight $v = e^{\phi(t)} u$ with $\phi(t) = \frac{\sigma}{2}(t - L/2)^2$ ($\phi'' = \sigma$, $(\phi')^2 = \sigma^2(t - L/2)^2$) yields the exact algebraic completion-of-squares identity (proved live by Holiday as `carleman_deformed_pestov_algebraic_identity`):
-$$(v' - \phi' v)^2 - \kappa v^2 = (v')^2 - \frac{d}{dt}\big(\phi' v^2\big) + \big(\phi'' + (\phi')^2 - \kappa\big) v^2.$$
+
+$$
+(v' - \phi' v)^2 - \kappa v^2 = (v')^2 - \frac{d}{dt}\big(\phi' v^2\big) + \big(\phi'' + (\phi')^2 - \kappa\big) v^2.
+$$
+
 For the full coupled attenuated non-Abelian $SU(2)$ system, Holiday proved the exact 8-variable Schur-complement Sum-of-Squares decomposition (`coupled_su2_attenuated_pestov_schur_identity`):
-$$\mu\Big[\mu(\|u\|^2) + (\mu - \kappa)\|v\|^2 - 2\alpha\langle u, v\rangle - 2\gamma(u_1 v_2 - u_2 v_1)\Big] = (\mu u_1 - \alpha v_1 - \gamma v_2)^2 + (\mu u_2 - \alpha v_2 + \gamma v_1)^2 + \big(\mu(\mu - \kappa) - \alpha^2 - \gamma^2\big)\|v\|^2.$$
+
+$$
+\mu\Big[\mu(\|u\|^2) + (\mu - \kappa)\|v\|^2 - 2\alpha\langle u, v\rangle - 2\gamma(u_1 v_2 - u_2 v_1)\Big] = (\mu u_1 - \alpha v_1 - \gamma v_2)^2 + (\mu u_2 - \alpha v_2 + \gamma v_1)^2 + \big(\mu(\mu - \kappa) - \alpha^2 - \gamma^2\big)\|v\|^2.
+$$
+
 Choosing $\sigma > \sigma_{\text{crit}}(\kappa, \alpha, \gamma)$ shifts $\mu_1 \mapsto \mu_{\text{eff}}(\sigma) = \lambda_1(-\partial_t^2 + \sigma + \sigma^2(t - \tfrac{1}{2})^2)$, restoring **strict coercivity** $\lambda_{\min}^{\text{def}} \ge \delta > 0$ even beyond the conjugate point $\kappa > \pi^2$:
 
 | Regime $(\kappa, \alpha, \gamma)$ | Classical Unweighted $\lambda_{\min}^{(0)}$ | Critical Carleman $\sigma_{\text{crit}}$ | Deformed Pestov $\lambda_{\min}^{\text{def}}$ |
@@ -65,7 +76,7 @@ Both suites compile with exit code `0`, **`0` warnings**, **`0 sorry`**, **`0 ad
 ## 4. Production Wukong Architecture & Honest Rust `-O` Benchmarks
 
 ### 4.1 SRAM-Tiled Anisotropic Radon-Microlocal 1D Denoiser
-[`MicrolocalPestovDenoiser`](file://wukong/src/v11_microlocal_pestov_denoiser.rs) processes frames in **`16×16` tiles** with a compile-time asserted SRAM working set (`MicrolocalSramTile`) of **`20,480` bytes** (`<= 32,768` bytes / `32 KiB`):
+`MicrolocalPestovDenoiser` processes frames in **`16×16` tiles** with a compile-time asserted SRAM working set (`MicrolocalSramTile`) of **`20,480` bytes** (`<= 32,768` bytes / `32 KiB`):
 1. **Smooth Albedo Demodulation**: `noisy / sqrt(albedo^2 + 1e-4)`.
 2. **Rotationally-Invariant G-Buffer Structure Tensor**: Extracts exact local microlocal wavefront normal $\hat{\xi}$, Bolker tangent $\hat{\theta} = (-\hat{\xi}_y, \hat{\xi}_x)$ ($\langle \hat{\xi}, \hat{\theta} \rangle = 0$), silhouette curvature $\kappa$, and dimensionless Bolker-Pestov visibility weight inside SRAM.
 3. **Stage 1 (1D Curved-Geodesic Tangent Radon Slice)**: Integrates along $p(s) = p_0 + s\hat{\theta} - \frac{1}{2}\kappa s^2 \hat{\xi}$ (`17` taps) with Holiday's Carleman-Pestov curvature-stabilized `sech` window (`HOLIDAY_MICROLOCAL_WINDOW_OMEGA = 0.80`, `HOLIDAY_INVERSE_WORLD_SPECTRAL_GAP = 0.618034`) + G-buffer stopping.

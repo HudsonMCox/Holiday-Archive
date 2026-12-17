@@ -10,11 +10,11 @@
 Standard quantization and optimal-transport pipelines suffer three simultaneous mathematical failures on heavy-tailed anisotropic neural weight and KV-cache tensors (Student-$t_\alpha$ with $\alpha \in [2.2, 4.0]$, anisotropy condition number $\kappa = 20\text{--}100$, or $2\text{--}3\%$ attention-sink outlier spikes):
 
 1. **Monte Carlo Sliced Wasserstein (SW) Variance Explosion at Low Slice Counts ($L = 8..32$):**
-   Random projections $\theta_1, \dots, \theta_L \sim \mathrm{Unif}(S^{d-1})$ violate the spherical 2-design isotropy identity $\frac{1}{L}\sum \theta_\ell \theta_\ell^T = \frac{1}{d}I_d$ and 4-design kurtosis identity $\frac{1}{L}\sum (\theta_\ell \cdot u)^4 = \frac{3}{d(d+2)}\|u\|^4$, yielding `20%–28%` relative RMSE at $L = 12$. Conversely, full log-stabilized Sinkhorn-OT scales as $O(N^2 \cdot T)$ (`> 200×` slower at $N = 256$) and suffers entropic covariance shrinkage.
+   Random projections $\theta_1, \dots, \theta_L \sim \mathrm{Unif}(S^{d-1})$ violate the spherical 2-design isotropy identity $\frac{1}{L}\sum \theta_\ell \theta_\ell^T = \frac{1}{d}I_d$ and 4-design kurtosis identity $\frac{1}{L}\sum (\theta_\ell \cdot u)^4 = \frac{3}{d(d+2)}\lVert u\rVert^4$, yielding `20%–28%` relative RMSE at $L = 12$. Conversely, full log-stabilized Sinkhorn-OT scales as $O(N^2 \cdot T)$ (`> 200×` slower at $N = 256$) and suffers entropic covariance shrinkage.
 2. **4th-Order Ma–Trudinger–Wang (MTW) Curvature Obstructions Under Naive Warped Costs:**
    Replacing Euclidean quadratic transport with naive heavy-tail costs triggers severe Monge-Ampère regularity obstructions:
-   - **Log-Cauchy cost** $c_{\log}(x,y) = \frac{1}{2\gamma^2}\ln(1 + \gamma^2\|x-y\|^2)$ suffers a Legendre/twist degeneracy cusp at $\gamma \|x-y\| = 1$, where $h_{11}(r) = \frac{1 - \gamma^2 r^2}{(1+\gamma^2 r^2)^2} < 0$ for $\gamma r > 1$ (non-convex $c$-subdifferentials and tearing transport maps).
-   - **Power-law cost** $c_p(x,y) = \frac{1}{p}\|x-y\|^p$ ($p > 1, p \neq 2$) violates MTW(0) globally because its orthogonal MTW eigenvalues satisfy $S_A \cdot S_B = -\frac{(p-2)^2(2p-1)}{(p-1)^2} < 0$ (Loeper obstruction).
+   - **Log-Cauchy cost** $c_{\log}(x,y) = \frac{1}{2\gamma^2}\ln(1 + \gamma^2\lVert x-y\rVert^2)$ suffers a Legendre/twist degeneracy cusp at $\gamma \lVert x-y\rVert = 1$, where $h_{11}(r) = \frac{1 - \gamma^2 r^2}{(1+\gamma^2 r^2)^2} < 0$ for $\gamma r > 1$ (non-convex $c$-subdifferentials and tearing transport maps).
+   - **Power-law cost** $c_p(x,y) = \frac{1}{p}\lVert x-y\rVert^p$ ($p > 1, p \neq 2$) violates MTW(0) globally because its orthogonal MTW eigenvalues satisfy $S_A \cdot S_B = -\frac{(p-2)^2(2p-1)}{(p-1)^2} < 0$ (Loeper obstruction).
 3. **Uniform INT4 Heavy-Tail Collapse:**
    Min-max uniform 16-level quantization stretches its dynamic range to extreme outliers, crushing 95% of bulk weights into 2–3 bins (`10.42 dB` SQNR on KV-cache outlier channels; `13.75 dB` SQNR and `0.4570` $W_2^2$ distortion on Student-$t_{2.5}$, $\kappa = 30$).
 
@@ -26,13 +26,13 @@ All discoveries were driven by our dedicated upgraded Holiday server (`:8805`, `
 
 | Holiday Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
 |---|---|---|
-| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D MTW curvature landscape `[\gamma, \beta, r] \mapsto S_{\min}` (5 closed-loop rounds) | Triggered 6–8 Popperian refutations/round; identified `NonSmoothCusp` (`mse = 2.25e-13`) separating MTW(s)-positive Relativistic Pseudo-Huber ($\beta = 0$) from Log-Cauchy cusps ($\beta > 0, \gamma r > 1$) |
-| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D $t$-design variance collapse `[\alpha, \log_{10}\kappa, 1/L] \mapsto \log_{10}(\mathrm{Var}_{\mathrm{MC}} / \mathrm{Var}_{t\text{-des}})` | Identified `RationalConservation` / `NonSmoothCusp` scaling (`mse = 2.76e-13`), probing `592.6×` ($L=8$) to `2012.1×` ($\kappa=63.1$) variance collapse regimes |
-| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D optimal heavy-tail Radon warp `[\alpha, \gamma] \mapsto \Delta\mathrm{SQNR}_{\mathrm{dB}}` (5 closed-loop rounds) | Converged on `RationalConservation` ridge (`\gamma^* \in [0.10, 0.45]`, yielding `+3.04 dB` to `+5.40 dB` over uniform INT4) |
+| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D MTW curvature landscape $[\gamma, \beta, r] \mapsto S_{\min}$ (5 closed-loop rounds) | Triggered 6–8 Popperian refutations/round; identified `NonSmoothCusp` (`mse = 2.25e-13`) separating MTW(s)-positive Relativistic Pseudo-Huber ($\beta = 0$) from Log-Cauchy cusps ($\beta > 0, \gamma r > 1$) |
+| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D $t$-design variance collapse $[\alpha, \log_{10}\kappa, 1/L] \mapsto \log_{10}(\mathrm{Var}_{\mathrm{MC}} / \mathrm{Var}_{t\text{-des}})$ | Identified `RationalConservation` / `NonSmoothCusp` scaling (`mse = 2.76e-13`), probing `592.6×` ($L=8$) to `2012.1×` ($\kappa=63.1$) variance collapse regimes |
+| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D optimal heavy-tail Radon warp $[\alpha, \gamma] \mapsto \Delta\mathrm{SQNR}_{\mathrm{dB}}$ (5 closed-loop rounds) | Converged on `RationalConservation` ridge ($\gamma^{st} \in [0.10, 0.45]$, yielding `+3.04 dB` to `+5.40 dB` over uniform INT4) |
 | `POST /v2/unified/borges` | 10-realm combinatorial & algebraic mining (`batch_size = 128, top_k = 6`) | Executed all 10 realms (`tokens_seen_by_core = 0`), validating algebraic frame/coding structure search |
-| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target spectral operator matching 24-cell frame contraction gap `E_0 = 0`, `\Delta = d/L = 4/12 = 1/3` | Synthesized exact operator (`eigenvalues = [0.0, 0.333333, 0.333333, 4.866804]`, `e0_error = 1.49e-16`, `gap_error = 4.72e-15`, `commutant_dim = 10` in 8 iters) |
-| `POST /api/ultron/research` (`LagrangianExtractorV18`) | Exact 12-point `[t, q, \dot{q}]` Benamou–Brenier warped Radon-OT geodesic trajectory ($\gamma = 0.65$) | Extracted closed-form continuous Lagrangian $L(q,\dot{q}) = 1.2102 q - 0.1798 q^2 + 0.5000 \dot{q}^2 + 0.0800 q^3 - 0.0461 q \dot{q}^2 + 0.0101 \dot{q}^3$ with **`euler_lagrange_rms = 4.46e-6`** |
-| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless bounded invariants `[1/(1+u^2), \beta, (1-\beta)/\sqrt{1+u^2}, \beta(1-u^2)/(1+u^2)]` (`n_ctx=32` small $\gamma \le 0.9$, `n_qry=45` unseen $\gamma \in \{1.4, 1.9, 2.5\}$) | Achieved **`OOD AUC = 0.9933`** and **`OOD Accuracy = 97.78%`** distinguishing MTW-regular vs MTW-violating transport geometries |
+| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target spectral operator matching 24-cell frame contraction gap `E_0 = 0`, $\Delta = d/L = 4/12 = 1/3$ | Synthesized exact operator (`eigenvalues = [0.0, 0.333333, 0.333333, 4.866804]`, `e0_error = 1.49e-16`, `gap_error = 4.72e-15`, `commutant_dim = 10` in 8 iters) |
+| `POST /api/ultron/research` (`LagrangianExtractorV18`) | Exact 12-point $[t, q, \dot{q}]$ Benamou–Brenier warped Radon-OT geodesic trajectory ($\gamma = 0.65$) | Extracted closed-form continuous Lagrangian $L(q,\dot{q}) = 1.2102 q - 0.1798 q^2 + 0.5000 \dot{q}^2 + 0.0800 q^3 - 0.0461 q \dot{q}^2 + 0.0101 \dot{q}^3$ with **`euler_lagrange_rms = 4.46e-6`** |
+| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless bounded invariants $[1/(1+u^2), \beta, (1-\beta)/\sqrt{1+u^2}, \beta(1-u^2)/(1+u^2)]$ (`n_ctx=32` small $\gamma \le 0.9$, `n_qry=45` unseen $\gamma \in \lbrace 1.4, 1.9, 2.5\rbrace$) | Achieved **`OOD AUC = 0.9933`** and **`OOD Accuracy = 97.78%`** distinguishing MTW-regular vs MTW-violating transport geometries |
 | `POST /api/ultron/prove` (Mode 1 SOS) | `8x8` MTW + Monge-Ampère Hessian (`dim=8`), `6x6` 24-cell frame (`dim=6`), `6x6` Benamou–Brenier metric (`dim=6`) | **3/3 exact `rationalization_error = 0.0`** integer $LDL^T$ SOS certificates (`lean4_kernel_and_axioms_verified`) |
 | `POST /api/ultron/prove` (Mode 2 Mathlib4) | Live Zero-LLM Lean 4 + Mathlib4 conjectures + 1 false Log-Cauchy global convexity conjecture | **15/15 proved theorems** + **1/1 kernel-verified counterexample disproof** (`g = -2, r = -2 => E = -15 < 0`) |
 
@@ -42,18 +42,30 @@ All discoveries were driven by our dedicated upgraded Holiday server (`:8805`, `
 
 ### 3.1 Exact 24-Cell ($F_4$) Spherical 5-Design Frame (`L = 12` in $\mathbb{R}^4$)
 We replace Monte Carlo slices with the 12 antipodal projective lines of the 24-cell in $\mathbb{R}^4$:
-$$\{e_1, e_2, e_3, e_4\} \cup \Bigl\{\tfrac{1}{2}(1, \pm 1, \pm 1, \pm 1)\Bigr\}.$$
+
+$$
+\{e_1, e_2, e_3, e_4\} \cup \Bigl\{\tfrac{1}{2}(1, \pm 1, \pm 1, \pm 1)\Bigr\}.
+$$
+
 - **Purely dyadic `{0, +-1, +-0.5}` entries:** zero irrational constants and zero multiplications in the inner product (`project_24cell_r4`).
-- **Exact Spherical 2-Design Isotropy:** $\frac{1}{12}\sum_{\ell=1}^{12} (\theta_\ell \cdot u)^2 = \frac{1}{4}\|u\|^2$ (exact inverse frame factor $d/L = 4/12 = 1/3$).
-- **Exact Spherical 5-Design (Degree-4) Kurtosis:** $\frac{1}{12}\sum_{\ell=1}^{12} (\theta_\ell \cdot u)^4 = \frac{1}{8}\|u\|^4 = \frac{3}{4(4+2)}\|u\|^4$.
+- **Exact Spherical 2-Design Isotropy:** $\frac{1}{12}\sum_{\ell=1}^{12} (\theta_\ell \cdot u)^2 = \frac{1}{4}\lVert u\rVert^2$ (exact inverse frame factor $d/L = 4/12 = 1/3$).
+- **Exact Spherical 5-Design (Degree-4) Kurtosis:** $\frac{1}{12}\sum_{\ell=1}^{12} (\theta_\ell \cdot u)^4 = \frac{1}{8}\lVert u\rVert^4 = \frac{3}{4(4+2)}\lVert u\rVert^4$.
 - For $\mathbb{R}^3$ workloads, we also provide the tight golden-ratio icosahedral 5-design ($L = 6 = \binom{3+1}{2}$, meeting the exact Delsarte–Goethals–Seidel bound).
 
 ### 3.2 MTW(s) Relativistic Pseudo-Huber Cost & Diffeomorphic Pullback Warp
-- **Globally Strict MTW(s) Cost:** $c_{\mathrm{rel}}(x,y) = \frac{1}{\gamma^2}(\sqrt{1 + \gamma^2\|x-y\|^2} - 1)$ has exact 4th-order MTW eigenvalues $S_A = \gamma^2/s$ and $S_B = \gamma^2/s^3$ ($s = \sqrt{1+\gamma^2 r^2}$), and by Bessel's inequality $a^2 + b^2 \le r^2$:
-  $$\mathfrak{S}_{c_{\mathrm{rel}}}(z)[\xi, \eta] \ge \frac{\gamma^2}{(1 + \gamma^2\|z\|^2)^{3/2}} \|\xi\|^2 \|\eta\|^2 > 0 \quad \forall z \in \mathbb{R}^d, \; \xi \perp \eta.$$
+- **Globally Strict MTW(s) Cost:** $c_{\mathrm{rel}}(x,y) = \frac{1}{\gamma^2}(\sqrt{1 + \gamma^2\lVert x-y\rVert^2} - 1)$ has exact 4th-order MTW eigenvalues $S_A = \gamma^2/s$ and $S_B = \gamma^2/s^3$ ($s = \sqrt{1+\gamma^2 r^2}$), and by Bessel's inequality $a^2 + b^2 \le r^2$:
+
+  $$
+  \mathfrak{S}_{c_{\mathrm{rel}}}(z)[\xi, \eta] \ge \frac{\gamma^2}{(1 + \gamma^2\|z\|^2)^{3/2}} \|\xi\|^2 \|\eta\|^2 > 0 \quad \forall z \in \mathbb{R}^d, \; \xi \perp \eta.
+  $$
+
 - **Globally MTW-Flat Pullback Warp for Zero-Calibration INT4 Quantization:**
-  $$\Phi_\gamma(x) = \frac{1}{\gamma}\operatorname{asinh}(\gamma x), \qquad \Phi_\gamma^{-1}(u) = \frac{1}{\gamma}\sinh(\gamma u).$$
-  Because $\Phi_\gamma$ is a global $C^\infty$ diffeomorphism, its pullback quadratic cost $\frac{1}{2}\|\Phi_\gamma(x) - \Phi_\gamma(y)\|^2$ has identically vanishing MTW tensor ($\mathfrak{S} \equiv 0$, zero tearing cusps) and compresses polynomial heavy tails logarithmically into a uniform 16-level warped grid.
+
+  $$
+  \Phi_\gamma(x) = \frac{1}{\gamma}\operatorname{asinh}(\gamma x), \qquad \Phi_\gamma^{-1}(u) = \frac{1}{\gamma}\sinh(\gamma u).
+  $$
+
+  Because $\Phi_\gamma$ is a global $C^\infty$ diffeomorphism, its pullback quadratic cost $\frac{1}{2}\lVert \Phi_\gamma(x) - \Phi_\gamma(y)\rVert^2$ has identically vanishing MTW tensor ($\mathfrak{S} \equiv 0$, zero tearing cusps) and compresses polynomial heavy tails logarithmically into a uniform 16-level warped grid.
 - **Zero-Calibration Kurtosis-Adaptive Guard:** For each channel block, excess kurtosis and crest factor are computed on-the-fly (`estimate_zero_calibration_warp_gamma`). On light-tailed/uniform tensors ($\kappa_{\text{exc}} \le 0.6$, crest $\le 3.2$), $\gamma$ automatically collapses to **`0.0`** so uniform quantization is preserved with zero penalty.
 
 ### 3.3 Deterministic 24-Cell Iterative Radon-OT Polishing

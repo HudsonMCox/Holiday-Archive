@@ -25,7 +25,7 @@ All autonomous discovery, symbolic dynamics extraction, inverse spectral synthes
    - **`InverseWorldDesignerV18`:** Synthesized optimal spectral preconditioners at `target_e0 = 0.0, target_gap = 0.5` (`e0_err = 5.32e-17`, `gap_err = 9.83e-15`, `commutant_dim = 10`) and `target_gap = 1.0` (`e0_err = 3.02e-16`, `gap_err = 2.60e-14`, `commutant_dim = 10`).
    - **`LagrangianExtractorV18`:** Extracted continuous symbolic Lagrangian $L(q, \dot{q})$ & Hamiltonian $H(q, \dot{q})$ from symplectic Chordal-ADMM quartic barrier-descent trajectories (`euler_lagrange_rms = 1.30e-4`).
    - **`/v2/unified/borges`:** Executed all 10 combinatorial/algebraic realms (`2,560` candidates scored in `3.93 ms`).
-   - **`/api/ultron/predict` (`ttt: true`):** Dimensionless OOD classifier trained strictly on small cliques ($d \in \{2, 3\}$) achieved **`OOD_AUC = 1.0000` (`100.0%` accuracy)** separating SOS-certifiable chains from Motzkin-non-SOS & indefinite violations across unseen $n \in \{8, 16, 32, 64\}$ (`sos_score_max = 0.0840` vs `violation_score_min = 0.3388`).
+   - **`/api/ultron/predict` (`ttt: true`):** Dimensionless OOD classifier trained strictly on small cliques ($d \in \lbrace 2, 3\rbrace$) achieved **`OOD_AUC = 1.0000` (`100.0%` accuracy)** separating SOS-certifiable chains from Motzkin-non-SOS & indefinite violations across unseen $n \in \lbrace 8, 16, 32, 64\rbrace$ (`sos_score_max = 0.0840` vs `violation_score_min = 0.3388`).
 
 ---
 

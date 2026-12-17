@@ -14,10 +14,18 @@
 Standard fixed-grid trajectory encodings (raw samples, 1D DCT, uniform-time splines) fail catastrophically under monotone nonlinear time reparametrizations (frame-rate jitter, variable-$\Delta t$ physics, asynchronous sensors, pauses/stops). Iterated-integral **Path Signatures** resolve this algebraically via Terry Lyons' rough-path Hopf algebra:
 
 1. **Chen Multiplicative Identity ($O(1)$-RAM Online Streaming):**
-   $$S(X * Y) = S(X) \otimes S(Y)$$
+
+   $$
+   S(X * Y) = S(X) \otimes S(Y)
+   $$
+
    Enables exact associative streaming updates over arbitrary path lengths using constant memory (`14` floats for depth-3 in $\mathbb{R}^2$, `39` floats for depth-3 in $\mathbb{R}^3$), with exact machine-precision closure.
 2. **Shuffle–Hopf Product Identity:**
-   $$\langle S(X), w_1 \rangle \langle S(X), w_2 \rangle = \langle S(X), w_1 \shuffle w_2 \rangle$$
+
+   $$
+   \langle S(X), w_1 \rangle \langle S(X), w_2 \rangle = \langle S(X), w_1 \shuffle w_2 \rangle
+   $$
+
    In particular, $S^1 S^2 = S^{12} + S^{21}$ and $2 S^{11} = (S^1)^2$, preserved identically across Chen concatenation.
 3. **Free-Lie / Lyndon Log-Signature Compression (Zero Information Loss):**
    Applying the truncated tensor logarithm $\log_\otimes S(X)$ projects the redundant `14`-coordinate depth-3 $\mathbb{R}^2$ signature onto strictly **`5` independent Lyndon–Hall Free-Lie coordinates** $(L_1, L_2, L_{12}, L_{112}, L_{122})$ (`40` bytes vs `4,112` raw path bytes = **`102.8×`** compression), with exact lossless roundtrip via $\exp_\otimes$:

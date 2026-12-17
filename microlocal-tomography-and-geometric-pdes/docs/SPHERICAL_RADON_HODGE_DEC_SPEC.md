@@ -1,10 +1,10 @@
 # Spherical-Mean (Wave-Equation / Photoacoustic) Radon Inversion, 3D-Huygens vs 2D-Tail Parity Obstruction & Discrete Exterior Calculus (DEC) Hodge–Helmholtz 1-Form Optical-Flow Compression Specification
 
-**Module:** [`v11_spherical_radon_hodge_dec.rs`](file://wukong/src/v11_spherical_radon_hodge_dec.rs)  
-**Mathlib4 Master Proof Suite:** [`HolidaySphericalHodgeDecMaster.lean`](file://lean/HolidaySphericalHodgeDecMaster.lean) (`17` theorems: `15` live Holiday Mode 2 theorems + `2` kernel-verified disproofs, `0` warnings, `0 sorry`)  
-**Standalone Zero-Mathlib Proof Suite:** [`HolidaySphericalHodgeDecVerified.lean`](file://lean/HolidaySphericalHodgeDecVerified.lean) (`21` theorems: `16` core theorems + `2` `LagrangianExtractorV18` symplectic conservation theorems + `3` Holiday Mode 1 SOS certs **`10×10` + `8×8` + `6×6`**, `0` warnings, `0 sorry`)  
+**Module:** `v11_spherical_radon_hodge_dec.rs`  
+**Mathlib4 Master Proof Suite:** `HolidaySphericalHodgeDecMaster.lean` (`17` theorems: `15` live Holiday Mode 2 theorems + `2` kernel-verified disproofs, `0` warnings, `0 sorry`)  
+**Standalone Zero-Mathlib Proof Suite:** `HolidaySphericalHodgeDecVerified.lean` (`21` theorems: `16` core theorems + `2` `LagrangianExtractorV18` symplectic conservation theorems + `3` Holiday Mode 1 SOS certs **`10×10` + `8×8` + `6×6`**, `0` warnings, `0 sorry`)  
 **Discovery Engine:** Dedicated upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core == 0`)  
-**Campaign Artifact:** [`holiday_spherical_hodge_results.json`](file://verification/src/bin/holiday_spherical_hodge_results.json)
+**Campaign Artifact:** `holiday_spherical_hodge_results.json`
 
 ---
 
@@ -23,11 +23,11 @@
 
 | Holiday Endpoint (`:8804`) | Experiment | Quantitative Result |
 |---|---|---|
-| `POST /v2/unified/epistemic` (`d_in = 4`) | 5 closed-loop rounds on `[\text{shell\_r}, \eta, \text{curl/div}, \sigma] \to \text{cost}` | Reached **`mse = 1.63e-12`** (Rd 1), `6` Popperian refutations (Rd 2), `RationalConservation` (Rd 3) |
-| `POST /v2/unified/epistemic` (`d_in = 2`) | 5 closed-loop rounds on `[\text{shell\_r}, \sigma] \to \text{transit\_cusp}` | Detected **`NonSmoothCusp`** on Rd 1 (`2.52e-5`) AND Rd 2 (`2.20e-5`) at the wave-transit horizon |
+| `POST /v2/unified/epistemic` (`d_in = 4`) | 5 closed-loop rounds on $[\text{shell\_r}, \eta, \text{curl/div}, \sigma] \to \text{cost}$ | Reached **`mse = 1.63e-12`** (Rd 1), `6` Popperian refutations (Rd 2), `RationalConservation` (Rd 3) |
+| `POST /v2/unified/epistemic` (`d_in = 2`) | 5 closed-loop rounds on $[\text{shell\_r}, \sigma] \to \text{transit\_cusp}$ | Detected **`NonSmoothCusp`** on Rd 1 (`2.52e-5`) AND Rd 2 (`2.20e-5`) at the wave-transit horizon |
 | `POST /v2/unified/borges` | 10-realm discrete cochain/soliton mining (`batch_size = 128`) | `7,680` Tier-1 candidates scored (`1,264 cands/ms`), **`13` verified unique discrete structures** |
 | `POST /api/ultron/research` (`LagrangianExtractorV18`) | EPD Wave & 2D Abel-Tail filter trajectories | Closed-form Lagrangians (`euler_lagrange_rms = 0.00667` & `0.00461`) + **2 Zero-Mathlib Lean 4 Symplectic Cayley Conservation theorems** |
-| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | EPD wave (`\sqrt{3}`) & 2D Abel-tail (`0.5`) spectral operators | Exact synthesis: `e0_err = 9.52e-16`, `gap_err = 4.71e-14` (`\sqrt{3}`) and `9.83e-15` (`0.5`) |
+| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | EPD wave ($\sqrt{3}$) & 2D Abel-tail (`0.5`) spectral operators | Exact synthesis: `e0_err = 9.52e-16`, `gap_err = 4.71e-14` ($\sqrt{3}$) and `9.83e-15` (`0.5`) |
 | `POST /api/ultron/predict` (`ttt: true`) | Dimensionless OOD classification of trivial vs non-trivial harmonic/vortex DEC 1-forms (`N=8,10` train -> unseen `N=14..24`, `12×` amp) | **`OOD ROC-AUC = 1.0000` (PERFECT)**, **`OOD Accuracy = 87.5%`** |
 | `POST /api/ultron/prove` Mode 1 (SOS) | Exact integer $LDL^\top$ certs (`dim = 10, 8, 6`) | **3/3 verified (`rationalization_error = 0.0`)**: **`10×10` DEC Hodge Laplacian $L_1$**, **`8×8` EPD Wave-Energy Stiffness**, **`6×6` 3-Way Hodge Metric** |
 | `POST /api/ultron/prove` Mode 2 (Mathlib4) | Direct Zero-LLM Lean 4 + Mathlib4 proving + false-conjecture hunts | **`15` live-verified theorems** (incl. `d1*d0=0`, `d0^T*d1^T=0`, 3-way Hodge Pythagorean, Stokes, 3 analytic `HasDerivAt` Darboux & wave-energy proofs, CFL stability) + **`2` kernel-verified disproofs** (`17` total, `0` warnings, `0 sorry`) |
@@ -36,7 +36,7 @@
 
 ## 3. Honest Compiled Rust (`-O`) Head-to-Head Benchmarks
 
-All 5 test suites in [`v11_spherical_radon_hodge_dec.rs`](file://wukong/src/v11_spherical_radon_hodge_dec.rs) pass in `0.00s` under `#![deny(warnings)]`, **`#![forbid(unsafe_code)]`**, pure Rust `std` (`0` crates), zero panicking unwraps/expects/clamps in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`:
+All 5 test suites in `v11_spherical_radon_hodge_dec.rs` pass in `0.00s` under `#![deny(warnings)]`, **`#![forbid(unsafe_code)]`**, pure Rust `std` (`0` crates), zero panicking unwraps/expects/clamps in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`:
 
 | Benchmark | Baseline | Holiday Spherical-Radon / DEC-Hodge | Gain |
 |---|---|---|---|

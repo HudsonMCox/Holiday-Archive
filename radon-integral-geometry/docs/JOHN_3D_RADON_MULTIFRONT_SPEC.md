@@ -13,10 +13,14 @@ All discoveries below were driven by live closed-loop experiments between our ex
 ### 1.1 Exact 3D Composite-Ring $\mathbb{Z}_N^3$ Divisor-Chain Separation Theorem
 Over $\mathbb{Z}_N^3$, comparing textbook 3D 2-Plane Radon (`N^2 + N + 1` normals) against textbook 3D X-Ray Line Transform (`N^2 + N + 1` line directions) revealed a sharp, previously unformalized arithmetic phase separation controlled by $\Omega(N)$ (number of prime factors counted with multiplicity):
 1. **3D 2-Plane Radon Semiprime Ghost Nullity ($\Omega(N) \ge 2$):**
-   $$\dim\ker(\mathrm{Radon3D}_{pq}) = \varphi(pq) \cdot \Bigl(|\mathbb{P}^2(\mathbb{Z}_{pq})| - (p^2 q^2 + pq + 1)\Bigr) = (p - 1)(q - 1)(p^2 q + p q^2 + p^2 + q^2 + p + q)$$
+
+   $$
+   \dim\ker(\mathrm{Radon3D}_{pq}) = \varphi(pq) \cdot \Bigl(|\mathbb{P}^2(\mathbb{Z}_{pq})| - (p^2 q^2 + pq + 1)\Bigr) = (p - 1)(q - 1)(p^2 q + p q^2 + p^2 + q^2 + p + q)
+   $$
+
    Verified identically against exact Fourier-slice dual counting: $N = 6 \mapsto 96$, $N = 10 \mapsto 424$, $N = 14 \mapsto 1128$, $N = 15 \mapsto 1296$.
 2. **3D X-Ray Overdetermination Miracle ($\Omega(N) \le 2$ vs $\Omega(N) \ge 3$):**
-   Because 3D X-ray lines satisfy a codimension-2 dual orthogonality condition $k \cdot v \equiv 0 \pmod N$, a ghost character $(k_x, k_y, k_z) \in \mathbb{Z}_N^3$ exists **if and only if $N$ admits a strict length-3 divisor chain $1 < d_1 < d_2 < N$**, i.e., **$\Omega(N) \ge 3$**!
+   Because 3D X-ray lines satisfy a codimension-2 dual orthogonality condition $k \cdot v \equiv 0 \pmod N$, a ghost character $(k_x, k_y, k_z) \in \mathbb{Z}_N^3$ exists **if and only if $N$ admits a strict length-3 divisor chain $1 < d_1 < d_2 < N$**, i.e., $\Omega(N) \ge 3$!
    - For **every** prime, prime square $p^2$ ($N = 4, 9$), and semiprime $pq$ ($N = 6, 10, 14, 15$): **`xray_line_ghost == 0`**!
    - First 3D X-ray ghosts appear at $\Omega(N) = 3$: **$N = 8 = 2^3 \mapsto 8$ ghosts** (explicit character $k = (1, 2, 4) \bmod 8$), **$N = 12 = 2^2 \cdot 3 \mapsto 76$ ghosts** (explicit character $k = (1, 2, 6) \bmod 12$).
 

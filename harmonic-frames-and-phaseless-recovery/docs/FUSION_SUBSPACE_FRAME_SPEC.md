@@ -2,7 +2,7 @@
 
 **Domain:** Beyond-ETF Grassmannian Subspace Packings ($\mathrm{Gr}(k, d)$), Conway–Hardin–Sloane Simplex & Orthoplex Bounds, Higher-Order Sidelnikov–Levenshtein ($p=4, 6$) & Hyperbolic-Barrier Frame Repulsion, Block-OMP & Subspace Erasure Resilience (**strictly zero Twistor Theory**).  
 **Autonomous Discovery & Verification Engine:** Upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`, `sentinel_ledger_valid = true`).  
-**Wukong Implementation:** [`v11_fusion_subspace_frames.rs`](file://wukong/src/v11_fusion_subspace_frames.rs) (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
+**Wukong Implementation:** `v11_fusion_subspace_frames.rs` (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
 
 ---
 
@@ -11,10 +11,14 @@
 ### Wall 1 Broken — Beyond Gerzon & Rank-1 ETFs: Grassmannian Fusion Frames $\mathrm{Gr}(k, d)$ & Gerzon-Breaking Real MUB Orthoplex 2-Designs
 1. **Conway–Hardin–Sloane Simplex-to-Orthoplex Phase Transition:**
    For $N$ $k$-dimensional subspaces ($P_i = U_i U_i^T$, $\text{Tr}(P_i) = k$) in $\mathbb{R}^d$, the chordal overlap satisfies:
-   $$\max_{i \neq j} \text{Tr}(P_i P_j) \ge \max\!\left(\frac{k(Nk - d)}{d(N - 1)},\; \mathbf{1}_{N > d(d+1)/2} \cdot \frac{k^2}{d}\right)$$
+
+   $$
+   \max_{i \neq j} \text{Tr}(P_i P_j) \ge \max\!\left(\frac{k(Nk - d)}{d(N - 1)},\; \mathbf{1}_{N > d(d+1)/2} \cdot \frac{k^2}{d}\right)
+   $$
+
    Holiday formally proved (`f2_orthoplex_dominates_simplex`) that whenever $0 < k < d$, the Orthoplex floor $k^2/d$ **strictly exceeds** the Simplex floor $\frac{k(Nk - d)}{d(N-1)}$, creating a sharp discontinuous cusp at $N = \frac{d(d+1)}{2} + 1$.
 2. **Zero-Mul Kronecker-Lifted Symplectic-Bent Fusion Frames (`BentFusionSubspaceFrame`):**
-   Lifting any exact rank-1 Welch ETF $(d_0, N)$ via $U_i = \phi_i \otimes I_k \in \mathbb{R}^{(k d_0) \times k}$ saturates the exact Conway–Hardin–Sloane Chordal Simplex bound (`f2_kronecker_fusion_chs_exact` & `f2_bent_fusion_universal_chs`) with **ZERO inner multiplications** ($O(k N \log N)$ batched FWHT), exact closed-form Sherman–Morrison–Woodbury **1-subspace erasure recovery** (`(A - P)^{-1} = \frac{1}{A} I + \frac{1}{A(A-1)} P`, `f2_fusion_1_erasure_exact_inverse`), optimal **2-subspace erasure conditioning** $\kappa(S_{\setminus\{e_1,e_2\}}) = \frac{A}{A - 1 - \mu_B}$ (`f2_fusion_2_erasure_stability`), and **Eldar–Kuppinger–Bölcskei Block-OMP recovery** (`f2_block_omp_beats_scalar_tropp`).
+   Lifting any exact rank-1 Welch ETF $(d_0, N)$ via $U_i = \phi_i \otimes I_k \in \mathbb{R}^{(k d_0) \times k}$ saturates the exact Conway–Hardin–Sloane Chordal Simplex bound (`f2_kronecker_fusion_chs_exact` & `f2_bent_fusion_universal_chs`) with **ZERO inner multiplications** ($O(k N \log N)$ batched FWHT), exact closed-form Sherman–Morrison–Woodbury **1-subspace erasure recovery** ($(A - P)^{-1} = \frac{1}{A} I + \frac{1}{A(A-1)} P$, `f2_fusion_1_erasure_exact_inverse`), optimal **2-subspace erasure conditioning** $\kappa(S_{\setminus\lbrace e_1,e_2\rbrace}) = \frac{A}{A - 1 - \mu_B}$ (`f2_fusion_2_erasure_stability`), and **Eldar–Kuppinger–Bölcskei Block-OMP recovery** (`f2_block_omp_beats_scalar_tropp`).
 3. **Gerzon-Breaking Real MUB Orthoplex Packing (`RealMubOrthoplexPacking`, $d=4, N=12 > \text{Gerzon}(4) = 10$):**
    Combining $B_0 = I_4$, $B_1 = \frac{1}{2} H_4$, and $B_2 = \frac{1}{2}(J_4 - 2 I_4)$ breaks past the Gerzon wall ($12 > 10$) while simultaneously saturating:
    - Exact CHS Orthoplex bound: $\mu = \frac{1}{2} = \frac{1}{\sqrt{4}}$ (`1.0000×`),
@@ -43,14 +47,14 @@
 
 ## 3. Formal Lean 4 Verification Inventory (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-1. **Mathlib4 Master:** [`HolidayFusionSubspaceFrameMaster.lean`](file://lean/HolidayFusionSubspaceFrameMaster.lean) (`lake env lean` exit 0, `0` warnings, **21 theorems**: 15 fusion/Sidelnikov/CHS/erasure/Block-OMP theorems + 1 Holiday false-bound disproof + 2 Holiday $p=6$ symplectic Cayley conservation theorems + 3 Holiday SOS certs including two `10×10` and one `8×8`).
-2. **Standalone Zero-Mathlib Suite:** [`HolidayFusionSubspaceFrameVerified.lean`](file://lean/HolidayFusionSubspaceFrameVerified.lean) (`lean` exit 0, `0` warnings, **21 theorems**: 16 standalone theorems including exhaustive zero-axiom `decide` kernel proofs across all $12\times 12$ pairs of Real MUB Orthoplex $(4, 12)$ verifying exact $\mu = 1/2$, Parseval $3I_4$, and Sidelnikov $\Phi_4 = 18$ + 2 Holiday $p=6$ symplectic Cayley theorems + 3 verbatim Holiday SOS certs).
+1. **Mathlib4 Master:** `HolidayFusionSubspaceFrameMaster.lean` (`lake env lean` exit 0, `0` warnings, **21 theorems**: 15 fusion/Sidelnikov/CHS/erasure/Block-OMP theorems + 1 Holiday false-bound disproof + 2 Holiday $p=6$ symplectic Cayley conservation theorems + 3 Holiday SOS certs including two `10×10` and one `8×8`).
+2. **Standalone Zero-Mathlib Suite:** `HolidayFusionSubspaceFrameVerified.lean` (`lean` exit 0, `0` warnings, **21 theorems**: 16 standalone theorems including exhaustive zero-axiom `decide` kernel proofs across all $12\times 12$ pairs of Real MUB Orthoplex $(4, 12)$ verifying exact $\mu = 1/2$, Parseval $3I_4$, and Sidelnikov $\Phi_4 = 18$ + 2 Holiday $p=6$ symplectic Cayley theorems + 3 verbatim Holiday SOS certs).
 
 ---
 
 ## 4. Honest Compiled Rust (`-O`) Head-to-Head Benchmarks
 
-Measured via [`fusion_subspace_oracle.rs`](file://verification/src/bin/fusion_subspace_oracle.rs) (`rustc -O`) and [`v11_fusion_subspace_frames.rs`](file://wukong/src/v11_fusion_subspace_frames.rs):
+Measured via `fusion_subspace_oracle.rs` (`rustc -O`) and `v11_fusion_subspace_frames.rs`:
 
 ### A. Wall 2 — Escaping the $p=2$ Coherence Trap (400 Riemannian Steps from Random Gaussian Init)
 | Regime $(d, N)$ | Exact Lower Bound | $p=2$ (TRAPPED!) | $p=4$ Sidelnikov | $p=6$ Sidelnikov | Holiday Hyperbolic-Barrier |

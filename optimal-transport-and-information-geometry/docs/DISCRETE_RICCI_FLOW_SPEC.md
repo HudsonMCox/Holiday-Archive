@@ -13,7 +13,11 @@
 
 ### Wall A — Negative-Curvature Over-Squashing Bottlenecks in Attention & Routing Graphs
 In long-context attention graphs, GNNs, and sparse community routing topologies, exponentially many paths squeeze through narrow bridges with strictly negative **Ollivier–Ricci optimal-transport curvature**:
-$$\kappa_{\mathrm{OR}}(u, v) = 1 - \frac{W_1(\mu_u, \mu_v)}{d(u, v)} < 0.$$
+
+$$
+\kappa_{\mathrm{OR}}(u, v) = 1 - \frac{W_1(\mu_u, \mu_v)}{d(u, v)} < 0.
+$$
+
 Standard degree-only heuristics are structurally blind to negative-curvature bridges when peripheral low-degree vertices exist inside communities.
 
 ### Wall B — Voronoi-Cut Ollivier–Ricci Surgery, Unsupervised Ricci Flow & 2D Simplicial Forman–Ricci Mesh Safety
@@ -21,7 +25,7 @@ Standard degree-only heuristics are structurally blind to negative-curvature bri
    - Complete graph $K_n$: $\kappa_{\mathrm{OR}}(e) = \frac{n-2}{n-1} > 0$ (`0.800000` on $K_6$)
    - Flat 2D Torus $\mathbb{Z}^2$: $\kappa_{\mathrm{OR}}(e) = 0$ (`max |kappa| = 0.000e0`)
    - Trees ($d_u, d_v \ge 3$): $\kappa_{\mathrm{OR}}(e) = -2\left(1 - \frac{1}{d_u} - \frac{1}{d_v}\right) < 0$ (`-1.200000` at $d=5$)
-2. **Voronoi-Cut Ollivier–Ricci Over-Squashing Surgery:** Given the most negatively curved edge $(u, v)$ with $\kappa_{\mathrm{OR}}(u, v) < 0$, partitions the graph across the bridge's exact BFS Voronoi cut $L = \{w : d(w, u) < d(w, v)\}$, $R = \{w : d(w, v) < d(w, u)\}$ and inserts vertex-disjoint, degree-supported cross-cut shortcuts maximizing geodesic contraction $d(a, b)$ — lifting the normalized Laplacian Fiedler spectral gap $\lambda_2$ far above both random and degree-only rewiring while remaining **strictly inactive (`0` edits)** on flat zero-curvature grids.
+2. **Voronoi-Cut Ollivier–Ricci Over-Squashing Surgery:** Given the most negatively curved edge $(u, v)$ with $\kappa_{\mathrm{OR}}(u, v) < 0$, partitions the graph across the bridge's exact BFS Voronoi cut $L = \lbrace w : d(w, u) < d(w, v)\rbrace$, $R = \lbrace w : d(w, v) < d(w, u)\rbrace$ and inserts vertex-disjoint, degree-supported cross-cut shortcuts maximizing geodesic contraction $d(a, b)$ — lifting the normalized Laplacian Fiedler spectral gap $\lambda_2$ far above both random and degree-only rewiring while remaining **strictly inactive (`0` edits)** on flat zero-curvature grids.
 3. **Discrete Ollivier–Ricci Flow Community Surgery:** Iterates $w_{uv}^{(t+1)} = (1 - \eta \kappa_{\mathrm{OR}}^{(t)}(u, v)) w_{uv}^{(t)}$ (mean-normalized), stretching negative-curvature bridges and shrinking positive-curvature cliques to separate communities cleanly with zero supervision.
 4. **2D Simplicial Forman–Ricci Curvature & Discrete Gauss–Bonnet Mesh Guard:** Computes exact $O(1)$-per-edge $F_{2\mathrm{D}}(e) = 4 - d_u - d_v + 3 t_e$, verifies closed-surface Discrete Gauss–Bonnet $\sum_v (6 - d_v) = 6 \chi$, and gates 3D mesh/BVH edge collapses on the combinatorial Link Condition plus $F_{2\mathrm{D}}(e) \ge 0$ so negative-curvature hyperbolic handles/saddles cannot be pinched.
 

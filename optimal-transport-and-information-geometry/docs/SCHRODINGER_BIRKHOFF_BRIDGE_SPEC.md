@@ -16,7 +16,7 @@
 2. **Wall B — Scale-Invariant Log-Domain Anderson Schrödinger Bridge & Bregman-KL Pythagorean Projection:**
    Lifting Sinkhorn into log-potential coordinates $(f, g)$ with geometric $\varepsilon$-annealing + **Scale-Invariant Type-II Anderson Acceleration** (capping subspace depth at $\min(m, n - 1)$ and normalizing the Gram matrix by $\max_a G_{aa}$ so Anderson never shuts off at small residuals!):
    - Breaks the $\varepsilon = 10^{-3}$ wall completely: **`7.69e-11` marginal error** vs plain log-Sinkhorn's `1.40e-1` (**`1.82×10^9×` higher accuracy** in the same 400-iter budget, while vanilla Sinkhorn outputs `NaN`!).
-   - Achieves **`16.21×` fewer iterations** (`940 -> 58`) and **`14.78×` wall-clock speedup** (`6.65 ms -> 0.45 ms`) at $\varepsilon = 0.005$ (`err = 6.94e-14`), certifying the exact **Bregman-KL Pythagorean Identity** $\mathrm{KL}(\pi \| P) = \mathrm{KL}(\pi \| \pi^*) + \mathrm{KL}(\pi^* \| P)$ (`residual = 1.33e-11`, and `< 1e-13` on 2×2 exact projection) and exact doubly-stochastic Perron–Frobenius energy contraction $\|P x\|_2 / \|x\|_2 = 0.4388 \le 1.0$.
+   - Achieves **`16.21×` fewer iterations** (`940 -> 58`) and **`14.78×` wall-clock speedup** (`6.65 ms -> 0.45 ms`) at $\varepsilon = 0.005$ (`err = 6.94e-14`), certifying the exact **Bregman-KL Pythagorean Identity** $\mathrm{KL}(\pi \Vert P) = \mathrm{KL}(\pi \Vert \pi^{st}) + \mathrm{KL}(\pi^{st} \Vert P)$ (`residual = 1.33e-11`, and `< 1e-13` on 2×2 exact projection) and exact doubly-stochastic Perron–Frobenius energy contraction $\lVert P x\rVert_2 / \lVert x\rVert_2 = 0.4388 \le 1.0$.
 
 ---
 
@@ -26,12 +26,12 @@ Backed LIVE by `verification/src/bin/schrodinger_birkhoff_oracle.rs` (`rustc -O`
 
 | Holiday Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
 |---|---|---|
-| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D Birkhoff stiffness & Anderson speedup `[\log_{10}\varepsilon, C_{\max}, m] \mapsto \mathrm{speedup}` (5 rounds) | Converged on `SmoothMolt`/`RationalConservation`/`NonSmoothCusp` (`mse = 1.11e-12`), locking onto stiff $\log_{10}\varepsilon = -2.0, m = 6$ (`5.05×` speedup) |
-| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D IEEE-754 underflow & Birkhoff stiffness cliff `[\log_{10}\varepsilon, C_{\max}]` (4 rounds) | Tracked the exact vanilla Sinkhorn underflow cliff (`mse = 4.47e-13`), probing $\log_{10}\varepsilon \in [-3.0, -2.7]$ (`vanilla_nan = True`) |
+| `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D Birkhoff stiffness & Anderson speedup $[\log_{10}\varepsilon, C_{\max}, m] \mapsto \mathrm{speedup}$ (5 rounds) | Converged on `SmoothMolt`/`RationalConservation`/`NonSmoothCusp` (`mse = 1.11e-12`), locking onto stiff $\log_{10}\varepsilon = -2.0, m = 6$ (`5.05×` speedup) |
+| `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D IEEE-754 underflow & Birkhoff stiffness cliff $[\log_{10}\varepsilon, C_{\max}]$ (4 rounds) | Tracked the exact vanilla Sinkhorn underflow cliff (`mse = 4.47e-13`), probing $\log_{10}\varepsilon \in [-3.0, -2.7]$ (`vanilla_nan = True`) |
 | `POST /v2/unified/borges` | 10-realm Birkhoff-polytope / permutation / coding mining (`batch_size = 128, top_k = 6`) | Executed all 10 realms (`ok = true, tokens_seen_by_core = 0`) |
-| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target entropic contraction operator (`E_0 = 0, \Delta = 0.25`) | Synthesized exact operator (`e0_err = 4.40e-16`, `gap_err = 2.44e-15`, `commutant_dim = 10`) |
-| `POST /api/ultron/research` (`LagrangianExtractorV18`) | 12-point `[t, d_H(t), d_H'(t)]` Birkhoff Hilbert-decay trajectory | Extracted closed-form continuous contraction Lagrangian (`L = -0.068 q + 1.151 q^2 + 0.500 \dot{q}^2 - 0.822 q^3 - 2.171 q\dot{q}^2 - 0.055 \dot{q}^3`) |
-| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless OOD fast-contracting ($\tau < 0.90$) vs stiff ($\tau \ge 0.99$) classifier across 5 orders of magnitude ($\Delta \in [0.05, 2500]$) | Achieved **`OOD AUC = 0.8037`** (`72.73%` accuracy) on unseen extreme dimensions $n \in \{8, 32, 128\}$ & diameters |
+| `POST /api/ultron/research` (`InverseWorldDesignerV18`) | Target entropic contraction operator ($E_0 = 0, \Delta = 0.25$) | Synthesized exact operator (`e0_err = 4.40e-16`, `gap_err = 2.44e-15`, `commutant_dim = 10`) |
+| `POST /api/ultron/research` (`LagrangianExtractorV18`) | 12-point `[t, d_H(t), d_H'(t)]` Birkhoff Hilbert-decay trajectory | Extracted closed-form continuous contraction Lagrangian ($L = -0.068 q + 1.151 q^2 + 0.500 \dot{q}^2 - 0.822 q^3 - 2.171 q\dot{q}^2 - 0.055 \dot{q}^3$) |
+| `POST /api/ultron/predict` (`ttt: true`) | Dimensionless OOD fast-contracting ($\tau < 0.90$) vs stiff ($\tau \ge 0.99$) classifier across 5 orders of magnitude ($\Delta \in [0.05, 2500]$) | Achieved **`OOD AUC = 0.8037`** (`72.73%` accuracy) on unseen extreme dimensions $n \in \lbrace 8, 32, 128\rbrace$ & diameters |
 | `POST /api/ultron/prove` (Mode 1 SOS) | **`10×10`** Schrödinger Dual Hessian + Fisher Info (`dim=10`), **`8×8`** Bregman-KL Doubly-Stochastic (`dim=8`), **`6×6`** Birkhoff Cone (`dim=6`) | **3/3 exact `rationalization_error = 0.0`** integer $LDL^T$ SOS certificates (`lean4_kernel_and_axioms_verified`) |
 | `POST /api/ultron/prove` (Mode 2 Mathlib4) | Live Zero-LLM Lean 4 + Mathlib4 conjectures + 1 false reducible-kernel conjecture | **12 live-proved theorems** + **1 kernel-verified counterexample disproof** (`(u1=2, u2=-2) => E = -16 < 0`) |
 
@@ -45,7 +45,7 @@ Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`,
    - **17 verified declarations** (`12` live Holiday Mode 2 + `1` Holiday kernel disproof + `4` analytic/convex companions):
      - Birkhoff projective scale invariance, log-oscillation additive gauge invariance, Sinkhorn diagonal scaling cross-ratio invariance, strict contraction factor $0 \le (s-1)/(s+1) < 1$ & monotonicity, algebraic $\tanh$ identity, Hilbert triangle inequality, Holiday reducible-kernel disproof `ygg_conjecture_disproof_reducible_kernel`
      - 12-variable Bregman-KL Schrödinger Pythagorean orthogonality, quadratic Bregman Pythagorean identity, Gibbs inequality $1+t \le e^t$, generalized KL divergence non-negativity $p\log(p/q)-p+q \ge 0$, analytic `HasDerivAt` for Schrödinger Gibbs dual kernel
-     - Doubly-stochastic 2×2 Perron–Frobenius $L^2$ energy contraction $\|Px\|_2^2 \le \|x\|_2^2$, exact spectral modes ($1$ and $2p-1$), and Birkhoff–von Neumann permutation convex combination identity.
+     - Doubly-stochastic 2×2 Perron–Frobenius $L^2$ energy contraction $\lVert Px\rVert_2^2 \le \lVert x\rVert_2^2$, exact spectral modes ($1$ and $2p-1$), and Birkhoff–von Neumann permutation convex combination identity.
 2. **Standalone Zero-Mathlib Suite** (`lean/HolidaySchrodingerBirkhoffVerified.lean`, verified via Lean `v4.37.0`):
    - **16 standalone theorems + 3 verbatim live Holiday Mode 1 SOS certificates = 19 verified declarations**, including:
      - `holiday_sos_cert_schrodinger_dual_hessian_fisher_10x10` (**`dim = 10`**, `scale_m = 270863732542428140622273739914480`, `err = 0.0`)
