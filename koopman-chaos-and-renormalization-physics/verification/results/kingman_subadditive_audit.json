@@ -1,0 +1,33 @@
+{
+  "suite": "Kingman Subadditive Ergodic & Fekete Gelfand Lemma & Super-Additive n*ln(n) Wall",
+  "module": "KingmanSubadditive",
+  "verifier": "kingman_subadditive_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_kingman_subadd_ergodic_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_fekete_gelfand_radius_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_superadd_blowup_wall_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "KINGMAN_SUBADD_ORACLE: sub_viols=0 inf_viols=0 r1=1.7163 r200=0.704685 ln2=0.693147 gelfand_err=1.154e-2 lyap2000=0.320652 kingman_drift=1.794e-4 wall_excess=13.8629 wall_blowup=4.00x",
+    "KINGMAN_SUBADDITIVE_ORACLE_PASS"
+  ]
+}

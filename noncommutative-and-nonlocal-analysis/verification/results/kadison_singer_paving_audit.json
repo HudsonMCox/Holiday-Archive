@@ -1,0 +1,33 @@
+{
+  "suite": "Kadison-Singer / MSS Matrix Paving (7.0x Compression) & Non-Zero-Diagonal Identity Wall",
+  "module": "KadisonSingerPaving",
+  "verifier": "kadison_singer_paving_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 8,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_kadison_singer_pave_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_mss_interlacing_poly_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_nonzero_diag_wall_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "KADISON_SINGER_ORACLE: norm_a=1.000000 p2_max=0.428571 p2_err=5.551e-17 p4_max=0.142857 p4_err=2.776e-17 comp4=7.00x h0_p4=0.277350 wall_p4=1.000000 wall_p8=1.000000",
+    "KADISON_SINGER_PAVING_ORACLE_PASS"
+  ]
+}

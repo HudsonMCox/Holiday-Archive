@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 78 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 80 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 39 numerical verifiers.
+- **Zero external Rust crates** in all 40 numerical verifiers.
 
 ---
 
@@ -97,6 +97,8 @@ radon-integral-geometry/
 │   │   ├── DedekindEtaModularStandalone.lean
 │   │   ├── RamanujanTauCongMathlib.lean
 │   │   ├── RamanujanTauCongStandalone.lean
+│   │   ├── RiemannRochGraphMathlib.lean
+│   │   ├── RiemannRochGraphStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -141,6 +143,7 @@ radon-integral-geometry/
 │   │       ├── szemeredi_trotter_incidence_verifier.rs
 │   │       ├── dedekind_eta_modular_verifier.rs
 │   │       ├── ramanujan_tau_cong_verifier.rs
+│   │       ├── riemann_roch_graph_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -181,6 +184,7 @@ radon-integral-geometry/
 │   │       ├── szemeredi_trotter_incidence_audit.json
 │   │       ├── dedekind_eta_modular_audit.json
 │   │       ├── ramanujan_tau_cong_audit.json
+│   │       ├── riemann_roch_graph_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -221,11 +225,12 @@ radon-integral-geometry/
 │   ├── SZEMEREDI_TROTTER_INCIDENCE_SPEC.md
 │   ├── DEDEKIND_ETA_MODULAR_SPEC.md
 │   ├── RAMANUJAN_TAU_CONG_SPEC.md
+│   ├── RIEMANN_ROCH_GRAPH_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (427 Mathlib4 + 533 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (438 Mathlib4 + 544 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -268,6 +273,7 @@ radon-integral-geometry/
 | [`SzemerediTrotterIncidenceMathlib.lean`](lean/RadonIntegralGeometry/SzemerediTrotterIncidenceMathlib.lean) + [`SzemerediTrotterIncidenceStandalone.lean`](lean/RadonIntegralGeometry/SzemerediTrotterIncidenceStandalone.lean) | 7 Mathlib4 / 9 Standalone | Szemerédi–Trotter real point–line incidence bound $I(P,L) = O(n^{2/3}m^{2/3}+n+m)$ on integer grids (`ratios = [0.6478, 0.6669, 0.6768]`, `max_real = 0.6768`), finite-field $PG(2,\mathbb{F}_q)$ projective plane wall (`PG(2,7)`: `57` points, `456` incidences, $O(n^{3/2})$ ratios `[2.079, 4.688, 10.037]`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DedekindEtaModularMathlib.lean`](lean/RadonIntegralGeometry/DedekindEtaModularMathlib.lean) + [`DedekindEtaModularStandalone.lean`](lean/RadonIntegralGeometry/DedekindEtaModularStandalone.lean) | 8 Mathlib4 / 10 Standalone | Dedekind $\eta(i/y) = \sqrt{y}\,\eta(iy)$ modular $S$-inversion (`mod_err = 5.301e-16`), weight-$12$ $\Delta(i/y) = y^{12}\Delta(iy)$ (`delta_err = 9.231e-15`) & Euler pentagonal theorem (`pent_err = 0.000e0`), missing $q^{1/24}$ Casimir anomaly wall at $y=3$ ($wall_ratio = e^{2\pi/9} = 2.009994$, `wall_err = 0.000e0`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RamanujanTauCongMathlib.lean`](lean/RadonIntegralGeometry/RamanujanTauCongMathlib.lean) + [`RamanujanTauCongStandalone.lean`](lean/RadonIntegralGeometry/RamanujanTauCongStandalone.lean) | 13 Mathlib4 / 12 Standalone | Ramanujan discriminant cusp form $\Delta(q) = \sum \tau(n) q^n$ (`109` coprime multiplicativity checks, `7` Hecke prime-power recurrences, `36/36` mod-$691$ congruences, `11/11` Deligne bounds `max_ratio = 0.5898`), non-cusp $\Delta(q) + q^2$ boundary counterexample (`mult_err = 252`, `cong_err = 1`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RiemannRochGraphMathlib.lean`](lean/RadonIntegralGeometry/RiemannRochGraphMathlib.lean) + [`RiemannRochGraphStandalone.lean`](lean/RadonIntegralGeometry/RiemannRochGraphStandalone.lean) | 11 Mathlib4 / 11 Standalone | Baker–Norine discrete Riemann–Roch theorem on finite graphs ($K_4$ genus $g=3$, `18` divisors with `0` duality violations, $r(K)=2$; $C_5$ genus $g=1$, `8` divisors with `0` violations), sharp sub-genus $\deg(D) = g - 1$ unwinning divisor boundary (`r(D) = r(K-D) = -1`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -320,6 +326,7 @@ lean lean/RadonIntegralGeometry/BunimovichStadiumErgodicStandalone.lean
 lean lean/RadonIntegralGeometry/SzemerediTrotterIncidenceStandalone.lean
 lean lean/RadonIntegralGeometry/DedekindEtaModularStandalone.lean
 lean lean/RadonIntegralGeometry/RamanujanTauCongStandalone.lean
+lean lean/RadonIntegralGeometry/RiemannRochGraphStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

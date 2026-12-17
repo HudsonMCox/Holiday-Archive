@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 90 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 92 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 45 numerical verifiers.
+- **Zero external Rust crates** in all 46 numerical verifiers.
 
 ---
 
@@ -109,6 +109,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── HausdorffYoungFourierStandalone.lean
 │   │   ├── YoungConvInequalityMathlib.lean
 │   │   ├── YoungConvInequalityStandalone.lean
+│   │   ├── WienerTauberianConvMathlib.lean
+│   │   ├── WienerTauberianConvStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -159,6 +161,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── riemann_lebesgue_oscillatory_verifier.rs
 │   │       ├── hausdorff_young_fourier_verifier.rs
 │   │       ├── young_conv_inequality_verifier.rs
+│   │       ├── wiener_tauberian_conv_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -205,6 +208,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── riemann_lebesgue_oscillatory_audit.json
 │   │       ├── hausdorff_young_fourier_audit.json
 │   │       ├── young_conv_inequality_audit.json
+│   │       ├── wiener_tauberian_conv_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -251,11 +255,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── RIEMANN_LEBESGUE_OSCILLATORY_SPEC.md
 │   ├── HAUSDORFF_YOUNG_FOURIER_SPEC.md
 │   ├── YOUNG_CONV_INEQUALITY_SPEC.md
+│   ├── WIENER_TAUBERIAN_CONV_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (500 Mathlib4 + 612 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (509 Mathlib4 + 622 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -304,6 +309,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`RiemannLebesgueOscillatoryMathlib.lean`](lean/HarmonicFramesPhaseless/RiemannLebesgueOscillatoryMathlib.lean) + [`RiemannLebesgueOscillatoryStandalone.lean`](lean/HarmonicFramesPhaseless/RiemannLebesgueOscillatoryStandalone.lean) | 10 Mathlib4 / 10 Standalone | Riemann–Lebesgue oscillatory decay hierarchy ($C^\infty$ spectral `1.091e-16`, BV step $O(1/\omega)$ `err = 7.98e-12`, $C^0$ tent $O(1/\omega^2)$ `err = 6.98e-13`), non-$L^1$ Dirac measure $\delta_0$ wall (flat Fourier magnitude `1.0000` at $\omega = 1001$, `500.50x` non-decay), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HausdorffYoungFourierMathlib.lean`](lean/HarmonicFramesPhaseless/HausdorffYoungFourierMathlib.lean) + [`HausdorffYoungFourierStandalone.lean`](lean/HarmonicFramesPhaseless/HausdorffYoungFourierStandalone.lean) | 8 Mathlib4 / 9 Standalone | Hausdorff–Young & Babenko–Beckner sharp Fourier inequality ($p = 4/3, q = 4$: exact Gaussian saturation $A_{4/3} = 0.936687$, `beckner_err = 3.331e-16`, `sinc` strict gap `0.0331`), super-quadratic $p = 4 > 2$ wall (`wall_p4_ratio = 3.3951` violates boundedness), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`YoungConvInequalityMathlib.lean`](lean/HarmonicFramesPhaseless/YoungConvInequalityMathlib.lean) + [`YoungConvInequalityStandalone.lean`](lean/HarmonicFramesPhaseless/YoungConvInequalityStandalone.lean) | 10 Mathlib4 / 11 Standalone | Young's convolution inequality and sharp Beckner–Brascamp–Lieb Gaussian constant ($C_{4/3,4/3,2} = 2/3^{3/4} = 0.877383$, `beckner_err = 2.33e-15`, non-Gaussian `0.7096`, $L^1 \ast L^2$ err `8.88e-16`), violated-exponent $L^2 \ast L^2 \to L^2$ scaling counterexample (`0.8165 -> 81.65`, `100.0x` growth), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`WienerTauberianConvMathlib.lean`](lean/HarmonicFramesPhaseless/WienerTauberianConvMathlib.lean) + [`WienerTauberianConvStandalone.lean`](lean/HarmonicFramesPhaseless/WienerTauberianConvStandalone.lean) | 9 Mathlib4 / 10 Standalone | Wiener Tauberian theorem and circulant spectral invertibility on $\mathbb{Z}_{32}$ (Poisson kernel $r = 1/2$ non-vanishing spectrum $\in [1/3, 3]$, exact Wiener inverse `inv_err = 5.55e-16`), 4-point boxcar spectral-nullspace boundary (`3` zero modes at $k \in \lbrace 8,16,24\rbrace$), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -362,6 +368,7 @@ lean lean/HarmonicFramesPhaseless/BernsteinMarkovPolyIneqStandalone.lean
 lean lean/HarmonicFramesPhaseless/RiemannLebesgueOscillatoryStandalone.lean
 lean lean/HarmonicFramesPhaseless/HausdorffYoungFourierStandalone.lean
 lean lean/HarmonicFramesPhaseless/YoungConvInequalityStandalone.lean
+lean lean/HarmonicFramesPhaseless/WienerTauberianConvStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

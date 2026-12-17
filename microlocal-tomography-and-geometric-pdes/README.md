@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 78 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 80 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 39 numerical verifiers.
+- **Zero external Rust crates** in all 40 numerical verifiers.
 
 ---
 
@@ -97,6 +97,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── PoincareHopfIndexStandalone.lean
 │   │   ├── HopfBifurcationLimitMathlib.lean
 │   │   ├── HopfBifurcationLimitStandalone.lean
+│   │   ├── ArzelaAscoliCompactMathlib.lean
+│   │   ├── ArzelaAscoliCompactStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -141,6 +143,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── calderon_zygmund_singular_verifier.rs
 │   │       ├── poincare_hopf_index_verifier.rs
 │   │       ├── hopf_bifurcation_limit_verifier.rs
+│   │       ├── arzela_ascoli_compact_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -181,6 +184,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── calderon_zygmund_singular_audit.json
 │   │       ├── poincare_hopf_index_audit.json
 │   │       ├── hopf_bifurcation_limit_audit.json
+│   │       ├── arzela_ascoli_compact_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -221,11 +225,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── CALDERON_ZYGMUND_SINGULAR_SPEC.md
 │   ├── POINCARE_HOPF_INDEX_SPEC.md
 │   ├── HOPF_BIFURCATION_LIMIT_SPEC.md
+│   ├── ARZELA_ASCOLI_COMPACT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (478 Mathlib4 + 593 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (487 Mathlib4 + 601 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -268,6 +273,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`CalderonZygmundSingularMathlib.lean`](lean/MicrolocalGeometricPDEs/CalderonZygmundSingularMathlib.lean) + [`CalderonZygmundSingularStandalone.lean`](lean/MicrolocalGeometricPDEs/CalderonZygmundSingularStandalone.lean) | 10 Mathlib4 / 9 Standalone | Calderón–Zygmund decomposition & 2D Riesz/Hessian $L^2$ isometries (`riesz_iso_err = 0.000e0`, `hess_iso_err = 3.13e-16`, `bad_mean_err = 0.000e0`, $good_linf = 3.25 <= 2\lambda$), $L^1 \not\to L^1$ Poisson kernel wall (`1.469 -> 4.398 -> 8.795`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PoincareHopfIndexMathlib.lean`](lean/MicrolocalGeometricPDEs/PoincareHopfIndexMathlib.lean) + [`PoincareHopfIndexStandalone.lean`](lean/MicrolocalGeometricPDEs/PoincareHopfIndexStandalone.lean) | 13 Mathlib4 / 13 Standalone | Poincaré–Hopf vector-field index theorem (`src = +1, sink = +1, saddle = -1, dipole = +2`; $S^2$ dipole & quadrupole $\sum \operatorname{ind} = \chi(S^2) = 2$, torus $T^2$ $\chi = 0$), Hairy Ball $S^2$ wall (unit equatorial flow forced to `wall_pole_norm = 0.000e0` at poles), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HopfBifurcationLimitMathlib.lean`](lean/MicrolocalGeometricPDEs/HopfBifurcationLimitMathlib.lean) + [`HopfBifurcationLimitStandalone.lean`](lean/MicrolocalGeometricPDEs/HopfBifurcationLimitStandalone.lean) | 9 Mathlib4 / 8 Standalone | Poincaré–Andronov–Hopf supercritical limit cycle ($\mu = 0.64 \implies r^{\ast} = \sqrt{\mu} = 0.8000$: inward `in_err = 3.42e-12` & outward `out_err = 5.13e-11`, subcritical sink `r_sub = 2.62e-5`), subcritical $+r^3$ finite-time blowup wall (`wall_r = 3.16e7`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ArzelaAscoliCompactMathlib.lean`](lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactMathlib.lean) + [`ArzelaAscoliCompactStandalone.lean`](lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactStandalone.lean) | 9 Mathlib4 / 8 Standalone | Arzelà–Ascoli equicontinuity compactness criterion on $C([0,1])$ (uniformly Lipschitz family $f_n(x) = \frac{n}{n+1}\sin(2x)$, `lip_viols = 0`, `unif_ratio = 91.00x`), non-equicontinuous $g_n(x) = x^n$ boundary counterexample ($\lVert g_{2n} - g_n \rVert_\infty = 1/4$, `err = 2.78e-17`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -320,6 +326,7 @@ lean lean/MicrolocalGeometricPDEs/LaxMilgramCoercivePdeStandalone.lean
 lean lean/MicrolocalGeometricPDEs/CalderonZygmundSingularStandalone.lean
 lean lean/MicrolocalGeometricPDEs/PoincareHopfIndexStandalone.lean
 lean lean/MicrolocalGeometricPDEs/HopfBifurcationLimitStandalone.lean
+lean lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

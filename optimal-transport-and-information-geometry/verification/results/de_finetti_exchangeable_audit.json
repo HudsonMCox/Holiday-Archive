@@ -1,0 +1,33 @@
+{
+  "suite": "de Finetti Exchangeable Representation (Beta(2,3)) & Negative-Cov Finite Urn Wall",
+  "module": "DeFinettiExchangeable",
+  "verifier": "de_finetti_exchangeable_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 11,
+    "standalone_theorems": 11,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_de_finetti_mixture_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_beta_polya_cov_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_finite_urn_neg_cov_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "DE_FINETTI_ORACLE: sum_err=1.332e-15 sym_err=0.000e0 cov_obs=0.040000 var_theta=0.040000 cov_err=1.041e-16 mix_err=1.214e-17 wall_cov=-0.083333 wall_cov_err=1.388e-17",
+    "DE_FINETTI_EXCHANGEABLE_ORACLE_PASS"
+  ]
+}

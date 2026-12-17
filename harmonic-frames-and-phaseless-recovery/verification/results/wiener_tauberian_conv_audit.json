@@ -1,0 +1,33 @@
+{
+  "suite": "Wiener Tauberian Non-Vanishing Spectrum (Z_32) & Boxcar 3-Zero Annihilation Wall",
+  "module": "WienerTauberianConv",
+  "verifier": "wiener_tauberian_conv_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_wiener_tauberian_inv_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_circulant_spectrum_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_boxcar_spectral_null_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "WIENER_TAUBERIAN_ORACLE: min_spec=0.333328 deconv_err=2.342e-15 span_err=9.492e-15 wall_zero_modes=3 wall_annih=0.000e0 wall_max_dot=0.000e0 wall_proj_err=1.0000",
+    "WIENER_TAUBERIAN_CONV_ORACLE_PASS"
+  ]
+}

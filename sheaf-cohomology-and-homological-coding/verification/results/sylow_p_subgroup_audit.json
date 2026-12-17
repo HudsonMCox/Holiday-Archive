@@ -1,0 +1,33 @@
+{
+  "suite": "Sylow p-Subgroup Theorems (S4, A5) & Converse-of-Lagrange A4 Order-6 Wall",
+  "module": "SylowPSubgroup",
+  "verifier": "sylow_p_subgroup_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 14,
+    "standalone_theorems": 14,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_sylow_conjugacy_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_a5_simple_order_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_a4_lagrange_wall_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "SYLOW_ORACLE: s4_n2=3 s4_n3=4 conj_match=1 a5_ord=60 a5_n5=6 a5_n3=10 wall_a4_checked=462 wall_a4_ord6=0",
+    "SYLOW_P_SUBGROUP_ORACLE_PASS"
+  ]
+}

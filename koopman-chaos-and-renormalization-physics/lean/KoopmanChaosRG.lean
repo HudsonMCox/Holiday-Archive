@@ -78,3 +78,5 @@ import KoopmanChaosRG.ErgodicBirkhoffRotMathlib
 import KoopmanChaosRG.ErgodicBirkhoffRotStandalone
 import KoopmanChaosRG.KacRecurrenceReturnMathlib
 import KoopmanChaosRG.KacRecurrenceReturnStandalone
+import KoopmanChaosRG.KingmanSubadditiveMathlib
+import KoopmanChaosRG.KingmanSubadditiveStandalone

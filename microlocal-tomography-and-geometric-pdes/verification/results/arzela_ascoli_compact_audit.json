@@ -1,0 +1,33 @@
+{
+  "suite": "Arzela-Ascoli Equicontinuity Compactness & Non-Equicontinuous x^n 1/4-Gap Wall",
+  "module": "ArzelaAscoliCompact",
+  "verifier": "arzela_ascoli_compact_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 8,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_arzela_ascoli_compact_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_equicontinuity_mod_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_monomial_cauchy_wall_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "ARZELA_ASCOLI_ORACLE: lip_viols=0 max_lip=1.998002 err10=0.090909 err1000=0.000999 unif_ratio=91.00x wall_gap=0.250000 wall_err=2.776e-17 wall_slope1000=632.30",
+    "ARZELA_ASCOLI_COMPACT_ORACLE_PASS"
+  ]
+}

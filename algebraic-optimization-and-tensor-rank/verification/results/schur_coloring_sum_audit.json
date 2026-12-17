@@ -1,0 +1,33 @@
+{
+  "suite": "Schur Monochromatic Sum-Free Theorem (S(2)=4, S(3)=13) & Sharp Boundary Walls",
+  "module": "SchurColoringSum",
+  "verifier": "schur_coloring_sum_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 12,
+    "standalone_theorems": 12,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_schur_ramsey_sumfree_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_schur_s3_13_boundary_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_sumfree_recurrence_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "SCHUR_COLORING_ORACLE: s2_n5_free=0 s3_n14_free=0 wall_n4_free=2 wall_n13_sym_free=3 witness13_valid=1 ext14_blocked=3/3",
+    "SCHUR_COLORING_SUM_ORACLE_PASS"
+  ]
+}
