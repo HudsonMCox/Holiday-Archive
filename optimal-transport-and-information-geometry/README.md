@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 28 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 30 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 14 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 15 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -47,6 +47,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── PinskerKlDpiStandalone.lean
 │   │   ├── FenchelLegendreConjugateMathlib.lean
 │   │   ├── FenchelLegendreConjugateStandalone.lean
+│   │   ├── CramerRaoFisherMathlib.lean
+│   │   ├── CramerRaoFisherStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -66,6 +68,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── convex_duality_waterfilling_verifier.rs
 │   │       ├── pinsker_kl_dpi_verifier.rs
 │   │       ├── fenchel_legendre_conjugate_verifier.rs
+│   │       ├── cramer_rao_fisher_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -81,6 +84,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── convex_duality_waterfilling_audit.json
 │   │       ├── pinsker_kl_dpi_audit.json
 │   │       ├── fenchel_legendre_conjugate_audit.json
+│   │       ├── cramer_rao_fisher_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -96,11 +100,12 @@ optimal-transport-and-information-geometry/
 │   ├── CONVEX_DUALITY_WATERFILLING_SPEC.md
 │   ├── PINSKER_KL_DPI_SPEC.md
 │   ├── FENCHEL_LEGENDRE_CONJUGATE_SPEC.md
+│   ├── CRAMER_RAO_FISHER_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (228 Mathlib4 + 302 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (243 Mathlib4 + 323 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -118,6 +123,7 @@ optimal-transport-and-information-geometry/
 | [`ConvexDualityWaterfillingMathlib.lean`](lean/OptimalTransportInfoGeom/ConvexDualityWaterfillingMathlib.lean) + [`ConvexDualityWaterfillingStandalone.lean`](lean/OptimalTransportInfoGeom/ConvexDualityWaterfillingStandalone.lean) | 16 Mathlib4 / 21 Standalone | Convex KKT strong duality & Shannon water-filling (`gap = 4.44e-16`, `max KKT res = 8.88e-16`, `+0.4090` nats over uniform, `0/100` weak-duality viol), honest non-convex binary $\lbrace 0, 1 \rbrace$ wall (`p* = 0.25 > d* = 0.0`, strict gap `0.25`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PinskerKlDpiMathlib.lean`](lean/OptimalTransportInfoGeom/PinskerKlDpiMathlib.lean) + [`PinskerKlDpiStandalone.lean`](lean/OptimalTransportInfoGeom/PinskerKlDpiStandalone.lean) | 16 Mathlib4 / 21 Standalone | Gibbs–Shannon relative entropy & Pinsker inequality (`0/200` Gibbs/Pinsker viol on $\Delta_7$, Bernoulli asymptotic ratio `1.000000667`), Data-Processing Inequality (`0/100` Markov viol, BSC(0.2) Strong DPI `0.3365 <= 0.36`), honest support-violation ($D_{\mathrm{KL}} = +\infty, \mathrm{TV} = 0.25$) & `1.68x` asymmetry walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FenchelLegendreConjugateMathlib.lean`](lean/OptimalTransportInfoGeom/FenchelLegendreConjugateMathlib.lean) + [`FenchelLegendreConjugateStandalone.lean`](lean/OptimalTransportInfoGeom/FenchelLegendreConjugateStandalone.lean) | 16 Mathlib4 / 21 Standalone | Legendre–Fenchel convex conjugate & Fenchel–Young inequality (`0/600` viol across $x^2/2, x^4/4, e^x$; Fenchel–Moreau $f^{*\ast} = f$ to `1.80e-5`), honest non-convex double-well $(x^2 - 1)^2$ wall (`f(0) = 1.0` vs convex hull `f**(0) = 0.0`, hull err `3.55e-15`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`CramerRaoFisherMathlib.lean`](lean/OptimalTransportInfoGeom/CramerRaoFisherMathlib.lean) + [`CramerRaoFisherStandalone.lean`](lean/OptimalTransportInfoGeom/CramerRaoFisherStandalone.lean) | 15 Mathlib4 / 21 Standalone | Cramér–Rao Lower Bound & Fisher information (Gaussian $n=25, \sigma^2=4$: `CRLB = 0.16`, `MVUE_err = 0.000e0`, `0/50` unbiased viol; Bernoulli 20k MC `1.2451x` vs `1.25x`), honest biased shrinkage `0.5 * X_bar` wall (`Var = 0.04 < 0.16`, yet `MSE = 2.29 = 14.31x` worse at $\mu = 3$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -145,6 +151,7 @@ lean lean/OptimalTransportInfoGeom/MarkovPerronPagerankStandalone.lean
 lean lean/OptimalTransportInfoGeom/ConvexDualityWaterfillingStandalone.lean
 lean lean/OptimalTransportInfoGeom/PinskerKlDpiStandalone.lean
 lean lean/OptimalTransportInfoGeom/FenchelLegendreConjugateStandalone.lean
+lean lean/OptimalTransportInfoGeom/CramerRaoFisherStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

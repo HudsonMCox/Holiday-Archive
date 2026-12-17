@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 38 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 19 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -55,6 +55,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── MaxFlowMinCutDualityStandalone.lean
 │   │   ├── HallKonigBipartiteMathlib.lean
 │   │   ├── HallKonigBipartiteStandalone.lean
+│   │   ├── SpernerBrouwerFixedPointMathlib.lean
+│   │   ├── SpernerBrouwerFixedPointStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -78,6 +80,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── ramsey_turan_extremal_verifier.rs
 │   │       ├── max_flow_min_cut_verifier.rs
 │   │       ├── hall_konig_bipartite_verifier.rs
+│   │       ├── sperner_brouwer_fixed_point_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -97,6 +100,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── ramsey_turan_extremal_audit.json
 │   │       ├── max_flow_min_cut_audit.json
 │   │       ├── hall_konig_bipartite_audit.json
+│   │       ├── sperner_brouwer_fixed_point_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -116,11 +120,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── RAMSEY_TURAN_EXTREMAL_SPEC.md
 │   ├── MAX_FLOW_MIN_CUT_DUALITY_SPEC.md
 │   ├── HALL_KONIG_BIPARTITE_SPEC.md
+│   ├── SPERNER_BROUWER_FIXED_POINT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (321 Mathlib4 + 401 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (337 Mathlib4 + 422 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -142,6 +147,7 @@ algebraic-optimization-and-tensor-rank/
 | [`RamseyTuranExtremalMathlib.lean`](lean/AlgebraicOptTensorRank/RamseyTuranExtremalMathlib.lean) + [`RamseyTuranExtremalStandalone.lean`](lean/AlgebraicOptTensorRank/RamseyTuranExtremalStandalone.lean) | 16 Mathlib4 / 21 Standalone | Mantel & Turan extremal graph bounds ($T(10, 2) = K_{5,5}$ `E = 25`, `0` triangles -> `E = 26` forces `5` triangles; $T(12, 3)$ `E = 48`), exhaustive Ramsey $R(3, 3) = 6$ across ALL `32,768/32,768` 2-colorings of $K_6$ (`0` exceptions), honest $C_5$ lower-bound wall proving $R(3, 3) > 5$, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MaxFlowMinCutDualityMathlib.lean`](lean/AlgebraicOptTensorRank/MaxFlowMinCutDualityMathlib.lean) + [`MaxFlowMinCutDualityStandalone.lean`](lean/AlgebraicOptTensorRank/MaxFlowMinCutDualityStandalone.lean) | 15 Mathlib4 / 21 Standalone | Ford–Fulkerson / Edmonds–Karp Max-Flow Min-Cut strong duality (CLRS 6-node `23 == 23` across all `16` cuts; `0/100` violations on random 7-node flow networks), honest internal bottleneck wall (src `29`, snk `24`, yet internal cut caps flow at `23`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HallKonigBipartiteMathlib.lean`](lean/AlgebraicOptTensorRank/HallKonigBipartiteMathlib.lean) + [`HallKonigBipartiteStandalone.lean`](lean/AlgebraicOptTensorRank/HallKonigBipartiteStandalone.lean) | 15 Mathlib4 / 21 Standalone | Hall's Marriage Theorem & König–Ore bipartite duality (3-regular $n=12$: `0` Hall deficiency across all `4,095` subsets, `|M|=|C|=12`; `24/24` exact König & Ore parity on `10x10` sweep; 4-regular 1-factorization `32` edges), honest Hall-deficient wall (`|S|=5, |N(S)|=3 => |M| <= 6 < 8`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SpernerBrouwerFixedPointMathlib.lean`](lean/AlgebraicOptTensorRank/SpernerBrouwerFixedPointMathlib.lean) + [`SpernerBrouwerFixedPointStandalone.lean`](lean/AlgebraicOptTensorRank/SpernerBrouwerFixedPointStandalone.lean) | 16 Mathlib4 / 21 Standalone | 2D Sperner's Lemma (`50/50` odd rainbow counts `[41, 73]` on $T_{16}$) & constructive Brouwer fixed point on $\Delta^2$ (`N=64` rainbow centroid polished to `5.55e-17`), honest discontinuous jump wall (`min |g(x) - x| = 0.500000` => zero fixed points), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -173,6 +179,7 @@ lean lean/AlgebraicOptTensorRank/CatalanDyckMotzkinStandalone.lean
 lean lean/AlgebraicOptTensorRank/RamseyTuranExtremalStandalone.lean
 lean lean/AlgebraicOptTensorRank/MaxFlowMinCutDualityStandalone.lean
 lean lean/AlgebraicOptTensorRank/HallKonigBipartiteStandalone.lean
+lean lean/AlgebraicOptTensorRank/SpernerBrouwerFixedPointStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
