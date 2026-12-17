@@ -1,0 +1,33 @@
+{
+  "suite": "Abel Limit Theorem, Hardy-Littlewood Tauberian Condition, and Grandi Series Boundary",
+  "module": "HardyTauberianAbel",
+  "verifier": "hardy_tauberian_abel_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_abel_summation_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_hardy_tauberian_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_grandi_oscillation_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "HARDY_TAUBERIAN_VERIFIER: abel_err=1.110e-15 leib_viols=0 err100=0.00498 err10000=0.000050 grandi_abel=0.502513 grandi_err=3.109e-15 grandi_osc=1",
+    "HARDY_TAUBERIAN_ABEL_VERIFIER_PASS"
+  ]
+}

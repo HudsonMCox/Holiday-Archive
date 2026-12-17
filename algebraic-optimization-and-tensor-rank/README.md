@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 86 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 88 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 43 numerical verifiers.
+- **Zero external Rust crates** in all 44 numerical verifiers.
 
 ---
 
@@ -105,6 +105,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── PolyaBurnsideEnumStandalone.lean
 │   │   ├── SchurColoringSumMathlib.lean
 │   │   ├── SchurColoringSumStandalone.lean
+│   │   ├── KruskalMatroidGreedyMathlib.lean
+│   │   ├── KruskalMatroidGreedyStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -153,6 +155,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── tutte_poly_chromatic_verifier.rs
 │   │       ├── polya_burnside_enum_verifier.rs
 │   │       ├── schur_coloring_sum_verifier.rs
+│   │       ├── kruskal_matroid_greedy_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -197,6 +200,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── tutte_poly_chromatic_audit.json
 │   │       ├── polya_burnside_enum_audit.json
 │   │       ├── schur_coloring_sum_audit.json
+│   │       ├── kruskal_matroid_greedy_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -241,11 +245,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── TUTTE_POLY_CHROMATIC_SPEC.md
 │   ├── POLYA_BURNSIDE_ENUM_SPEC.md
 │   ├── SCHUR_COLORING_SUM_SPEC.md
+│   ├── KRUSKAL_MATROID_GREEDY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (550 Mathlib4 + 655 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (560 Mathlib4 + 665 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -292,6 +297,7 @@ algebraic-optimization-and-tensor-rank/
 | [`TuttePolyChromaticMathlib.lean`](lean/AlgebraicOptTensorRank/TuttePolyChromaticMathlib.lean) + [`TuttePolyChromaticStandalone.lean`](lean/AlgebraicOptTensorRank/TuttePolyChromaticStandalone.lean) | 13 Mathlib4 / 14 Standalone | Tutte–Chromatic deletion–contraction polynomials on $C_5$ & wheel $W_5$ (`c5_viols = 0, w5_viols = 0`, exact $P(C_5,4) = P(P_5,4) - P(C_4,4) = 324 - 84 = 240$, `dc_err = 0`), odd-cycle $P(C_5, 2) = 0$ & clique $P(K_4, 3) = 0$ obstruction walls (`P(K_4, 4) = 24`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PolyaBurnsideEnumMathlib.lean`](lean/AlgebraicOptTensorRank/PolyaBurnsideEnumMathlib.lean) + [`PolyaBurnsideEnumStandalone.lean`](lean/AlgebraicOptTensorRank/PolyaBurnsideEnumStandalone.lean) | 15 Mathlib4 / 17 Standalone | Pólya–Burnside cycle-index orbit enumeration ($C_6, C_8$ necklaces, $D_6$ bracelets, rotational cube group $S_4$ `cube_k2 = 10, cube_k3 = 57`, `0` brute-force orbit discrepancies), naive $k^n/\lvert G\rvert$ division counterexample (`64/24 = 2.6667`, `3.75x` undercount), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SchurColoringSumMathlib.lean`](lean/AlgebraicOptTensorRank/SchurColoringSumMathlib.lean) + [`SchurColoringSumStandalone.lean`](lean/AlgebraicOptTensorRank/SchurColoringSumStandalone.lean) | 12 Mathlib4 / 12 Standalone | Schur's theorem on monochromatic sum-free partitions (exhaustive $S(2) = 4$: `0` valid 2-colorings at $n=5$; symmetry-broken DFS $S(3) = 13$: `0` valid 3-colorings at $n=14$, `3/3` extensions blocked), sharp $S(2)=4$ and $S(3)=13$ sum-free partition witnesses, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KruskalMatroidGreedyMathlib.lean`](lean/AlgebraicOptTensorRank/KruskalMatroidGreedyMathlib.lean) + [`KruskalMatroidGreedyStandalone.lean`](lean/AlgebraicOptTensorRank/KruskalMatroidGreedyStandalone.lean) | 10 Mathlib4 / 10 Standalone | Rado–Edmonds matroid greedy theorem and Kruskal MST (`mst_kruskal = mst_brute = 16` across `100` spanning trees; `384/384` $K_4$ basis-exchange checks with `0` viols), non-matroid $P_4$ matching suboptimality boundary (`greedy = 6` vs `opt = 8`, ratio `4/3`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -348,6 +354,7 @@ lean lean/AlgebraicOptTensorRank/SauerShelahVcDimStandalone.lean
 lean lean/AlgebraicOptTensorRank/TuttePolyChromaticStandalone.lean
 lean lean/AlgebraicOptTensorRank/PolyaBurnsideEnumStandalone.lean
 lean lean/AlgebraicOptTensorRank/SchurColoringSumStandalone.lean
+lean lean/AlgebraicOptTensorRank/KruskalMatroidGreedyStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

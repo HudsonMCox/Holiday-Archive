@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 88 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 90 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 44 numerical verifiers.
+- **Zero external Rust crates** in all 45 numerical verifiers.
 
 ---
 
@@ -107,6 +107,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── BorelCantelliTailStandalone.lean
 │   │   ├── DeFinettiExchangeableMathlib.lean
 │   │   ├── DeFinettiExchangeableStandalone.lean
+│   │   ├── KolmogorovZeroOneMathlib.lean
+│   │   ├── KolmogorovZeroOneStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -156,6 +158,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── azuma_hoeffding_martingale_verifier.rs
 │   │       ├── borel_cantelli_tail_verifier.rs
 │   │       ├── de_finetti_exchangeable_verifier.rs
+│   │       ├── kolmogorov_zero_one_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -201,6 +204,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── azuma_hoeffding_martingale_audit.json
 │   │       ├── borel_cantelli_tail_audit.json
 │   │       ├── de_finetti_exchangeable_audit.json
+│   │       ├── kolmogorov_zero_one_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -246,11 +250,12 @@ optimal-transport-and-information-geometry/
 │   ├── AZUMA_HOEFFDING_MARTINGALE_SPEC.md
 │   ├── BOREL_CANTELLI_TAIL_SPEC.md
 │   ├── DE_FINETTI_EXCHANGEABLE_SPEC.md
+│   ├── KOLMOGOROV_ZERO_ONE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (437 Mathlib4 + 579 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (447 Mathlib4 + 590 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -298,6 +303,7 @@ optimal-transport-and-information-geometry/
 | [`AzumaHoeffdingMartingaleMathlib.lean`](lean/OptimalTransportInfoGeom/AzumaHoeffdingMartingaleMathlib.lean) + [`AzumaHoeffdingMartingaleStandalone.lean`](lean/OptimalTransportInfoGeom/AzumaHoeffdingMartingaleStandalone.lean) | 9 Mathlib4 / 10 Standalone | Azuma–Hoeffding martingale bounded-difference concentration (exhaustive $2^{12}$ paths, $\sum c_k^2 = 34.1$: `0` tail viols, `max_ratio = 0.3176`, MGF `44.14 <= 70.99`), zero-mean heavy-jump wall (`+26` w.p. `1/27`: `wall_tail = 0.3642` exceeds naive `8.48e-5` by `4,293.98x`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BorelCantelliTailMathlib.lean`](lean/OptimalTransportInfoGeom/BorelCantelliTailMathlib.lean) + [`BorelCantelliTailStandalone.lean`](lean/OptimalTransportInfoGeom/BorelCantelliTailStandalone.lean) | 12 Mathlib4 / 10 Standalone | First and Second Borel–Cantelli lemmas (convergent Basel $p_n = 1/n^2$ tail `basel_err = 1.51e-14`, `0` union-bound viols; independent harmonic survival $\prod_{k=2}^N (1-1/k) = 1/N$ err `1.39e-17`), dependent nested-interval $A_n = [0, 1/n)$ boundary counterexample (`H_10000 = 8.79`, `gap = 0.9990`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DeFinettiExchangeableMathlib.lean`](lean/OptimalTransportInfoGeom/DeFinettiExchangeableMathlib.lean) + [`DeFinettiExchangeableStandalone.lean`](lean/OptimalTransportInfoGeom/DeFinettiExchangeableStandalone.lean) | 11 Mathlib4 / 11 Standalone | de Finetti exchangeable representation theorem ($\mathrm{Beta}(2,3)$ mixture over all $2^6 = 64$ tuples: `sym_err = 0.000e0`, $\operatorname{Cov}(X_1,X_2) = 1/25$, `cov_err = 1.04e-16`, integral `mix_err = 1.21e-17`), finite non-extendable hypergeometric urn boundary ($\operatorname{Cov} = -1/12 < 0$), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KolmogorovZeroOneMathlib.lean`](lean/OptimalTransportInfoGeom/KolmogorovZeroOneMathlib.lean) + [`KolmogorovZeroOneStandalone.lean`](lean/OptimalTransportInfoGeom/KolmogorovZeroOneStandalone.lean) | 10 Mathlib4 / 11 Standalone | Kolmogorov's 0–1 law (independent Bernoulli prefix–suffix factorization across $2^{10} = 1024$ paths: `indep_err = 0.000e0`), dependent reinforced Pólya urn tail counterexample ($P(\Theta \le 1/2) = 11/16 = 0.6875$, `polya_err = 2.22e-16`, `non_01_gap = 0.3125`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -355,6 +361,7 @@ lean lean/OptimalTransportInfoGeom/FordFulkersonMaxFlowStandalone.lean
 lean lean/OptimalTransportInfoGeom/AzumaHoeffdingMartingaleStandalone.lean
 lean lean/OptimalTransportInfoGeom/BorelCantelliTailStandalone.lean
 lean lean/OptimalTransportInfoGeom/DeFinettiExchangeableStandalone.lean
+lean lean/OptimalTransportInfoGeom/KolmogorovZeroOneStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 86 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 42 numerical verifiers.
+- **Zero external Rust crates** in all 43 numerical verifiers.
 
 ---
 
@@ -103,6 +103,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── VanDerWaerdenApStandalone.lean
 │   │   ├── SylowPSubgroupMathlib.lean
 │   │   ├── SylowPSubgroupStandalone.lean
+│   │   ├── WedderburnArtinSimpleMathlib.lean
+│   │   ├── WedderburnArtinSimpleStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -150,6 +152,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── prufer_cayley_trees_verifier.rs
 │   │       ├── van_der_waerden_ap_verifier.rs
 │   │       ├── sylow_p_subgroup_verifier.rs
+│   │       ├── wedderburn_artin_simple_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -193,6 +196,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── prufer_cayley_trees_audit.json
 │   │       ├── van_der_waerden_ap_audit.json
 │   │       ├── sylow_p_subgroup_audit.json
+│   │       ├── wedderburn_artin_simple_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -236,11 +240,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── PRUFER_CAYLEY_TREES_SPEC.md
 │   ├── VAN_DER_WAERDEN_AP_SPEC.md
 │   ├── SYLOW_P_SUBGROUP_SPEC.md
+│   ├── WEDDERBURN_ARTIN_SIMPLE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (568 Mathlib4 + 665 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (579 Mathlib4 + 676 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -286,6 +291,7 @@ sheaf-cohomology-and-homological-coding/
 | [`PruferCayleyTreesMathlib.lean`](lean/SheafHomologicalCoding/PruferCayleyTreesMathlib.lean) + [`PruferCayleyTreesStandalone.lean`](lean/SheafHomologicalCoding/PruferCayleyTreesStandalone.lean) | 8 Mathlib4 / 11 Standalone | Cayley's formula $n^{n-2}$ & Prüfer sequence bijection ($n=5$: exhaustive `125/125` trees, `0` roundtrip & `0` degree viols; Kirchhoff $K_6$ `1,296` trees, `kirch_err = 1.09e-11`), disconnected $K_3 \sqcup K_3$ wall (Kirchhoff cofactor vanishes `0.000e0`, zero spanning trees), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`VanDerWaerdenApMathlib.lean`](lean/SheafHomologicalCoding/VanDerWaerdenApMathlib.lean) + [`VanDerWaerdenApStandalone.lean`](lean/SheafHomologicalCoding/VanDerWaerdenApStandalone.lean) | 9 Mathlib4 / 9 Standalone | Van der Waerden monochromatic arithmetic progressions (exhaustive $2^9 = 512$ certification of $W(2,3) = 9$: `0` AP-free colorings, mean `4.000000`, `avg_err = 0.000e0`, $r_3(9) = 5$), sharp $n = 8 = W(2,3) - 1$ boundary (`6` AP-free 2-colorings; `1744` 4-AP-free at $n=16$), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SylowPSubgroupMathlib.lean`](lean/SheafHomologicalCoding/SylowPSubgroupMathlib.lean) + [`SylowPSubgroupStandalone.lean`](lean/SheafHomologicalCoding/SylowPSubgroupStandalone.lean) | 14 Mathlib4 / 14 Standalone | Sylow $p$-subgroup theorems on $S_4$ ($n_2 = 3, n_3 = 4$, transitive conjugation) and $A_5$ ($n_5 = 6, n_3 = 10$, element partition $1+15+20+24=60$), converse-of-Lagrange $A_4$ boundary (`0` order-6 subgroups across all $\binom{11}{5} = 462$ subsets), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`WedderburnArtinSimpleMathlib.lean`](lean/SheafHomologicalCoding/WedderburnArtinSimpleMathlib.lean) + [`WedderburnArtinSimpleStandalone.lean`](lean/SheafHomologicalCoding/WedderburnArtinSimpleStandalone.lean) | 11 Mathlib4 / 11 Standalone | Wedderburn–Artin semisimple ring decomposition on $\mathbb{R}[S_3] \cong \mathbb{R} \oplus \mathbb{R} \oplus M_2(\mathbb{R})$ (`idem_err = 1.11e-16`, `orth_err = 0.000e0`, `cent_err = 0.000e0`, `traces = [1, 1, 4]`), non-semisimple dual-number Jacobson radical boundary (`rad_norm = 1.0`, `rad_sq = 0.000e0`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -341,6 +347,7 @@ lean lean/SheafHomologicalCoding/HasseBoundEllipticFpStandalone.lean
 lean lean/SheafHomologicalCoding/PruferCayleyTreesStandalone.lean
 lean lean/SheafHomologicalCoding/VanDerWaerdenApStandalone.lean
 lean lean/SheafHomologicalCoding/SylowPSubgroupStandalone.lean
+lean lean/SheafHomologicalCoding/WedderburnArtinSimpleStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

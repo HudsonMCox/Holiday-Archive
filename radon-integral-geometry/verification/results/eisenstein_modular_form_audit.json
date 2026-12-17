@@ -1,0 +1,33 @@
+{
+  "suite": "Eisenstein Modular Forms E_4, E_6, Discriminant Identity, and Quasi-Modular E_2 Boundary",
+  "module": "EisensteinModularForm",
+  "verifier": "eisenstein_modular_form_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 11,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_eisenstein_modular_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_discriminant_1728_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_quasimodular_e2_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "EISENSTEIN_MODULAR_VERIFIER: id_viols=0 j_const=744 e4_err=6.884e-16 e6_err=8.129e-16 e6_i=3.359e-16 e2_anom=3.819719 anom_err=8.882e-16",
+    "EISENSTEIN_MODULAR_FORM_VERIFIER_PASS"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "suite": "Kolmogorov 0-1 Law and Dependent Polya Tail Counterexample",
+  "module": "KolmogorovZeroOne",
+  "verifier": "kolmogorov_zero_one_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 11,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_kolmogorov_zero_one_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_tail_sigma_indep_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_polya_beta_tail_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "KOLMOGOROV_ZERO_ONE_VERIFIER: p20=0.26318 p40=0.15386 p80=0.05666 p160=0.00887 indep_err=0.000e0 polya_p=0.687500 polya_err=2.220e-16 non_01_gap=0.312500",
+    "KOLMOGOROV_ZERO_ONE_VERIFIER_PASS"
+  ]
+}

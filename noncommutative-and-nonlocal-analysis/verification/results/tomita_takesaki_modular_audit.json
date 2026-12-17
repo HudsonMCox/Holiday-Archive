@@ -1,0 +1,33 @@
+{
+  "suite": "Tomita-Takesaki Modular Theory, KMS Thermal State, and Non-Faithful Pure State Boundary",
+  "module": "TomitaTakesakiModular",
+  "verifier": "tomita_takesaki_modular_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_tomita_modular_polar_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_kms_analytic_strip_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_pure_state_kernel_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "TOMITA_TAKESAKI_VERIFIER: tomita_err=2.776e-17 kms_err=4.441e-16 non_tracial_gap=0.180489 pure_sep_annih=0.000e0 pure_kms_gap=1.0000",
+    "TOMITA_TAKESAKI_MODULAR_VERIFIER_PASS"
+  ]
+}

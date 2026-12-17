@@ -1,0 +1,33 @@
+{
+  "suite": "1D Sobolev-Morrey Embedding H^1 -> C^{0,1/2} and Critical 2D H^1 Counterexample",
+  "module": "SobolevMorreyEmbed",
+  "verifier": "sobolev_morrey_embed_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_sobolev_morrey_h1_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_poincare_tent_sharp_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_critical_2d_loglog_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "SOBOLEV_MORREY_VERIFIER: sin_ratio=0.679189 tent_poinc_err=0.000e0 tent_morrey_err=0.000e0 d2_energy=3.110177 d2_bound_pi=3.141593 d2_err=1.571e-11 d2_u_s2=0.6931 d2_u_s200=5.2983 d2_u_1e6=13.8155",
+    "SOBOLEV_MORREY_EMBED_VERIFIER_PASS"
+  ]
+}

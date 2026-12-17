@@ -80,3 +80,5 @@ import KoopmanChaosRG.KacRecurrenceReturnMathlib
 import KoopmanChaosRG.KacRecurrenceReturnStandalone
 import KoopmanChaosRG.KingmanSubadditiveMathlib
 import KoopmanChaosRG.KingmanSubadditiveStandalone
+import KoopmanChaosRG.BirkhoffSmaleHorseshoeMathlib
+import KoopmanChaosRG.BirkhoffSmaleHorseshoeStandalone

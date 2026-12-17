@@ -1,0 +1,33 @@
+{
+  "suite": "Rado-Edmonds Matroid Greedy Theorem, Kruskal MST, and Non-Matroid Matching Boundary",
+  "module": "KruskalMatroidGreedy",
+  "verifier": "kruskal_matroid_greedy_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_kruskal_matroid_rank_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_basis_exchange_k4_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_p4_matching_subopt_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "KRUSKAL_MATROID_VERIFIER: mst_kruskal=16 mst_brute=16 trees=100 k4_bases=16 exch_checks=384 exch_viols=0 nonmat_greedy=6 nonmat_opt=8 ratio=1.3333",
+    "KRUSKAL_MATROID_GREEDY_VERIFIER_PASS"
+  ]
+}
