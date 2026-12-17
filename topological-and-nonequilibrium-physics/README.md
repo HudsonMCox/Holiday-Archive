@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 78 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 80 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 39 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 40 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -97,6 +97,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── GleasonFrameQuantumProbStandalone.lean
 │   │   ├── PainleveTranscendentIsoMathlib.lean
 │   │   ├── PainleveTranscendentIsoStandalone.lean
+│   │   ├── ClebschGordanRacahSpinMathlib.lean
+│   │   ├── ClebschGordanRacahSpinStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -141,6 +143,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── potts_spin_model_transfer_verifier.rs
 │   │       ├── gleason_frame_quantum_prob_verifier.rs
 │   │       ├── painleve_transcendent_isomono_verifier.rs
+│   │       ├── clebsch_gordan_racah_spin_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -181,6 +184,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── potts_spin_model_transfer_audit.json
 │   │       ├── gleason_frame_quantum_prob_audit.json
 │   │       ├── painleve_transcendent_isomono_audit.json
+│   │       ├── clebsch_gordan_racah_spin_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -221,11 +225,12 @@ topological-and-nonequilibrium-physics/
 │   ├── POTTS_SPIN_MODEL_TRANSFER_SPEC.md
 │   ├── GLEASON_FRAME_QUANTUM_PROB_SPEC.md
 │   ├── PAINLEVE_TRANSCENDENT_ISO_SPEC.md
+│   ├── CLEBSCH_GORDAN_RACAH_SPIN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (628 Mathlib4 + 834 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (644 Mathlib4 + 854 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -268,6 +273,7 @@ topological-and-nonequilibrium-physics/
 | [`PottsSpinModelTransferMathlib.lean`](lean/TopologicalNoneqPhysics/PottsSpinModelTransferMathlib.lean) + [`PottsSpinModelTransferStandalone.lean`](lean/TopologicalNoneqPhysics/PottsSpinModelTransferStandalone.lean) | 16 Mathlib4 / 20 Standalone | $q=3$ Potts 1D transfer matrix vs all $3^8 = 6,561$ spin configurations (`z_rel_err = 3.05e-14`), exact 2D Kramers–Wannier self-duality (`kw_err = 4.44e-16`), honest 1D no-phase-transition wall at $\beta_c$ ($\lambda_-/\lambda_+ = (\sqrt{3}-1)/2$ err `5.55e-17`, $\xi = 0.995$, $C(20) = 1.86e-9$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GleasonFrameQuantumProbMathlib.lean`](lean/TopologicalNoneqPhysics/GleasonFrameQuantumProbMathlib.lean) + [`GleasonFrameQuantumProbStandalone.lean`](lean/TopologicalNoneqPhysics/GleasonFrameQuantumProbStandalone.lean) | 16 Mathlib4 / 21 Standalone | Gleason's Theorem ($d \ge 3$ unique Born density-matrix frame functions, exact trace-1 orthogonality), honest $d = 2$ non-Born frame-function counterexample wall ($f_6(\theta) = \cos^2(3\theta)$ satisfies $f(\theta)+f(\theta+\pi/2)=1$ to `3.78e-15` yet departs from any Born state by `sup_gap = 0.500`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PainleveTranscendentIsoMathlib.lean`](lean/TopologicalNoneqPhysics/PainleveTranscendentIsoMathlib.lean) + [`PainleveTranscendentIsoStandalone.lean`](lean/TopologicalNoneqPhysics/PainleveTranscendentIsoStandalone.lean) | 16 Mathlib4 / 21 Standalone | Painlevé II transcendent & Hastings–McLeod threshold (Ablowitz–Segur $\alpha=0.5$ bounded `0.286`, $H'$ err `1.04e-9`; critical $\alpha=1$ matches $\sqrt{-x/2}$ to `0.014`), honest supercritical $\alpha=1.5$ movable simple-pole wall (`1013.2`, `3540x` blowup), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ClebschGordanRacahSpinMathlib.lean`](lean/TopologicalNoneqPhysics/ClebschGordanRacahSpinMathlib.lean) + [`ClebschGordanRacahSpinStandalone.lean`](lean/TopologicalNoneqPhysics/ClebschGordanRacahSpinStandalone.lean) | 16 Mathlib4 / 20 Standalone | $SU(2)$ Clebsch–Gordan unitarity & Casimir diagonalization ($3\times 3 = 1+3+5$: `orth_err = 2.22e-16`, `casimir_err = 1.78e-15`, $\operatorname{Tr}(\mathbf{J}^2) = 36$ err `0.000e0`), honest triangle-forbidden $J = 3$ wall ($J(J+1) = 12$ exceeds max eigenvalue `6` by `6.0000`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -320,6 +326,7 @@ lean lean/TopologicalNoneqPhysics/CalogeroMoserIntegrableStandalone.lean
 lean lean/TopologicalNoneqPhysics/PottsSpinModelTransferStandalone.lean
 lean lean/TopologicalNoneqPhysics/GleasonFrameQuantumProbStandalone.lean
 lean lean/TopologicalNoneqPhysics/PainleveTranscendentIsoStandalone.lean
+lean lean/TopologicalNoneqPhysics/ClebschGordanRacahSpinStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

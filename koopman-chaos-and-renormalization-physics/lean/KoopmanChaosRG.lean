@@ -70,3 +70,5 @@ import KoopmanChaosRG.PesinEntropyLyapunovSrbMathlib
 import KoopmanChaosRG.PesinEntropyLyapunovSrbStandalone
 import KoopmanChaosRG.BetheAnsatzXxzSpinMathlib
 import KoopmanChaosRG.BetheAnsatzXxzSpinStandalone
+import KoopmanChaosRG.TodaLatticeIntegrableMathlib
+import KoopmanChaosRG.TodaLatticeIntegrableStandalone

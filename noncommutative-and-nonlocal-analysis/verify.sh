@@ -78,6 +78,8 @@ LEAN_FILES=(
   "lean/NoncommutativeNonlocal/YangBaxterIntegrableRMatStandalone.lean"
   "lean/NoncommutativeNonlocal/KreinRutmanPositiveConeMathlib.lean"
   "lean/NoncommutativeNonlocal/KreinRutmanPositiveConeStandalone.lean"
+  "lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassMathlib.lean"
+  "lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -141,7 +143,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/NoncommutativeNonlocal/HusimiQFunctionWehrlStandalone.lean"
   "$LEAN_BIN" "lean/NoncommutativeNonlocal/YangBaxterIntegrableRMatStandalone.lean"
   "$LEAN_BIN" "lean/NoncommutativeNonlocal/KreinRutmanPositiveConeStandalone.lean"
-  echo "PASS: all 36 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassStandalone.lean"
+  echo "PASS: all 37 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -157,7 +160,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/noncommutative_and_nonlocal_analysis_target
-  echo "PASS: All 36 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 37 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

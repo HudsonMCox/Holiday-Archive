@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 82 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 41 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 42 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -101,6 +101,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── HilbertTransformKramersStandalone.lean
 │   │   ├── BanachSteinhausUniformMathlib.lean
 │   │   ├── BanachSteinhausUniformStandalone.lean
+│   │   ├── BernsteinMarkovPolyIneqMathlib.lean
+│   │   ├── BernsteinMarkovPolyIneqStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -147,6 +149,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── cesaro_fejer_summability_verifier.rs
 │   │       ├── hilbert_transform_kramers_verifier.rs
 │   │       ├── banach_steinhaus_uniform_verifier.rs
+│   │       ├── bernstein_markov_poly_ineq_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -189,6 +192,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── cesaro_fejer_summability_audit.json
 │   │       ├── hilbert_transform_kramers_audit.json
 │   │       ├── banach_steinhaus_uniform_audit.json
+│   │       ├── bernstein_markov_poly_ineq_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -231,11 +235,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── CESARO_FEJER_SUMMABILITY_SPEC.md
 │   ├── HILBERT_TRANSFORM_KRAMERS_SPEC.md
 │   ├── BANACH_STEINHAUS_UNIFORM_SPEC.md
+│   ├── BERNSTEIN_MARKOV_POLY_INEQ_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (672 Mathlib4 + 871 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (688 Mathlib4 + 891 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -280,6 +285,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`CesaroFejerSummabilityMathlib.lean`](lean/HarmonicFramesPhaseless/CesaroFejerSummabilityMathlib.lean) + [`CesaroFejerSummabilityStandalone.lean`](lean/HarmonicFramesPhaseless/CesaroFejerSummabilityStandalone.lean) | 16 Mathlib4 / 20 Standalone | Fejér–Cesàro non-negative kernel Fourier summability ($K_N \ge 0$, `0.000e0` overshoot, exact $L^1$ unit norm), honest Dirichlet Wilbraham–Gibbs overshoot wall (`+17.93%` ringing, negative kernel lobe `-14.13`, Lebesgue constant `2.6813`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HilbertTransformKramersMathlib.lean`](lean/HarmonicFramesPhaseless/HilbertTransformKramersMathlib.lean) + [`HilbertTransformKramersStandalone.lean`](lean/HarmonicFramesPhaseless/HilbertTransformKramersStandalone.lean) | 16 Mathlib4 / 20 Standalone | Hilbert transform, Hardy $H^2$ causality & Kramers–Kronig dispersion (`iso_err = 7.11e-15`, $\mathcal{H}^2 = -I$ `2.74e-14`, `hardy_neg = 0.000e0`, Lorentzian KK err `2.78e-16`), honest $L^\infty$ indicator jump blowup wall (`9.016x` $\lVert f \rVert_\infty$ at $\delta = 10^{-12}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BanachSteinhausUniformMathlib.lean`](lean/HarmonicFramesPhaseless/BanachSteinhausUniformMathlib.lean) + [`BanachSteinhausUniformStandalone.lean`](lean/HarmonicFramesPhaseless/BanachSteinhausUniformStandalone.lean) | 16 Mathlib4 / 21 Standalone | Banach–Steinhaus uniform boundedness on $C(\mathbb{T})$ (Fejér uniform norm `1` err `7.77e-15` vs Lebesgue growth `2.138 -> 3.799`), honest unbounded-norm Fourier resonance wall ($\lvert S_{512}(f_{512})(0)\rvert = 3.7993$, `100.0%` of $L_{512}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BernsteinMarkovPolyIneqMathlib.lean`](lean/HarmonicFramesPhaseless/BernsteinMarkovPolyIneqMathlib.lean) + [`BernsteinMarkovPolyIneqStandalone.lean`](lean/HarmonicFramesPhaseless/BernsteinMarkovPolyIneqStandalone.lean) | 16 Mathlib4 / 20 Standalone | Bernstein trigonometric (`ratio = 0.536 <= 1`) & Markov Brothers algebraic inequalities ($T_n'(1) = n^2$ across $n=4,8,12,16$ err `0.000e0`), honest boundary $n^2$ wall ($T_{16}'(1) = 256$ beats interior $O(n)$ by exact `16.0x`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -334,6 +340,7 @@ lean lean/HarmonicFramesPhaseless/EspritSubspaceFrequencyStandalone.lean
 lean lean/HarmonicFramesPhaseless/CesaroFejerSummabilityStandalone.lean
 lean lean/HarmonicFramesPhaseless/HilbertTransformKramersStandalone.lean
 lean lean/HarmonicFramesPhaseless/BanachSteinhausUniformStandalone.lean
+lean lean/HarmonicFramesPhaseless/BernsteinMarkovPolyIneqStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

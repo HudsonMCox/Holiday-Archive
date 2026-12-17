@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 72 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 74 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 36 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 37 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -91,6 +91,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── PesinEntropyLyapunovSrbStandalone.lean
 │   │   ├── BetheAnsatzXxzSpinMathlib.lean
 │   │   ├── BetheAnsatzXxzSpinStandalone.lean
+│   │   ├── TodaLatticeIntegrableMathlib.lean
+│   │   ├── TodaLatticeIntegrableStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -132,6 +134,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── anosov_cat_map_mixing_verifier.rs
 │   │       ├── pesin_entropy_lyapunov_srb_verifier.rs
 │   │       ├── bethe_ansatz_xxz_spin_verifier.rs
+│   │       ├── toda_lattice_integrable_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -169,6 +172,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── anosov_cat_map_mixing_audit.json
 │   │       ├── pesin_entropy_lyapunov_srb_audit.json
 │   │       ├── bethe_ansatz_xxz_spin_audit.json
+│   │       ├── toda_lattice_integrable_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -206,11 +210,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── ANOSOV_CAT_MAP_MIXING_SPEC.md
 │   ├── PESIN_ENTROPY_LYAPUNOV_SRB_SPEC.md
 │   ├── BETHE_ANSATZ_XXZ_SPIN_SPEC.md
+│   ├── TODA_LATTICE_INTEGRABLE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (568 Mathlib4 + 763 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (584 Mathlib4 + 784 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -250,6 +255,7 @@ koopman-chaos-and-renormalization-physics/
 | [`AnosovCatMapMixingMathlib.lean`](lean/KoopmanChaosRG/AnosovCatMapMixingMathlib.lean) + [`AnosovCatMapMixingStandalone.lean`](lean/KoopmanChaosRG/AnosovCatMapMixingStandalone.lean) | 16 Mathlib4 / 20 Standalone | Arnold hyperbolic Anosov cat map ($\det=1, \operatorname{tr}=3$, exact Lyapunov $\lambda_+ = 2\ln\varphi$, super-exponential Fourier correlation decay), honest non-hyperbolic parabolic shear wall ($\operatorname{tr}=2$: zero Lyapunov exponent & persistent non-mixing horizontal modes), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PesinEntropyLyapunovSrbMathlib.lean`](lean/KoopmanChaosRG/PesinEntropyLyapunovSrbMathlib.lean) + [`PesinEntropyLyapunovSrbStandalone.lean`](lean/KoopmanChaosRG/PesinEntropyLyapunovSrbStandalone.lean) | 16 Mathlib4 / 20 Standalone | Pesin entropy formula & SRB measures ($SL(2,\mathbb{Z})$ toral $\lambda_+ = \ln(2+\sqrt{3})$ periodic growth err `0.000e0`, skew Bernoulli $h_{\mathrm{KS}}$ err `0.000e0`, variational gap `0.0566`), honest singular saddle Dirac measure wall ($h_{\mathrm{KS}} = 0 < \lambda_+ = 1.3170$, `100%` deficit), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BetheAnsatzXxzSpinMathlib.lean`](lean/KoopmanChaosRG/BetheAnsatzXxzSpinMathlib.lean) + [`BetheAnsatzXxzSpinStandalone.lean`](lean/KoopmanChaosRG/BetheAnsatzXxzSpinStandalone.lean) | 16 Mathlib4 / 20 Standalone | Coordinate Bethe Ansatz on periodic $L=6$ Heisenberg XXX chain ($2$-magnon singlet $E_0 = -(5+\sqrt{5})/2$ err `0.000e0`, excited `1.11e-15`, $P=\pi$ bound state `4.44e-16`), honest frustrated Majumdar–Ghosh $J_2 = 1/2$ wall ($wall_shift = (3-\sqrt{5})/2 = 0.3820$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`TodaLatticeIntegrableMathlib.lean`](lean/KoopmanChaosRG/TodaLatticeIntegrableMathlib.lean) + [`TodaLatticeIntegrableStandalone.lean`](lean/KoopmanChaosRG/TodaLatticeIntegrableStandalone.lean) | 16 Mathlib4 / 21 Standalone | Toda exponential lattice Flaschka Lax pair isospectrality (`eig_drift = 1.60e-13`, $\operatorname{Tr}(L^3)$ `1.27e-13`, `h_drift = 3.65e-13`), honest quartic anharmonic wall ($\varepsilon=0.5$: energy `6.22e-12` while Lax spectrum drifts `0.3568`, `2.29e12x` break), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -299,6 +305,7 @@ lean lean/KoopmanChaosRG/RuelleZetaSymbolicDynStandalone.lean
 lean lean/KoopmanChaosRG/AnosovCatMapMixingStandalone.lean
 lean lean/KoopmanChaosRG/PesinEntropyLyapunovSrbStandalone.lean
 lean lean/KoopmanChaosRG/BetheAnsatzXxzSpinStandalone.lean
+lean lean/KoopmanChaosRG/TodaLatticeIntegrableStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
