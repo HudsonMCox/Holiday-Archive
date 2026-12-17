@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 88 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 90 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 44 numerical verifiers.
+- **Zero external Rust crates** in all 45 numerical verifiers.
 
 ---
 
@@ -107,6 +107,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── WedderburnArtinSimpleStandalone.lean
 │   │   ├── GaloisCorrespondenceS3Mathlib.lean
 │   │   ├── GaloisCorrespondenceS3Standalone.lean
+│   │   ├── GroebnerBuchbergerIdealMathlib.lean
+│   │   ├── GroebnerBuchbergerIdealStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -156,6 +158,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── sylow_p_subgroup_verifier.rs
 │   │       ├── wedderburn_artin_simple_verifier.rs
 │   │       ├── galois_correspondence_s3_verifier.rs
+│   │       ├── groebner_buchberger_ideal_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -201,6 +204,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── sylow_p_subgroup_audit.json
 │   │       ├── wedderburn_artin_simple_audit.json
 │   │       ├── galois_correspondence_s3_audit.json
+│   │       ├── groebner_buchberger_ideal_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -246,11 +250,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── SYLOW_P_SUBGROUP_SPEC.md
 │   ├── WEDDERBURN_ARTIN_SIMPLE_SPEC.md
 │   ├── GALOIS_CORRESPONDENCE_S3_SPEC.md
+│   ├── GROEBNER_BUCHBERGER_IDEAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (588 Mathlib4 + 686 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (598 Mathlib4 + 695 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -298,6 +303,7 @@ sheaf-cohomology-and-homological-coding/
 | [`SylowPSubgroupMathlib.lean`](lean/SheafHomologicalCoding/SylowPSubgroupMathlib.lean) + [`SylowPSubgroupStandalone.lean`](lean/SheafHomologicalCoding/SylowPSubgroupStandalone.lean) | 14 Mathlib4 / 14 Standalone | Sylow $p$-subgroup theorems on $S_4$ ($n_2 = 3, n_3 = 4$, transitive conjugation) and $A_5$ ($n_5 = 6, n_3 = 10$, element partition $1+15+20+24=60$), converse-of-Lagrange $A_4$ boundary (`0` order-6 subgroups across all $\binom{11}{5} = 462$ subsets), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`WedderburnArtinSimpleMathlib.lean`](lean/SheafHomologicalCoding/WedderburnArtinSimpleMathlib.lean) + [`WedderburnArtinSimpleStandalone.lean`](lean/SheafHomologicalCoding/WedderburnArtinSimpleStandalone.lean) | 11 Mathlib4 / 11 Standalone | Wedderburn–Artin semisimple ring decomposition on $\mathbb{R}[S_3] \cong \mathbb{R} \oplus \mathbb{R} \oplus M_2(\mathbb{R})$ (`idem_err = 1.11e-16`, `orth_err = 0.000e0`, `cent_err = 0.000e0`, `traces = [1, 1, 4]`), non-semisimple dual-number Jacobson radical boundary (`rad_norm = 1.0`, `rad_sq = 0.000e0`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GaloisCorrespondenceS3Mathlib.lean`](lean/SheafHomologicalCoding/GaloisCorrespondenceS3Mathlib.lean) + [`GaloisCorrespondenceS3Standalone.lean`](lean/SheafHomologicalCoding/GaloisCorrespondenceS3Standalone.lean) | 9 Mathlib4 / 10 Standalone | Galois fundamental theorem on $\mathbb{Q}(\sqrt[3]{2}, \omega)/\mathbb{Q}$ (exhaustive $S_3$ lattice: `6` subgroups, `3` normal vs `3` non-normal order-2; discriminant $\Delta = -108$ `disc_err = 2.84e-14`), non-normal cubic subfield boundary (`real_aut = 1 < 3`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GroebnerBuchbergerIdealMathlib.lean`](lean/SheafHomologicalCoding/GroebnerBuchbergerIdealMathlib.lean) + [`GroebnerBuchbergerIdealStandalone.lean`](lean/SheafHomologicalCoding/GroebnerBuchbergerIdealStandalone.lean) | 10 Mathlib4 / 9 Standalone | Buchberger's criterion and lexicographic Gröbner basis for the twisted cubic ideal (`gb_size = 4`, all `6/6` S-polynomials reduce to `0`), non-Gröbner raw generator boundary (`raw_rem_terms = 2` unreduced false negative for $y^3 - z^2 \in I$), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -355,6 +361,7 @@ lean lean/SheafHomologicalCoding/VanDerWaerdenApStandalone.lean
 lean lean/SheafHomologicalCoding/SylowPSubgroupStandalone.lean
 lean lean/SheafHomologicalCoding/WedderburnArtinSimpleStandalone.lean
 lean lean/SheafHomologicalCoding/GaloisCorrespondenceS3Standalone.lean
+lean lean/SheafHomologicalCoding/GroebnerBuchbergerIdealStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

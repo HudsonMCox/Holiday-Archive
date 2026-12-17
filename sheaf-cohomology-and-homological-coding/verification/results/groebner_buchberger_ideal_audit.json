@@ -1,0 +1,32 @@
+{
+  "suite": "Buchberger Groebner Basis Criterion and Twisted Cubic Ideal Membership",
+  "module": "GroebnerBuchbergerIdeal",
+  "verifier": "groebner_buchberger_ideal_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_groebner_buchberger_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_twisted_cubic_syzygy_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_non_groebner_rem_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "GROEBNER_BUCHBERGER_PASS gb_size=4 s_pairs=6 nonzero_s=0 raw_rem_terms=2"
+  ]
+}

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 90 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 92 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 45 numerical verifiers.
+- **Zero external Rust crates** in all 46 numerical verifiers.
 
 ---
 
@@ -109,6 +109,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── KruskalMatroidGreedyStandalone.lean
 │   │   ├── MengerVertexConnectivityMathlib.lean
 │   │   ├── MengerVertexConnectivityStandalone.lean
+│   │   ├── TuttePerfectMatchingMathlib.lean
+│   │   ├── TuttePerfectMatchingStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -159,6 +161,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── schur_coloring_sum_verifier.rs
 │   │       ├── kruskal_matroid_greedy_verifier.rs
 │   │       ├── menger_vertex_connectivity_verifier.rs
+│   │       ├── tutte_perfect_matching_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -205,6 +208,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── schur_coloring_sum_audit.json
 │   │       ├── kruskal_matroid_greedy_audit.json
 │   │       ├── menger_vertex_connectivity_audit.json
+│   │       ├── tutte_perfect_matching_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -251,11 +255,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── SCHUR_COLORING_SUM_SPEC.md
 │   ├── KRUSKAL_MATROID_GREEDY_SPEC.md
 │   ├── MENGER_VERTEX_CONNECTIVITY_SPEC.md
+│   ├── TUTTE_PERFECT_MATCHING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (569 Mathlib4 + 674 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (578 Mathlib4 + 683 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -304,6 +309,7 @@ algebraic-optimization-and-tensor-rank/
 | [`SchurColoringSumMathlib.lean`](lean/AlgebraicOptTensorRank/SchurColoringSumMathlib.lean) + [`SchurColoringSumStandalone.lean`](lean/AlgebraicOptTensorRank/SchurColoringSumStandalone.lean) | 12 Mathlib4 / 12 Standalone | Schur's theorem on monochromatic sum-free partitions (exhaustive $S(2) = 4$: `0` valid 2-colorings at $n=5$; symmetry-broken DFS $S(3) = 13$: `0` valid 3-colorings at $n=14$, `3/3` extensions blocked), sharp $S(2)=4$ and $S(3)=13$ sum-free partition witnesses, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KruskalMatroidGreedyMathlib.lean`](lean/AlgebraicOptTensorRank/KruskalMatroidGreedyMathlib.lean) + [`KruskalMatroidGreedyStandalone.lean`](lean/AlgebraicOptTensorRank/KruskalMatroidGreedyStandalone.lean) | 10 Mathlib4 / 10 Standalone | Rado–Edmonds matroid greedy theorem and Kruskal MST (`mst_kruskal = mst_brute = 16` across `100` spanning trees; `384/384` $K_4$ basis-exchange checks with `0` viols), non-matroid $P_4$ matching suboptimality boundary (`greedy = 6` vs `opt = 8`, ratio `4/3`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MengerVertexConnectivityMathlib.lean`](lean/AlgebraicOptTensorRank/MengerVertexConnectivityMathlib.lean) + [`MengerVertexConnectivityStandalone.lean`](lean/AlgebraicOptTensorRank/MengerVertexConnectivityStandalone.lean) | 9 Mathlib4 / 9 Standalone | Menger's graph connectivity theorem (octahedron $K_{2,2,2}$ $\kappa = 4 = \text{min cut}$; Petersen graph `30/30` non-adjacent pairs $\kappa = 3$, `0` viols), bowtie Whitney separation boundary (`kappa = 1 < lambda = 2`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`TuttePerfectMatchingMathlib.lean`](lean/AlgebraicOptTensorRank/TuttePerfectMatchingMathlib.lean) + [`TuttePerfectMatchingStandalone.lean`](lean/AlgebraicOptTensorRank/TuttePerfectMatchingStandalone.lean) | 9 Mathlib4 / 9 Standalone | Tutte's 1-factor perfect matching theorem (prism $Y_3$ `0/64` violations, $\nu = 3$; Petersen graph `0/1024` violations, $\nu = 5$), bridged claw-of-triangles Berge–Tutte barrier (`deficiency = 2`, $\nu = 4 < 5$), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -362,6 +368,7 @@ lean lean/AlgebraicOptTensorRank/PolyaBurnsideEnumStandalone.lean
 lean lean/AlgebraicOptTensorRank/SchurColoringSumStandalone.lean
 lean lean/AlgebraicOptTensorRank/KruskalMatroidGreedyStandalone.lean
 lean lean/AlgebraicOptTensorRank/MengerVertexConnectivityStandalone.lean
+lean lean/AlgebraicOptTensorRank/TuttePerfectMatchingStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

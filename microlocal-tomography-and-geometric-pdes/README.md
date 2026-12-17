@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 86 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 42 numerical verifiers.
+- **Zero external Rust crates** in all 43 numerical verifiers.
 
 ---
 
@@ -103,6 +103,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── SobolevMorreyEmbedStandalone.lean
 │   │   ├── RellichKondrachovCompactMathlib.lean
 │   │   ├── RellichKondrachovCompactStandalone.lean
+│   │   ├── KornElasticityStrainMathlib.lean
+│   │   ├── KornElasticityStrainStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -150,6 +152,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── arzela_ascoli_compact_verifier.rs
 │   │       ├── sobolev_morrey_embed_verifier.rs
 │   │       ├── rellich_kondrachov_compact_verifier.rs
+│   │       ├── korn_elasticity_strain_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -193,6 +196,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── arzela_ascoli_compact_audit.json
 │   │       ├── sobolev_morrey_embed_audit.json
 │   │       ├── rellich_kondrachov_compact_audit.json
+│   │       ├── korn_elasticity_strain_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -236,11 +240,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── ARZELA_ASCOLI_COMPACT_SPEC.md
 │   ├── SOBOLEV_MORREY_EMBED_SPEC.md
 │   ├── RELLICH_KONDRACHOV_COMPACT_SPEC.md
+│   ├── KORN_ELASTICITY_STRAIN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (507 Mathlib4 + 619 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (517 Mathlib4 + 628 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -286,6 +291,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`ArzelaAscoliCompactMathlib.lean`](lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactMathlib.lean) + [`ArzelaAscoliCompactStandalone.lean`](lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactStandalone.lean) | 9 Mathlib4 / 8 Standalone | Arzelà–Ascoli equicontinuity compactness criterion on $C([0,1])$ (uniformly Lipschitz family $f_n(x) = \frac{n}{n+1}\sin(2x)$, `lip_viols = 0`, `unif_ratio = 91.00x`), non-equicontinuous $g_n(x) = x^n$ boundary counterexample ($\lVert g_{2n} - g_n \rVert_\infty = 1/4$, `err = 2.78e-17`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SobolevMorreyEmbedMathlib.lean`](lean/MicrolocalGeometricPDEs/SobolevMorreyEmbedMathlib.lean) + [`SobolevMorreyEmbedStandalone.lean`](lean/MicrolocalGeometricPDEs/SobolevMorreyEmbedStandalone.lean) | 10 Mathlib4 / 9 Standalone | 1D Sobolev–Morrey embedding $H^1([0,1]) \hookrightarrow C^{0,1/2}([0,1])$ (sharp tent saturation `tent_poinc_err = 0.000e0`, `tent_morrey_err = 0.000e0`), critical 2D radial $H^1$ boundary $u(r) = \ln(\ln(1/r))$ ($d2_energy = 3.1102 < \pi$, `d2_err = 1.57e-11`, unbounded at $r \to 0^+$), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RellichKondrachovCompactMathlib.lean`](lean/MicrolocalGeometricPDEs/RellichKondrachovCompactMathlib.lean) + [`RellichKondrachovCompactStandalone.lean`](lean/MicrolocalGeometricPDEs/RellichKondrachovCompactStandalone.lean) | 10 Mathlib4 / 9 Standalone | Rellich–Kondrachov compact embedding $H^1_0([0,\pi]) \hookrightarrow L^2([0,\pi])$ (Dirichlet sine expansion `l2_err = 3.20e-14`, `h1_err = 2.12e-10`, tail $N=50$ `3.25e-9 <= 3.97e-3`), non-compact $\mathbb{R}$ translating bump boundary (`bump_l2_err = 9.99e-16`, `escape_sep = 0.866025`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KornElasticityStrainMathlib.lean`](lean/MicrolocalGeometricPDEs/KornElasticityStrainMathlib.lean) + [`KornElasticityStrainStandalone.lean`](lean/MicrolocalGeometricPDEs/KornElasticityStrainStandalone.lean) | 10 Mathlib4 / 9 Standalone | Korn's first inequality in linear elasticity on $H^1_0([0,\pi]^2)$ (exact identity $2\lVert \varepsilon \rVert^2 = \lVert \nabla u \rVert^2 + \lVert \nabla\cdot u \rVert^2$: `id_err1 = 5.68e-14`, sharp `ratio1 = 1.000000`, compressible `ratio2 = 1.772727`), unclamped rigid-rotation boundary (`rot_eps = 0.000e0`, `rot_grad = 2.0`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -341,6 +347,7 @@ lean lean/MicrolocalGeometricPDEs/HopfBifurcationLimitStandalone.lean
 lean lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SobolevMorreyEmbedStandalone.lean
 lean lean/MicrolocalGeometricPDEs/RellichKondrachovCompactStandalone.lean
+lean lean/MicrolocalGeometricPDEs/KornElasticityStrainStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

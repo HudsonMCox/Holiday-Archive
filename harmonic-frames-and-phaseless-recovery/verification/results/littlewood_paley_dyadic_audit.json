@@ -1,0 +1,32 @@
+{
+  "suite": "Littlewood-Paley Dyadic Square Function Equivalence and Single-Mode Slicing Boundary",
+  "module": "LittlewoodPaleyDyadic",
+  "verifier": "littlewood_paley_dyadic_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_littlewood_paley_l2_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_dyadic_shell_orth_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_dirichlet_single_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "LITTLEWOOD_PALEY_PASS recon_err=2.176e-14 parseval_err=1.332e-15 l4_ratio=1.2038 single_blowup=2.1324"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "suite": "Tutte 1-Factor Perfect Matching Theorem and Berge-Tutte Odd-Component Barrier",
+  "module": "TuttePerfectMatching",
+  "verifier": "tutte_perfect_matching_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_tutte_1factor_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_berge_deficiency_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_claw_triangles_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "TUTTE_MATCHING_PASS prism_viols=0 prism_mm=3 pet_viols=0 pet_mm=5 claw_def=2 claw_mm=4"
+  ]
+}

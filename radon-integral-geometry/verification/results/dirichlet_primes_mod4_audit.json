@@ -1,0 +1,32 @@
+{
+  "suite": "Dirichlet Theorem on Primes mod 4, L(1, chi_4) = pi/4, and Non-Coprime Boundary",
+  "module": "DirichletPrimesMod4",
+  "verifier": "dirichlet_primes_mod4_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_dirichlet_mod4_char_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_leibniz_l1_series_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_noncoprime_mod2_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "DIRICHLET_MOD4_PASS l1_err=2.220e-16 pi_1=4783 pi_3=4808 ratio=0.994800 noncoprime_mod2=1 mod0=0"
+  ]
+}

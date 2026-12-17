@@ -1,0 +1,32 @@
+{
+  "suite": "Hewitt-Savage 0-1 Law, Random Walk Recurrence, and Non-Symmetric Event Boundary",
+  "module": "HewittSavageSymmetry",
+  "verifier": "hewitt_savage_symmetry_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_hewitt_savage_sym_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_walk_recurrence_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_nonsym_transpos_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "HEWITT_SAVAGE_PASS u10_err=0.000e0 stirling_rel=1.250e-4 no_ret12=924 p_ret1000=0.982161 nonsym_pe=0.5000 sym_defect=0.2500"
+  ]
+}

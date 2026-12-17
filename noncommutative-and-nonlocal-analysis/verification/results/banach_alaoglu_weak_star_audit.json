@@ -1,0 +1,32 @@
+{
+  "suite": "Banach-Alaoglu Weak-* Compactness and Strong-Norm Non-Compactness Boundary",
+  "module": "BanachAlaogluWeakStar",
+  "verifier": "banach_alaoglu_weak_star_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_banach_alaoglu_wstar_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_l1_linf_duality_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_strong_norm_sep_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "BANACH_ALAOGLU_PASS duality_viols=0 wstar_x2=5.960e-8 wstar_x3=3.815e-6 pairs=2016 strong_sep=1.000000"
+  ]
+}

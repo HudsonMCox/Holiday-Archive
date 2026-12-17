@@ -1,0 +1,32 @@
+{
+  "suite": "Liouville Hamiltonian Phase-Space Volume Preservation and Dissipative Contraction",
+  "module": "LiouvilleHamiltonianFlow",
+  "verifier": "liouville_hamiltonian_flow_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_liouville_symplectic_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_verlet_shear_det_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_dissipative_div_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "LIOUVILLE_FLOW_PASS det_err=2.220e-16 symp_area_rel=1.122e-6 damp_ratio=0.135335 damp_err=9.393e-10"
+  ]
+}

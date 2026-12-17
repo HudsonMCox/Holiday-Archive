@@ -1,0 +1,32 @@
+{
+  "suite": "Korn First Inequality in Linear Elasticity and Rigid-Rotation Boundary",
+  "module": "KornElasticityStrain",
+  "verifier": "korn_elasticity_strain_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_korn_strain_tensor_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_elastic_sym_decomp_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_rigid_rotation_ker_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "KORN_ELASTICITY_PASS id_err1=5.684e-14 id_err2=7.958e-13 ratio1=1.000000 ratio2=1.772727 rot_grad=2.0000 rot_eps=0.000e0"
+  ]
+}
