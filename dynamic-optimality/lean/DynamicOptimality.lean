@@ -7,3 +7,4 @@ import DynamicOptimality.SkylinePotentialTelescope
 import DynamicOptimality.SynthesizedSkylineCartesianPotential
 import DynamicOptimality.OuterEnvelopeCockedPotential
 import DynamicOptimality.SymmetricValleyEnvelopePotential
+import DynamicOptimality.UnifiedValleyPotential

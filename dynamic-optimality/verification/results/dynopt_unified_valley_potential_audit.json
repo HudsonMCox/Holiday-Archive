@@ -1,0 +1,89 @@
+{
+  "module": "UnifiedValleyPotential.lean",
+  "unified_potential_formula": "Phi_Unified(t) = EnvCocked(t) + DistinctValEnvY(t)",
+  "piece2_t2b_law": "2 * t2b(t) - 6 * w2(t) + Delta_DistinctValEnvY(t) <= 1",
+  "piece3_channel_mechanism": "t2a = out_h + kill_h + surv_h with surv_h <= 4 * w2(t)",
+  "unified_row_law_cw5": "(t2a(t) + t2b(t)) - 5 * w2(t) + Delta_Phi_Unified(t) <= 2",
+  "unified_row_law_cw6": "(t2a(t) + t2b(t)) - 6 * w2(t) + Delta_Phi_Unified(t) <= 2",
+  "sos_certificates": [
+    {
+      "name": "unified_t2a_t2b_coupling_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 423879057,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "t2a_three_channel_decomp_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 1088016598818,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "t2a_three_channel_cw4_sufficient_condition",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2a_survived_channel_zero_excess_implies_bounded",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_dvy_row_bound_cw3",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_dvy_global_telescope_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_real_half_scaled_global_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "unified_potential_nonneg",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "unified_sum_of_piece2_and_piece3_cw7",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "unified_row_telescope_cw5_global_extra",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "unified_row_telescope_cw6_global_extra",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "unified_greedy_14x_dynamic_optimality_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "unified_greedy_16x_dynamic_optimality_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "unified_greedy_18x_split_assembly_reduction",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}
