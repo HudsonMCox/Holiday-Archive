@@ -1,0 +1,7 @@
+[package]
+name = "p_vs_np_verifiers"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency Pure-Rust exact F_101, F_2, FWHT, and Jacobi-SVD verifiers for P vs NP sub-frontiers"
+
+[dependencies]

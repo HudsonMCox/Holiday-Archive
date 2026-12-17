@@ -1,0 +1,19 @@
+name = "p_vs_np"
+version = "1.0.0"
+keywords = ["math", "complexity-theory", "p-vs-np", "vp-vs-vnp", "tc0", "circuit-complexity"]
+defaultTargets = ["PvsNP"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "PvsNP"
+srcDir = "lean"
