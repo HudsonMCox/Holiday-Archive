@@ -1,0 +1,91 @@
+{
+  "module": "DirectionalRadonDescent.lean",
+  "mechanism": "Directional Three-Grid flip partition (w3 = w3_R2L + w3_L2R) + finite scale descent + cross-direction flip conservation",
+  "adaptive_discovery": {
+    "winning_family": "RationalConservation",
+    "mse": 6.30121319e-09,
+    "refutations": 1,
+    "lean_verified": true
+  },
+  "sos_certificates": [
+    {
+      "name": "directional_descent_coercivity_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 31618581720,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "flip_conservation_balance_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 549294510,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "three_grid_directional_partition",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "preflipper_strict_scale_descent",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "preflipper_finest_scale_no_integer",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "preflipper_case2a_left_gap_pos",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "flip_conservation_left_t2b",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "flip_conservation_two_sided_t2b",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "opposite_scale_matching_with_w2",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "directional_conservation_phi2_row_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "directional_conservation_greedy_20x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_single_grid_t2b_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_one_directional_without_conservation",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_t2b_source_strict_monotonicity",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}
