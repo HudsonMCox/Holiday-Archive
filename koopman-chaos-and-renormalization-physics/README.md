@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 48 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 24 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -67,6 +67,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── DuffingHomoclinicMelnikovStandalone.lean
 │   │   ├── HenonMapStrangeAttractorMathlib.lean
 │   │   ├── HenonMapStrangeAttractorStandalone.lean
+│   │   ├── LaplaceBeltramiHeatKernelMathlib.lean
+│   │   ├── LaplaceBeltramiHeatKernelStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -96,6 +98,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── sharkovsky_period3_verifier.rs
 │   │       ├── duffing_homoclinic_melnikov_verifier.rs
 │   │       ├── henon_attractor_dissipative_verifier.rs
+│   │       ├── heat_kernel_weyl_asymptotics_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -121,6 +124,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── sharkovsky_period3_audit.json
 │   │       ├── duffing_homoclinic_melnikov_audit.json
 │   │       ├── henon_attractor_dissipative_audit.json
+│   │       ├── heat_kernel_weyl_asymptotics_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -146,11 +150,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── LOGISTIC_BIFURCATION_SHARKOVSKY_SPEC.md
 │   ├── DUFFING_HOMOCLINIC_MELNIKOV_SPEC.md
 │   ├── HENON_MAP_STRANGE_ATTRACTOR_SPEC.md
+│   ├── LAPLACE_BELTRAMI_HEAT_KERNEL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (376 Mathlib4 + 520 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (392 Mathlib4 + 541 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -178,6 +183,7 @@ koopman-chaos-and-renormalization-physics/
 | [`LogisticBifurcationSharkovskyMathlib.lean`](lean/KoopmanChaosRG/LogisticBifurcationSharkovskyMathlib.lean) + [`LogisticBifurcationSharkovskyStandalone.lean`](lean/KoopmanChaosRG/LogisticBifurcationSharkovskyStandalone.lean) | 14 Mathlib4 / 21 Standalone | Li–Yorke / Sharkovsky period-3 chaos ($r=3.83 > 1+\sqrt{8}$ stable cycle $\lvert \text{mult}\rvert=0.330<1$, err `0.000e0`) & Ulam–von Neumann $r=4$ conjugacy ($\sin^2(k\pi/7)$ err `2.22e-16`, $\lambda = \ln 2$ err `1.31e-6`), honest sub-critical $r=3.2 < r_c$ non-existence wall ($\min\rvertf^3(x)-x\rvert = 0.052 > 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DuffingHomoclinicMelnikovMathlib.lean`](lean/KoopmanChaosRG/DuffingHomoclinicMelnikovMathlib.lean) + [`DuffingHomoclinicMelnikovStandalone.lean`](lean/KoopmanChaosRG/DuffingHomoclinicMelnikovStandalone.lean) | 15 Mathlib4 / 21 Standalone | Duffing double-well homoclinic separatrix ($H(x_0,v_0) \equiv 0$ err `2.22e-16`), Melnikov damping ($4/3$ err `1.11e-15`) & forcing ($\sqrt{2}\pi\,\mathrm{sech}(\pi/2)$ err `4.44e-16`) integrals & Smale horseshoe threshold $\gamma_c = 0.3765$, honest sub-threshold $\gamma=0.2 < \gamma_c$ wall ($\max M(t_0) = -0.313 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HenonMapStrangeAttractorMathlib.lean`](lean/KoopmanChaosRG/HenonMapStrangeAttractorMathlib.lean) + [`HenonMapStrangeAttractorStandalone.lean`](lean/KoopmanChaosRG/HenonMapStrangeAttractorStandalone.lean) | 12 Mathlib4 / 21 Standalone | Hénon 2D dissipative diffeomorphism ($a=1.4, b=0.3$, `det J = -0.3` err `0.000e0`, exact inverse `5.27e-16`, Liouville sum $\lambda_1+\lambda_2 = \ln 0.3$ err `6.88e-15`, $D_{\mathrm{KY}} = 1.258$), honest basin-escape (`|x_5| > 1e12` from $(2,0)$) & conservative $b=1$ walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`LaplaceBeltramiHeatKernelMathlib.lean`](lean/KoopmanChaosRG/LaplaceBeltramiHeatKernelMathlib.lean) + [`LaplaceBeltramiHeatKernelStandalone.lean`](lean/KoopmanChaosRG/LaplaceBeltramiHeatKernelStandalone.lean) | 16 Mathlib4 / 21 Standalone | 2D torus Laplace–Beltrami heat-kernel trace $Z(t)$, Jacobi–Poisson modular inversion & Weyl short-time law ($t \to 0^+$ err `< 1e-12`, Weyl counting `N(10000) = 31417` vs $10000\pi$, rel err `3.42e-5`), honest long-time zero-mode topological floor wall ($Z(10) = 1.000182 \ge b_0 = 1$ vs Weyl `0.314159`, `68.6%` breakdown), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -215,6 +221,7 @@ lean lean/KoopmanChaosRG/FloquetMathieuParametricResStandalone.lean
 lean lean/KoopmanChaosRG/LogisticBifurcationSharkovskyStandalone.lean
 lean lean/KoopmanChaosRG/DuffingHomoclinicMelnikovStandalone.lean
 lean lean/KoopmanChaosRG/HenonMapStrangeAttractorStandalone.lean
+lean lean/KoopmanChaosRG/LaplaceBeltramiHeatKernelStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

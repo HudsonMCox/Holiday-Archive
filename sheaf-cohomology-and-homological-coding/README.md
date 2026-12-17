@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 54 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 58 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 27 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 29 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -73,6 +73,10 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── TutteDeletionContractionMatroidStandalone.lean
 │   │   ├── KunnethProductCohomologyMathlib.lean
 │   │   ├── KunnethProductCohomologyStandalone.lean
+│   │   ├── SimplicialCupProductCohomologyMathlib.lean
+│   │   ├── SimplicialCupProductCohomologyStandalone.lean
+│   │   ├── MorseInequalitiesHandlebodyMathlib.lean
+│   │   ├── MorseInequalitiesHandlebodyStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -105,6 +109,8 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── mayer_vietoris_cohomology_verifier.rs
 │   │       ├── tutte_deletion_contraction_verifier.rs
 │   │       ├── kunneth_product_cohomology_verifier.rs
+│   │       ├── simplicial_cup_product_verifier.rs
+│   │       ├── morse_inequalities_torus_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -133,6 +139,8 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── mayer_vietoris_cohomology_audit.json
 │   │       ├── tutte_deletion_contraction_audit.json
 │   │       ├── kunneth_product_cohomology_audit.json
+│   │       ├── simplicial_cup_product_audit.json
+│   │       ├── morse_inequalities_torus_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -161,11 +169,13 @@ sheaf-cohomology-and-homological-coding/
 │   ├── DE_RHAM_MAYER_VIETORIS_COHOMOLOGY_SPEC.md
 │   ├── TUTTE_DELETION_CONTRACTION_MATROID_SPEC.md
 │   ├── KUNNETH_PRODUCT_COHOMOLOGY_SPEC.md
+│   ├── SIMPLICIAL_CUP_PRODUCT_COHOMOLOGY_SPEC.md
+│   ├── MORSE_INEQUALITIES_HANDLEBODY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (451 Mathlib4 + 595 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (483 Mathlib4 + 637 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -196,6 +206,8 @@ sheaf-cohomology-and-homological-coding/
 | [`DeRhamMayerVietorisCohomologyMathlib.lean`](lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyMathlib.lean) + [`DeRhamMayerVietorisCohomologyStandalone.lean`](lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Simplicial Mayer–Vietoris long exact sequence & exact integer chain-complex Betti gluing on $S^2$ (`(1,0,1)`, $\chi=2$) and $T^2$ (`(1,2,1)`, $\chi=0$, $\partial_1\partial_2 = 0$, `MV_chi_err = 0`), honest missing-connecting-$\delta$ naive additive gluing wall (misses $b_2(S^2)=1$ & $b_2(T^2)=1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TutteDeletionContractionMatroidMathlib.lean`](lean/SheafHomologicalCoding/TutteDeletionContractionMatroidMathlib.lean) + [`TutteDeletionContractionMatroidStandalone.lean`](lean/SheafHomologicalCoding/TutteDeletionContractionMatroidStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact integer Tutte polynomial deletion–contraction & matroid specializations on self-dual $K_4$ (`0/36` grid mismatches, `16` Cayley trees, `38` forests, `24` acyclic orientations, $P_{K_4}(3)=0, P_{K_4}(4)=24$), honest bridge-recursion ($P_4$ err `9`) & non-self-dual diamond ($24 \ne 14$, gap `10`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KunnethProductCohomologyMathlib.lean`](lean/SheafHomologicalCoding/KunnethProductCohomologyMathlib.lean) + [`KunnethProductCohomologyStandalone.lean`](lean/SheafHomologicalCoding/KunnethProductCohomologyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Künneth product cohomology over $\mathbb{Q}$ & Poincaré polynomial multiplication across $T^2, T^3, S^2\times S^1, S^2\times S^2, T^2\times S^2$ (exact Euler multiplicativity & Poincaré duality), honest integral $\mathbb{Z}$-torsion wall ($\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/2,\mathbb{Z}/2)=\mathbb{Z}/2$ in $H_3(\mathbb{R}P^2 \times \mathbb{R}P^2; \mathbb{Z})$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SimplicialCupProductCohomologyMathlib.lean`](lean/SheafHomologicalCoding/SimplicialCupProductCohomologyMathlib.lean) + [`SimplicialCupProductCohomologyStandalone.lean`](lean/SheafHomologicalCoding/SimplicialCupProductCohomologyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact integer Alexander–Whitney simplicial cup product on triangulated $T^2$ ($\partial_2[T^2]=0, \delta\alpha=\delta\beta=0$, graded-commutative $\langle \alpha \smile \beta, [T^2] \rangle = +1 = -\langle \beta \smile \alpha, [T^2] \rangle$, $\det = +1$), honest Betti-degenerate wedge $S^2 \vee S^1 \vee S^1$ wall (same `(1,2,1)` Betti yet $\det = 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`MorseInequalitiesHandlebodyMathlib.lean`](lean/SheafHomologicalCoding/MorseInequalitiesHandlebodyMathlib.lean) + [`MorseInequalitiesHandlebodyStandalone.lean`](lean/SheafHomologicalCoding/MorseInequalitiesHandlebodyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Morse theory on standing 2-torus $T^2$ (`4` non-degenerate critical points `c = (1, 2, 1)`, Euler `1 - 2 + 1 = 0`, grad err `4.90e-16`, exact Hessian determinants `+4, -2, +4`) & strong Morse polynomial $(2+2t)-(1+t) = 1(1+t)$ on $S^1$, honest degenerate monkey-saddle $x^3 - 3xy^2$ wall ($\det H = 0$, `6` alternating valleys vs `4`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -236,6 +248,8 @@ lean lean/SheafHomologicalCoding/MinkowskiWeylPolytopeFarkasStandalone.lean
 lean lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyStandalone.lean
 lean lean/SheafHomologicalCoding/TutteDeletionContractionMatroidStandalone.lean
 lean lean/SheafHomologicalCoding/KunnethProductCohomologyStandalone.lean
+lean lean/SheafHomologicalCoding/SimplicialCupProductCohomologyStandalone.lean
+lean lean/SheafHomologicalCoding/MorseInequalitiesHandlebodyStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
