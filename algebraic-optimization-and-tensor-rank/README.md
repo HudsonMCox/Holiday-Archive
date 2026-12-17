@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 58 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 60 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 29 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 30 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -77,6 +77,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── KarushKuhnTuckerQpStandalone.lean
 │   │   ├── LegendreFenchelMoreauEnvelopeMathlib.lean
 │   │   ├── LegendreFenchelMoreauEnvelopeStandalone.lean
+│   │   ├── KreinMilmanExtremePointsMathlib.lean
+│   │   ├── KreinMilmanExtremePointsStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -111,6 +113,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── svd_eckart_young_verifier.rs
 │   │       ├── karush_kuhn_tucker_qp_verifier.rs
 │   │       ├── legendre_fenchel_moreau_verifier.rs
+│   │       ├── krein_milman_extreme_points_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -141,6 +144,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── svd_eckart_young_audit.json
 │   │       ├── karush_kuhn_tucker_qp_audit.json
 │   │       ├── legendre_fenchel_moreau_audit.json
+│   │       ├── krein_milman_extreme_points_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -171,11 +175,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── SVD_ECKART_YOUNG_SPEC.md
 │   ├── KARUSH_KUHN_TUCKER_QP_SPEC.md
 │   ├── LEGENDRE_FENCHEL_MOREAU_SPEC.md
+│   ├── KREIN_MILMAN_EXTREME_POINTS_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (480 Mathlib4 + 632 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (496 Mathlib4 + 653 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -208,6 +213,7 @@ algebraic-optimization-and-tensor-rank/
 | [`SvdEckartYoungLowRankMathlib.lean`](lean/AlgebraicOptTensorRank/SvdEckartYoungLowRankMathlib.lean) + [`SvdEckartYoungLowRankStandalone.lean`](lean/AlgebraicOptTensorRank/SvdEckartYoungLowRankStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact SVD Eckart–Young–Mirsky optimal low-rank approximation in Frobenius & spectral norms ($\lVert A - A_k \rVert_F^2 = \sum_{i>k} \sigma_i^2$, $\lVert A - A_k \rVert_2 = \sigma_{k+1}$), honest suboptimal non-SVD rank-$k$ projection wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KarushKuhnTuckerQpMathlib.lean`](lean/AlgebraicOptTensorRank/KarushKuhnTuckerQpMathlib.lean) + [`KarushKuhnTuckerQpStandalone.lean`](lean/AlgebraicOptTensorRank/KarushKuhnTuckerQpStandalone.lean) | 14 Mathlib4 / 21 Standalone | Convex QP Karush–Kuhn–Tucker (`KKT`) stationarity, complementary slackness & exact Slater strong duality ($p^{\ast} = d^{\ast} = 2$ at $(2, 1), \lambda^{\ast} = 2$), honest non-convex $-x^2$ stationary saddle/local-max trap wall (`gap = 1.0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LegendreFenchelMoreauEnvelopeMathlib.lean`](lean/AlgebraicOptTensorRank/LegendreFenchelMoreauEnvelopeMathlib.lean) + [`LegendreFenchelMoreauEnvelopeStandalone.lean`](lean/AlgebraicOptTensorRank/LegendreFenchelMoreauEnvelopeStandalone.lean) | 13 Mathlib4 / 21 Standalone | Exact Moreau decomposition & Huber envelope identity (`0.000e0` err, `0/10,201` firm non-expansiveness viol), honest non-convex double-well $(x^2 - 1)^2$ wall (Fenchel biconjugate gap `1.0` at $x = 0$, multi-valued prox jump $\sqrt{2} = 1.4142$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KreinMilmanExtremePointsMathlib.lean`](lean/AlgebraicOptTensorRank/KreinMilmanExtremePointsMathlib.lean) + [`KreinMilmanExtremePointsStandalone.lean`](lean/AlgebraicOptTensorRank/KreinMilmanExtremePointsStandalone.lean) | 16 Mathlib4 / 21 Standalone | Krein–Milman hull recovery (`2.776e-17`) & Bauer Maximum Principle on 3D octahedron (`0/1,561` viol, exact vertex max `8.59`, strict interior gap `1.25`), honest non-compact $(0, 1)$ empty-extreme-set & disk interior convex-minimum (`0` vs `1`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -250,6 +256,7 @@ lean lean/AlgebraicOptTensorRank/BellmanOptimalControlLqrStandalone.lean
 lean lean/AlgebraicOptTensorRank/SvdEckartYoungLowRankStandalone.lean
 lean lean/AlgebraicOptTensorRank/KarushKuhnTuckerQpStandalone.lean
 lean lean/AlgebraicOptTensorRank/LegendreFenchelMoreauEnvelopeStandalone.lean
+lean lean/AlgebraicOptTensorRank/KreinMilmanExtremePointsStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

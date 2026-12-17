@@ -58,6 +58,8 @@ LEAN_FILES=(
   "lean/HarmonicFramesPhaseless/KramersKronigHilbertStandalone.lean"
   "lean/HarmonicFramesPhaseless/GaussLucasMardenZerosMathlib.lean"
   "lean/HarmonicFramesPhaseless/GaussLucasMardenZerosStandalone.lean"
+  "lean/HarmonicFramesPhaseless/PaleyWienerSincSamplingMathlib.lean"
+  "lean/HarmonicFramesPhaseless/PaleyWienerSincSamplingStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -111,7 +113,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/HarmonicFramesPhaseless/GramSchmidtCgsMgsStandalone.lean"
   "$LEAN_BIN" "lean/HarmonicFramesPhaseless/KramersKronigHilbertStandalone.lean"
   "$LEAN_BIN" "lean/HarmonicFramesPhaseless/GaussLucasMardenZerosStandalone.lean"
-  echo "PASS: all 26 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/HarmonicFramesPhaseless/PaleyWienerSincSamplingStandalone.lean"
+  echo "PASS: all 27 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -127,7 +130,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/harmonic_frames_and_phaseless_recovery_target
-  echo "PASS: All 26 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 27 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
