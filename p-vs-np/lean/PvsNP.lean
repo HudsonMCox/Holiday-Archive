@@ -14,6 +14,7 @@ import PvsNP.Front1_VPvsVNP.Round6_SingPencilOrderK
 import PvsNP.Front1_VPvsVNP.Round7_ExactGrenetM15
 import PvsNP.Front1_VPvsVNP.Round8_UniversalLeftKernel
 import PvsNP.Front1_VPvsVNP.Round9_UnconditionalM25
+import PvsNP.Front1_VPvsVNP.Round10_AtkinsonLloydDepadded
 import PvsNP.Front2_NEXPvsTC0.Round1_WeightDichotomy
 import PvsNP.Front2_NEXPvsTC0.Round2_RegularMaj2Barrier
 import PvsNP.Front2_NEXPvsTC0.Round3_WilliamsCappNewman
