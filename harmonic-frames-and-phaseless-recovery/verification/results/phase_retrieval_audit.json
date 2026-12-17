@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "round": 3,
   "timestamp_utc": "2026-12-17T05:46:03Z",
   "status": {
@@ -1470,7 +1470,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1487,7 +1487,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1504,7 +1504,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1521,7 +1521,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1538,7 +1538,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1555,7 +1555,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1572,7 +1572,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1589,7 +1589,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1606,7 +1606,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1623,7 +1623,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1640,7 +1640,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1657,7 +1657,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1674,7 +1674,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }
@@ -1691,7 +1691,7 @@
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
           "ast_bridge_lean_code": "",
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152,
           "tokens_seen_by_core": 0
         }

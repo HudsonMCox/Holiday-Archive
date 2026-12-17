@@ -72,4 +72,4 @@ lake build
 
 ## Exact Scientific Scope & Detailed Dossiers
 
-Full derivations, counterexample disproofs, Gojo active-discovery logs, and head-to-head Rust `-O` benchmark tables are documented in [`docs/`](docs/).
+Full derivations, counterexample disproofs, Holiday active-discovery logs, and head-to-head Rust `-O` benchmark tables are documented in [`docs/`](docs/).

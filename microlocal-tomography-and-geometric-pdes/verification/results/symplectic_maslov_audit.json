@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "timestamp": "2026-12-17T06:45:54Z",
   "stage1_oracle_baseline": {
     "kepler_10k": {
@@ -1753,76 +1753,76 @@
       "conjecture": "theorem symplectic_drift_preserves_j (h : \u211d) : (1 * 1 - h * 0 = 1) \u2227 (1 * 0 - 0 * 1 = 0) \u2227 (1 * 1 - 0 * h = 1)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 96
     },
     "t02_symplectic_kick_preserves_j": {
       "conjecture": "theorem symplectic_kick_preserves_j (k : \u211d) : (1 * 1 - 0 * (-k) = 1) \u2227 (1 * 0 - (-k) * 0 = 0)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 97
     },
     "t03_sp2_composition_closure": {
       "conjecture": "theorem sp2_composition_closure (a1 b1 c1 d1 a2 b2 c2 d2 : \u211d) (h1 : a1 * d1 - b1 * c1 = 1) (h2 : a2 * d2 - b2 * c2 = 1) : (a1 * a2 + b1 * c2) * (c1 * b2 + d1 * d2) - (a1 * b2 + b1 * d2) * (c1 * a2 + d1 * c2) = 1",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 98
     },
     "t04_stormer_verlet_exact_symplectic_det": {
       "conjecture": "theorem stormer_verlet_exact_symplectic_det (h k : \u211d) : (1 - h * k / 2) * (1 - h * k / 2) - h * (-k * (1 - h * k / 4)) = 1",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 99
     },
     "t05_implicit_midpoint_quadratic_hamiltonian_conservation": {
       "conjecture": "theorem implicit_midpoint_quadratic_hamiltonian_conservation (q0 p0 q1 p1 h w : \u211d) (hq : q1 - q0 = h * (p0 + p1) / 2) (hp : p1 - p0 = -h * w ^ 2 * (q0 + q1) / 2) : p1 ^ 2 + w ^ 2 * q1 ^ 2 = p0 ^ 2 + w ^ 2 * q0 ^ 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 100
     },
     "t06_cayley_explicit_quadratic_energy_conservation": {
       "conjecture": "theorem cayley_explicit_quadratic_energy_conservation (q p h w : \u211d) : (-h * w ^ 2 * q + (1 - h ^ 2 * w ^ 2 / 4) * p) ^ 2 + w ^ 2 * ((1 - h ^ 2 * w ^ 2 / 4) * q + h * p) ^ 2 = (1 + h ^ 2 * w ^ 2 / 4) ^ 2 * (p ^ 2 + w ^ 2 * q ^ 2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
     },
     "t07_yoshida4_coefficient_sum_and_cubic_cancel": {
       "conjecture": "theorem yoshida4_coefficient_sum_and_cubic_cancel (c : \u211d) (hc : c ^ 3 = 2) : (2 * 1 + (-c) = 2 - c) \u2227 (2 * (1 : \u211d) ^ 3 + (-c) ^ 3 = 0)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 101
     },
     "t08_kepler_drift_exact_angular_momentum": {
       "conjecture": "theorem kepler_drift_exact_angular_momentum (qx qy px py h : \u211d) : (qx + h * px) * py - (qy + h * py) * px = qx * py - qy * px",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 102
     },
     "t09_kepler_central_kick_exact_angular_momentum": {
       "conjecture": "theorem kepler_central_kick_exact_angular_momentum (qx qy px py mu : \u211d) : qx * (py - mu * qy) - qy * (px - mu * qx) = qx * py - qy * px",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 103
     },
     "t10_multisymplectic_preissmann_box_conservation": {
       "conjecture": "theorem multisymplectic_preissmann_box_conservation (du0 dv0 du1 dv1 dw0 dw1 dx dt : \u211d) (hv : (dv1 - dv0) * dx = (dw1 - dw0) * dt) : (dv1 - dv0) * dx - (dw1 - dw0) * dt = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 104
     },
     "t11_fold_caustic_generating_func_first_hasDerivAt": {
       "conjecture": "theorem fold_caustic_generating_func_first_hasDerivAt (x p : \u211d) : HasDerivAt (fun s : \u211d => s ^ 3 / 3 - x * s) (p ^ 2 - x) p",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 105
     },
     "t12_fold_caustic_hessian_second_hasDerivAt": {
@@ -1836,14 +1836,14 @@
       "conjecture": "theorem fold_caustic_degeneracy_iff_origin (x p : \u211d) (hstat : p ^ 2 - x = 0) (hdeg : 2 * p = 0) : p = 0 \u2227 x = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 106
     },
     "t14_maslov_airy_turning_point_inflection": {
       "conjecture": "theorem maslov_airy_turning_point_inflection (k x psi d2psi : \u211d) (hairy : d2psi + k ^ 2 * x * psi = 0) (hcaustic : x = 0) : d2psi = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 107
     },
     "t15_explicit_euler_symplectic_area_inflation": {
@@ -1857,7 +1857,7 @@
       "conjecture": "theorem canonical_poisson_bracket_antisymmetry (fq fp gq gp : \u211d) : (fq * gp - fp * gq) + (gq * fp - gp * fq) = 0 \u2227 (fq * fp - fp * fq = 0)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 108
     },
     "t17_FALSE_explicit_euler_area_preserving_disproof": {

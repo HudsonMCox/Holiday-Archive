@@ -5,7 +5,7 @@
 //    vs Random MC SW (L = 120) vs Tiled 2x4D 24-Cell on 8D cross-correlated heavy-tail & multimodal tensors.
 // 3. Exact K-Marginal Unbalanced Radon-WFR Barycenter (O(K L N log N)) vs Naive Linear Blending
 //    & Balanced Barycenter on disoccluded multi-frame radiance / multi-head KV merging.
-// 4. Exact WFR Cone-Geodesic Trajectory [t, r(t), dr/dt] & [t, x(t), dx/dt] for Gojo LagrangianExtractorV18!
+// 4. Exact WFR Cone-Geodesic Trajectory [t, r(t), dr/dt] & [t, x(t), dx/dt] for Holiday LagrangianExtractorV18!
 //
 // Compile: rustc -O verification/src/bin/wfr_e8_barycenter_oracle.rs -o verification/src/bin/wfr_e8_barycenter_oracle
 

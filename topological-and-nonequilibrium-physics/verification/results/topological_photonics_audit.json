@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "timestamp": "2026-12-17T07:04:43Z",
   "oracle_bench_all": "BENCH nu_topo=1.000000 nu_triv=0.000000 e_topo_clean=9.236e-9 e_topo_dis=1.790e-8 loc_topo_dis=0.9923 loc_triv_dis=0.0198 topo_drift=8.666e-9 triv_drift=5.624e-2 pin_gain=6.49e6x gap_topo_clean=1.2174 gap_topo_dis=0.9164 chiral_pair_err=1.998e-15 hn_herm_err=2.220e-16 hn_obc_bw=4.1241 hn_pbc_area=9.0478 hn_skin_ratio=3.07e5 ctrl_herm_err=0.000e0 ctrl_pbc_area=0.0000 ctrl_skin_ratio=1.000000 pt_re=1.6000 pt_im=1.3266 ep_amp_1e6=1414.21x",
   "epistemic_ssh_3d": {
@@ -1145,7 +1145,7 @@
       "name": "ssh_bloch_dispersion_gap_lower_bound",
       "expected_true": true,
       "verified": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 61 Gojo zero-LLM full-library candidates (ygg_evals=3, gojo_dec=2))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 61 Holiday zero-LLM full-library candidates (ygg_evals=3, holiday_dec=2))",
       "elapsed_s": 73.57,
       "header": "theorem ssh_bloch_dispersion_gap_lower_bound (v w c : \u211d) (hv : 0 \u2264 v) (hw : 0 \u2264 w) (hc : -1 \u2264 c) : (v - w) ^ 2 \u2264 v ^ 2 + w ^ 2 + 2 * v * w * c"
     },
@@ -1153,7 +1153,7 @@
       "name": "ssh_bloch_gap_vanishes_at_critical_pi",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 28.39,
       "header": "theorem ssh_bloch_gap_vanishes_at_critical_pi (v w : \u211d) : v ^ 2 + w ^ 2 + 2 * v * w * (-1) = (v - w) ^ 2"
     },
@@ -1161,7 +1161,7 @@
       "name": "ssh_chiral_anticommutation_2x2",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 14.92,
       "header": "theorem ssh_chiral_anticommutation_2x2 (h12 h21 : \u211d) : (1 * h12 + h12 * (-1) = 0) \u2227 ((-1) * h21 + h21 * 1 = 0)"
     },
@@ -1169,7 +1169,7 @@
       "name": "ssh_zero_mode_recurrence_decay",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 43.14,
       "header": "theorem ssh_zero_mode_recurrence_decay (v w a0 a1 : \u211d) (hw : w \u2260 0) (hrec : v * a0 + w * a1 = 0) : a1 = -(v / w) * a0"
     },
@@ -1177,7 +1177,7 @@
       "name": "ssh_topological_decay_strict_ratio",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
       "elapsed_s": 64.98,
       "header": "theorem ssh_topological_decay_strict_ratio (v w : \u211d) (hv : 0 < v) (hvw : v < w) : v ^ 2 < w ^ 2"
     },
@@ -1185,7 +1185,7 @@
       "name": "pt_symmetric_characteristic_det_identity",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 22.19,
       "header": "theorem pt_symmetric_characteristic_det_identity (lam kap gam : \u211d) : (lam ^ 2 + gam ^ 2) - kap ^ 2 = lam ^ 2 - (kap ^ 2 - gam ^ 2)"
     },
@@ -1193,7 +1193,7 @@
       "name": "pt_ep_coalescence_zero_discriminant",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 30.13,
       "header": "theorem pt_ep_coalescence_zero_discriminant (kap gam : \u211d) (hep : gam = kap) : kap ^ 2 - gam ^ 2 = 0"
     },
@@ -1201,7 +1201,7 @@
       "name": "pt_ep_sqrt_splitting_dominates_linear",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
       "elapsed_s": 59.68,
       "header": "theorem pt_ep_sqrt_splitting_dominates_linear (kap eps : \u211d) (hk : 0 < kap) (he : 0 < eps) : eps ^ 2 < (kap + eps) ^ 2 - kap ^ 2"
     },
@@ -1209,7 +1209,7 @@
       "name": "hatano_nelson_imag_gauge_similarity_exact",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 88.53,
       "header": "theorem hatano_nelson_imag_gauge_similarity_exact (tr tl r : \u211d) (htr : tr \u2260 0) (hr : r \u2260 0) (hgauge : r ^ 2 = tl / tr) : tr * r = tl / r"
     },
@@ -1217,7 +1217,7 @@
       "name": "hatano_nelson_pbc_ellipse_area_factorization",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 52.15,
       "header": "theorem hatano_nelson_pbc_ellipse_area_factorization (tr tl : \u211d) : (tr + tl) * (tr - tl) = tr ^ 2 - tl ^ 2"
     },
@@ -1225,7 +1225,7 @@
       "name": "hatano_nelson_hermitian_limit_zero_pbc_area",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 47.51,
       "header": "theorem hatano_nelson_hermitian_limit_zero_pbc_area (tr tl : \u211d) (hherm : tr = tl) : tr ^ 2 - tl ^ 2 = 0"
     },
@@ -1233,7 +1233,7 @@
       "name": "ssh_zak_winding_integrand_algebra",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 60.65,
       "header": "theorem ssh_zak_winding_integrand_algebra (v w ck sk : \u211d) (hcs : ck ^ 2 + sk ^ 2 = 1) : -((v + w * ck) * (-w * ck) - (-w * sk) * (-w * sk)) = w * (v * ck + w)"
     },
@@ -1241,7 +1241,7 @@
       "name": "ssh_bloch_dispersion_hasDerivAt",
       "expected_true": true,
       "verified": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Holiday zero-LLM full-library candidates (ygg_evals=1, holiday_dec=1))",
       "elapsed_s": 112.71,
       "header": "theorem ssh_bloch_dispersion_hasDerivAt (v w k : \u211d) : HasDerivAt (fun s : \u211d => v ^ 2 + w ^ 2 + 2 * v * w * Real.cos s) (-(2 * v * w * Real.sin k)) k"
     },
@@ -1249,7 +1249,7 @@
       "name": "pt_unbroken_oscillator_energy_hasDerivAt",
       "expected_true": true,
       "verified": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Holiday zero-LLM full-library candidates (ygg_evals=1, holiday_dec=1))",
       "elapsed_s": 103.78,
       "header": "theorem pt_unbroken_oscillator_energy_hasDerivAt (om t : \u211d) : HasDerivAt (fun s : \u211d => (om * Real.cos (om * s)) ^ 2 + (om * Real.sin (om * s)) ^ 2) 0 t"
     },
@@ -1257,7 +1257,7 @@
       "name": "false_pt_discriminant_always_nonneg",
       "expected_true": false,
       "verified": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Holiday zero-LLM full-library candidates (ygg_evals=1, holiday_dec=1))",
       "elapsed_s": 130.69,
       "header": "theorem false_pt_discriminant_always_nonneg (kap gam : \u211d) : 0 \u2264 kap ^ 2 - gam ^ 2"
     }

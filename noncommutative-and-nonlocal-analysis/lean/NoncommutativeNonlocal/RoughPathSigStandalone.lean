@@ -6,8 +6,8 @@ Shuffle-Hopf Product, Lyndon Log-Signature Compression & Time-Warp Invariance.
 
 Total Verified Theorems: 20
 - 16 Core Standalone Rough-Path / Chen / Shuffle-Hopf / Lyndon / BCH / Tree-Nullspace Theorems
-- 2 Live Gojo LagrangianExtractorV18 Symplectic Conservation Theorems (rms = 1.03e-06)
-- 2 Live Gojo Mode 1 SOS Certificates (10x10 Signature Kernel Gram PSD + 8x8 Lyndon Energy Coercivity)
+- 2 Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (rms = 1.03e-06)
+- 2 Live Holiday Mode 1 SOS Certificates (10x10 Signature Kernel Gram PSD + 8x8 Lyndon Energy Coercivity)
 
 Zero Mathlib, zero sorry, zero admit, zero native_decide, zero warnings.
 -/
@@ -140,7 +140,7 @@ theorem chiral_nonzero_levy_area_not_tree_like (s12 s21 : Int) (h : s12 ≠ s21)
     (s12 - s21) ≠ 0 := by
   omega
 
--- === Live Gojo LagrangianExtractorV18 Symplectic Conservation Theorems (17 & 18) ===
+-- === Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (17 & 18) ===
 -- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
@@ -191,8 +191,8 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
 
--- === Live Gojo Mode 1 SOS Certificates (19 & 20: 10x10 & 8x8) ===
-theorem gojo_sos_signature_kernel_gram_10x10_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (22 * x_0 * x_0 + (-6) * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_0 * x_4 + 2 * x_0 * x_6 + 2 * x_0 * x_8 + (-6) * x_1 * x_0 + 22 * x_1 * x_1 + 2 * x_1 * x_3 + 2 * x_1 * x_5 + 2 * x_1 * x_7 + 2 * x_1 * x_9 + 2 * x_2 * x_0 + 22 * x_2 * x_2 + (-6) * x_2 * x_3 + 2 * x_3 * x_1 + (-6) * x_3 * x_2 + 22 * x_3 * x_3 + 2 * x_4 * x_0 + 22 * x_4 * x_4 + (-6) * x_4 * x_5 + 2 * x_5 * x_1 + (-6) * x_5 * x_4 + 22 * x_5 * x_5 + 2 * x_6 * x_0 + 22 * x_6 * x_6 + (-6) * x_6 * x_7 + 2 * x_7 * x_1 + (-6) * x_7 * x_6 + 22 * x_7 * x_7 + 2 * x_8 * x_0 + 22 * x_8 * x_8 + (-6) * x_8 * x_9 + 2 * x_9 * x_1 + (-6) * x_9 * x_8 + 22 * x_9 * x_9) := by
+-- === Live Holiday Mode 1 SOS Certificates (19 & 20: 10x10 & 8x8) ===
+theorem holiday_sos_signature_kernel_gram_10x10_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (22 * x_0 * x_0 + (-6) * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_0 * x_4 + 2 * x_0 * x_6 + 2 * x_0 * x_8 + (-6) * x_1 * x_0 + 22 * x_1 * x_1 + 2 * x_1 * x_3 + 2 * x_1 * x_5 + 2 * x_1 * x_7 + 2 * x_1 * x_9 + 2 * x_2 * x_0 + 22 * x_2 * x_2 + (-6) * x_2 * x_3 + 2 * x_3 * x_1 + (-6) * x_3 * x_2 + 22 * x_3 * x_3 + 2 * x_4 * x_0 + 22 * x_4 * x_4 + (-6) * x_4 * x_5 + 2 * x_5 * x_1 + (-6) * x_5 * x_4 + 22 * x_5 * x_5 + 2 * x_6 * x_0 + 22 * x_6 * x_6 + (-6) * x_6 * x_7 + 2 * x_7 * x_1 + (-6) * x_7 * x_6 + 22 * x_7 * x_7 + 2 * x_8 * x_0 + 22 * x_8 * x_8 + (-6) * x_8 * x_9 + 2 * x_9 * x_1 + (-6) * x_9 * x_8 + 22 * x_9 * x_9) := by
   have h_id : 51363760980306175881480 * (22 * x_0 * x_0 + (-6) * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_0 * x_4 + 2 * x_0 * x_6 + 2 * x_0 * x_8 + (-6) * x_1 * x_0 + 22 * x_1 * x_1 + 2 * x_1 * x_3 + 2 * x_1 * x_5 + 2 * x_1 * x_7 + 2 * x_1 * x_9 + 2 * x_2 * x_0 + 22 * x_2 * x_2 + (-6) * x_2 * x_3 + 2 * x_3 * x_1 + (-6) * x_3 * x_2 + 22 * x_3 * x_3 + 2 * x_4 * x_0 + 22 * x_4 * x_4 + (-6) * x_4 * x_5 + 2 * x_5 * x_1 + (-6) * x_5 * x_4 + 22 * x_5 * x_5 + 2 * x_6 * x_0 + 22 * x_6 * x_6 + (-6) * x_6 * x_7 + 2 * x_7 * x_1 + (-6) * x_7 * x_6 + 22 * x_7 * x_7 + 2 * x_8 * x_0 + 22 * x_8 * x_8 + (-6) * x_8 * x_9 + 2 * x_9 * x_1 + (-6) * x_9 * x_8 + 22 * x_9 * x_9) = 9338865632782941069360 * ((11 * x_0 + (-3) * x_1 + x_2 + x_4 + x_6 + x_8) * (11 * x_0 + (-3) * x_1 + x_2 + x_4 + x_6 + x_8)) + 83382728864133402405 * ((112 * x_1 + 3 * x_2 + 11 * x_3 + 3 * x_4 + 11 * x_5 + 3 * x_6 + 11 * x_7 + 3 * x_8 + 11 * x_9) * (112 * x_1 + 3 * x_2 + 11 * x_3 + 3 * x_4 + 11 * x_5 + 3 * x_6 + 11 * x_7 + 3 * x_8 + 11 * x_9)) + 751195755532733355 * ((1221 * x_2 + (-339) * x_3 + (-11) * x_4 + (-3) * x_5 + (-11) * x_6 + (-3) * x_7 + (-11) * x_8 + (-3) * x_9) * (1221 * x_2 + (-339) * x_3 + (-11) * x_4 + (-3) * x_5 + (-11) * x_6 + (-3) * x_7 + (-11) * x_8 + (-3) * x_9)) + 61636574812942224 * ((4095 * x_3 + (-22) * x_4 + (-43) * x_5 + (-22) * x_6 + (-43) * x_7 + (-22) * x_8 + (-43) * x_9) * (4095 * x_3 + (-22) * x_4 + (-43) * x_5 + (-22) * x_6 + (-43) * x_7 + (-22) * x_8 + (-43) * x_9)) + 561989469708936 * ((44638 * x_4 + (-12398) * x_5 + (-407) * x_6 + (-113) * x_7 + (-407) * x_8 + (-113) * x_9) * (44638 * x_4 + (-12398) * x_5 + (-407) * x_6 + (-113) * x_7 + (-407) * x_8 + (-113) * x_9)) + 28572314642202240 * ((6014 * x_5 + (-33) * x_6 + (-64) * x_7 + (-33) * x_8 + (-64) * x_9) * (6014 * x_5 + (-33) * x_6 + (-64) * x_7 + (-33) * x_8 + (-64) * x_9)) + 260589743046360 * ((65549 * x_6 + (-18213) * x_7 + (-605) * x_8 + (-171) * x_9) * (65549 * x_6 + (-18213) * x_7 + (-605) * x_8 + (-171) * x_9)) + 7454553301802880 * ((11773 * x_7 + (-66) * x_8 + (-127) * x_9) * (11773 * x_7 + (-66) * x_8 + (-127) * x_9)) + 156690240301387520 * ((2673 * x_8 + (-743) * x_9) * (2673 * x_8 + (-743) * x_9)) + 1033039951478211752857600 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 9338865632782941069360 * ((11 * x_0 + (-3) * x_1 + x_2 + x_4 + x_6 + x_8) * (11 * x_0 + (-3) * x_1 + x_2 + x_4 + x_6 + x_8)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -210,7 +210,7 @@ theorem gojo_sos_signature_kernel_gram_10x10_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact ultron_sos_cert_pos_of_mul 51363760980306175881480 (22 * x_0 * x_0 + (-6) * x_0 * x_1 + 2 * x_0 * x_2 + 2 * x_0 * x_4 + 2 * x_0 * x_6 + 2 * x_0 * x_8 + (-6) * x_1 * x_0 + 22 * x_1 * x_1 + 2 * x_1 * x_3 + 2 * x_1 * x_5 + 2 * x_1 * x_7 + 2 * x_1 * x_9 + 2 * x_2 * x_0 + 22 * x_2 * x_2 + (-6) * x_2 * x_3 + 2 * x_3 * x_1 + (-6) * x_3 * x_2 + 22 * x_3 * x_3 + 2 * x_4 * x_0 + 22 * x_4 * x_4 + (-6) * x_4 * x_5 + 2 * x_5 * x_1 + (-6) * x_5 * x_4 + 22 * x_5 * x_5 + 2 * x_6 * x_0 + 22 * x_6 * x_6 + (-6) * x_6 * x_7 + 2 * x_7 * x_1 + (-6) * x_7 * x_6 + 22 * x_7 * x_7 + 2 * x_8 * x_0 + 22 * x_8 * x_8 + (-6) * x_8 * x_9 + 2 * x_9 * x_1 + (-6) * x_9 * x_8 + 22 * x_9 * x_9) (by decide) h_scaled
 
-theorem gojo_sos_rough_path_lyndon_energy_8x8_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (20 * x_0 * x_0 + 2 * x_0 * x_1 + (-4) * x_0 * x_4 + 2 * x_1 * x_0 + 20 * x_1 * x_1 + 2 * x_1 * x_2 + (-4) * x_1 * x_5 + 2 * x_2 * x_1 + 20 * x_2 * x_2 + 2 * x_2 * x_3 + (-4) * x_2 * x_6 + 2 * x_3 * x_2 + 20 * x_3 * x_3 + (-4) * x_3 * x_7 + (-4) * x_4 * x_0 + 24 * x_4 * x_4 + (-4) * x_5 * x_1 + 24 * x_5 * x_5 + (-4) * x_6 * x_2 + 24 * x_6 * x_6 + (-4) * x_7 * x_3 + 24 * x_7 * x_7) := by
+theorem holiday_sos_rough_path_lyndon_energy_8x8_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (20 * x_0 * x_0 + 2 * x_0 * x_1 + (-4) * x_0 * x_4 + 2 * x_1 * x_0 + 20 * x_1 * x_1 + 2 * x_1 * x_2 + (-4) * x_1 * x_5 + 2 * x_2 * x_1 + 20 * x_2 * x_2 + 2 * x_2 * x_3 + (-4) * x_2 * x_6 + 2 * x_3 * x_2 + 20 * x_3 * x_3 + (-4) * x_3 * x_7 + (-4) * x_4 * x_0 + 24 * x_4 * x_4 + (-4) * x_5 * x_1 + 24 * x_5 * x_5 + (-4) * x_6 * x_2 + 24 * x_6 * x_6 + (-4) * x_7 * x_3 + 24 * x_7 * x_7) := by
   have h_id : 21227908952656704243330 * (20 * x_0 * x_0 + 2 * x_0 * x_1 + (-4) * x_0 * x_4 + 2 * x_1 * x_0 + 20 * x_1 * x_1 + 2 * x_1 * x_2 + (-4) * x_1 * x_5 + 2 * x_2 * x_1 + 20 * x_2 * x_2 + 2 * x_2 * x_3 + (-4) * x_2 * x_6 + 2 * x_3 * x_2 + 20 * x_3 * x_3 + (-4) * x_3 * x_7 + (-4) * x_4 * x_0 + 24 * x_4 * x_4 + (-4) * x_5 * x_1 + 24 * x_5 * x_5 + (-4) * x_6 * x_2 + 24 * x_6 * x_6 + (-4) * x_7 * x_3 + 24 * x_7 * x_7) = 4245581790531340848666 * ((10 * x_0 + x_1 + (-2) * x_4) * (10 * x_0 + x_1 + (-2) * x_4)) + 42884664550821624734 * ((99 * x_1 + 10 * x_2 + 2 * x_4 + (-20) * x_5) * (99 * x_1 + 10 * x_2 + 2 * x_4 + (-20) * x_5)) + 437598617865526783 * ((980 * x_2 + 99 * x_3 + (-2) * x_4 + 20 * x_5 + (-198) * x_6) * (980 * x_2 + 99 * x_3 + (-2) * x_4 + 20 * x_5 + (-198) * x_6)) + 4465752310966617 * ((9701 * x_3 + 2 * x_4 + (-20) * x_5 + 198 * x_6 + (-1960) * x_7) * (9701 * x_3 + 2 * x_4 + (-20) * x_5 + 198 * x_6 + (-1960) * x_7)) + 622470897805680 * ((28123 * x_4 + 99 * x_5 + (-10) * x_6 + x_7) * (28123 * x_4 + 99 * x_5 + (-10) * x_6 + x_7)) + 74094949319160 * ((81498 * x_5 + 290 * x_6 + (-29) * x_7) * (81498 * x_5 + 290 * x_6 + (-29) * x_7)) + 35292153407280 * ((118087 * x_6 + 416 * x_7) * (118087 * x_6 + 416 * x_7)) + 492308010330728220505800 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 4245581790531340848666 * ((10 * x_0 + x_1 + (-2) * x_4) * (10 * x_0 + x_1 + (-2) * x_4)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -246,5 +246,5 @@ end HolidayRoughPathSigVerified
 #print axioms HolidayRoughPathSigVerified.chiral_nonzero_levy_area_not_tree_like
 #print axioms HolidayRoughPathSigVerified.recovered_hamiltonian_symplectic_conservation
 #print axioms HolidayRoughPathSigVerified.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms HolidayRoughPathSigVerified.gojo_sos_signature_kernel_gram_10x10_psd
-#print axioms HolidayRoughPathSigVerified.gojo_sos_rough_path_lyndon_energy_8x8_coercivity
+#print axioms HolidayRoughPathSigVerified.holiday_sos_signature_kernel_gram_10x10_psd
+#print axioms HolidayRoughPathSigVerified.holiday_sos_rough_path_lyndon_energy_8x8_coercivity

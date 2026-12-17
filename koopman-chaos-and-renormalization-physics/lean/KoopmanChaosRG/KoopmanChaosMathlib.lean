@@ -30,12 +30,12 @@ import Mathlib.Tactic
 open scoped BigOperators
 
 /-!
-# GojoKoopmanChaosMaster.lean
+# HolidayKoopmanChaosMasterMathlib.lean
 Master Mathlib4 Verification Suite for Continuous-Spectrum Koopman-Perron-Frobenius
 Operator Theory, Christoffel-Darboux Spectral Measure Projections & Energy-Conserving
 Chaotic Linearization (Strictly Zero Twistor Theory).
 
-Live Gojo (`127.0.0.1:8808`, `tokens_seen_by_core = 0`) Certifications:
+Live Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Certifications:
 - 18 live-proved Mode 2 Zero-LLM Lean 4 + Mathlib4 theorems
 - 1 live kernel-verified Mode 2 counterexample disproof (`false_spurious_edmd_zero_resdmd_disproof`)
 - 4 live `LagrangianExtractorV18` auto-synthesized symplectic conservation theorems
@@ -46,7 +46,7 @@ Live Gojo (`127.0.0.1:8808`, `tokens_seen_by_core = 0`) Certifications:
   * `6x6` mpEDMD Unitary Metric Gram (`6` SOS terms, `err = 0.0`)
 -/
 
-namespace GojoKoopmanChaosMaster
+namespace HolidayKoopmanChaosMasterMathlib
 
 private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
@@ -71,16 +71,16 @@ private theorem ultron_sos_cert_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 <= m 
     | inr hq0 => omega
 
 -- ============================================================================
--- PART I: Live Gojo Mode 2 Zero-LLM Lean 4 + Mathlib4 Theorems (18 Proved + 1 Disproof)
+-- PART I: Live Holiday Mode 2 Zero-LLM Lean 4 + Mathlib4 Theorems (18 Proved + 1 Disproof)
 -- ============================================================================
 
-/-- 1. Live Gojo Mode 2 Verified: Koopman Composition Linearity & Multiplicative Homomorphism. -/
+/-- 1. Live Holiday Mode 2 Verified: Koopman Composition Linearity & Multiplicative Homomorphism. -/
 theorem koopman_composition_homomorphism {α : Type*} (T : α → α) (f g : α → ℝ) (a b : ℝ) (x : α) :
     ((fun y => (a * f y + b * g y)) (T x) = a * f (T x) + b * g (T x)) ∧
     ((fun y => f y * g y) (T x) = f (T x) * g (T x)) := by
   aesop
 
-/-- 2. Live Gojo Mode 2 Verified: Measure-Preserving Bijection Unitarity on 4-State Ensemble. -/
+/-- 2. Live Holiday Mode 2 Verified: Measure-Preserving Bijection Unitarity on 4-State Ensemble. -/
 theorem koopman_measure_preserving_perm_unitarity (f0 f1 f2 f3 g0 g1 g2 g3 : ℝ) :
     (f1 ^ 2 + f2 ^ 2 + f3 ^ 2 + f0 ^ 2 = f0 ^ 2 + f1 ^ 2 + f2 ^ 2 + f3 ^ 2) ∧
     (f1 * g1 + f2 * g2 + f3 * g3 + f0 * g0 = f0 * g0 + f1 * g1 + f2 * g2 + f3 * g3) := by
@@ -88,25 +88,25 @@ theorem koopman_measure_preserving_perm_unitarity (f0 f1 f2 f3 g0 g1 g2 g3 : ℝ
   · linarith
   · linarith
 
-/-- 3. Live Gojo Mode 2 Verified: Exact Real ResDMD Residual Quadratic Expansion. -/
+/-- 3. Live Holiday Mode 2 Verified: Exact Real ResDMD Residual Quadratic Expansion. -/
 theorem resdmd_exact_residual_expansion (k1 k2 g1 g2 lam : ℝ) :
     (k1 - lam * g1) ^ 2 + (k2 - lam * g2) ^ 2 =
     (k1 ^ 2 + k2 ^ 2) - 2 * lam * (k1 * g1 + k2 * g2) + lam ^ 2 * (g1 ^ 2 + g2 ^ 2) := by
   ring
 
-/-- 4. Live Gojo Mode 2 Verified: Exact ResDMD Residual Nonnegativity. -/
+/-- 4. Live Holiday Mode 2 Verified: Exact ResDMD Residual Nonnegativity. -/
 theorem resdmd_residual_nonneg (k1 k2 g1 g2 lam : ℝ) :
     0 ≤ (k1 - lam * g1) ^ 2 + (k2 - lam * g2) ^ 2 := by
   positivity
 
-/-- 5. Live Gojo Mode 2 Verified: Exact Complex ResDMD Pseudospectrum Identity. -/
+/-- 5. Live Holiday Mode 2 Verified: Exact Complex ResDMD Pseudospectrum Identity. -/
 theorem resdmd_complex_pseudospectrum_identity (kr ki gr gi lr li : ℝ) :
     (kr - (lr * gr - li * gi)) ^ 2 + (ki - (lr * gi + li * gr)) ^ 2 =
     (kr ^ 2 + ki ^ 2) - 2 * lr * (kr * gr + ki * gi) - 2 * li * (ki * gr - kr * gi) +
     (lr ^ 2 + li ^ 2) * (gr ^ 2 + gi ^ 2) := by
   ring
 
-/-- 6. Live Gojo Mode 2 Verified: Exact Galerkin-Pythagorean ResDMD Decomposition.
+/-- 6. Live Holiday Mode 2 Verified: Exact Galerkin-Pythagorean ResDMD Decomposition.
     Even when a Galerkin EDMD eigenpair has zero projected residual (p = lam*g),
     its true infinite-dimensional ResDMD residual equals the orthogonal leakage ||q||^2. -/
 theorem resdmd_galerkin_pythagorean_decomposition (p1 p2 q1 q2 g1 g2 lam : ℝ)
@@ -115,30 +115,30 @@ theorem resdmd_galerkin_pythagorean_decomposition (p1 p2 q1 q2 g1 g2 lam : ℝ)
     ((p1 - lam * g1) ^ 2 + (p2 - lam * g2) ^ 2) + (q1 ^ 2 + q2 ^ 2) := by
   grind
 
-/-- 7. Live Gojo Mode 2 Verified: Exact Cayley-Unitary Norm Conservation for (I-A)^-1 (I+A). -/
+/-- 7. Live Holiday Mode 2 Verified: Exact Cayley-Unitary Norm Conservation for (I-A)^-1 (I+A). -/
 theorem cayley_unitary_norm_conservation (a x y : ℝ) (hden : 1 + a ^ 2 ≠ 0) :
     (((1 - a ^ 2) / (1 + a ^ 2)) * x - ((2 * a) / (1 + a ^ 2)) * y) ^ 2 +
     (((2 * a) / (1 + a ^ 2)) * x + ((1 - a ^ 2) / (1 + a ^ 2)) * y) ^ 2 = x ^ 2 + y ^ 2 := by
   field_simp; ring
 
-/-- 8. Live Gojo Mode 2 Verified: Implicit Skew-Generator Cayley Isometry Identity. -/
+/-- 8. Live Holiday Mode 2 Verified: Implicit Skew-Generator Cayley Isometry Identity. -/
 theorem cayley_skew_generator_isometry (x1 x2 y1 y2 a : ℝ)
     (h1 : y1 - (-a * y2) = x1 + (-a * x2)) (h2 : y2 - (a * y1) = x2 + (a * x1)) :
     y1 ^ 2 + y2 ^ 2 = x1 ^ 2 + x2 ^ 2 := by
   grind
 
-/-- 9. Live Gojo Mode 2 Verified: Christoffel-Darboux Diagonal Kernel Positivity over Finset.range. -/
+/-- 9. Live Holiday Mode 2 Verified: Christoffel-Darboux Diagonal Kernel Positivity over Finset.range. -/
 theorem christoffel_darboux_kernel_positivity (n : ℕ) (pr pi : ℕ → ℝ) :
     0 ≤ ∑ k ∈ Finset.range (n + 1), ((pr k) ^ 2 + (pi k) ^ 2) := by
   positivity
 
-/-- 10. Live Gojo Mode 2 Verified: Christoffel-Darboux Reproducing Kernel Lagrange Identity. -/
+/-- 10. Live Holiday Mode 2 Verified: Christoffel-Darboux Reproducing Kernel Lagrange Identity. -/
 theorem christoffel_darboux_reproducing_lagrange (p0 p1 p2 q0 q1 q2 : ℝ) :
     (p0 ^ 2 + p1 ^ 2 + p2 ^ 2) * (q0 ^ 2 + q1 ^ 2 + q2 ^ 2) - (p0 * q0 + p1 * q1 + p2 * q2) ^ 2 =
     (p0 * q1 - p1 * q0) ^ 2 + (p0 * q2 - p2 * q0) ^ 2 + (p1 * q2 - p2 * q1) ^ 2 := by
   ring
 
-/-- 11. Live Gojo Mode 2 Verified: Christoffel-Darboux Atomic Mass Monotone Upper Bound. -/
+/-- 11. Live Holiday Mode 2 Verified: Christoffel-Darboux Atomic Mass Monotone Upper Bound. -/
 theorem christoffel_darboux_atomic_mass_upper_bound (k0 tail : ℝ)
     (hk0 : 0 < k0) (htail : 0 ≤ tail) :
     k0 ≤ k0 + tail ∧ 0 < k0 + tail := by
@@ -146,7 +146,7 @@ theorem christoffel_darboux_atomic_mass_upper_bound (k0 tail : ℝ)
   · linarith
   · linarith
 
-/-- 12. Live Gojo Mode 2 Verified: Szego-Verblunsky OPUC Recurrence Energy Contraction. -/
+/-- 12. Live Holiday Mode 2 Verified: Szego-Verblunsky OPUC Recurrence Energy Contraction. -/
 theorem szego_verblunsky_opuc_recurrence_pos (ar ai rho2 : ℝ)
     (hrho : 0 ≤ rho2) (hschur : ar ^ 2 + ai ^ 2 ≤ 1) :
     0 ≤ (1 - (ar ^ 2 + ai ^ 2)) * rho2 ∧ (1 - (ar ^ 2 + ai ^ 2)) * rho2 ≤ rho2 := by
@@ -154,29 +154,29 @@ theorem szego_verblunsky_opuc_recurrence_pos (ar ai rho2 : ℝ)
   · nlinarith
   · nlinarith
 
-/-- 13. Live Gojo Mode 2 Verified: Perron-Frobenius / Koopman Adjoint Duality <K f, g> = <f, P g>. -/
+/-- 13. Live Holiday Mode 2 Verified: Perron-Frobenius / Koopman Adjoint Duality <K f, g> = <f, P g>. -/
 theorem perron_frobenius_koopman_adjoint_duality (k11 k12 k21 k22 f1 f2 g1 g2 : ℝ) :
     (k11 * f1 + k12 * f2) * g1 + (k21 * f1 + k22 * f2) * g2 =
     f1 * (k11 * g1 + k21 * g2) + f2 * (k12 * g1 + k22 * g2) := by
   ring
 
-/-- 14. Live Gojo Mode 2 Verified: Chirikov Standard Map Exact Symplectic Determinant det(J) = 1. -/
+/-- 14. Live Holiday Mode 2 Verified: Chirikov Standard Map Exact Symplectic Determinant det(J) = 1. -/
 theorem chirikov_standard_map_symplectic_det_one (K c : ℝ) :
     (1 + K * c) * 1 - 1 * (K * c) = 1 := by
   ring
 
-/-- 15. Live Gojo Mode 2 Verified: Arnold Cat Map Symplectic Determinant & Hyperbolic Product. -/
+/-- 15. Live Holiday Mode 2 Verified: Arnold Cat Map Symplectic Determinant & Hyperbolic Product. -/
 theorem arnold_cat_symplectic_hyperbolic_invariants (lam : ℝ) (hchar : lam ^ 2 - 3 * lam + 1 = 0) :
     (2 * 1 - 1 * 1 = (1 : ℝ)) ∧ (lam * (3 - lam) = 1) := by
   refine ⟨by norm_num, ?_⟩
   linarith
 
-/-- 16. Live Gojo Mode 2 Verified: Non-Unitary EDMD Strict Artificial Energy Damping. -/
+/-- 16. Live Holiday Mode 2 Verified: Non-Unitary EDMD Strict Artificial Energy Damping. -/
 theorem edmd_nonunitary_artificial_damping_strict (lam e0 : ℝ) (he : 0 < e0) (hlam : lam ^ 2 < 1) :
     lam ^ 2 * e0 < e0 := by
   nlinarith
 
-/-- 17. Live Gojo Mode 2 Verified (Analytic HasDerivAt): Exact Nonlinear Duffing Potential Force. -/
+/-- 17. Live Holiday Mode 2 Verified (Analytic HasDerivAt): Exact Nonlinear Duffing Potential Force. -/
 theorem duffing_potential_force_hasDerivAt (eps q : ℝ) :
     HasDerivAt (fun x : ℝ => (1 / 2 : ℝ) * x ^ 2 + (eps / 4) * x ^ 4) (q + eps * q ^ 3) q := by
   have h1 : HasDerivAt (fun x : ℝ => (1 / 2 : ℝ) * x ^ 2) ((1 / 2 : ℝ) * (2 * q ^ 1)) q :=
@@ -186,7 +186,7 @@ theorem duffing_potential_force_hasDerivAt (eps q : ℝ) :
   convert h1.add h2 using 1
   ring
 
-/-- 18. Live Gojo Mode 2 Verified (Analytic HasDerivAt): Exact Liouville / Koopman Generator Energy Conservation. -/
+/-- 18. Live Holiday Mode 2 Verified (Analytic HasDerivAt): Exact Liouville / Koopman Generator Energy Conservation. -/
 theorem harmonic_koopman_energy_hasDerivAt (t : ℝ) :
     HasDerivAt (fun s : ℝ => (1 / 2 : ℝ) * (Real.cos s) ^ 2 + (1 / 2 : ℝ) * (Real.sin s) ^ 2) 0 t := by
   have hc : HasDerivAt (fun s : ℝ => (1 / 2 : ℝ) * (Real.cos s) ^ 2)
@@ -198,7 +198,7 @@ theorem harmonic_koopman_energy_hasDerivAt (t : ℝ) :
   convert hc.add hs using 1
   ring
 
-/-- 19. Live Gojo Mode 2 Kernel-Verified Counterexample Disproof:
+/-- 19. Live Holiday Mode 2 Kernel-Verified Counterexample Disproof:
     Refutes the false claim that a spurious Galerkin EDMD eigenpair (projected residual = 0)
     always has non-positive infinite-dimensional ResDMD residual (witness: leak = -2). -/
 theorem false_spurious_edmd_zero_resdmd_disproof : ¬ (∀ (leak : ℝ), leak ^ 2 ≤ 0) := by
@@ -207,7 +207,7 @@ theorem false_spurious_edmd_zero_resdmd_disproof : ¬ (∀ (leak : ℝ), leak ^ 
   norm_num at hcex
 
 -- ============================================================================
--- PART II: Live Gojo LagrangianExtractorV18 Symplectic Conservation Theorems (4 Theorems)
+-- PART II: Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (4 Theorems)
 -- ============================================================================
 
 namespace DuffingRecoveredLagrangian
@@ -319,10 +319,10 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
 end ChirikovRecoveredLagrangian
 
 -- ============================================================================
--- PART III: Live Gojo Mode 1 DirectAstBridgeV17 SOS PSD Certificates (10x10, 8x8, 6x6)
+-- PART III: Live Holiday Mode 1 DirectAstBridgeV17 SOS PSD Certificates (10x10, 8x8, 6x6)
 -- ============================================================================
 
-theorem gojo_sos_resdmd_pseudospectrum_10x10_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + 29 * x_1 * x_1 + x_1 * x_2 + 36 * x_1 * x_6 + (-5) * x_1 * x_7 + 15 * x_1 * x_8 + 4 * x_1 * x_9 + x_2 * x_1 + 12 * x_2 * x_2 + 8 * x_2 * x_6 + (-3) * x_2 * x_7 + (-1) * x_2 * x_8 + 6 * x_2 * x_9 + 49 * x_3 * x_3 + (-3) * x_3 * x_4 + (-18) * x_3 * x_5 + 3 * x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_3 * x_8 + x_3 * x_9 + (-3) * x_4 * x_3 + 27 * x_4 * x_4 + (-18) * x_5 * x_3 + 14 * x_5 * x_5 + (-1) * x_5 * x_6 + 36 * x_6 * x_1 + 8 * x_6 * x_2 + 3 * x_6 * x_3 + (-1) * x_6 * x_5 + 118 * x_6 * x_6 + (-18) * x_6 * x_7 + x_6 * x_8 + 20 * x_6 * x_9 + (-5) * x_7 * x_1 + (-3) * x_7 * x_2 + (-1) * x_7 * x_3 + (-18) * x_7 * x_6 + 32 * x_7 * x_7 + (-1) * x_7 * x_8 + (-15) * x_7 * x_9 + 15 * x_8 * x_1 + (-1) * x_8 * x_2 + (-1) * x_8 * x_3 + x_8 * x_6 + (-1) * x_8 * x_7 + 29 * x_8 * x_8 + (-3) * x_8 * x_9 + 4 * x_9 * x_1 + 6 * x_9 * x_2 + x_9 * x_3 + 20 * x_9 * x_6 + (-15) * x_9 * x_7 + (-3) * x_9 * x_8 + 20 * x_9 * x_9) := by
+theorem holiday_sos_resdmd_pseudospectrum_10x10_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + 29 * x_1 * x_1 + x_1 * x_2 + 36 * x_1 * x_6 + (-5) * x_1 * x_7 + 15 * x_1 * x_8 + 4 * x_1 * x_9 + x_2 * x_1 + 12 * x_2 * x_2 + 8 * x_2 * x_6 + (-3) * x_2 * x_7 + (-1) * x_2 * x_8 + 6 * x_2 * x_9 + 49 * x_3 * x_3 + (-3) * x_3 * x_4 + (-18) * x_3 * x_5 + 3 * x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_3 * x_8 + x_3 * x_9 + (-3) * x_4 * x_3 + 27 * x_4 * x_4 + (-18) * x_5 * x_3 + 14 * x_5 * x_5 + (-1) * x_5 * x_6 + 36 * x_6 * x_1 + 8 * x_6 * x_2 + 3 * x_6 * x_3 + (-1) * x_6 * x_5 + 118 * x_6 * x_6 + (-18) * x_6 * x_7 + x_6 * x_8 + 20 * x_6 * x_9 + (-5) * x_7 * x_1 + (-3) * x_7 * x_2 + (-1) * x_7 * x_3 + (-18) * x_7 * x_6 + 32 * x_7 * x_7 + (-1) * x_7 * x_8 + (-15) * x_7 * x_9 + 15 * x_8 * x_1 + (-1) * x_8 * x_2 + (-1) * x_8 * x_3 + x_8 * x_6 + (-1) * x_8 * x_7 + 29 * x_8 * x_8 + (-3) * x_8 * x_9 + 4 * x_9 * x_1 + 6 * x_9 * x_2 + x_9 * x_3 + 20 * x_9 * x_6 + (-15) * x_9 * x_7 + (-3) * x_9 * x_8 + 20 * x_9 * x_9) := by
   have h_id : 83784018004108950076708480505196824 * (6 * x_0 * x_0 + 29 * x_1 * x_1 + x_1 * x_2 + 36 * x_1 * x_6 + (-5) * x_1 * x_7 + 15 * x_1 * x_8 + 4 * x_1 * x_9 + x_2 * x_1 + 12 * x_2 * x_2 + 8 * x_2 * x_6 + (-3) * x_2 * x_7 + (-1) * x_2 * x_8 + 6 * x_2 * x_9 + 49 * x_3 * x_3 + (-3) * x_3 * x_4 + (-18) * x_3 * x_5 + 3 * x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_3 * x_8 + x_3 * x_9 + (-3) * x_4 * x_3 + 27 * x_4 * x_4 + (-18) * x_5 * x_3 + 14 * x_5 * x_5 + (-1) * x_5 * x_6 + 36 * x_6 * x_1 + 8 * x_6 * x_2 + 3 * x_6 * x_3 + (-1) * x_6 * x_5 + 118 * x_6 * x_6 + (-18) * x_6 * x_7 + x_6 * x_8 + 20 * x_6 * x_9 + (-5) * x_7 * x_1 + (-3) * x_7 * x_2 + (-1) * x_7 * x_3 + (-18) * x_7 * x_6 + 32 * x_7 * x_7 + (-1) * x_7 * x_8 + (-15) * x_7 * x_9 + 15 * x_8 * x_1 + (-1) * x_8 * x_2 + (-1) * x_8 * x_3 + x_8 * x_6 + (-1) * x_8 * x_7 + 29 * x_8 * x_8 + (-3) * x_8 * x_9 + 4 * x_9 * x_1 + 6 * x_9 * x_2 + x_9 * x_3 + 20 * x_9 * x_6 + (-15) * x_9 * x_7 + (-3) * x_9 * x_8 + 20 * x_9 * x_9) = 502704108024653700460250883031180944 * ((x_0) * (x_0)) + 2889104069107205175058913120868856 * ((29 * x_1 + x_2 + 36 * x_6 + (-5) * x_7 + 15 * x_8 + 4 * x_9) * (29 * x_1 + x_2 + 36 * x_6 + (-5) * x_7 + 15 * x_8 + 4 * x_9)) + 8325948325957363616884475852648 * ((347 * x_2 + 196 * x_6 + (-82) * x_7 + (-44) * x_8 + 170 * x_9) * (347 * x_2 + 196 * x_6 + (-82) * x_7 + (-44) * x_8 + 170 * x_9)) + 1709877918451203062789968989901976 * ((49 * x_3 + (-3) * x_4 + (-18) * x_5 + 3 * x_6 + (-1) * x_7 + (-1) * x_8 + x_9) * (49 * x_3 + (-3) * x_4 + (-18) * x_5 + 3 * x_6 + (-1) * x_7 + (-1) * x_8 + x_9)) + 11711492592131527827328554725356 * ((438 * x_4 + (-18) * x_5 + 3 * x_6 + (-1) * x_7 + (-1) * x_8 + x_9) * (438 * x_4 + (-18) * x_5 + 3 * x_6 + (-1) * x_7 + (-1) * x_8 + x_9)) + 2141280361994197252011564110233 * ((536 * x_5 + 8 * x_6 + (-27) * x_7 + (-27) * x_8 + 27 * x_9) * (536 * x_5 + 8 * x_6 + (-27) * x_7 + (-27) * x_8 + 27 * x_9)) + 559139756736787441863788 * ((3222601 * x_6 + (-470969) * x_7 + (-776355) * x_8 + 541989 * x_9) * (3222601 * x_6 + (-470969) * x_7 + (-776355) * x_8 + 541989 * x_9)) + 4354269861039327551 * ((746361653 * x_7 + (-32268219) * x_8 + (-288291141) * x_9) * (746361653 * x_7 + (-32268219) * x_8 + (-288291141) * x_9)) + 8882182658940248 * ((12638402021 * x_8 + (-1464246409) * x_9) * (12638402021 * x_8 + (-1464246409) * x_9)) + 840369058339411205329701897677740928 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 502704108024653700460250883031180944 * ((x_0) * (x_0)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -340,7 +340,7 @@ theorem gojo_sos_resdmd_pseudospectrum_10x10_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact ultron_sos_cert_pos_of_mul 83784018004108950076708480505196824 (6 * x_0 * x_0 + 29 * x_1 * x_1 + x_1 * x_2 + 36 * x_1 * x_6 + (-5) * x_1 * x_7 + 15 * x_1 * x_8 + 4 * x_1 * x_9 + x_2 * x_1 + 12 * x_2 * x_2 + 8 * x_2 * x_6 + (-3) * x_2 * x_7 + (-1) * x_2 * x_8 + 6 * x_2 * x_9 + 49 * x_3 * x_3 + (-3) * x_3 * x_4 + (-18) * x_3 * x_5 + 3 * x_3 * x_6 + (-1) * x_3 * x_7 + (-1) * x_3 * x_8 + x_3 * x_9 + (-3) * x_4 * x_3 + 27 * x_4 * x_4 + (-18) * x_5 * x_3 + 14 * x_5 * x_5 + (-1) * x_5 * x_6 + 36 * x_6 * x_1 + 8 * x_6 * x_2 + 3 * x_6 * x_3 + (-1) * x_6 * x_5 + 118 * x_6 * x_6 + (-18) * x_6 * x_7 + x_6 * x_8 + 20 * x_6 * x_9 + (-5) * x_7 * x_1 + (-3) * x_7 * x_2 + (-1) * x_7 * x_3 + (-18) * x_7 * x_6 + 32 * x_7 * x_7 + (-1) * x_7 * x_8 + (-15) * x_7 * x_9 + 15 * x_8 * x_1 + (-1) * x_8 * x_2 + (-1) * x_8 * x_3 + x_8 * x_6 + (-1) * x_8 * x_7 + 29 * x_8 * x_8 + (-3) * x_8 * x_9 + 4 * x_9 * x_1 + 6 * x_9 * x_2 + x_9 * x_3 + 20 * x_9 * x_6 + (-15) * x_9 * x_7 + (-3) * x_9 * x_8 + 20 * x_9 * x_9) (by decide) h_scaled
 
-theorem gojo_sos_christoffel_darboux_toeplitz_8x8_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (51 * x_0 * x_0 + (-21) * x_0 * x_1 + 11 * x_0 * x_3 + 6 * x_0 * x_4 + (-3) * x_0 * x_5 + 5 * x_0 * x_6 + 3 * x_0 * x_7 + (-21) * x_1 * x_0 + 51 * x_1 * x_1 + (-21) * x_1 * x_2 + 11 * x_1 * x_4 + 6 * x_1 * x_5 + (-3) * x_1 * x_6 + 5 * x_1 * x_7 + (-21) * x_2 * x_1 + 51 * x_2 * x_2 + (-21) * x_2 * x_3 + 11 * x_2 * x_5 + 6 * x_2 * x_6 + (-3) * x_2 * x_7 + 11 * x_3 * x_0 + (-21) * x_3 * x_2 + 51 * x_3 * x_3 + (-21) * x_3 * x_4 + 11 * x_3 * x_6 + 6 * x_3 * x_7 + 6 * x_4 * x_0 + 11 * x_4 * x_1 + (-21) * x_4 * x_3 + 51 * x_4 * x_4 + (-21) * x_4 * x_5 + 11 * x_4 * x_7 + (-3) * x_5 * x_0 + 6 * x_5 * x_1 + 11 * x_5 * x_2 + (-21) * x_5 * x_4 + 51 * x_5 * x_5 + (-21) * x_5 * x_6 + 5 * x_6 * x_0 + (-3) * x_6 * x_1 + 6 * x_6 * x_2 + 11 * x_6 * x_3 + (-21) * x_6 * x_5 + 51 * x_6 * x_6 + (-21) * x_6 * x_7 + 3 * x_7 * x_0 + 5 * x_7 * x_1 + (-3) * x_7 * x_2 + 6 * x_7 * x_3 + 11 * x_7 * x_4 + (-21) * x_7 * x_6 + 51 * x_7 * x_7) := by
+theorem holiday_sos_christoffel_darboux_toeplitz_8x8_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (51 * x_0 * x_0 + (-21) * x_0 * x_1 + 11 * x_0 * x_3 + 6 * x_0 * x_4 + (-3) * x_0 * x_5 + 5 * x_0 * x_6 + 3 * x_0 * x_7 + (-21) * x_1 * x_0 + 51 * x_1 * x_1 + (-21) * x_1 * x_2 + 11 * x_1 * x_4 + 6 * x_1 * x_5 + (-3) * x_1 * x_6 + 5 * x_1 * x_7 + (-21) * x_2 * x_1 + 51 * x_2 * x_2 + (-21) * x_2 * x_3 + 11 * x_2 * x_5 + 6 * x_2 * x_6 + (-3) * x_2 * x_7 + 11 * x_3 * x_0 + (-21) * x_3 * x_2 + 51 * x_3 * x_3 + (-21) * x_3 * x_4 + 11 * x_3 * x_6 + 6 * x_3 * x_7 + 6 * x_4 * x_0 + 11 * x_4 * x_1 + (-21) * x_4 * x_3 + 51 * x_4 * x_4 + (-21) * x_4 * x_5 + 11 * x_4 * x_7 + (-3) * x_5 * x_0 + 6 * x_5 * x_1 + 11 * x_5 * x_2 + (-21) * x_5 * x_4 + 51 * x_5 * x_5 + (-21) * x_5 * x_6 + 5 * x_6 * x_0 + (-3) * x_6 * x_1 + 6 * x_6 * x_2 + 11 * x_6 * x_3 + (-21) * x_6 * x_5 + 51 * x_6 * x_6 + (-21) * x_6 * x_7 + 3 * x_7 * x_0 + 5 * x_7 * x_1 + (-3) * x_7 * x_2 + 6 * x_7 * x_3 + 11 * x_7 * x_4 + (-21) * x_7 * x_6 + 51 * x_7 * x_7) := by
   have h_id : 7499332953817106509550480531654160 * (51 * x_0 * x_0 + (-21) * x_0 * x_1 + 11 * x_0 * x_3 + 6 * x_0 * x_4 + (-3) * x_0 * x_5 + 5 * x_0 * x_6 + 3 * x_0 * x_7 + (-21) * x_1 * x_0 + 51 * x_1 * x_1 + (-21) * x_1 * x_2 + 11 * x_1 * x_4 + 6 * x_1 * x_5 + (-3) * x_1 * x_6 + 5 * x_1 * x_7 + (-21) * x_2 * x_1 + 51 * x_2 * x_2 + (-21) * x_2 * x_3 + 11 * x_2 * x_5 + 6 * x_2 * x_6 + (-3) * x_2 * x_7 + 11 * x_3 * x_0 + (-21) * x_3 * x_2 + 51 * x_3 * x_3 + (-21) * x_3 * x_4 + 11 * x_3 * x_6 + 6 * x_3 * x_7 + 6 * x_4 * x_0 + 11 * x_4 * x_1 + (-21) * x_4 * x_3 + 51 * x_4 * x_4 + (-21) * x_4 * x_5 + 11 * x_4 * x_7 + (-3) * x_5 * x_0 + 6 * x_5 * x_1 + 11 * x_5 * x_2 + (-21) * x_5 * x_4 + 51 * x_5 * x_5 + (-21) * x_5 * x_6 + 5 * x_6 * x_0 + (-3) * x_6 * x_1 + 6 * x_6 * x_2 + 11 * x_6 * x_3 + (-21) * x_6 * x_5 + 51 * x_6 * x_6 + (-21) * x_6 * x_7 + 3 * x_7 * x_0 + 5 * x_7 * x_1 + (-3) * x_7 * x_2 + 6 * x_7 * x_3 + 11 * x_7 * x_4 + (-21) * x_7 * x_6 + 51 * x_7 * x_7) = 147045744192492284500989814346160 * ((51 * x_0 + (-21) * x_1 + 11 * x_3 + 6 * x_4 + (-3) * x_5 + 5 * x_6 + 3 * x_7) * (51 * x_0 + (-21) * x_1 + 11 * x_3 + 6 * x_4 + (-3) * x_5 + 5 * x_6 + 3 * x_7)) + 612690600802051185420790893109 * ((720 * x_1 + (-357) * x_2 + 77 * x_3 + 229 * x_4 + 81 * x_5 + (-16) * x_6 + 106 * x_7) * (720 * x_1 + (-357) * x_2 + 77 * x_3 + 229 * x_4 + 81 * x_5 + (-16) * x_6 + 106 * x_7)) + 3207804192680896258747596299 * ((9741 * x_2 + (-4501) * x_3 + 1603 * x_4 + 3207 * x_5 + 1328 * x_6 + 22 * x_7) * (9741 * x_2 + (-4501) * x_3 + 1603 * x_4 + 3207 * x_5 + 1328 * x_6 + 22 * x_7)) + 2002015364084720288180240 * ((384549 * x_3 + (-201137) * x_4 + 61484 * x_5 + 122532 * x_6 + 46060 * x_7) * (384549 * x_3 + (-201137) * x_4 + 61484 * x_5 + 122532 * x_6 + 46060 * x_7)) + 165192058382402580880 * ((39351431 * x_4 + (-24295871) * x_5 + 6206544 * x_6 + 12830876 * x_7) * (39351431 * x_4 + (-24295871) * x_5 + 6206544 * x_6 + 12830876 * x_7)) + 1688068225876696950 * ((376314416 * x_5 + (-249228153) * x_6 + 65586474 * x_7) * (376314416 * x_5 + (-249228153) * x_6 + 65586474 * x_7)) + 171402561692242650 * ((1162664659 * x_6 + (-780832926) * x_7) * (1162664659 * x_6 + (-780832926) * x_7)) + 231048183791780277982253638862140800 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 147045744192492284500989814346160 * ((51 * x_0 + (-21) * x_1 + 11 * x_3 + 6 * x_4 + (-3) * x_5 + 5 * x_6 + 3 * x_7) * (51 * x_0 + (-21) * x_1 + 11 * x_3 + 6 * x_4 + (-3) * x_5 + 5 * x_6 + 3 * x_7)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -356,7 +356,7 @@ theorem gojo_sos_christoffel_darboux_toeplitz_8x8_psd (x_0 x_1 x_2 x_3 x_4 x_5 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact ultron_sos_cert_pos_of_mul 7499332953817106509550480531654160 (51 * x_0 * x_0 + (-21) * x_0 * x_1 + 11 * x_0 * x_3 + 6 * x_0 * x_4 + (-3) * x_0 * x_5 + 5 * x_0 * x_6 + 3 * x_0 * x_7 + (-21) * x_1 * x_0 + 51 * x_1 * x_1 + (-21) * x_1 * x_2 + 11 * x_1 * x_4 + 6 * x_1 * x_5 + (-3) * x_1 * x_6 + 5 * x_1 * x_7 + (-21) * x_2 * x_1 + 51 * x_2 * x_2 + (-21) * x_2 * x_3 + 11 * x_2 * x_5 + 6 * x_2 * x_6 + (-3) * x_2 * x_7 + 11 * x_3 * x_0 + (-21) * x_3 * x_2 + 51 * x_3 * x_3 + (-21) * x_3 * x_4 + 11 * x_3 * x_6 + 6 * x_3 * x_7 + 6 * x_4 * x_0 + 11 * x_4 * x_1 + (-21) * x_4 * x_3 + 51 * x_4 * x_4 + (-21) * x_4 * x_5 + 11 * x_4 * x_7 + (-3) * x_5 * x_0 + 6 * x_5 * x_1 + 11 * x_5 * x_2 + (-21) * x_5 * x_4 + 51 * x_5 * x_5 + (-21) * x_5 * x_6 + 5 * x_6 * x_0 + (-3) * x_6 * x_1 + 6 * x_6 * x_2 + 11 * x_6 * x_3 + (-21) * x_6 * x_5 + 51 * x_6 * x_6 + (-21) * x_6 * x_7 + 3 * x_7 * x_0 + 5 * x_7 * x_1 + (-3) * x_7 * x_2 + 6 * x_7 * x_3 + 11 * x_7 * x_4 + (-21) * x_7 * x_6 + 51 * x_7 * x_7) (by decide) h_scaled
 
-theorem gojo_sos_mpedmd_unitary_metric_6x6_psd (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (40 * x_0 * x_0 + 5 * x_0 * x_1 + (-2) * x_0 * x_2 + x_0 * x_3 + 2 * x_0 * x_5 + 5 * x_1 * x_0 + 35 * x_1 * x_1 + 4 * x_1 * x_2 + (-1) * x_1 * x_3 + 2 * x_1 * x_4 + (-2) * x_2 * x_0 + 4 * x_2 * x_1 + 30 * x_2 * x_2 + 3 * x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + (-1) * x_3 * x_1 + 3 * x_3 * x_2 + 30 * x_3 * x_3 + 4 * x_3 * x_4 + (-2) * x_3 * x_5 + 2 * x_4 * x_1 + (-1) * x_4 * x_2 + 4 * x_4 * x_3 + 35 * x_4 * x_4 + 5 * x_4 * x_5 + 2 * x_5 * x_0 + x_5 * x_2 + (-2) * x_5 * x_3 + 5 * x_5 * x_4 + 40 * x_5 * x_5) := by
+theorem holiday_sos_mpedmd_unitary_metric_6x6_psd (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (40 * x_0 * x_0 + 5 * x_0 * x_1 + (-2) * x_0 * x_2 + x_0 * x_3 + 2 * x_0 * x_5 + 5 * x_1 * x_0 + 35 * x_1 * x_1 + 4 * x_1 * x_2 + (-1) * x_1 * x_3 + 2 * x_1 * x_4 + (-2) * x_2 * x_0 + 4 * x_2 * x_1 + 30 * x_2 * x_2 + 3 * x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + (-1) * x_3 * x_1 + 3 * x_3 * x_2 + 30 * x_3 * x_3 + 4 * x_3 * x_4 + (-2) * x_3 * x_5 + 2 * x_4 * x_1 + (-1) * x_4 * x_2 + 4 * x_4 * x_3 + 35 * x_4 * x_4 + 5 * x_4 * x_5 + 2 * x_5 * x_0 + x_5 * x_2 + (-2) * x_5 * x_3 + 5 * x_5 * x_4 + 40 * x_5 * x_5) := by
   have h_id : 54320436836529047800 * (40 * x_0 * x_0 + 5 * x_0 * x_1 + (-2) * x_0 * x_2 + x_0 * x_3 + 2 * x_0 * x_5 + 5 * x_1 * x_0 + 35 * x_1 * x_1 + 4 * x_1 * x_2 + (-1) * x_1 * x_3 + 2 * x_1 * x_4 + (-2) * x_2 * x_0 + 4 * x_2 * x_1 + 30 * x_2 * x_2 + 3 * x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + (-1) * x_3 * x_1 + 3 * x_3 * x_2 + 30 * x_3 * x_3 + 4 * x_3 * x_4 + (-2) * x_3 * x_5 + 2 * x_4 * x_1 + (-1) * x_4 * x_2 + 4 * x_4 * x_3 + 35 * x_4 * x_4 + 5 * x_4 * x_5 + 2 * x_5 * x_0 + x_5 * x_2 + (-2) * x_5 * x_3 + 5 * x_5 * x_4 + 40 * x_5 * x_5) = 1358010920913226195 * ((40 * x_0 + 5 * x_1 + (-2) * x_2 + x_3 + 2 * x_5) * (40 * x_0 + 5 * x_1 + (-2) * x_2 + x_3 + 2 * x_5)) + 24691107652967749 * ((275 * x_1 + 34 * x_2 + (-9) * x_3 + 16 * x_4 + (-2) * x_5) * (275 * x_1 + 34 * x_2 + (-9) * x_3 + 16 * x_4 + (-2) * x_5)) + 24452693887564 * ((8078 * x_2 + 877 * x_3 + (-343) * x_4 + 311 * x_5) * (8078 * x_2 + 877 * x_3 + (-343) * x_4 + 311 * x_5)) + 1125231580 * ((1195219 * x_3 + 169673 * x_4 + (-88089) * x_5) * (1195219 * x_3 + 169673 * x_4 + (-88089) * x_5)) + 17771600 * ((10229378 * x_4 + 1605231 * x_5) * (10229378 * x_4 + 1605231 * x_5)) + 2110396883788023245800 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 1358010920913226195 * ((40 * x_0 + 5 * x_1 + (-2) * x_2 + x_3 + 2 * x_5) * (40 * x_0 + 5 * x_1 + (-2) * x_2 + x_3 + 2 * x_5)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -370,31 +370,31 @@ theorem gojo_sos_mpedmd_unitary_metric_6x6_psd (x_0 x_1 x_2 x_3 x_4 x_5 : Int) :
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact ultron_sos_cert_pos_of_mul 54320436836529047800 (40 * x_0 * x_0 + 5 * x_0 * x_1 + (-2) * x_0 * x_2 + x_0 * x_3 + 2 * x_0 * x_5 + 5 * x_1 * x_0 + 35 * x_1 * x_1 + 4 * x_1 * x_2 + (-1) * x_1 * x_3 + 2 * x_1 * x_4 + (-2) * x_2 * x_0 + 4 * x_2 * x_1 + 30 * x_2 * x_2 + 3 * x_2 * x_3 + (-1) * x_2 * x_4 + x_2 * x_5 + x_3 * x_0 + (-1) * x_3 * x_1 + 3 * x_3 * x_2 + 30 * x_3 * x_3 + 4 * x_3 * x_4 + (-2) * x_3 * x_5 + 2 * x_4 * x_1 + (-1) * x_4 * x_2 + 4 * x_4 * x_3 + 35 * x_4 * x_4 + 5 * x_4 * x_5 + 2 * x_5 * x_0 + x_5 * x_2 + (-2) * x_5 * x_3 + 5 * x_5 * x_4 + 40 * x_5 * x_5) (by decide) h_scaled
 
-end GojoKoopmanChaosMaster
+end HolidayKoopmanChaosMasterMathlib
 
-#print axioms GojoKoopmanChaosMaster.koopman_composition_homomorphism
-#print axioms GojoKoopmanChaosMaster.koopman_measure_preserving_perm_unitarity
-#print axioms GojoKoopmanChaosMaster.resdmd_exact_residual_expansion
-#print axioms GojoKoopmanChaosMaster.resdmd_residual_nonneg
-#print axioms GojoKoopmanChaosMaster.resdmd_complex_pseudospectrum_identity
-#print axioms GojoKoopmanChaosMaster.resdmd_galerkin_pythagorean_decomposition
-#print axioms GojoKoopmanChaosMaster.cayley_unitary_norm_conservation
-#print axioms GojoKoopmanChaosMaster.cayley_skew_generator_isometry
-#print axioms GojoKoopmanChaosMaster.christoffel_darboux_kernel_positivity
-#print axioms GojoKoopmanChaosMaster.christoffel_darboux_reproducing_lagrange
-#print axioms GojoKoopmanChaosMaster.christoffel_darboux_atomic_mass_upper_bound
-#print axioms GojoKoopmanChaosMaster.szego_verblunsky_opuc_recurrence_pos
-#print axioms GojoKoopmanChaosMaster.perron_frobenius_koopman_adjoint_duality
-#print axioms GojoKoopmanChaosMaster.chirikov_standard_map_symplectic_det_one
-#print axioms GojoKoopmanChaosMaster.arnold_cat_symplectic_hyperbolic_invariants
-#print axioms GojoKoopmanChaosMaster.edmd_nonunitary_artificial_damping_strict
-#print axioms GojoKoopmanChaosMaster.duffing_potential_force_hasDerivAt
-#print axioms GojoKoopmanChaosMaster.harmonic_koopman_energy_hasDerivAt
-#print axioms GojoKoopmanChaosMaster.false_spurious_edmd_zero_resdmd_disproof
-#print axioms GojoKoopmanChaosMaster.DuffingRecoveredLagrangian.recovered_hamiltonian_symplectic_conservation
-#print axioms GojoKoopmanChaosMaster.DuffingRecoveredLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms GojoKoopmanChaosMaster.ChirikovRecoveredLagrangian.recovered_hamiltonian_symplectic_conservation
-#print axioms GojoKoopmanChaosMaster.ChirikovRecoveredLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms GojoKoopmanChaosMaster.gojo_sos_resdmd_pseudospectrum_10x10_psd
-#print axioms GojoKoopmanChaosMaster.gojo_sos_christoffel_darboux_toeplitz_8x8_psd
-#print axioms GojoKoopmanChaosMaster.gojo_sos_mpedmd_unitary_metric_6x6_psd
+#print axioms HolidayKoopmanChaosMasterMathlib.koopman_composition_homomorphism
+#print axioms HolidayKoopmanChaosMasterMathlib.koopman_measure_preserving_perm_unitarity
+#print axioms HolidayKoopmanChaosMasterMathlib.resdmd_exact_residual_expansion
+#print axioms HolidayKoopmanChaosMasterMathlib.resdmd_residual_nonneg
+#print axioms HolidayKoopmanChaosMasterMathlib.resdmd_complex_pseudospectrum_identity
+#print axioms HolidayKoopmanChaosMasterMathlib.resdmd_galerkin_pythagorean_decomposition
+#print axioms HolidayKoopmanChaosMasterMathlib.cayley_unitary_norm_conservation
+#print axioms HolidayKoopmanChaosMasterMathlib.cayley_skew_generator_isometry
+#print axioms HolidayKoopmanChaosMasterMathlib.christoffel_darboux_kernel_positivity
+#print axioms HolidayKoopmanChaosMasterMathlib.christoffel_darboux_reproducing_lagrange
+#print axioms HolidayKoopmanChaosMasterMathlib.christoffel_darboux_atomic_mass_upper_bound
+#print axioms HolidayKoopmanChaosMasterMathlib.szego_verblunsky_opuc_recurrence_pos
+#print axioms HolidayKoopmanChaosMasterMathlib.perron_frobenius_koopman_adjoint_duality
+#print axioms HolidayKoopmanChaosMasterMathlib.chirikov_standard_map_symplectic_det_one
+#print axioms HolidayKoopmanChaosMasterMathlib.arnold_cat_symplectic_hyperbolic_invariants
+#print axioms HolidayKoopmanChaosMasterMathlib.edmd_nonunitary_artificial_damping_strict
+#print axioms HolidayKoopmanChaosMasterMathlib.duffing_potential_force_hasDerivAt
+#print axioms HolidayKoopmanChaosMasterMathlib.harmonic_koopman_energy_hasDerivAt
+#print axioms HolidayKoopmanChaosMasterMathlib.false_spurious_edmd_zero_resdmd_disproof
+#print axioms HolidayKoopmanChaosMasterMathlib.DuffingRecoveredLagrangian.recovered_hamiltonian_symplectic_conservation
+#print axioms HolidayKoopmanChaosMasterMathlib.DuffingRecoveredLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
+#print axioms HolidayKoopmanChaosMasterMathlib.ChirikovRecoveredLagrangian.recovered_hamiltonian_symplectic_conservation
+#print axioms HolidayKoopmanChaosMasterMathlib.ChirikovRecoveredLagrangian.quadratic_hamiltonian_symplectic_flow_conservation
+#print axioms HolidayKoopmanChaosMasterMathlib.holiday_sos_resdmd_pseudospectrum_10x10_psd
+#print axioms HolidayKoopmanChaosMasterMathlib.holiday_sos_christoffel_darboux_toeplitz_8x8_psd
+#print axioms HolidayKoopmanChaosMasterMathlib.holiday_sos_mpedmd_unitary_metric_6x6_psd

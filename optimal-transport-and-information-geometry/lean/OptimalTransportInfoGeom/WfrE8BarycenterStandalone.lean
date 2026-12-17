@@ -6,21 +6,21 @@
 
   Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-  Summary of Live Dedicated Gojo (`http://127.0.0.1:8805`, `tokens_seen_by_core = 0`) Certifications:
+  Summary of Live Dedicated Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Certifications:
   - Mode 2 (Zero-LLM Lean 4 + Mathlib4): 13 brand-new theorems + 1 kernel-verified disproof
-    (consolidated in `GojoWfrE8BarycenterMaster.lean`).
+    (consolidated in `HolidayWfrE8BarycenterMaster.lean`).
   - Mode 1 (DirectAstBridgeV17 SOS Certifier): 3 exact zero-error (`rationalization_error = 0.0`)
     integer LDL^T SOS certificates — including a **10x10** coupled E_8 + WFR cone certificate
     (`dim = 10`, `scale_m = 3391538497691791731612368040`), an **8x8** E_8 7-design stability cert,
     and a **6x6** multi-marginal WFR barycenter cert.
   - Standalone suite below verifies 16 core WFR / E_8 7-design / Multi-Marginal Barycenter theorems
-    + all 3 verbatim Gojo SOS certificates (19 verified declarations total).
+    + all 3 verbatim Holiday SOS certificates (19 verified declarations total).
 -/
 
 namespace HolidayWfrE8Barycenter
 
 -- ============================================================================
--- Zero-Mathlib Integer SOS & Positivity Primitives (Gojo DirectAstBridgeV17)
+-- Zero-Mathlib Integer SOS & Positivity Primitives (Holiday DirectAstBridgeV17)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -124,8 +124,8 @@ theorem wfr_unbalanced_kantorovich_weak_duality_2x2_int
     grind
   omega
 
-/-- Theorem #8: Strict balanced-W2 ghost-transport excess past unit cutoff + Gojo disproof witness. -/
-theorem wfr_ghost_excess_and_gojo_disproof_int (eps sep : Int) (heps : 0 < eps) (hsep : 1 < sep) :
+/-- Theorem #8: Strict balanced-W2 ghost-transport excess past unit cutoff + Holiday disproof witness. -/
+theorem wfr_ghost_excess_and_holiday_disproof_int (eps sep : Int) (heps : 0 < eps) (hsep : 1 < sep) :
     (eps < eps * (sep * sep)) ∧ ¬ (∀ e s : Int, e * (s * s) <= e) := by
   constructor
   · have hpos : 0 < eps * ((sep - 1) * (sep + 1)) :=
@@ -249,14 +249,14 @@ theorem multimarginal_radon_wfr_complexity_dominance :
   decide
 
 -- ============================================================================
--- PART IV: Three Live Gojo DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
--- (Verbatim from local Gojo engine POST /api/ultron/prove Mode 1, err = 0.0)
+-- PART IV: Three Live Holiday DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
+-- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, err = 0.0)
 -- ============================================================================
 
-/-- Live Gojo Mode 1 SOS Certificate #1 (10x10!!):
+/-- Live Holiday Mode 1 SOS Certificate #1 (10x10!!):
     Coupled E_8 (8D spatial) + WFR Metric Cone (2D mass-phase) Coercivity Gram
     (dim = 10, scale_m = 3391538497691791731612368040, n_sos_terms = 10, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_e8_wfr_cone_coupled_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + x_0 * x_1 + x_0 * x_8 + x_1 * x_0 + 6 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 6 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 6 * x_3 * x_3 + x_3 * x_4 + x_4 * x_3 + 6 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 6 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 6 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 6 * x_7 * x_7 + x_7 * x_9 + x_8 * x_0 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_7 + x_9 * x_8 + 5 * x_9 * x_9) := by
+theorem holiday_sos_cert_e8_wfr_cone_coupled_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + x_0 * x_1 + x_0 * x_8 + x_1 * x_0 + 6 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 6 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 6 * x_3 * x_3 + x_3 * x_4 + x_4 * x_3 + 6 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 6 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 6 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 6 * x_7 * x_7 + x_7 * x_9 + x_8 * x_0 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_7 + x_9 * x_8 + 5 * x_9 * x_9) := by
   have h_id : 3391538497691791731612368040 * (6 * x_0 * x_0 + x_0 * x_1 + x_0 * x_8 + x_1 * x_0 + 6 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 6 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 6 * x_3 * x_3 + x_3 * x_4 + x_4 * x_3 + 6 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 6 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 6 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 6 * x_7 * x_7 + x_7 * x_9 + x_8 * x_0 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_7 + x_9 * x_8 + 5 * x_9 * x_9) = 565256416281965288602061340 * ((6 * x_0 + x_1 + x_8) * (6 * x_0 + x_1 + x_8)) + 16150183322341865388630324 * ((35 * x_1 + 6 * x_2 + (-1) * x_8) * (35 * x_1 + 6 * x_2 + (-1) * x_8)) + 475005391833584276136186 * ((204 * x_2 + 35 * x_3 + x_8) * (204 * x_2 + 35 * x_3 + x_8)) + 13982496815959167085590 * ((1189 * x_3 + 204 * x_4 + (-1) * x_8) * (1189 * x_3 + 204 * x_4 + (-1) * x_8)) + 411605966876720070052 * ((6930 * x_4 + 1189 * x_5 + x_8) * (6930 * x_4 + 1189 * x_5 + x_8)) + 12116548107658145708 * ((40391 * x_5 + 6930 * x_6 + (-1) * x_8) * (40391 * x_5 + 6930 * x_6 + (-1) * x_8)) + 356677874002068465 * ((235416 * x_6 + 40391 * x_7 + x_8) * (235416 * x_6 + 40391 * x_7 + x_8)) + 10499616289436703 * ((1372105 * x_7 + (-1) * x_8 + 235416 * x_9) * (1372105 * x_7 + (-1) * x_8 + 235416 * x_9)) + 373092377558472 * ((6625109 * x_8 + 1372106 * x_9) * (6625109 * x_8 + 1372106 * x_9)) + 15673384831504910607063406440 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 565256416281965288602061340 * ((6 * x_0 + x_1 + x_8) * (6 * x_0 + x_1 + x_8)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -274,10 +274,10 @@ theorem gojo_sos_cert_e8_wfr_cone_coupled_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 3391538497691791731612368040 (6 * x_0 * x_0 + x_0 * x_1 + x_0 * x_8 + x_1 * x_0 + 6 * x_1 * x_1 + x_1 * x_2 + x_2 * x_1 + 6 * x_2 * x_2 + x_2 * x_3 + x_3 * x_2 + 6 * x_3 * x_3 + x_3 * x_4 + x_4 * x_3 + 6 * x_4 * x_4 + x_4 * x_5 + x_5 * x_4 + 6 * x_5 * x_5 + x_5 * x_6 + x_6 * x_5 + 6 * x_6 * x_6 + x_6 * x_7 + x_7 * x_6 + 6 * x_7 * x_7 + x_7 * x_9 + x_8 * x_0 + 5 * x_8 * x_8 + x_8 * x_9 + x_9 * x_7 + x_9 * x_8 + 5 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #2 (8x8):
+/-- Live Holiday Mode 1 SOS Certificate #2 (8x8):
     E_8 Root System Spherical 7-Design Covariance Stability Gram
     (dim = 8, scale_m = 53412323205339472540320, n_sos_terms = 8, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_e8_7design_cov_stability_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (15 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_1 * x_0 + 15 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + x_2 * x_1 + 15 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + x_3 * x_2 + 15 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + x_4 * x_3 + 15 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + x_5 * x_4 + 15 * x_5 * x_5 + x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + x_6 * x_5 + 15 * x_6 * x_6 + x_6 * x_7 + x_7 * x_5 + x_7 * x_6 + 15 * x_7 * x_7) := by
+theorem holiday_sos_cert_e8_7design_cov_stability_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (15 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_1 * x_0 + 15 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + x_2 * x_1 + 15 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + x_3 * x_2 + 15 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + x_4 * x_3 + 15 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + x_5 * x_4 + 15 * x_5 * x_5 + x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + x_6 * x_5 + 15 * x_6 * x_6 + x_6 * x_7 + x_7 * x_5 + x_7 * x_6 + 15 * x_7 * x_7) := by
   have h_id : 53412323205339472540320 * (15 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_1 * x_0 + 15 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + x_2 * x_1 + 15 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + x_3 * x_2 + 15 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + x_4 * x_3 + 15 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + x_5 * x_4 + 15 * x_5 * x_5 + x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + x_6 * x_5 + 15 * x_6 * x_6 + x_6 * x_7 + x_7 * x_5 + x_7 * x_6 + 15 * x_7 * x_7) = 3560821547022631502688 * ((15 * x_0 + x_1 + x_2) * (15 * x_0 + x_1 + x_2)) + 15896524763493890637 * ((224 * x_1 + 14 * x_2 + 15 * x_3) * (224 * x_1 + 14 * x_2 + 15 * x_3)) + 14026345379553432915 * ((238 * x_2 + 15 * x_3 + 16 * x_4) * (238 * x_2 + 15 * x_3 + 16 * x_4)) + 63395911320015516 * ((3540 * x_3 + 223 * x_4 + 238 * x_5) * (3540 * x_3 + 223 * x_4 + 238 * x_5)) + 1462037206404 * ((737143 * x_4 + 46438 * x_5 + 49560 * x_6) * (737143 * x_4 + 46438 * x_5 + 49560 * x_6)) + 6608726880 * ((10964073 * x_5 + 690705 * x_6 + 737143 * x_7) * (10964073 * x_5 + 690705 * x_6 + 737143 * x_7)) + 843132905216 * ((970695 * x_6 + 61151 * x_7) * (970695 * x_6 + 61151 * x_7)) + 794440950414636294993664 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 3560821547022631502688 * ((15 * x_0 + x_1 + x_2) * (15 * x_0 + x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -293,10 +293,10 @@ theorem gojo_sos_cert_e8_7design_cov_stability_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 53412323205339472540320 (15 * x_0 * x_0 + x_0 * x_1 + x_0 * x_2 + x_1 * x_0 + 15 * x_1 * x_1 + x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + x_2 * x_1 + 15 * x_2 * x_2 + x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + x_3 * x_2 + 15 * x_3 * x_3 + x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + x_4 * x_3 + 15 * x_4 * x_4 + x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + x_5 * x_4 + 15 * x_5 * x_5 + x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + x_6 * x_5 + 15 * x_6 * x_6 + x_6 * x_7 + x_7 * x_5 + x_7 * x_6 + 15 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #3 (6x6):
+/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
     Multi-Marginal WFR Cone-Barycenter Contraction Stability Gram
     (dim = 6, scale_m = 529202205840, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_wfr_multimarginal_barycenter_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5) := by
+theorem holiday_sos_cert_wfr_multimarginal_barycenter_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5) := by
   have h_id : 529202205840 * (12 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5) = 44100183820 * ((12 * x_0 + (-2) * x_1 + x_2) * (12 * x_0 + (-2) * x_1 + x_2)) + 1260005252 * ((70 * x_1 + (-11) * x_2 + 6 * x_3) * (70 * x_1 + (-11) * x_2 + 6 * x_3)) + 9287508 * ((814 * x_2 + (-129) * x_3 + 70 * x_4) * (814 * x_2 + (-129) * x_3 + 70 * x_4)) + 17180 * ((18921 * x_3 + (-2998) * x_4 + 1628 * x_5) * (18921 * x_3 + (-2998) * x_4 + 1628 * x_5)) + 2035 * ((54976 * x_4 + (-8711) * x_5) * (54976 * x_4 + (-8711) * x_5)) + 6150473977725 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 44100183820 * ((12 * x_0 + (-2) * x_1 + x_2) * (12 * x_0 + (-2) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -320,7 +320,7 @@ theorem gojo_sos_cert_wfr_multimarginal_barycenter_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 
 #print axioms wfr_short_range_balanced_w2_bound_int
 #print axioms wfr_cone_geodesic_norm_identity_int
 #print axioms wfr_unbalanced_kantorovich_weak_duality_2x2_int
-#print axioms wfr_ghost_excess_and_gojo_disproof_int
+#print axioms wfr_ghost_excess_and_holiday_disproof_int
 #print axioms multimarginal_radon_barycenter_frechet_k3_int
 #print axioms multimarginal_radon_barycenter_frechet_k4_int
 #print axioms wfr_cone_barycenter_mass_subadditivity_int
@@ -329,8 +329,8 @@ theorem gojo_sos_cert_wfr_multimarginal_barycenter_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 
 #print axioms e8_root_system_spherical_7design_closure_int
 #print axioms e8_spherical_7design_s7_constants_exact
 #print axioms multimarginal_radon_wfr_complexity_dominance
-#print axioms gojo_sos_cert_e8_wfr_cone_coupled_10x10
-#print axioms gojo_sos_cert_e8_7design_cov_stability_8x8
-#print axioms gojo_sos_cert_wfr_multimarginal_barycenter_6x6
+#print axioms holiday_sos_cert_e8_wfr_cone_coupled_10x10
+#print axioms holiday_sos_cert_e8_7design_cov_stability_8x8
+#print axioms holiday_sos_cert_wfr_multimarginal_barycenter_6x6
 
 end HolidayWfrE8Barycenter

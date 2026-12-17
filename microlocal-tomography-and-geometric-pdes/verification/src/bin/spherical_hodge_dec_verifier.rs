@@ -87,7 +87,7 @@ fn eval_epistemic_4d(shell_r: f64, damping_eta: f64, curl_div_ratio: f64, noise_
 }
 
 /// Simulate exact 2D radial Euler-Poisson-Darboux / Acoustic Wave trajectory (t, q(t), q_dot(t))
-/// for Gojo's LagrangianExtractorV18: symplectic Leapfrog wave mode oscillation.
+/// for Holiday's LagrangianExtractorV18: symplectic Leapfrog wave mode oscillation.
 fn emit_epd_wave_trajectory() {
     let dt = 0.05;
     let steps = 36usize;
@@ -253,7 +253,7 @@ fn run_baseline_benchmark() {
     let ip_gh: f64 = gx.iter().map(|a| a * hx).sum::<f64>() + gy.iter().map(|a| a * hy).sum::<f64>();
     let ip_ch: f64 = cx.iter().map(|a| a * hx).sum::<f64>() + cy.iter().map(|a| a * hy).sum::<f64>();
 
-    // 2. Exact integer SPD Grams for Gojo Mode 1 SOS Certification (10x10 + 8x8 + 6x6!)
+    // 2. Exact integer SPD Grams for Holiday Mode 1 SOS Certification (10x10 + 8x8 + 6x6!)
     // (a) 10x10 Discrete Hodge 1-Form Laplacian L_1 + harmonic stabilization (2 coupled 5-edge rings!)
     let mut gram_10x10 = vec![0i64; 100];
     for blk in [0usize, 5] {

@@ -4,15 +4,15 @@
   Tomography & Deformed Carleman-Pestov Commutator Architect
   Consolidated Standalone Lean 4 (Zero-Mathlib, Zero-sorry, Zero-warning) Verification Suite
 
-  Summary of Live Gojo (127.0.0.1:8804, tokens_seen_by_core = 0) Formal Certifications:
+  Summary of Live Holiday (local Holiday engine, tokens_seen_by_core = 0) Formal Certifications:
   - Mode 2 (Zero-LLM Lean 4 + Mathlib4 Prover): 17 live-verified theorems + 1 kernel-verified
-    counterexample disproof (verified independently in GojoMicrolocalPestovMaster.lean)
+    counterexample disproof (verified independently in HolidayMicrolocalPestovMaster.lean)
   - Mode 1 (DirectAstBridgeV17 SOS): 3 exact integer LDL^T SOS certificates live-verified:
       * 8x8 Deformed Carleman-Pestov Commutator Coercivity Gram (dim=8, err=0.0)
       * 6x6 Deformed Carleman-Pestov Commutator Coercivity Gram (dim=6, err=0.0)
       * 6x6 Anisotropic Radon-Microlocal 1D-Tile Energy-Dissipation Gram (dim=6, err=0.0)
   - LagrangianExtractorV18: Auto-synthesized Zero-Mathlib Symplectic Cayley Conservation
-    theorems for the Gojo-invented Microlocal Window Lagrangian (euler_lagrange_rms = 0.00738)
+    theorems for the Holiday-invented Microlocal Window Lagrangian (euler_lagrange_rms = 0.00738)
 -/
 
 namespace HolidayMicrolocalPestov
@@ -262,8 +262,8 @@ theorem wukong_microlocal_sram_tile_within_32kib (tile_w tile_h channels elem_by
   decide
 
 -- ============================================================================
--- PART V: Gojo LagrangianExtractorV18 Symplectic Conservation (Microlocal Window)
--- (Verbatim Zero-Mathlib Lean 4 output from 127.0.0.1:8804 /api/ultron/research)
+-- PART V: Holiday LagrangianExtractorV18 Symplectic Conservation (Microlocal Window)
+-- (Verbatim Zero-Mathlib Lean 4 output from local Holiday engine /api/ultron/research)
 -- ============================================================================
 
 namespace MicrolocalWindowSymplectic
@@ -322,14 +322,14 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
 end MicrolocalWindowSymplectic
 
 -- ============================================================================
--- PART VI: Three Live Gojo DirectAstBridgeV17 SOS Positivity Certificates
--- (Verbatim from 127.0.0.1:8804 POST /api/ultron/prove Mode 1: 8x8 + 6x6 + 6x6)
+-- PART VI: Three Live Holiday DirectAstBridgeV17 SOS Positivity Certificates
+-- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1: 8x8 + 6x6 + 6x6)
 -- ============================================================================
 
-/-- Live Gojo Mode 1 SOS Certificate #1 (8x8):
+/-- Live Holiday Mode 1 SOS Certificate #1 (8x8):
     Supercritical Deformed Carleman-Pestov Commutator Coercivity Gram
     (dim = 8, scale_m = 493620872745, n_sos_terms = 8, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_deformed_pestov_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-4) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-4) * x_1 * x_3 + (-4) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-4) * x_2 * x_4 + (-4) * x_3 * x_1 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-4) * x_3 * x_5 + (-4) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-4) * x_4 * x_6 + (-4) * x_5 * x_3 + (-2) * x_5 * x_4 + 10 * x_5 * x_5 + (-4) * x_5 * x_7 + (-4) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-4) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) := by
+theorem holiday_sos_cert_deformed_pestov_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-4) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-4) * x_1 * x_3 + (-4) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-4) * x_2 * x_4 + (-4) * x_3 * x_1 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-4) * x_3 * x_5 + (-4) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-4) * x_4 * x_6 + (-4) * x_5 * x_3 + (-2) * x_5 * x_4 + 10 * x_5 * x_5 + (-4) * x_5 * x_7 + (-4) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-4) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) := by
   have h_id : 493620872745 * (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-4) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-4) * x_1 * x_3 + (-4) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-4) * x_2 * x_4 + (-4) * x_3 * x_1 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-4) * x_3 * x_5 + (-4) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-4) * x_4 * x_6 + (-4) * x_5 * x_3 + (-2) * x_5 * x_4 + 10 * x_5 * x_5 + (-4) * x_5 * x_7 + (-4) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-4) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) = 164540290915 * ((6 * x_0 + (-1) * x_1 + (-2) * x_2) * (6 * x_0 + (-1) * x_1 + (-2) * x_2)) + 5673803135 * ((29 * x_1 + (-2) * x_2 + (-12) * x_3) * (29 * x_1 + (-2) * x_2 + (-12) * x_3)) + 221057265 * ((154 * x_2 + (-33) * x_3 + (-58) * x_4) * (154 * x_2 + (-33) * x_3 + (-58) * x_4)) + 1282132137 * ((55 * x_3 + (-6) * x_4 + (-28) * x_5) * (55 * x_3 + (-6) * x_4 + (-28) * x_5)) + 62761713 * ((286 * x_4 + (-67) * x_5 + (-110) * x_6) * (286 * x_4 + (-67) * x_5 + (-110) * x_6)) + 26985 * ((11629 * x_5 + (-1474) * x_6 + (-6292) * x_7) * (11629 * x_5 + (-1474) * x_6 + (-6292) * x_7)) + 12705 * ((20046 * x_6 + (-4859) * x_7) * (20046 * x_6 + (-4859) * x_7)) + 3567928900305 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 164540290915 * ((6 * x_0 + (-1) * x_1 + (-2) * x_2) * (6 * x_0 + (-1) * x_1 + (-2) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -345,10 +345,10 @@ theorem gojo_sos_cert_deformed_pestov_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 493620872745 (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-4) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-4) * x_1 * x_3 + (-4) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-4) * x_2 * x_4 + (-4) * x_3 * x_1 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-4) * x_3 * x_5 + (-4) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-4) * x_4 * x_6 + (-4) * x_5 * x_3 + (-2) * x_5 * x_4 + 10 * x_5 * x_5 + (-4) * x_5 * x_7 + (-4) * x_6 * x_4 + 12 * x_6 * x_6 + (-2) * x_6 * x_7 + (-4) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #2 (6x6):
+/-- Live Holiday Mode 1 SOS Certificate #2 (6x6):
     Coupled Attenuated SU(2) Deformed Pestov Commutator Gram at kappa=12 > pi^2
     (dim = 6, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_deformed_pestov_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (440 * x_0 * x_0 + (-32) * x_0 * x_1 + (-160) * x_0 * x_2 + (-32) * x_1 * x_0 + 320 * x_1 * x_1 + (-160) * x_1 * x_3 + (-160) * x_2 * x_0 + 400 * x_2 * x_2 + (-32) * x_2 * x_3 + (-160) * x_2 * x_4 + (-160) * x_3 * x_1 + (-32) * x_3 * x_2 + 280 * x_3 * x_3 + (-160) * x_3 * x_5 + (-160) * x_4 * x_2 + 440 * x_4 * x_4 + (-32) * x_4 * x_5 + (-160) * x_5 * x_3 + (-32) * x_5 * x_4 + 320 * x_5 * x_5) := by
+theorem holiday_sos_cert_deformed_pestov_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (440 * x_0 * x_0 + (-32) * x_0 * x_1 + (-160) * x_0 * x_2 + (-32) * x_1 * x_0 + 320 * x_1 * x_1 + (-160) * x_1 * x_3 + (-160) * x_2 * x_0 + 400 * x_2 * x_2 + (-32) * x_2 * x_3 + (-160) * x_2 * x_4 + (-160) * x_3 * x_1 + (-32) * x_3 * x_2 + 280 * x_3 * x_3 + (-160) * x_3 * x_5 + (-160) * x_4 * x_2 + 440 * x_4 * x_4 + (-32) * x_4 * x_5 + (-160) * x_5 * x_3 + (-32) * x_5 * x_4 + 320 * x_5 * x_5) := by
   have h_id : 3210812400325755225 * (440 * x_0 * x_0 + (-32) * x_0 * x_1 + (-160) * x_0 * x_2 + (-32) * x_1 * x_0 + 320 * x_1 * x_1 + (-160) * x_1 * x_3 + (-160) * x_2 * x_0 + 400 * x_2 * x_2 + (-32) * x_2 * x_3 + (-160) * x_2 * x_4 + (-160) * x_3 * x_1 + (-32) * x_3 * x_2 + 280 * x_3 * x_3 + (-160) * x_3 * x_5 + (-160) * x_4 * x_2 + 440 * x_4 * x_4 + (-32) * x_4 * x_5 + (-160) * x_5 * x_3 + (-32) * x_5 * x_4 + 320 * x_5 * x_5) = 467027258229200760 * ((55 * x_0 + (-4) * x_1 + (-20) * x_2) * (55 * x_0 + (-4) * x_1 + (-20) * x_2)) + 3421445115232240 * ((546 * x_1 + (-20) * x_2 + (-275) * x_3) * (546 * x_1 + (-20) * x_2 + (-275) * x_3)) + 32305490358416 * ((5825 * x_2 + (-646) * x_3 + (-2730) * x_4) * (5825 * x_2 + (-646) * x_3 + (-2730) * x_4)) + 31023416424 * ((142141 * x_3 + (-12920) * x_4 + (-116500) * x_5) * (142141 * x_3 + (-12920) * x_4 + (-116500) * x_5)) + 27987960 * ((6456755 * x_4 + (-826964) * x_5) * (6456755 * x_4 + (-826964) * x_5)) + 587262293527585515840 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 467027258229200760 * ((55 * x_0 + (-4) * x_1 + (-20) * x_2) * (55 * x_0 + (-4) * x_1 + (-20) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -362,10 +362,10 @@ theorem gojo_sos_cert_deformed_pestov_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 :
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5
   exact pos_of_mul_int 3210812400325755225 (440 * x_0 * x_0 + (-32) * x_0 * x_1 + (-160) * x_0 * x_2 + (-32) * x_1 * x_0 + 320 * x_1 * x_1 + (-160) * x_1 * x_3 + (-160) * x_2 * x_0 + 400 * x_2 * x_2 + (-32) * x_2 * x_3 + (-160) * x_2 * x_4 + (-160) * x_3 * x_1 + (-32) * x_3 * x_2 + 280 * x_3 * x_3 + (-160) * x_3 * x_5 + (-160) * x_4 * x_2 + 440 * x_4 * x_4 + (-32) * x_4 * x_5 + (-160) * x_5 * x_3 + (-32) * x_5 * x_4 + 320 * x_5 * x_5) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #3 (6x6):
+/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
     Anisotropic Radon-Microlocal 1D-Tile Energy-Dissipation Stability Gram
     (dim = 6, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_microlocal_tile_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (240 * x_0 * x_0 + (-80) * x_0 * x_1 + 10 * x_0 * x_2 + (-80) * x_1 * x_0 + 260 * x_1 * x_1 + (-80) * x_1 * x_2 + 10 * x_1 * x_3 + 10 * x_2 * x_0 + (-80) * x_2 * x_1 + 280 * x_2 * x_2 + (-80) * x_2 * x_3 + 10 * x_2 * x_4 + 10 * x_3 * x_1 + (-80) * x_3 * x_2 + 280 * x_3 * x_3 + (-80) * x_3 * x_4 + 10 * x_3 * x_5 + 10 * x_4 * x_2 + (-80) * x_4 * x_3 + 260 * x_4 * x_4 + (-80) * x_4 * x_5 + 10 * x_5 * x_3 + (-80) * x_5 * x_4 + 240 * x_5 * x_5) := by
+theorem holiday_sos_cert_microlocal_tile_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (240 * x_0 * x_0 + (-80) * x_0 * x_1 + 10 * x_0 * x_2 + (-80) * x_1 * x_0 + 260 * x_1 * x_1 + (-80) * x_1 * x_2 + 10 * x_1 * x_3 + 10 * x_2 * x_0 + (-80) * x_2 * x_1 + 280 * x_2 * x_2 + (-80) * x_2 * x_3 + 10 * x_2 * x_4 + 10 * x_3 * x_1 + (-80) * x_3 * x_2 + 280 * x_3 * x_3 + (-80) * x_3 * x_4 + 10 * x_3 * x_5 + 10 * x_4 * x_2 + (-80) * x_4 * x_3 + 260 * x_4 * x_4 + (-80) * x_4 * x_5 + 10 * x_5 * x_3 + (-80) * x_5 * x_4 + 240 * x_5 * x_5) := by
   have h_id : 314748287271717684 * (240 * x_0 * x_0 + (-80) * x_0 * x_1 + 10 * x_0 * x_2 + (-80) * x_1 * x_0 + 260 * x_1 * x_1 + (-80) * x_1 * x_2 + 10 * x_1 * x_3 + 10 * x_2 * x_0 + (-80) * x_2 * x_1 + 280 * x_2 * x_2 + (-80) * x_2 * x_3 + 10 * x_2 * x_4 + 10 * x_3 * x_1 + (-80) * x_3 * x_2 + 280 * x_3 * x_3 + (-80) * x_3 * x_4 + 10 * x_3 * x_5 + 10 * x_4 * x_2 + (-80) * x_4 * x_3 + 260 * x_4 * x_4 + (-80) * x_4 * x_5 + 10 * x_5 * x_3 + (-80) * x_5 * x_4 + 240 * x_5 * x_5) = 131145119696549035 * ((24 * x_0 + (-8) * x_1 + x_2) * (24 * x_0 + (-8) * x_1 + x_2)) + 14988013679605604 * ((70 * x_1 + (-23) * x_2 + 3 * x_3) * (70 * x_1 + (-23) * x_2 + 3 * x_3)) + 1578128633961 * ((7123 * x_2 + (-2148) * x_3 + 280 * x_4) * (7123 * x_2 + (-2148) * x_3 + 280 * x_4)) + 604777740 * ((365321 * x_3 + (-109672) * x_4 + 14246 * x_5) * (365321 * x_3 + (-109672) * x_4 + 14246 * x_5)) + 35899920 * ((1439947 * x_4 + (-468816) * x_5) * (1439947 * x_4 + (-468816) * x_5)) + 67526462720814358800 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 131145119696549035 * ((24 * x_0 + (-8) * x_1 + x_2) * (24 * x_0 + (-8) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -400,8 +400,8 @@ theorem gojo_sos_cert_microlocal_tile_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 :
 #print axioms wukong_microlocal_sram_tile_within_32kib
 #print axioms MicrolocalWindowSymplectic.recovered_hamiltonian_symplectic_conservation
 #print axioms MicrolocalWindowSymplectic.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms gojo_sos_cert_deformed_pestov_8x8
-#print axioms gojo_sos_cert_deformed_pestov_6x6
-#print axioms gojo_sos_cert_microlocal_tile_6x6
+#print axioms holiday_sos_cert_deformed_pestov_8x8
+#print axioms holiday_sos_cert_deformed_pestov_6x6
+#print axioms holiday_sos_cert_microlocal_tile_6x6
 
 end HolidayMicrolocalPestov

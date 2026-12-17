@@ -6,20 +6,20 @@
 
   Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-  Summary of Live Dedicated Gojo (`http://127.0.0.1:8805`, `tokens_seen_by_core = 0`) Certifications:
+  Summary of Live Dedicated Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Certifications:
   - Mode 2 (Zero-LLM Lean 4 + Mathlib4): 14 brand-new theorems + 1 kernel-verified disproof
-    (consolidated in `GojoDiscreteRicciFlowMaster.lean`).
+    (consolidated in `HolidayDiscreteRicciFlowMaster.lean`).
   - Mode 1 (DirectAstBridgeV17 SOS Certifier): 3 exact zero-error (`rationalization_error = 0.0`)
     integer LDL^T SOS certificates — including a **10x10** rewired Laplacian Fiedler coercivity cert,
     an **8x8** Bakry-Emery/Lichnerowicz curvature cert, and a **6x6** Forman-Ricci Bochner cert.
   - Standalone suite below verifies 16 core discrete Ricci curvature / flow / Forman / Gauss-Bonnet
-    theorems + all 3 verbatim Gojo SOS certificates (19 verified declarations total).
+    theorems + all 3 verbatim Holiday SOS certificates (19 verified declarations total).
 -/
 
 namespace HolidayDiscreteRicciFlow
 
 -- ============================================================================
--- Zero-Mathlib Integer SOS & Positivity Primitives (Gojo DirectAstBridgeV17)
+-- Zero-Mathlib Integer SOS & Positivity Primitives (Holiday DirectAstBridgeV17)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -69,8 +69,8 @@ theorem ollivier_ricci_tree_strictly_negative_deg3_int (du dv : Int) (hu : 3 <= 
   have hid : du * dv - du - dv = (du - 3) * (dv - 3) + 2 * (du - 3) + 2 * (dv - 3) + 3 := by grind
   omega
 
-/-- Theorem #4: Gojo counterexample disproof of non-negative tree curvature
-    (both Gojo witness (-2, -2) and positive tree witness (3, 3) => 3 + 3 - 9 = -3 < 0!). -/
+/-- Theorem #4: Holiday counterexample disproof of non-negative tree curvature
+    (both Holiday witness (-2, -2) and positive tree witness (3, 3) => 3 + 3 - 9 = -3 < 0!). -/
 theorem ollivier_ricci_tree_nonneg_disproof :
     (¬ (∀ du dv : Int, 0 <= du + dv - du * dv)) ∧ ((3 : Int) + 3 - 3 * 3 < 0) := by
   constructor
@@ -196,14 +196,14 @@ theorem triangulated_mesh_handshaking_face_invariant (sum_d E F : Int)
   omega
 
 -- ============================================================================
--- PART IV: Three Live Gojo DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
--- (Verbatim from local Gojo engine POST /api/ultron/prove Mode 1, err = 0.0)
+-- PART IV: Three Live Holiday DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
+-- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, err = 0.0)
 -- ============================================================================
 
-/-- Live Gojo Mode 1 SOS Certificate #1 (10x10!!):
+/-- Live Holiday Mode 1 SOS Certificate #1 (10x10!!):
     Curvature-Rewired Graph Laplacian Fiedler-Gap Coercivity Gram
     (dim = 10, scale_m = 11091200426423076960, n_sos_terms = 10, err = 0.0). -/
-theorem gojo_sos_cert_rewired_laplacian_fiedler_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_7 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_2 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 7 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 7 * x_9 * x_9) := by
+theorem holiday_sos_cert_rewired_laplacian_fiedler_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_7 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_2 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 7 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 7 * x_9 * x_9) := by
   have h_id : 11091200426423076960 * (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_7 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_2 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 7 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 7 * x_9 * x_9) = 1584457203774725280 * ((7 * x_0 + (-1) * x_1 + (-1) * x_5) * (7 * x_0 + (-1) * x_1 + (-1) * x_5)) + 33009525078640110 * ((48 * x_1 + (-7) * x_2 + (-1) * x_5) * (48 * x_1 + (-7) * x_2 + (-1) * x_5)) + 702330320822130 * ((329 * x_2 + (-48) * x_3 + (-1) * x_5 + (-48) * x_7) * (329 * x_2 + (-48) * x_3 + (-1) * x_5 + (-48) * x_7)) + 14949825010848 * ((2255 * x_3 + (-329) * x_4 + (-1) * x_5 + (-48) * x_7) * (2255 * x_3 + (-329) * x_4 + (-1) * x_5 + (-48) * x_7)) + 318225441807 * ((15456 * x_4 + (-2256) * x_5 + (-48) * x_7 + (-2255) * x_9) * (15456 * x_4 + (-2256) * x_5 + (-48) * x_7 + (-2255) * x_9)) + 15946630472773 * ((2160 * x_5 + (-322) * x_6 + (-2) * x_7 + (-47) * x_9) * (2160 * x_5 + (-322) * x_6 + (-2) * x_7 + (-47) * x_9)) + 346993851347 * ((14798 * x_6 + (-2162) * x_7 + (-47) * x_9) * (14798 * x_6 + (-2162) * x_7 + (-47) * x_9)) + 7554292845 * ((99216 * x_7 + (-14798) * x_8 + (-95) * x_9) * (99216 * x_7 + (-14798) * x_8 + (-95) * x_9)) + 363300788235 * ((14462 * x_8 + (-2113) * x_9) * (14462 * x_8 + (-2113) * x_9)) + 74362103767124798625 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 1584457203774725280 * ((7 * x_0 + (-1) * x_1 + (-1) * x_5) * (7 * x_0 + (-1) * x_1 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -221,10 +221,10 @@ theorem gojo_sos_cert_rewired_laplacian_fiedler_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 11091200426423076960 (7 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_5 + (-1) * x_1 * x_0 + 7 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 7 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_7 + (-1) * x_3 * x_2 + 7 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 7 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + (-1) * x_5 * x_4 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_2 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 7 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_4 + (-1) * x_9 * x_8 + 7 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #2 (8x8):
+/-- Live Holiday Mode 1 SOS Certificate #2 (8x8):
     Discrete Bakry-Emery / Ollivier-Lichnerowicz Curvature-Dimension Gram
     (dim = 8, scale_m = 15837172304636414160, n_sos_terms = 8, err = 0.0). -/
-theorem gojo_sos_cert_bakry_emery_lichnerowicz_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 10 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 10 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 10 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 10 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 10 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 10 * x_7 * x_7) := by
+theorem holiday_sos_cert_bakry_emery_lichnerowicz_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 10 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 10 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 10 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 10 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 10 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 10 * x_7 * x_7) := by
   have h_id : 15837172304636414160 * (10 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 10 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 10 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 10 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 10 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 10 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 10 * x_7 * x_7) = 1583717230463641416 * ((10 * x_0 + (-1) * x_1 + (-1) * x_2) * (10 * x_0 + (-1) * x_1 + (-1) * x_2)) + 15997143742056984 * ((99 * x_1 + (-11) * x_2 + (-10) * x_3) * (99 * x_1 + (-11) * x_2 + (-10) * x_3)) + 19996429677571230 * ((88 * x_2 + (-10) * x_3 + (-9) * x_4) * (88 * x_2 + (-10) * x_3 + (-9) * x_4)) + 837059846968098 * ((430 * x_3 + (-49) * x_4 + (-44) * x_5) * (430 * x_3 + (-49) * x_4 + (-44) * x_5)) + 72447623937 * ((46216 * x_4 + (-5269) * x_5 + (-4730) * x_6) * (46216 * x_4 + (-5269) * x_5 + (-4730) * x_6)) + 189717935 * ((903123 * x_5 + (-102970) * x_6 + (-92432) * x_7) * (903123 * x_5 + (-102970) * x_6 + (-92432) * x_7)) + 240461848 * ((802190 * x_6 + (-91463) * x_7) * (802190 * x_6 + (-91463) * x_7)) + 154739255870449498248 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 1583717230463641416 * ((10 * x_0 + (-1) * x_1 + (-1) * x_2) * (10 * x_0 + (-1) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -240,10 +240,10 @@ theorem gojo_sos_cert_bakry_emery_lichnerowicz_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 15837172304636414160 (10 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_2 + (-1) * x_1 * x_0 + 10 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-1) * x_2 * x_1 + 10 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-1) * x_3 * x_2 + 10 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-1) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_4 * x_6 + (-1) * x_5 * x_3 + (-1) * x_5 * x_4 + 10 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_5 * x_7 + (-1) * x_6 * x_4 + (-1) * x_6 * x_5 + 10 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_5 + (-1) * x_7 * x_6 + 10 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #3 (6x6):
+/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
     2D Simplicial Forman-Ricci Bochner-Weitzenbock Curvature Gram
     (dim = 6, scale_m = 186768120, n_sos_terms = 6, err = 0.0). -/
-theorem gojo_sos_cert_forman_ricci_bochner_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 12 * x_5 * x_5) := by
+theorem holiday_sos_cert_forman_ricci_bochner_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 12 * x_5 * x_5) := by
   have h_id : 186768120 * (12 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 12 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_0 + (-2) * x_5 * x_4 + 12 * x_5 * x_5) = 15564010 * ((12 * x_0 + (-2) * x_1 + (-1) * x_5) * (12 * x_0 + (-2) * x_1 + (-1) * x_5)) + 444686 * ((70 * x_1 + (-12) * x_2 + (-1) * x_5) * (70 * x_1 + (-12) * x_2 + (-1) * x_5)) + 13079 * ((408 * x_2 + (-70) * x_3 + (-1) * x_5) * (408 * x_2 + (-70) * x_3 + (-1) * x_5)) + 385 * ((2378 * x_3 + (-408) * x_4 + (-1) * x_5) * (2378 * x_3 + (-408) * x_4 + (-1) * x_5)) + 102 * ((4620 * x_4 + (-793) * x_5) * (4620 * x_4 + (-793) * x_5)) + 2161052682 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 15564010 * ((12 * x_0 + (-2) * x_1 + (-1) * x_5) * (12 * x_0 + (-2) * x_1 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -276,8 +276,8 @@ theorem gojo_sos_cert_forman_ricci_bochner_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) :
 #print axioms discrete_gauss_bonnet_canonical_surfaces_exact
 #print axioms barbell_m8_bridge_vs_clique_curvature_gap
 #print axioms triangulated_mesh_handshaking_face_invariant
-#print axioms gojo_sos_cert_rewired_laplacian_fiedler_10x10
-#print axioms gojo_sos_cert_bakry_emery_lichnerowicz_8x8
-#print axioms gojo_sos_cert_forman_ricci_bochner_6x6
+#print axioms holiday_sos_cert_rewired_laplacian_fiedler_10x10
+#print axioms holiday_sos_cert_bakry_emery_lichnerowicz_8x8
+#print axioms holiday_sos_cert_forman_ricci_bochner_6x6
 
 end HolidayDiscreteRicciFlow

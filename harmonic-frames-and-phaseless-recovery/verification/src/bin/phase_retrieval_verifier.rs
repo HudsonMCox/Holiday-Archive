@@ -287,7 +287,7 @@ fn spectral_init(phi: &[f64], n: usize, d: usize, y: &[f64], truncated: bool, se
     v
 }
 
-/// OUR GOJO-GUIDED ZERO-SDP ALGEBRAIC POLARIZATION + EXPANDER SIGN-SYNCHRONIZATION +
+/// OUR HOLIDAY-GUIDED ZERO-SDP ALGEBRAIC POLARIZATION + EXPANDER SIGN-SYNCHRONIZATION +
 /// SADDLE-FREE WIRTINGER POLISH!
 /// Uses Walsh-Hadamard orthonormal vertex frame (d vertices) + Cayley expander edge masks
 /// (phi_u + phi_v) -> total N = d + |E| unsigned measurements (e.g. N = 3d for 4-regular expander!).
@@ -505,7 +505,7 @@ fn eval_phase_retrieval_comparison(
     )
 }
 
-/// Live 4D query for Gojo /v2/unified/epistemic (d_in = 4):
+/// Live 4D query for Holiday /v2/unified/epistemic (d_in = 4):
 /// [oversampling_N_over_d, expander_gap, noise_log10_sigma_norm, init_mode (0=rand, 1=spec, 2=polar)] -> psnr_norm
 fn run_query_4d(ov: f64, gap_req: f64, noise_lvl: f64, mode_f: f64, seed: u64) {
     let d = 16usize;
@@ -577,7 +577,7 @@ fn emit_wirtinger_trajectory() {
     println!("]}}");
 }
 
-/// Emit exact 10x10 and 8x8 integer SPD Gram certificates for Gojo Mode-1 SOS:
+/// Emit exact 10x10 and 8x8 integer SPD Gram certificates for Holiday Mode-1 SOS:
 /// 1. 10x10 Wirtinger Local-Convexity Hessian H(x) = 2 * sum_j y_j phi_j phi_j^T (integer SPD!)
 /// 2. 8x8 Expander Sign-Synchronization Weighted Graph Laplacian L_G + 2*I_8 (integer SPD!)
 /// 3. 10x10 Spectral-Init Signal-vs-Noise Separation Gram (integer SPD!)

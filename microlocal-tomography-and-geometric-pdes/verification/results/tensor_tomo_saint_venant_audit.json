@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "timestamp": "2026-12-17T05:30:22Z",
   "stage1_oracle_baseline": {
     "saint_venant_gauge_max_abs": 2.22e-16,
@@ -1360,112 +1360,112 @@
       "conjecture": "theorem discrete_mac_saint_venant_annihilates_potential (v1_0m v1_1m v1_00 v1_10 v1_0p v1_1p v2_m0 v2_m1 v2_00 v2_01 v2_p0 v2_p1 : \u211d) : ((v1_1p - v1_0p) - 2 * (v1_10 - v1_00) + (v1_1m - v1_0m)) - (((v1_1p - v1_10) + (v2_p1 - v2_01)) - ((v1_0p - v1_00) + (v2_01 - v2_m1)) - ((v1_10 - v1_1m) + (v2_p0 - v2_00)) + ((v1_00 - v1_0m) + (v2_00 - v2_m0))) + ((v2_p1 - v2_p0) - 2 * (v2_01 - v2_00) + (v2_m1 - v2_m0)) = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 31
     },
     "t02_saint_venant_fourier_potential_kernel": {
       "conjecture": "theorem saint_venant_fourier_potential_kernel (k1 k2 v1 v2 : \u211d) : k2 ^ 2 * (k1 * v1) - k1 * k2 * (k2 * v1 + k1 * v2) + k1 ^ 2 * (k2 * v2) = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 32
     },
     "t03_saint_venant_airy_biharmonic_symbol": {
       "conjecture": "theorem saint_venant_airy_biharmonic_symbol (k1 k2 phi : \u211d) : k2 ^ 2 * (k2 ^ 2 * phi) - 2 * (k1 * k2) * (-(k1 * k2 * phi)) + k1 ^ 2 * (k1 ^ 2 * phi) = (k1 ^ 2 + k2 ^ 2) ^ 2 * phi",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 33
     },
     "t04_ray_transform_potential_hasDerivAt": {
       "conjecture": "theorem ray_transform_potential_hasDerivAt (th1 a1 b1 t : \u211d) : HasDerivAt (fun s : \u211d => th1 * (a1 * s + b1 * s ^ 2)) (th1 * (a1 + 2 * b1 * t)) t",
       "verified": false,
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 241 Gojo zero-LLM full-library candidates (ygg_evals=6, gojo_dec=6))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 241 Holiday zero-LLM full-library candidates (ygg_evals=6, holiday_dec=6))",
       "v13_atlas_consolidations": 46
     },
     "t05_discrete_ray_potential_telescoping_vanishing": {
       "conjecture": "theorem discrete_ray_potential_telescoping_vanishing (th1 th2 v1_1 v1_2 v1_3 v2_1 v2_2 v2_3 : \u211d) : (th1 * (v1_1 - 0) + th2 * (v2_1 - 0)) + (th1 * (v1_2 - v1_1) + th2 * (v2_2 - v2_1)) + (th1 * (v1_3 - v1_2) + th2 * (v2_3 - v2_2)) + (th1 * (0 - v1_3) + th2 * (0 - v2_3)) = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 37
     },
     "t06_solenoidal_potential_pythagorean_split": {
       "conjecture": "theorem solenoidal_potential_pythagorean_split (fs11 fs12 fs22 p11 p12 p22 : \u211d) (horth : fs11 * p11 + 2 * fs12 * p12 + fs22 * p22 = 0) : (fs11 + p11) ^ 2 + 2 * (fs12 + p12) ^ 2 + (fs22 + p22) ^ 2 = (fs11 ^ 2 + 2 * fs12 ^ 2 + fs22 ^ 2) + (p11 ^ 2 + 2 * p12 ^ 2 + p22 ^ 2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 38
     },
     "t07_spd2x2_minkowski_cross_det_identity": {
       "conjecture": "theorem spd2x2_minkowski_cross_det_identity (a1 b1 c1 a2 b2 c2 : \u211d) : a1 * a2 * (a1 * c2 + c1 * a2 - 2 * b1 * b2) = (a1 * b2 - a2 * b1) ^ 2 + a1 ^ 2 * (a2 * c2 - b2 ^ 2) + a2 ^ 2 * (a1 * c1 - b1 ^ 2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 39
     },
     "t08_spd2x2_convex_radon_det_expansion": {
       "conjecture": "theorem spd2x2_convex_radon_det_expansion (w1 w2 a1 b1 c1 a2 b2 c2 : \u211d) : (w1 * a1 + w2 * a2) * (w1 * c1 + w2 * c2) - (w1 * b1 + w2 * b2) ^ 2 = w1 ^ 2 * (a1 * c1 - b1 ^ 2) + w2 ^ 2 * (a2 * c2 - b2 ^ 2) + w1 * w2 * (a1 * c2 + c1 * a2 - 2 * b1 * b2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 40
     },
     "t09_spd2x2_schur_quadratic_form_identity": {
       "conjecture": "theorem spd2x2_schur_quadratic_form_identity (a b c x y : \u211d) : a * (a * x ^ 2 + 2 * b * x * y + c * y ^ 2) = (a * x + b * y) ^ 2 + (a * c - b ^ 2) * y ^ 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 41
     },
     "t10_spd3x3_convex_quadratic_form_positivity": {
       "conjecture": "theorem spd3x3_convex_quadratic_form_positivity (w1 w2 qa qb : \u211d) (hw1 : 0 < w1) (hw2 : 0 < w2) (hqa : 0 < qa) (hqb : 0 < qb) : 0 < w1 * qa + w2 * qb",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 5 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 5 theorems axiom-audited))",
       "v13_atlas_consolidations": 47
     },
     "t11_calderon_dirichlet_form_monotonicity": {
       "conjecture": "theorem calderon_dirichlet_form_monotonicity (qa qb ea_ub eb_ub : \u211d) (hinf : qa \u2264 ea_ub) (hmono : ea_ub \u2264 eb_ub) (hmin : eb_ub = qb) : qa \u2264 qb",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 42
     },
     "t12_calderon_inclusion_strict_boundary_gap": {
       "conjecture": "theorem calderon_inclusion_strict_boundary_gap (qa qb ea_ub eb_ub delta : \u211d) (hinf : qa \u2264 ea_ub) (hinc : ea_ub + delta \u2264 eb_ub) (hmin : eb_ub = qb) (hd : 0 < delta) : qa < qb",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
       "v13_atlas_consolidations": 43
     },
     "t13_steklov_harmonic_radial_hasDerivAt": {
       "conjecture": "theorem steklov_harmonic_radial_hasDerivAt (c r : \u211d) : HasDerivAt (fun s : \u211d => c * s ^ 3) (3 * c * r ^ 2) r",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 44
     },
     "t14_airy_biharmonic_elliptic_coercivity": {
       "conjecture": "theorem airy_biharmonic_elliptic_coercivity (k1 k2 r0sq phi : \u211d) (hr0 : 0 \u2264 r0sq) (hr : r0sq \u2264 k1 ^ 2 + k2 ^ 2) : r0sq ^ 2 * phi ^ 2 \u2264 (k1 ^ 2 + k2 ^ 2) ^ 2 * phi ^ 2",
       "verified": false,
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Gojo zero-LLM full-library candidates (ygg_evals=2, gojo_dec=2))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Holiday zero-LLM full-library candidates (ygg_evals=2, holiday_dec=2))",
       "v13_atlas_consolidations": 47
     },
     "t15_fderiv_linear_2tensor_tomography_add": {
       "conjecture": "theorem fderiv_linear_2tensor_tomography_add {E F : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] [NormedAddCommGroup F] [NormedSpace \u211d F] {I1 I2 : E \u2192 F} {dI1 dI2 : E \u2192L[\u211d] F} {f : E} (h1 : HasFDerivAt I1 dI1 f) (h2 : HasFDerivAt I2 dI2 f) : HasFDerivAt (fun x => I1 x + I2 x) (dI1 + dI2) f",
       "verified": false,
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 34 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 34 Holiday zero-LLM full-library candidates (ygg_evals=1, holiday_dec=1))",
       "v13_atlas_consolidations": 44
     },
     "t16_FALSE_naive_2tensor_injectivity_disproof": {
       "conjecture": "theorem false_naive_2tensor_injectivity (f11 f22 : \u211d) : (f11 + f22 = 0) \u2192 (f11 = 0 \u2227 f22 = 0)",
       "verified": false,
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 30 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 30 Holiday zero-LLM full-library candidates (ygg_evals=1, holiday_dec=1))",
       "v13_atlas_consolidations": 44
     },
     "t17_FALSE_naive_nonconvex_spd_disproof": {
@@ -1479,21 +1479,21 @@
       "conjecture": "theorem calderon_pointwise_tensor_order_monotone (d11 d12 d22 gx gy : \u211d) (hd11 : 0 < d11) (hdet : d12 ^ 2 \u2264 d11 * d22) : 0 \u2264 d11 * (d11 * gx ^ 2 + 2 * d12 * gx * gy + d22 * gy ^ 2)",
       "verified": false,
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 121 Gojo zero-LLM full-library candidates (ygg_evals=5, gojo_dec=4))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 121 Holiday zero-LLM full-library candidates (ygg_evals=5, holiday_dec=4))",
       "v13_atlas_consolidations": 47
     },
     "t19_spd2x2_convex_trace_positive": {
       "conjecture": "theorem spd2x2_convex_trace_positive (w1 w2 a1 c1 a2 c2 : \u211d) (hw1 : 0 < w1) (hw2 : 0 < w2) (ht1 : 0 < a1 + c1) (ht2 : 0 < a2 + c2) : 0 < (w1 * a1 + w2 * a2) + (w1 * c1 + w2 * c2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 5 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 5 theorems axiom-audited))",
       "v13_atlas_consolidations": 48
     },
     "t20_discrete_airy_divergence_free_exact": {
       "conjecture": "theorem discrete_airy_divergence_free_exact (p00 p10 p01 p11 p02 p12 : \u211d) : ((p12 - 2 * p11 + p10) - (p02 - 2 * p01 + p00)) + (-((p12 - p11 - p02 + p01) - (p11 - p10 - p01 + p00))) = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 49
     },
     "t21_FALSE_naive_2tensor_ray_vanishing_disproof": {
@@ -1507,13 +1507,13 @@
       "conjecture": "theorem ray_potential_poly_hasDerivAt (a b t : \u211d) : HasDerivAt (fun s : \u211d => a * s + b * s ^ 2) (a + 2 * b * t) t",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
     },
     "t22_calderon_quadratic_energy_nonneg_of_diag": {
       "conjecture": "theorem calderon_quadratic_energy_nonneg_of_diag (a11 a22 gx gy : \u211d) (h1 : 0 \u2264 a11) (h2 : 0 \u2264 a22) : 0 \u2264 a11 * gx ^ 2 + a22 * gy ^ 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
     }
   },
   "summary": {

@@ -1,7 +1,7 @@
 # Round 5 Specification: Spherical Integral Geometry — Parity-Complete Funk–Radon + Hemisphere SH Radiance Codec, Lambertian Irradiance Deconvolution & $SO(3)$-Equivariant Wigner-$D$ Rotation
 
 **Domain:** Spherical Integral Geometry, Funk–Hecke Spectral Theory, Ramamoorthi–Hanrahan Lambertian Irradiance, & $SO(3)$ Harmonic Analysis (**strictly zero twistor theory**).  
-**Discovery Engine:** Dedicated Gojo `:8806` (`tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`).  
+**Discovery Engine:** Dedicated Holiday `:8806` (`tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`).  
 **Wukong Implementation:** `wukong/src/v11_funk_radon_spherical_sh.rs` (`#![forbid(unsafe_code)]`, `#![deny(warnings)]`, pure `std`).
 
 ---
@@ -15,22 +15,22 @@
 2. **Lambertian Diffuse Irradiance Transform** $\mathcal{L}[f](\omega) = \int_{S^2} \max(0, \omega \cdot \eta) f(\eta)\,d\eta$ has exact Ramamoorthi–Hanrahan eigenvalues $A_0 = \pi$, $A_1 = \frac{2\pi}{3}$, $A_2 = \frac{\pi}{4}$, $A_{2k+1} = 0$ for **all odd $\ell \ge 3$**, and $O(\ell^{-5/2})$ decay for even $\ell$. Pure irradiance inversion collapses to **`11.01 dB`** on mixed-parity probes.
 3. **Lat-Long 2D DCT Polar Pinching:** Standard equirectangular 2D DCT wastes spectral budget oversampling the collapsed metric around the poles ($\sin\theta \to 0$) and breaks $SO(3)$ rotational equivariance.
 
-### Wall B — Gojo's Parity-Complete Funk + Hemisphere Hybrid Operator & $SO(3)$ Wigner-$D$ Engine
+### Wall B — Holiday's Parity-Complete Funk + Hemisphere Hybrid Operator & $SO(3)$ Wigner-$D$ Engine
 1. **Exact Complementary Parity:** The **Hemisphere-Radon Transform** $\mathcal{H}[f](\omega) = \int_{\omega\cdot\eta \ge 0} f(\eta)\,d\eta$ has exact eigenvalues:
    $$\lambda_\ell^{\text{Hemi}} = 2\pi \int_0^1 P_\ell(t)\,dt = \begin{cases} 2\pi & \ell = 0, \\ 0 & \ell \ge 2 \text{ even}, \\ 2\pi \frac{P_{\ell-1}(0) - P_{\ell+1}(0)}{2\ell+1} \neq 0 & \ell \text{ odd}. \end{cases}$$
    Consequently, BOTH hybrid normal operators:
    $$E_\ell(\alpha) = (\lambda_\ell^{\text{Funk}})^2 + \alpha (\lambda_\ell^{\text{Hemi}})^2 > 0, \qquad L_\ell(\alpha) = A_\ell^2 + \alpha (\lambda_\ell^{\text{Hemi}})^2 > 0$$
    are **strictly positive at EVERY degree $\ell \ge 0$** for any $\alpha > 0$, completely eliminating the parity nullspace!
-2. **Sobolev–Wiener Regularizer:** Under additive sensor noise $\sigma > 0$, Gojo's degree-adaptive damping $\gamma_\ell = \gamma_0 (1+\ell^2)(2\ell+1)$ stabilizes high-$\ell$ spectral amplification while preserving odd-parity reconstruction.
+2. **Sobolev–Wiener Regularizer:** Under additive sensor noise $\sigma > 0$, Holiday's degree-adaptive damping $\gamma_\ell = \gamma_0 (1+\ell^2)(2\ell+1)$ stabilizes high-$\ell$ spectral amplification while preserving odd-parity reconstruction.
 3. **Exact $SO(3)$ Wigner-$D$ Spectral Rotation:** Precomputing the orthogonal $(2\ell+1)\times(2\ell+1)$ real Wigner-$D$ blocks $D^{(\ell)}(R) \in O(2\ell+1)$ yields $O(L^3)$ rotation in spectral space with exact equivariance $\|D(R)\mathcal{F}[f] - \mathcal{F}[D(R)f]\|_2 < 10^{-15}$ and exact Parseval energy conservation.
 
 ---
 
-## 2. Gojo `:8806` Autonomous Discovery Provenance
+## 2. Holiday `:8806` Autonomous Discovery Provenance
 
-Saved in `verification/src/bin/gojo_funk_radon_sh_results.json` (`269.07s`, `tokens_seen_by_core = 0`):
+Saved in `verification/src/bin/holiday_funk_radon_sh_results.json` (`269.07s`, `tokens_seen_by_core = 0`):
 
-| Gojo Subsystem | Configuration | Live Verified Result |
+| Holiday Subsystem | Configuration | Live Verified Result |
 |---|---|---|
 | **4D `/v2/unified/epistemic`** | `[L, odd_frac, sigma, alpha] -> psnr_db` | `mse = 1.13e-7`, `refut = 7`; isolated `alpha = 0` (`0.9–3.0 dB`) vs `alpha = 2` (`21.5–22.1 dB`) |
 | **2D `/v2/unified/epistemic`** | `[odd_frac, alpha] -> psnr_db` (`L=8, sigma=0`) | Detected **`NonSmoothCusp`** (`mse = 2.13e-8`, `refut = 4`) & `RationalConservation` (`mse = 3.45e-13`) at the `alpha = 0` odd-parity cliff (`0.0 dB` vs `160.0 dB`) |
@@ -47,8 +47,8 @@ Saved in `verification/src/bin/gojo_funk_radon_sh_results.json` (`269.07s`, `tok
 
 | Verification Artifact | Compiler Command | Theorems | Axioms |
 |---|---|---|---|
-| `lean/GojoFunkRadonShMaster.lean` | `lake env lean GojoFunkRadonShMaster.lean` | **20** (incl. `HasDerivAt` Legendre ODEs, universal parity induction $P_{2k+1}(0)=0$, Gojo symplectic theorems, `8×8` + `10×10` SOS certs, false conjecture disproof) | Clean (`[propext, Classical.choice, Quot.sound]`) |
-| `lean/HolidayFunkRadonShVerified.lean` | `lean HolidayFunkRadonShVerified.lean` (Zero-Mathlib standalone) | **20** (all algebraic parity, recurrence, Lambertian, Hemisphere, $SO(3)$, Legendre ODEs, SH mode count, Sobolev-Tikhonov positivity, Gojo symplectic & SOS certs) | Clean (core + `0 axioms` on exact integer identities) |
+| `lean/HolidayFunkRadonShMaster.lean` | `lake env lean HolidayFunkRadonShMaster.lean` | **20** (incl. `HasDerivAt` Legendre ODEs, universal parity induction $P_{2k+1}(0)=0$, Holiday symplectic theorems, `8×8` + `10×10` SOS certs, false conjecture disproof) | Clean (`[propext, Classical.choice, Quot.sound]`) |
+| `lean/HolidayFunkRadonShVerified.lean` | `lean HolidayFunkRadonShVerified.lean` (Zero-Mathlib standalone) | **20** (all algebraic parity, recurrence, Lambertian, Hemisphere, $SO(3)$, Legendre ODEs, SH mode count, Sobolev-Tikhonov positivity, Holiday symplectic & SOS certs) | Clean (core + `0 axioms` on exact integer identities) |
 
 ---
 

@@ -35,7 +35,7 @@ print(f"PASS: zero sorry / admit / native_decide / custom axioms across all {len
 PY
 
 echo "=== 2. Verifying standalone Zero-Mathlib Lean 4 modules ==="
-LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo /Users/mainserver/.elan/bin/lean)}"
+LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo "$HOME/.elan/bin/lean")}"
 if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/KoopmanChaosRG/KoopmanChaosStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/RgCriticalMultigridStandalone.lean"

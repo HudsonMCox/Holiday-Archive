@@ -599,7 +599,7 @@ fn run_2d_tile_fusion_demo(m_frames: usize, sigma: f64, seed: u64) -> (f64, f64,
     (e_bisp, e_xcorr, corr_t0 / (t0n * tn2))
 }
 
-/// Live 4D query for Gojo /v2/unified/epistemic (d_in = 4):
+/// Live 4D query for Holiday /v2/unified/epistemic (d_in = 4):
 /// [noise_sigma, log10_M, dim_N, method(0=xcorr, 1=bispectrum)] -> orbit_psnr_norm
 fn run_query_4d(sigma: f64, log10_m: f64, dim_n: f64, method: f64, seed: u64) {
     let n = if dim_n < 12.0 { 8usize } else if dim_n < 20.0 { 16usize } else { 24usize };
@@ -663,7 +663,7 @@ fn emit_closure_traj() {
     println!("]}}");
 }
 
-/// Emit exact 10x10 and 8x8 integer SPD certificates for Gojo Mode-1 SOS:
+/// Emit exact 10x10 and 8x8 integer SPD certificates for Holiday Mode-1 SOS:
 /// 1. 10x10 Bispectrum Phase-Closure Hessian Coercivity Matrix (SPD integer!)
 /// 2. 8x8 Cyclic/Dihedral Orbit-Synchronization Laplacian L_cyc + 2*I_8 (SPD integer!)
 /// 3. 10x10 Frequency-Weight Preconditioner Gram (SPD integer!)

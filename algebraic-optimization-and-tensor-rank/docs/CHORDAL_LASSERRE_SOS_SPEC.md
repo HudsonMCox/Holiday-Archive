@@ -4,11 +4,11 @@
 ### 1. Executive Summary
 This specification documents the mathematical discoveries, formal Lean 4 proofs, and production pure-Rust **Wukong** verifier for **Chordal-Clique Sparse Sum-of-Squares (Lasserre Moment Hierarchies), DSOS/SDSOS Inner Approximations, Motzkin Level-1 Positivstellensatz, and Certified Control-Barrier (CBF) / Neural-Layer Quadratic-Constraint (QC) Lipschitz Bounds**.
 
-All autonomous discovery, symbolic dynamics extraction, inverse spectral synthesis, OOD classification, and zero-LLM theorem proving were executed on dedicated upgraded Gojo server `local Gojo engine` (`tokens_seen_by_core == 0`).
+All autonomous discovery, symbolic dynamics extraction, inverse spectral synthesis, OOD classification, and zero-LLM theorem proving were executed on dedicated upgraded Holiday server `local Holiday engine` (`tokens_seen_by_core == 0`).
 
 ---
 
-### 2. Core Mathematical Breakthroughs & Gojo `:8810` Discoveries
+### 2. Core Mathematical Breakthroughs & Holiday `:8810` Discoveries
 
 1. **Breaking the $O(n^6)$ Dense Lasserre SOS Curse ($O\bigl(\binom{n+2}{2}^3\bigr) \to O(n \cdot c^6)$):**
    - For an $n$-variable banded/chain quartic polynomial with overlapping cliques of width $c \ll n$, the dense Lasserre degree-2 SOS Gram has dimension $M_{\text{dense}} = \frac{(n+1)(n+2)}{2}$ (reaching $2,145 \times 2,145$ at $n = 64$, requiring `1,142.38 ms` for a single Cholesky factorization).
@@ -31,24 +31,24 @@ All autonomous discovery, symbolic dynamics extraction, inverse spectral synthes
 
 ### 3. Dual Lean 4 Formal Verification Summary (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-#### A. Mathlib4 Master Suite (`lean/GojoChordalLasserreMaster.lean`)
-Verified via `lake env lean GojoChordalLasserreMaster.lean` (exit 0, clean `#print axioms: [propext, Classical.choice, Quot.sound]`): **22 theorems** (15 live Gojo Mode-2 theorems + 2 Gojo kernel counterexample disproofs + 5 unified companion theorems):
+#### A. Mathlib4 Master Suite (`lean/HolidayChordalLasserreMaster.lean`)
+Verified via `lake env lean HolidayChordalLasserreMaster.lean` (exit 0, clean `#print axioms: [propext, Classical.choice, Quot.sound]`): **22 theorems** (15 live Holiday Mode-2 theorems + 2 Holiday kernel counterexample disproofs + 5 unified companion theorems):
 - `motzkin_exact_multiplier_sos_identity`, `motzkin_nonneg_from_multiplier_sos`, `motzkin_global_nonneg`
 - `am_gm_cubic_factor_identity`, `am_gm_cubic_motzkin_nonneg`
 - `dsos_gershgorin_2x2_exact_sos_identity`, `dsos_gershgorin_2x2_sufficiency`, `dsos_gershgorin_3x3_sufficiency`
 - `sdsos_2x2_completion_identity`, `sdsos_2x2_factorized_sufficiency`
-- `sdsos_strictly_stronger_than_dsos`, `chordal_sos_strictly_stronger_than_sdsos` (with Gojo-discovered exact rational Cholesky witnesses!)
+- `sdsos_strictly_stronger_than_dsos`, `chordal_sos_strictly_stronger_than_sdsos` (with Holiday-discovered exact rational Cholesky witnesses!)
 - `chordal_two_clique_overlap_positivity`, `chordal_junction_schur_identity`
 - `putinar_ball_positivstellensatz_cert`, `lasserre_global_lower_bound_soundness`
 - `cbf_quadratic_barrier_has_deriv_at`, `cbf_nagumo_forward_invariance`, `lyapunov_quartic_has_deriv_at` (`HasDerivAt` analytic proofs!)
 - `neural_layer_qc_exact_lipschitz_bound`
-- **Live Gojo Formal Disproofs:** `ygg_conjecture_disproof_indefinite_quartic` (witness `(-2, -2) -> -32 < 0`) and `ygg_conjecture_disproof_indefinite_coupled` (witness `(2, -2) -> -8 < 0`).
+- **Live Holiday Formal Disproofs:** `ygg_conjecture_disproof_indefinite_quartic` (witness `(-2, -2) -> -32 < 0`) and `ygg_conjecture_disproof_indefinite_coupled` (witness `(2, -2) -> -8 < 0`).
 
 #### B. Standalone Zero-Mathlib Wukong Suite (`lean/HolidayChordalLasserreVerified.lean`)
-Verified via `lean` (Lean 4.37.0, exit 0, 0 warnings, clean `#print axioms`): **22 standalone theorems**, including **3 live Gojo Mode-1 integer $LDL^T$ SOS certificates (all `rationalization_error = 0.0`)**:
-1. `gojo_sos_10x10_chordal_clique_quartic_barrier` (`10×10` $c=3$ quartic barrier Gram, `scale_m = 18698099112`, 10 terms, strictly non-DSOS/non-SDSOS coherent core)
-2. `gojo_sos_8x8_sdsos_neural_qc_lipschitz` (`8×8` slope-restricted 4-neuron QC Lipschitz Gram, `scale_m = 44309625`, 8 terms)
-3. `gojo_sos_6x6_lyapunov_coupled_clique` (`6×6` $c=2$ nonlinear Lyapunov clique Gram, `scale_m = 840`, 6 terms, strictly non-DSOS/non-SDSOS core)
+Verified via `lean` (Lean 4.37.0, exit 0, 0 warnings, clean `#print axioms`): **22 standalone theorems**, including **3 live Holiday Mode-1 integer $LDL^T$ SOS certificates (all `rationalization_error = 0.0`)**:
+1. `holiday_sos_10x10_chordal_clique_quartic_barrier` (`10×10` $c=3$ quartic barrier Gram, `scale_m = 18698099112`, 10 terms, strictly non-DSOS/non-SDSOS coherent core)
+2. `holiday_sos_8x8_sdsos_neural_qc_lipschitz` (`8×8` slope-restricted 4-neuron QC Lipschitz Gram, `scale_m = 44309625`, 8 terms)
+3. `holiday_sos_6x6_lyapunov_coupled_clique` (`6×6` $c=2$ nonlinear Lyapunov clique Gram, `scale_m = 840`, 6 terms, strictly non-DSOS/non-SDSOS core)
 
 ---
 

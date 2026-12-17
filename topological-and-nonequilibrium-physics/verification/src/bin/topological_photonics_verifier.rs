@@ -10,7 +10,7 @@
 //      (plus honest Hermitian control t_R == t_L -> ratio 1.000000!)
 // 3. 2x2 PT-Symmetric Exceptional Point (gamma = kappa):
 //    - Exact sqrt(eps) frequency-splitting amplification vs linear Hermitian sensitivity
-//    - PT-unbroken oscillatory trajectory for Gojo LagrangianExtractorV18!
+//    - PT-unbroken oscillatory trajectory for Holiday LagrangianExtractorV18!
 //
 // Compile: rustc -O verification/src/bin/topological_photonics_oracle.rs -o verification/src/bin/topological_photonics_oracle
 

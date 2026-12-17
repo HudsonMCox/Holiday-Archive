@@ -2,10 +2,10 @@
 
 **Module:** `wukong/src/v11_persistent_homology_tda.rs`  
 **Dual Lean 4 Suites:**
-- Mathlib4 Master: `lean/GojoPersistentHomologyMaster.lean` (**19 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
+- Mathlib4 Master: `lean/HolidayPersistentHomologyMaster.lean` (**19 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 - Standalone Zero-Mathlib: `lean/HolidayPersistentHomologyVerified.lean` (**20 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-**Discovery Provenance:** Gojo Dedicated Server `local Gojo engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/persistent_homology_oracle.rs`, logged in `verification/src/bin/gojo_persistent_homology_results.json`.
+**Discovery Provenance:** Holiday Dedicated Server `local Holiday engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/persistent_homology_oracle.rs`, logged in `verification/src/bin/holiday_persistent_homology_results.json`.
 
 ---
 
@@ -26,7 +26,7 @@ Lossy spectral compression (2D DCT / Haar / naive quantization) smears narrow sa
 
 ---
 
-## 2. Gojo (`:8803`) Autonomous Discovery Results
+## 2. Holiday (`:8803`) Autonomous Discovery Results
 
 - **4D Closed-Loop Epistemic Discovery (`/v2/unified/epistemic`, `d_in = 4`):**
   Probed `[noise_eps, pers_gap, loop_radius, quant_bits] -> bottleneck_survival_margin` across 5 live Rust-oracle rounds:
@@ -41,8 +41,8 @@ Lossy spectral compression (2D DCT / Haar / naive quantization) smears narrow sa
 - **Dimensionless OOD Topological Tear Detection (`/api/ultron/predict`, `ttt: true`):**
   Trained on `24` `8×8` fields, evaluated on `60` unseen OOD `10×10..14×14` grids: achieved **`ROC-AUC = 1.0000`** (`abs_sep_auc = 1.0000`).
 - **Mode 1 Exact Integer LDL^T SOS Certificates (2/2 verified, `rationalization_error = 0.0`):**
-  1. `gojo_sos_simplicial_laplacian_10x10_coercivity`: `10×10` exact integer LDL^T coercivity certificate (`n_sos_terms = 10`, `scale_m = 7080`).
-  2. `gojo_sos_persistence_kernel_gram_8x8_psd`: `8×8` exact integer LDL^T persistence-kernel PSD certificate (`n_sos_terms = 8`, `scale_m = 58380`).
+  1. `holiday_sos_simplicial_laplacian_10x10_coercivity`: `10×10` exact integer LDL^T coercivity certificate (`n_sos_terms = 10`, `scale_m = 7080`).
+  2. `holiday_sos_persistence_kernel_gram_8x8_psd`: `8×8` exact integer LDL^T persistence-kernel PSD certificate (`n_sos_terms = 8`, `scale_m = 58380`).
 - **Mode 2 Zero-LLM Mathlib4 Proofs + Kernel Disproof (`/api/ultron/prove` Mode 2):**
   **14/14** true algebraic-topology theorems proved (including exact `ZMod 2` triangle & tetrahedron $\partial^2 = 0$ nilpotency, Euler–Poincaré edge/face invariants, Elder-Rule split, Bottleneck $2\varepsilon$ stability & survival threshold, 2D Möbius telescoping & Carlsson–Zomorodian `-1` signed multiplicity, Bottleneck triangle bound, spanning-tree Betti identity, Hodge Dirichlet energy, `HasDerivAt` persistence landscape slope, and Morse weak inequalities) + **1/1** false signed-barcode non-negativity conjecture kernel-disproved in Lean 4!
 
@@ -52,7 +52,7 @@ Lossy spectral compression (2D DCT / Haar / naive quantization) smears narrow sa
 
 | Suite | File | Compiler | Theorems | `sorry` / `admit` / `native_decide` | Warnings | Axioms |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| Mathlib4 Master | `GojoPersistentHomologyMaster.lean` | `lake env lean` | **19** (14 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
+| Mathlib4 Master | `HolidayPersistentHomologyMaster.lean` | `lake env lean` | **19** (14 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 | Standalone Zero-Mathlib | `HolidayPersistentHomologyVerified.lean` | `lean` v4.37.0 | **20** (16 Core + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 
 ---

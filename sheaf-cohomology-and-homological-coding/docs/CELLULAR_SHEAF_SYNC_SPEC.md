@@ -4,7 +4,7 @@
 
 **Module:** `wukong/src/v11_cellular_sheaf_sync.rs`
 **Domain:** Cellular Sheaf Cohomology, Non-Linear $SO(n)/O(n)$ Orthogonal Sheaf Synchronization & Hypergraph Frustration Obstruction Theory (**Strictly Zero Twistor Theory**).
-**Autonomous Discovery Provenance:** Dedicated upgraded Gojo server (`local Gojo engine`, `tokens_seen_by_core == 0`, `sentinel_constitution_intact == true`).
+**Autonomous Discovery Provenance:** Dedicated upgraded Holiday server (`local Holiday engine`, `tokens_seen_by_core == 0`, `sentinel_constitution_intact == true`).
 
 ---
 
@@ -21,9 +21,9 @@ The zeroth cellular sheaf cohomology $H^0(G, \mathcal{F}) = \ker(L_{\mathcal{F}}
    $$\lambda_{\min}(C_L, \Phi) = 4 \sin^2\!\left(\frac{|\operatorname{wrap}_\pi(\Phi)|}{2L}\right) > 0.$$
    - For $C_3$ at $\Phi = \pi$: sharp integer coercivity $\lambda_{\min} = 1$, witnessed by the exact algebraic SOS identity
      $$(x_1 - x_2)^2 + (x_2 - x_3)^2 + (x_3 + x_1)^2 = (x_1^2 + x_2^2 + x_3^2) + (x_1 - x_2 + x_3)^2.$$
-   - For $C_4$ at $\Phi = \pi$: $\lambda_{\min} = 2 - \sqrt{2} \approx 0.5858 > \tfrac{1}{2}$ (certified live via Gojo `8×8` integer $LDL^T$ SOS).
-   - For $C_5$ at $\Phi = \pi$: golden-ratio spectral floor $\lambda_{\min} = 4\sin^2(\pi/10) = \frac{3-\sqrt{5}}{2} = \phi^{-2} \approx 0.381966 > \tfrac{1}{3}$ (certified live via Gojo `10×10` integer $LDL^T$ SOS).
-   - Across $\Phi \in [-\pi, \pi]$, $\sqrt{\lambda_{\min}(\Phi)} = 2|\sin(\Phi/(2L))|$ exhibits a sharp **`NonSmoothCusp`** phase transition at $\Phi = 0$, independently discovered by Gojo's 3D/4D `/v2/unified/epistemic` Popperian engine (`MSE = 1.72e-11` on 3D, `4.41e-13` on 4D).
+   - For $C_4$ at $\Phi = \pi$: $\lambda_{\min} = 2 - \sqrt{2} \approx 0.5858 > \tfrac{1}{2}$ (certified live via Holiday `8×8` integer $LDL^T$ SOS).
+   - For $C_5$ at $\Phi = \pi$: golden-ratio spectral floor $\lambda_{\min} = 4\sin^2(\pi/10) = \frac{3-\sqrt{5}}{2} = \phi^{-2} \approx 0.381966 > \tfrac{1}{3}$ (certified live via Holiday `10×10` integer $LDL^T$ SOS).
+   - Across $\Phi \in [-\pi, \pi]$, $\sqrt{\lambda_{\min}(\Phi)} = 2|\sin(\Phi/(2L))|$ exhibits a sharp **`NonSmoothCusp`** phase transition at $\Phi = 0$, independently discovered by Holiday's 3D/4D `/v2/unified/epistemic` Popperian engine (`MSE = 1.72e-11` on 3D, `4.41e-13` on 4D).
 
 ### 2.2 Anti-Oversmoothing Heterophilic Diffusion & Analytic Lyapunov Decay
 Under continuous-time sheaf heat flow $\dot{x}(t) = -L_{\mathcal{F}} x(t)$:
@@ -41,9 +41,9 @@ For any 2-simplex (triangle) $t = (u, v, w)$:
 
 ---
 
-## 3. Gojo `:8807` Autonomous Discovery Summary
+## 3. Holiday `:8807` Autonomous Discovery Summary
 
-| Gojo `:8807` Endpoint | Configuration & Domain | Verified Result (`tokens_seen_by_core == 0`) |
+| Holiday `:8807` Endpoint | Configuration & Domain | Verified Result (`tokens_seen_by_core == 0`) |
 |---|---|---|
 | `POST /v2/unified/epistemic` (4D) | `[phi, heterophily, corrupt_frac, 1/L] -> sqrt(lambda_min)` (5 closed-loop rounds) | Converged to `MSE = 4.41e-13`, `refutations = 8` |
 | `POST /v2/unified/epistemic` (3D) | `[phi, 1/L, 1/d] -> sqrt(lambda_min)` (5 closed-loop rounds) | Pinpointed **`NonSmoothCusp`** at `phi = 0` (`MSE = 1.72e-11`, active query `phi = 0.3`) |
@@ -57,14 +57,14 @@ For any 2-simplex (triangle) $t = (u, v, w)$:
 
 ## 4. Formal Verification Inventory (Zero `sorry`, Zero `admit`, Zero `native_decide`, Zero Warnings)
 
-1. **`lean/GojoCellularSheafMaster.lean`** (`lake env lean`, `rc = 0`, `0` warnings):
-   - **18 Mathlib4 theorems** (15 Gojo live-verified true theorems + 1 direct corollary + 2 Gojo live kernel-verified disproofs), strictly standard axioms `[propext, Classical.choice, Quot.sound]`.
+1. **`lean/HolidayCellularSheafMaster.lean`** (`lake env lean`, `rc = 0`, `0` warnings):
+   - **18 Mathlib4 theorems** (15 Holiday live-verified true theorems + 1 direct corollary + 2 Holiday live kernel-verified disproofs), strictly standard axioms `[propext, Classical.choice, Quot.sound]`.
 2. **`lean/HolidayCellularSheafVerified.lean`** (standalone `lean` v4.37.0, `rc = 0`, `0` warnings):
-   - **22 Zero-Mathlib theorems**: 18 core algebraic/topological/disproof theorems + **4 verbatim Gojo Mode 1 SOS certificates**:
-     - `gojo_sos_c5_o2_frustrated_coercivity_10x10` (`10×10`, `scale_m = 17360`, `10` SOS terms, `err = 0.0`)
-     - `gojo_sos_c4_o2_frustrated_coercivity_8x8` (`8×8`, `scale_m = 15`, `8` SOS terms, `err = 0.0`)
-     - `gojo_sos_c3_o2_frustrated_sharp_coercivity_6x6` (`6×6`, `scale_m = 1`, `2` SOS terms, `err = 0.0`)
-     - `gojo_sos_c3_o2_mobius_reflection_psd_6x6` (`6×6`, `scale_m = 6`, `5` SOS terms, `err = 0.0`)
+   - **22 Zero-Mathlib theorems**: 18 core algebraic/topological/disproof theorems + **4 verbatim Holiday Mode 1 SOS certificates**:
+     - `holiday_sos_c5_o2_frustrated_coercivity_10x10` (`10×10`, `scale_m = 17360`, `10` SOS terms, `err = 0.0`)
+     - `holiday_sos_c4_o2_frustrated_coercivity_8x8` (`8×8`, `scale_m = 15`, `8` SOS terms, `err = 0.0`)
+     - `holiday_sos_c3_o2_frustrated_sharp_coercivity_6x6` (`6×6`, `scale_m = 1`, `2` SOS terms, `err = 0.0`)
+     - `holiday_sos_c3_o2_mobius_reflection_psd_6x6` (`6×6`, `scale_m = 6`, `5` SOS terms, `err = 0.0`)
 
 ---
 
@@ -72,11 +72,11 @@ For any 2-simplex (triangle) $t = (u, v, w)$:
 
 1. **Anti-Oversmoothing Heterophilic Diffusion ($N=24$, 120 CFL steps)**:
    - Scalar Graph Laplacian $L = D - A$: `margin = 0.000000`, `acc = 0.5000` (`127.3 us`) — **total collapse**.
-   - Gojo $O(2)$ Sheaf $L_{\mathcal{F}}$: `margin = 2.440125`, `acc = 1.0000`, `lyapunov_monotone = true` (`412.9 us`) — **exact $H^0$ consensus preservation**.
+   - Holiday $O(2)$ Sheaf $L_{\mathcal{F}}$: `margin = 2.440125`, `acc = 1.0000`, `lyapunov_monotone = true` (`412.9 us`) — **exact $H^0$ consensus preservation**.
 2. **Byzantine $H^1$ Contradiction Detection & Multi-Camera $SO(2)$ Synchronization ($N=16, E=94, 19$ Byzantine edges = `20.2%`)**:
    - Naive Circular Averaging: `RMSE = 0.2099 rad` (`125 us`).
    - Unpruned Spectral Sheaf: `RMSE = 0.2129 rad`, $\lambda_{\min} = 2.4105$ (`229 us`).
-   - **Gojo 2-Stage Hypergraph-$H^1$-Peeled + Spectral $SO(2)$ Sync**: `RMSE = 0.00407 rad` (**`51.6×` better vs Naive**, **`52.4×` better vs Unpruned**), $\lambda_{\min} = 0.00047$ (`5,129×` frustration suppression), Byzantine Detection **`TP = 19, FP = 0, FN = 0` (`Precision = 1.0000`, `Recall = 1.0000`)** in `1,199 us`.
+   - **Holiday 2-Stage Hypergraph-$H^1$-Peeled + Spectral $SO(2)$ Sync**: `RMSE = 0.00407 rad` (**`51.6×` better vs Naive**, **`52.4×` better vs Unpruned**), $\lambda_{\min} = 0.00047$ (`5,129×` frustration suppression), Byzantine Detection **`TP = 19, FP = 0, FN = 0` (`Precision = 1.0000`, `Recall = 1.0000`)** in `1,199 us`.
 3. **Honest Flat Trivial-Sheaf Negative Control ($N=10$, $O_e = I$ everywhere, 0 Byzantine)**:
    - `max_laplacian_diff = 0.00e0`, `max_diffusion_diff = 0.00e0`, `max_triangle_holonomy = 0.00e0`, `lambda_min = 0.00e0`, `dim_h0 = 2`, `false_positive_byzantine = 0`, `passed = true`.
 

@@ -1,7 +1,7 @@
 # Phaseless Integral Geometry — Zero-SDP Algebraic Polarization Phase Retrieval, Complement-Property Obstructions ($2d - 1$) & Saddle-Free Wirtinger Flow Specification
 
 **Domain:** Nonlinear Phaseless Integral Geometry, Algebraic Polarization over Cayley Expanders, Balan–Casazza–Edidin Complement-Property Obstructions ($N \ge 2d - 1$), Saddle-Free Wirtinger Flow & Sign-Free Spectral Compression (**strictly zero Twistor Theory**).  
-**Autonomous Discovery & Verification Engine:** Upgraded Gojo (`local Gojo engine`, `tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`, `sentinel_ledger_valid = true`).  
+**Autonomous Discovery & Verification Engine:** Upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`, `sentinel_ledger_valid = true`).  
 **Wukong Implementation:** [`v11_phaseless_polarization.rs`](file://wukong/src/v11_phaseless_polarization.rs) (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
 
 ---
@@ -11,7 +11,7 @@
 ### Wall A — Complement-Property Wall ($N \ge 2d - 1$) & Exact Bipartition Ghost Pairs
 - **Balan–Casazza–Edidin Obstruction (`p3_complement_property_pigeonhole`, `p3_bipartition_ghost_collision`):** Real phaseless measurements $y_j = |\langle x, \phi_j \rangle|^2$ are injective on $\mathbb{R}^d / \{\pm 1\}$ **iff** every bipartition $S \sqcup S^c$ has $\mathrm{span}(\Phi_S) = \mathbb{R}^d$ or $\mathrm{span}(\Phi_{S^c}) = \mathbb{R}^d$, strictly requiring $N \ge 2d - 1$.
 - Whenever $N \le 2d - 2$, splitting into two subsets of size $\le d - 1$ yields nonzero nullspace vectors $u \perp \Phi_S$ and $v \perp \Phi_{S^c}$ so $x = u + v \neq \pm(u - v) = \pm y$ satisfy $|\Phi x|^2 = |\Phi y|^2$ identically (`< 4.5e-15` across $d = 8, 16, 32$ in our Rust oracle!).
-- **Wirtinger Non-Convexity vs Local Convex Basin (`p3_quartic_wirtinger_loss_hasderiv`, `p3_wirtinger_hessian_hasderiv`, `p3_wirtinger_basin_vs_origin_saddle`):** For quartic loss $\ell(z) = \frac{1}{4}(z^2 - y)^2$, Gojo proved via `HasDerivAt` that $\ell'(z) = (z^2 - y)z$ and $\ell''(z) = 3z^2 - y$, certifying strictly positive local curvature $2x^2 > 0$ at $z = \pm x$ vs negative saddle curvature $-y < 0$ at $z = 0$ — explaining why random-init Wirtinger Flow traps in saddles at $N/d = 3.0$ (`44.0%` recovery).
+- **Wirtinger Non-Convexity vs Local Convex Basin (`p3_quartic_wirtinger_loss_hasderiv`, `p3_wirtinger_hessian_hasderiv`, `p3_wirtinger_basin_vs_origin_saddle`):** For quartic loss $\ell(z) = \frac{1}{4}(z^2 - y)^2$, Holiday proved via `HasDerivAt` that $\ell'(z) = (z^2 - y)z$ and $\ell''(z) = 3z^2 - y$, certifying strictly positive local curvature $2x^2 > 0$ at $z = \pm x$ vs negative saddle curvature $-y < 0$ at $z = 0$ — explaining why random-init Wirtinger Flow traps in saddles at $N/d = 3.0$ (`44.0%` recovery).
 
 ### Wall B — Zero-SDP Algebraic Polarization over Cayley Expanders + Saddle-Free Wirtinger Polish
 - **Half-Polarization Identity (`p3_half_polarization_identity`):** Pairing a zero-mul orthonormal Walsh-Hadamard vertex basis ($d$ vertices, $O(d \log d)$ add/sub) with sparse $k$-regular Cayley expander sum masks $\phi_u + \phi_v$ requires ONLY $N = d + |E|$ unsigned quadratic measurements ($N = 3d$ for a 4-regular expander!), extracting exact signed cross-products $c_{uv} = \frac{1}{2}(y_{u,v}^+ - y_u - y_v) = a_u a_v$ with **zero $O(d^6)$ SDP**.
@@ -20,9 +20,9 @@
 
 ---
 
-## 2. Live Gojo `:8806` Round 3 Discovery Provenance (`gojo_phase_retrieval_results.json`)
+## 2. Live Holiday `:8806` Round 3 Discovery Provenance (`holiday_phase_retrieval_results.json`)
 
-| Gojo `:8806` Endpoint | Round 3 Experiment | Quantitative Result (`tokens_seen_by_core = 0`) |
+| Holiday `:8806` Endpoint | Round 3 Experiment | Quantitative Result (`tokens_seen_by_core = 0`) |
 |---|---|---|
 | `POST /v2/unified/epistemic` (`d_in = 4`) | 5-round 4D closed-loop active discovery `[N/d, expander_gap, noise, mode] -> psnr_norm` backed live by Rust oracle | Reached `mse = 1.73e-13`, `refut = 6`, cleanly separating `alg_polarization` (`100%, 160 dB`) from `rand_wf` (`60%, 27.2 dB`) |
 | `POST /v2/unified/epistemic` (`d_in = 2`) | 5-round 2D Complement-Property cusp scan across $N/(2d-1) = 1.0$ | Converged to `mse = 1.30e-5`, `refut = 3` (`SmoothMolt` / `RationalConservation`) |
@@ -36,8 +36,8 @@
 
 ## 3. Formal Lean 4 Verification Inventory (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-1. **Mathlib4 Master:** [`GojoPhaseRetrievalMaster.lean`](file://lean/GojoPhaseRetrievalMaster.lean) (`lake env lean` exit 0, `0` warnings, **20 verified theorems**: 14 Gojo Mode-2 theorems including `HasDerivAt` Wirtinger gradient & Hessian + 1 Gojo false-bound disproof + 2 Gojo Wirtinger symplectic theorems + 3 Gojo SOS certs including two `10×10` and one `8×8`).
-2. **Standalone Zero-Mathlib Suite:** [`HolidayPhaseRetrievalVerified.lean`](file://lean/HolidayPhaseRetrievalVerified.lean) (`lean` exit 0, `0` warnings, **21 verified theorems**: 16 standalone theorems including universal kernel induction proving exact algebraic polarization sign recovery up to global $\pm 1$ across ALL bitmasks and ALL dimensions & zero-axiom Cayley expander edge consistency + 2 Gojo Wirtinger symplectic theorems + 3 verbatim Gojo SOS certs).
+1. **Mathlib4 Master:** [`HolidayPhaseRetrievalMaster.lean`](file://lean/HolidayPhaseRetrievalMaster.lean) (`lake env lean` exit 0, `0` warnings, **20 verified theorems**: 14 Holiday Mode-2 theorems including `HasDerivAt` Wirtinger gradient & Hessian + 1 Holiday false-bound disproof + 2 Holiday Wirtinger symplectic theorems + 3 Holiday SOS certs including two `10×10` and one `8×8`).
+2. **Standalone Zero-Mathlib Suite:** [`HolidayPhaseRetrievalVerified.lean`](file://lean/HolidayPhaseRetrievalVerified.lean) (`lean` exit 0, `0` warnings, **21 verified theorems**: 16 standalone theorems including universal kernel induction proving exact algebraic polarization sign recovery up to global $\pm 1$ across ALL bitmasks and ALL dimensions & zero-axiom Cayley expander edge consistency + 2 Holiday Wirtinger symplectic theorems + 3 verbatim Holiday SOS certs).
 
 ---
 

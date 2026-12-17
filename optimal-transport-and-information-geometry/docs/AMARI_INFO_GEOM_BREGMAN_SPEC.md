@@ -2,10 +2,10 @@
 
 **Module:** `wukong/src/v11_amari_info_geom_bregman.rs`  
 **Formal Proofs:**
-- Mathlib4 Master (`lake env lean`, 18 theorems, `0 sorry`, `0 warnings`, clean axioms): `lean/GojoAmariInfoGeomMaster.lean`
-- Standalone Zero-Mathlib (`lean` 4.37.0, 16 theorems + 3 verbatim Gojo SOS certificates = 19 declarations, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayAmariInfoGeomVerified.lean`
+- Mathlib4 Master (`lake env lean`, 18 theorems, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayAmariInfoGeomMaster.lean`
+- Standalone Zero-Mathlib (`lean` 4.37.0, 16 theorems + 3 verbatim Holiday SOS certificates = 19 declarations, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayAmariInfoGeomVerified.lean`
 
-**Discovery Provenance:** Dedicated Gojo server `local Gojo engine` (`tokens_seen_by_core == 0`, strictly zero twistor theory), backed live by the compiled Rust oracle `verification/src/bin/amari_info_geom_oracle.rs`, logged in `verification/src/bin/gojo_amari_info_geom_results.json`.
+**Discovery Provenance:** Dedicated Holiday server `local Holiday engine` (`tokens_seen_by_core == 0`, strictly zero twistor theory), backed live by the compiled Rust oracle `verification/src/bin/amari_info_geom_oracle.rs`, logged in `verification/src/bin/holiday_amari_info_geom_results.json`.
 
 ---
 
@@ -23,9 +23,9 @@ On any dually-flat Bregman manifold ($\Phi(\theta) + \Phi^*(\eta) = \langle \the
 
 ---
 
-## 2. Gojo `:8805` Autonomous Discovery Provenance
+## 2. Holiday `:8805` Autonomous Discovery Provenance
 
-| Gojo Engine / Endpoint | Configuration & Task | Verified Outcome |
+| Holiday Engine / Endpoint | Configuration & Task | Verified Outcome |
 | :--- | :--- | :--- |
 | `POST /v2/unified/epistemic` (3D) | `[dyn_range, codebook_k, left_vs_right] -> bregman_gain_x` (5 closed-loop rounds backed live by Rust oracle) | **`NonSmoothCusp`** discovered at `train_mse = 1.66e-12` (with `RationalConservation` `3.65e-13`) |
 | `POST /v2/unified/epistemic` (2D) | `[sig_t, steps] -> log10(natgrad_gain)` (4 closed-loop rounds) | `SmoothMolt` / `RationalConservation`, `train_mse = 2.50e-4`, `log10_gain = 10.656` |
@@ -37,9 +37,9 @@ On any dually-flat Bregman manifold ($\Phi(\theta) + \Phi^*(\eta) = \langle \the
 | `POST /api/ultron/prove` (Mode 2 Mathlib4) | Zero-LLM Lean 4 + Mathlib4 theorem discovery + false-conjecture disproof | **13 live-proved Zero-LLM theorems** + **1 kernel-verified counterexample disproof** (`x = -2, y = 2`) |
 
 ### Live Mode 1 Integer $LDL^T$ SOS Certificates (`err = 0.0`)
-1. `gojo_sos_cert_fisher_metric_psd_10x10`: `dim = 10`, `scale_m = 998365503076158462580035792`, `n_sos_terms = 10` (Fisher Information Metric $F(\theta)$ Positivity)
-2. `gojo_sos_cert_bregman_hessian_dual_flat_8x8`: `dim = 8`, `scale_m = 42276557335012228305`, `n_sos_terms = 8` (Dual-Flat Bregman Hessian $\nabla^2\Phi$ Coercivity)
-3. `gojo_sos_cert_natural_gradient_contraction_6x6`: `dim = 6`, `scale_m = 1035937393920`, `n_sos_terms = 6` (Natural-Gradient Preconditioned Contraction Gram)
+1. `holiday_sos_cert_fisher_metric_psd_10x10`: `dim = 10`, `scale_m = 998365503076158462580035792`, `n_sos_terms = 10` (Fisher Information Metric $F(\theta)$ Positivity)
+2. `holiday_sos_cert_bregman_hessian_dual_flat_8x8`: `dim = 8`, `scale_m = 42276557335012228305`, `n_sos_terms = 8` (Dual-Flat Bregman Hessian $\nabla^2\Phi$ Coercivity)
+3. `holiday_sos_cert_natural_gradient_contraction_6x6`: `dim = 6`, `scale_m = 1035937393920`, `n_sos_terms = 6` (Natural-Gradient Preconditioned Contraction Gram)
 
 ---
 
@@ -49,8 +49,8 @@ Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`,
 
 | Suite | File | Declarations | Key Verified Theorems |
 | :--- | :--- | :---: | :--- |
-| Mathlib4 Master (`lake env lean`) | `GojoAmariInfoGeomMaster.lean` | **18** | Legendre–Fenchel quadratic duality; general dual-flat symmetry flip $D_\Phi(\theta_1\|\theta_2)=D_{\Phi^*}(\eta_2\|\eta_1)$; generalized 3-point Bregman Pythagoras & orthogonal exactness; right-sided arithmetic centroid optimality for arbitrary $\Phi$; Itakura–Saito scale invariance, harmonic centroid stationarity, AM–HM bias gap, & analytic $x/y - \ln(x/y) - 1 \ge 0$; 2D Cramér–Rao Cauchy–Schwarz & variance lower bound; 1D & 2D Gaussian $(\mu,\sigma)\leftrightarrow(\mu,\log\sigma)$ natural-gradient reparametrization invariance; Amari $\alpha$-connection Levi-Civita midpoint; 3 analytic `HasDerivAt` theorems (Gaussian score, Gaussian Fisher information $-\partial_\mu^2 \ell$, Bernoulli log-partition expectation $\sigma(t)$); kernel-verified disproof of asymmetric Bregman symmetry |
-| Standalone Zero-Mathlib (`lean` 4.37.0) | `HolidayAmariInfoGeomVerified.lean` | **19** | 16 exact integer counterparts (including left-sided dual $\eta$-mean optimality & honest flat-quadratic symmetry control) + all 3 verbatim Gojo `10x10`, `8x8`, `6x6` SOS certificates |
+| Mathlib4 Master (`lake env lean`) | `HolidayAmariInfoGeomMaster.lean` | **18** | Legendre–Fenchel quadratic duality; general dual-flat symmetry flip $D_\Phi(\theta_1\|\theta_2)=D_{\Phi^*}(\eta_2\|\eta_1)$; generalized 3-point Bregman Pythagoras & orthogonal exactness; right-sided arithmetic centroid optimality for arbitrary $\Phi$; Itakura–Saito scale invariance, harmonic centroid stationarity, AM–HM bias gap, & analytic $x/y - \ln(x/y) - 1 \ge 0$; 2D Cramér–Rao Cauchy–Schwarz & variance lower bound; 1D & 2D Gaussian $(\mu,\sigma)\leftrightarrow(\mu,\log\sigma)$ natural-gradient reparametrization invariance; Amari $\alpha$-connection Levi-Civita midpoint; 3 analytic `HasDerivAt` theorems (Gaussian score, Gaussian Fisher information $-\partial_\mu^2 \ell$, Bernoulli log-partition expectation $\sigma(t)$); kernel-verified disproof of asymmetric Bregman symmetry |
+| Standalone Zero-Mathlib (`lean` 4.37.0) | `HolidayAmariInfoGeomVerified.lean` | **19** | 16 exact integer counterparts (including left-sided dual $\eta$-mean optimality & honest flat-quadratic symmetry control) + all 3 verbatim Holiday `10x10`, `8x8`, `6x6` SOS certificates |
 
 ---
 

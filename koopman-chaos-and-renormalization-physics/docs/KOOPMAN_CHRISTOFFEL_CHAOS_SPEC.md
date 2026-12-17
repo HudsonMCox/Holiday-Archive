@@ -22,9 +22,9 @@ Finite Galerkin truncation breaks unitarity ($K_{\text{EDMD}}^T G K_{\text{EDMD}
 
 ---
 
-## 2. Gojo (`127.0.0.1:8808`, `tokens_seen_by_core = 0`) Autonomous Discovery Summary
+## 2. Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Autonomous Discovery Summary
 
-All discovery, inverse operator design, OOD TTT classification, and formal proving were executed live on the upgraded Gojo `:8808` server (`gojo_koopman_chaos_campaign.py` $\to$ `gojo_koopman_chaos_results.json`):
+All discovery, inverse operator design, OOD TTT classification, and formal proving were executed live on the upgraded Holiday `:8808` server (`holiday_koopman_chaos_campaign.py` $\to$ `holiday_koopman_chaos_results.json`):
 
 1. **4D & 3D Closed-Loop `/v2/unified/epistemic` (KAM-to-Continuous-Spectrum Transition):**
    - 4D blind discovery over `[nonlinearity_eps, chaos_k, dict_degree, log10_horizon_T]` achieved `observed_train_mse = 5.414e-13` (`SmoothMolt` / `RationalConservation`, up to 4 Popperian refutations).
@@ -62,9 +62,9 @@ Normalized spectral entropy of $\rho_{\text{CD}}(\theta)$ cleanly detects the Ch
 
 ## 4. Formal Verification Manifest (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-### 4.1 Mathlib4 Master Suite: `GojoKoopmanChaosMaster.lean` (26 Verified Theorems & Certs)
-Compiled via `lake env lean GojoKoopmanChaosMaster.lean` (exit 0, 0 warnings, all 26 `#print axioms` clean):
-- **18 Live Gojo Mode 2 Mathlib4 Theorems:**
+### 4.1 Mathlib4 Master Suite: `HolidayKoopmanChaosMaster.lean` (26 Verified Theorems & Certs)
+Compiled via `lake env lean HolidayKoopmanChaosMaster.lean` (exit 0, 0 warnings, all 26 `#print axioms` clean):
+- **18 Live Holiday Mode 2 Mathlib4 Theorems:**
   1. `koopman_composition_homomorphism` (linearity & multiplicative algebra homomorphism)
   2. `koopman_measure_preserving_perm_unitarity` (exact $L^2$ norm & inner-product unitarity)
   3. `resdmd_exact_residual_expansion` (exact real ResDMD quadratic identity)
@@ -83,15 +83,15 @@ Compiled via `lake env lean GojoKoopmanChaosMaster.lean` (exit 0, 0 warnings, al
   16. `edmd_nonunitary_artificial_damping_strict` ($|\lambda| < 1 \implies \lambda^2 E_0 < E_0$)
   17. `duffing_potential_force_hasDerivAt` (analytic `HasDerivAt` Duffing conservative force)
   18. `harmonic_koopman_energy_hasDerivAt` (analytic `HasDerivAt` Liouville energy conservation $\frac{d}{dt} H = 0$)
-- **1 Live Gojo Mode 2 Counterexample Disproof:**
+- **1 Live Holiday Mode 2 Counterexample Disproof:**
   19. `false_spurious_edmd_zero_resdmd_disproof` ($\neg \forall \text{leak} : \mathbb{R},\ \text{leak}^2 \le 0$, witness `leak = -2`)
-- **4 Live Gojo `LagrangianExtractorV18` Symplectic Conservation Theorems:**
+- **4 Live Holiday `LagrangianExtractorV18` Symplectic Conservation Theorems:**
   20–21. `DuffingRecoveredLagrangian.{recovered_hamiltonian_symplectic_conservation, quadratic_hamiltonian_symplectic_flow_conservation}`
   22–23. `ChirikovRecoveredLagrangian.{recovered_hamiltonian_symplectic_conservation, quadratic_hamiltonian_symplectic_flow_conservation}`
-- **3 Live Gojo Mode 1 `DirectAstBridgeV17` SOS PSD Certificates:**
-  24. `gojo_sos_resdmd_pseudospectrum_10x10_psd` (`10×10` ResDMD Pseudospectrum Gram, 10 SOS terms)
-  25. `gojo_sos_christoffel_darboux_toeplitz_8x8_psd` (`8×8` CD Toeplitz Moment Gram, 8 SOS terms, `err = 0.0`)
-  26. `gojo_sos_mpedmd_unitary_metric_6x6_psd` (`6×6` mpEDMD Unitary Metric Gram, 6 SOS terms, `err = 0.0`)
+- **3 Live Holiday Mode 1 `DirectAstBridgeV17` SOS PSD Certificates:**
+  24. `holiday_sos_resdmd_pseudospectrum_10x10_psd` (`10×10` ResDMD Pseudospectrum Gram, 10 SOS terms)
+  25. `holiday_sos_christoffel_darboux_toeplitz_8x8_psd` (`8×8` CD Toeplitz Moment Gram, 8 SOS terms, `err = 0.0`)
+  26. `holiday_sos_mpedmd_unitary_metric_6x6_psd` (`6×6` mpEDMD Unitary Metric Gram, 6 SOS terms, `err = 0.0`)
 
 ### 4.2 Standalone Zero-Mathlib Suite: `HolidayKoopmanChaosVerified.lean` (24 Verified Theorems & Certs)
 Compiled via standalone `lean HolidayKoopmanChaosVerified.lean` (Lean 4.37.0, exit 0, 0 warnings, 0 sorry, all 24 `#print axioms` clean).

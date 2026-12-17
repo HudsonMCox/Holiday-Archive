@@ -651,7 +651,7 @@ fn run_repulsion_flow(d: usize, n: usize, mode: &str, steps: usize, seed: u64) -
     (mu_init, mu_final, phi4_final, pts)
 }
 
-/// Live 4D query for Gojo /v2/unified/epistemic (d_in = 4!):
+/// Live 4D query for Holiday /v2/unified/epistemic (d_in = 4!):
 /// [k_over_d, n_over_d, potential_order_p, block_s_over_d0] -> effective_coherence_or_recovery
 fn run_query_4d(k_over_d: f64, n_over_d: f64, p_order: f64, s_frac: f64, seed: u64) {
     // Map continuous coordinates onto exact Grassmannian Gr(k, d) packing + Simplex/Orthoplex cusp
@@ -703,7 +703,7 @@ fn run_query_3d_cusp(k_over_d: f64, n_over_gerzon: f64, p_order: f64, seed: u64)
     );
 }
 
-/// Emit exact 8x8 and 10x10 integer Gram matrices for Gojo Mode-1 SOS certification!
+/// Emit exact 8x8 and 10x10 integer Gram matrices for Holiday Mode-1 SOS certification!
 fn emit_sos_grams() {
     // 1. Exact 10x10 Real MUB Orthoplex (d=4, N=12) Principal 10x10 Gram Minor:
     //    G_12 = Phi^T Phi has entries in {1, 0, +1/2, -1/2}.

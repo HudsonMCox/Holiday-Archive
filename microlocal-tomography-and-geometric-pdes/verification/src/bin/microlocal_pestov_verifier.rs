@@ -115,7 +115,7 @@ fn critical_carleman_sigma(kappa: f64, alpha: f64, gamma: f64, target_gap: f64) 
 /// Compute exact discrete 8x8 and 6x6 integer-scaled SPD Gram matrices of the
 /// Deformed Carleman-Pestov Commutator Operator on coupled (u, v = Vu) modes
 /// at supercritical positive curvature kappa = 12.0 (> pi^2 = 9.8696!), alpha = 2.0, gamma = 2.5,
-/// stabilized with Gojo Carleman deformation sigma = 8.0.
+/// stabilized with Holiday Carleman deformation sigma = 8.0.
 fn build_deformed_pestov_gram(dim: usize, kappa: f64, alpha: f64, gamma: f64, sigma: f64) -> Vec<i64> {
     // dim must be even: n_grid = dim / 2 interior nodes, 2 channels (u_j, v_j) per node
     let ng = dim / 2;
@@ -148,7 +148,7 @@ fn build_deformed_pestov_gram(dim: usize, kappa: f64, alpha: f64, gamma: f64, si
         }
     }
 
-    // Scale to exact integers (factor 10) for zero rationalization_error in Gojo DirectAstBridgeV17
+    // Scale to exact integers (factor 10) for zero rationalization_error in Holiday DirectAstBridgeV17
     mat.iter().map(|&v| (v * 10.0).round() as i64).collect()
 }
 
@@ -425,7 +425,7 @@ fn run_baseline_benchmark() {
         atrous.copy_from_slice(&tmp);
     }
 
-    // Prototype Gojo Deformed-Pestov Anisotropic Curved-Tangent 1D Radon-Microlocal Filter
+    // Prototype Holiday Deformed-Pestov Anisotropic Curved-Tangent 1D Radon-Microlocal Filter
     let mut microlocal = vec![0.0f64; n];
     for y in 0..h {
         for x in 0..w {

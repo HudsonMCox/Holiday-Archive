@@ -601,7 +601,7 @@ fn eval_epistemic_4d(neg_k: f64, tree_q: f64, boundary_depth: f64, k_ratio: f64)
 
 /// Generate a hyperbolic Poincare-metric geodesic radial flow trajectory (r, r_dot)
 /// obeying exact Poincare-disk kinetic/potential Hamiltonian H = 1/2 (1 - r^2)^2 p^2 + V(r)
-/// for Gojo's LagrangianExtractorV18!
+/// for Holiday's LagrangianExtractorV18!
 fn poincare_geodesic_trajectory() -> (Vec<f64>, Vec<f64>) {
     // Exact hyperbolic horocycle radial oscillation in canonical coordinate u = atanh(r)
     // where metric is ds^2 = 4 du^2, with harmonic hyperbolic potential V(u) = 0.5 * w^2 * u^2 + 0.15 * u^3!

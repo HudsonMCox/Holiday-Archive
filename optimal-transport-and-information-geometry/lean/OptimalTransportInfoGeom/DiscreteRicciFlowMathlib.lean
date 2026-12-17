@@ -4,30 +4,30 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Tactic
 
 /-!
-# GojoDiscreteRicciFlowMaster.lean
+# HolidayDiscreteRicciFlowMaster.lean
 Round 5 Formal Lean 4 + Mathlib4 Verification Suite for:
   **Discrete Metric Curvature & Combinatorial Ricci Flow — Ollivier–Ricci Optimal-Transport
     Curvature, Simplicial Forman–Ricci Curvature, Over-Squashing Bottleneck Detection &
     Topology-Safe Graph/Mesh Surgery**
   (Strictly ZERO Twistor Theory)
 
-Provenance (Dedicated Upgraded Gojo Server `http://127.0.0.1:8805`, `tokens_seen_by_core = 0`):
+Provenance (Dedicated Upgraded Holiday Server `local Holiday engine`, `tokens_seen_by_core = 0`):
 - 14 brand-new Zero-LLM theorems proved live via `POST /api/ultron/prove` (Mode 2)
 - 1 kernel-verified counterexample disproof (`ygg_conjecture_disproof_tree_nonneg_curvature`)
-  discovered by Gojo (`Counterexample: [-2, -2] -> E(x*) = -8.0000 < 0`)
+  discovered by Holiday (`Counterexample: [-2, -2] -> E(x*) = -8.0000 < 0`)
 - 3 companion proofs (`ollivier_ricci_tree_strictly_negative_deg3`, `bonnet_myers_diameter_monotone`,
   and `discrete_ricci_flow_bridge_stretches_clique_shrinks`).
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero warnings, clean `#print axioms`.
 -/
 
-namespace GojoDiscreteRicciFlow
+namespace HolidayDiscreteRicciFlowMathlib
 
 -- ============================================================================
 -- PART I: Exact Ollivier-Ricci Curvature (Cliques, Trees, Flat Grids & Jost-Liu)
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #1:
+/-- Live Holiday Mode 2 Theorem #1:
     Exact Ollivier-Ricci curvature on complete graphs K_n: kappa_OR = 1 - 1/(n-1) = (n-2)/(n-1). -/
 theorem ollivier_ricci_complete_graph_exact (n : ℝ) (hn : n ≠ 1) :
     1 - 1 / (n - 1) = (n - 2) / (n - 1) := by
@@ -35,7 +35,7 @@ theorem ollivier_ricci_complete_graph_exact (n : ℝ) (hn : n ≠ 1) :
   field_simp [hne]
   ring
 
-/-- Live Gojo Mode 2 Theorem #2:
+/-- Live Holiday Mode 2 Theorem #2:
     Strict positivity & upper bound of complete-graph Ollivier-Ricci curvature for n >= 3. -/
 theorem ollivier_ricci_complete_graph_pos_bounds (n : ℝ) (hn : 3 ≤ n) :
     0 < n - 2 ∧ n - 2 < n - 1 ∧ 0 < n - 1 := by
@@ -44,13 +44,13 @@ theorem ollivier_ricci_complete_graph_pos_bounds (n : ℝ) (hn : 3 ≤ n) :
   · linarith
   · linarith
 
-/-- Live Gojo Mode 2 Theorem #3:
+/-- Live Holiday Mode 2 Theorem #3:
     Exact Ollivier-Ricci curvature on trees: kappa_OR(u, v) = -2 * (1 - 1/du - 1/dv). -/
 theorem ollivier_ricci_tree_exact_formula (du dv : ℝ) (_hu : du ≠ 0) (_hv : dv ≠ 0) :
     1 - (1 / du + 1 / dv + 3 * (1 - 1 / du - 1 / dv)) = -2 * (1 - 1 / du - 1 / dv) := by
   ring
 
-/-- Live Gojo Mode 2 Theorem #4:
+/-- Live Holiday Mode 2 Theorem #4:
     Strict negativity of branching tree curvature (shifted positive degrees du = a+3, dv = b+3). -/
 theorem ollivier_ricci_tree_neg_shifted (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     0 < (a + 3) * (b + 3) - (a + 3) - (b + 3) := by
@@ -62,8 +62,8 @@ theorem ollivier_ricci_tree_strictly_negative_deg3 (du dv : ℝ) (hu : 3 ≤ du)
     0 < du * dv - du - dv := by
   nlinarith
 
-/-- Live Gojo Mode 2 Kernel-Verified Disproof (`lean_prover_disproved_counterexample`):
-    Gojo autonomously hunted counterexample `[-2, -2] -> E = -8 < 0`, disproving global
+/-- Live Holiday Mode 2 Kernel-Verified Disproof (`lean_prover_disproved_counterexample`):
+    Holiday autonomously hunted counterexample `[-2, -2] -> E = -8 < 0`, disproving global
     non-negativity of tree Ollivier-Ricci curvature! -/
 theorem ygg_conjecture_disproof_tree_nonneg_curvature :
     ¬ (∀ (du dv : ℝ), 0 ≤ du + dv - du * dv) := by
@@ -71,14 +71,14 @@ theorem ygg_conjecture_disproof_tree_nonneg_curvature :
   have hcex := h (-2 : ℝ) (-2 : ℝ)
   norm_num at hcex
 
-/-- Live Gojo Mode 2 Theorem #6:
+/-- Live Holiday Mode 2 Theorem #6:
     Exact flat zero Ollivier-Ricci curvature on the 1D path / degree-2 lattice (du = dv = 2). -/
 theorem ollivier_ricci_flat_path_zero (d : ℝ) (hd : d = 2) :
     -2 * (1 - 1 / d - 1 / d) = 0 := by
   subst hd
   norm_num
 
-/-- Live Gojo Mode 2 Theorem #7:
+/-- Live Holiday Mode 2 Theorem #7:
     Exact Jost-Liu (2014) triangle lower bound formula:
     1 - (2/d + 3*(1 - (t + 2)/d)) = (3*t + 4)/d - 2. -/
 theorem jost_liu_triangle_curvature_formula (d t : ℝ) (hd : d ≠ 0) :
@@ -86,7 +86,7 @@ theorem jost_liu_triangle_curvature_formula (d t : ℝ) (hd : d ≠ 0) :
   field_simp [hd]
   ring
 
-/-- Live Gojo Mode 2 Theorem #8:
+/-- Live Holiday Mode 2 Theorem #8:
     Strict curvature lift from adding 1 shortcut triangle across an over-squashing bridge (+3/d). -/
 theorem jost_liu_triangle_strict_lift (d t : ℝ) :
     (3 * t + 4 - 2 * d) < (3 * (t + 1) + 4 - 2 * d) := by
@@ -96,7 +96,7 @@ theorem jost_liu_triangle_strict_lift (d t : ℝ) :
 -- PART II: Spectral Gap (Ollivier-Lichnerowicz), Bonnet-Myers & Ricci Flow
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #9:
+/-- Live Holiday Mode 2 Theorem #9:
     Exact Ollivier-Lichnerowicz spectral-gap Rayleigh lower bound:
     kappa <= lambda_2 and lambda_2 * ||x||^2 <= <Lx, x> => kappa * ||x||^2 <= <Lx, x>. -/
 theorem ollivier_lichnerowicz_spectral_gap_rayleigh
@@ -104,7 +104,7 @@ theorem ollivier_lichnerowicz_spectral_gap_rayleigh
     kap * norm2 ≤ ray := by
   nlinarith
 
-/-- Live Gojo Mode 2 Theorem #10:
+/-- Live Holiday Mode 2 Theorem #10:
     Exact Discrete Bonnet-Myers diameter-curvature upper bound identity (diam * kap <= 2). -/
 theorem bonnet_myers_diameter_upper_identity
     (diam kap : ℝ) (_hk : 0 < kap) (hbm : diam * kap ≤ 2) :
@@ -121,7 +121,7 @@ theorem bonnet_myers_diameter_monotone
     nlinarith
   nlinarith
 
-/-- Live Gojo Mode 2 Theorem #12 (`HasDerivAt` + `fun_prop`):
+/-- Live Holiday Mode 2 Theorem #12 (`HasDerivAt` + `fun_prop`):
     Exact analytic derivative of continuous Ricci-flow edge-weight evolution w(t) = w0 * exp(-kap*t). -/
 theorem continuous_ricci_flow_exp_hasDerivAt (w0 kap t : ℝ) :
     HasDerivAt (fun s : ℝ => w0 * Real.exp (-(kap * s)))
@@ -140,7 +140,7 @@ theorem discrete_ricci_flow_bridge_stretches_clique_shrinks
   have hn : eta * kn * w < 0 := mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg heta hkn) hw
   constructor <;> linarith
 
-/-- Live Gojo Mode 2 Theorem #14:
+/-- Live Holiday Mode 2 Theorem #14:
     Graph Laplacian quadratic-form positivity on a weighted triangle (x^T L x >= 0). -/
 theorem graph_laplacian_triangle_quadratic_nonneg
     (w12 w23 w13 x1 x2 x3 : ℝ) (h12 : 0 ≤ w12) (h23 : 0 ≤ w23) (h13 : 0 ≤ w13) :
@@ -151,14 +151,14 @@ theorem graph_laplacian_triangle_quadratic_nonneg
 -- PART III: 2D Simplicial Forman-Ricci Curvature & Discrete Gauss-Bonnet
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #15:
+/-- Live Holiday Mode 2 Theorem #15:
     Exact 2D Simplicial Forman-Ricci Bochner-Weitzenböck identity:
     F_2D(e) = t_e + 2 - ((d_u + d_v - 2) - 2 t_e) = 4 - d_u - d_v + 3 t_e! -/
 theorem forman_ricci_2d_simplicial_bochner_identity (du dv te : ℝ) :
     te + 2 - ((du + dv - 2) - 2 * te) = 4 - du - dv + 3 * te := by
   ring
 
-/-- Live Gojo Mode 2 Theorem #16:
+/-- Live Holiday Mode 2 Theorem #16:
     Exact 2D Simplicial Forman-Ricci signs on canonical 3D meshes:
     Tetrahedron (+4), Octahedron (+2), Icosahedron (0), Hyperbolic Saddle/Handle (-4). -/
 theorem forman_ricci_2d_sphere_vs_saddle_signs :
@@ -168,7 +168,7 @@ theorem forman_ricci_2d_sphere_vs_saddle_signs :
     (4 - 7 - 7 + 3 * 2 : ℝ) = -4 := by
   norm_num
 
-/-- Live Gojo Mode 2 Theorem #17:
+/-- Live Holiday Mode 2 Theorem #17:
     Exact Discrete Gauss-Bonnet Euler Characteristic Conservation on ANY closed triangulated
     surface (2E = 3F => sum_v (6 - d_v) = 6V - 2E = 6 chi(M))! -/
 theorem discrete_gauss_bonnet_triangulated_surface
@@ -198,4 +198,4 @@ theorem discrete_gauss_bonnet_triangulated_surface
 #print axioms forman_ricci_2d_sphere_vs_saddle_signs
 #print axioms discrete_gauss_bonnet_triangulated_surface
 
-end GojoDiscreteRicciFlow
+end HolidayDiscreteRicciFlowMathlib

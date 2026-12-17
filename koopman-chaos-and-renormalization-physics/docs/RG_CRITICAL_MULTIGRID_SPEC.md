@@ -31,9 +31,9 @@ Constructing the **exact algebraic Galerkin hierarchy** $A_{l+1} = P_l^T A_l P_l
 
 ---
 
-## 2. Gojo (`127.0.0.1:8808`, `tokens_seen_by_core = 0`) Autonomous Discovery Summary
+## 2. Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Autonomous Discovery Summary
 
-All discovery, operator synthesis, OOD TTT classification, and formal proving ran live on Gojo `:8808` (`gojo_rg_critical_multigrid_campaign.py` $\to$ `gojo_rg_critical_multigrid_results.json`):
+All discovery, operator synthesis, OOD TTT classification, and formal proving ran live on Holiday `:8808` (`holiday_rg_critical_multigrid_campaign.py` $\to$ `holiday_rg_critical_multigrid_results.json`):
 
 1. **4D & 3D Closed-Loop `/v2/unified/epistemic`:**
    - 4D `[log10_m2, log2_L, lambda, solver_mode] -> log10_iters` selected **`RationalConservation` (`mse = 8.020e-13`, `refutations = 5`)** and actively queried right at the criticality pole `q = [-6.0, 6.0, 0.5, 1.0]` (`CG = 199` vs `MG = 7`, `28.4×`).
@@ -48,9 +48,9 @@ All discovery, operator synthesis, OOD TTT classification, and formal proving ra
 
 ## 3. Formal Lean 4 Verification Manifest (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-### 3.1 Mathlib4 Master Suite: `GojoRgCriticalMultigridMaster.lean` (25 Verified Theorems & Certs)
-Compiled via `lake env lean GojoRgCriticalMultigridMaster.lean` (exit 0, 0 warnings, all 25 `#print axioms` clean):
-- **16 Core RG & Critical Multigrid Theorems (13 live Gojo Mode 2 + 3 direct Mathlib4 corollaries):**
+### 3.1 Mathlib4 Master Suite: `HolidayRgCriticalMultigridMaster.lean` (25 Verified Theorems & Certs)
+Compiled via `lake env lean HolidayRgCriticalMultigridMaster.lean` (exit 0, 0 warnings, all 25 `#print axioms` clean):
+- **16 Core RG & Critical Multigrid Theorems (13 live Holiday Mode 2 + 3 direct Mathlib4 corollaries):**
   1. `galerkin_coarse_grid_spd_inheritance` (exact $x^T (P^T A P) x = (Px)^T A (Px) \ge 0$)
   2. `galerkin_a_orthogonal_pythagorean_identity` ($\|e - P e_c\|_A^2 + \|P e_c\|_A^2 = \|e\|_A^2$)
   3. `galerkin_coarse_energy_monotone_drop` ($\|e - P e_c\|_A^2 \le \|e\|_A^2$)
@@ -67,16 +67,16 @@ Compiled via `lake env lean GojoRgCriticalMultigridMaster.lean` (exit 0, 0 warni
   14. `ising_1d_decimation_tanh_squared_identity` (exact hyperbolic $\tanh K' = \tanh^2 K$)
   15. `ising_1d_decimation_strict_contraction` ($0 < t < 1 \implies 0 < t^2 < t$)
   16. `migdal_kadanoff_2d_rg_fixed_point_factorization` ($(1 + t^2)^2 - 4t = (t - 1)(t^3 + t^2 + 3t - 1)$)
-- **2 Live Gojo Mode 2 Kernel-Verified Counterexample Disproofs:**
+- **2 Live Holiday Mode 2 Kernel-Verified Counterexample Disproofs:**
   17. `false_gaussian_fixed_point_ir_stable_disproof` ($\neg \forall \varepsilon : \mathbb{R},\ 0 \le -\varepsilon^2$, witness $\varepsilon = -2$)
   18. `false_unpreconditioned_cg_grid_independent_disproof` ($\neg \forall L : \mathbb{R},\ L^2 \le 1$, witness $L = -2$)
-- **4 Live Gojo `LagrangianExtractorV18` Symplectic Conservation Theorems:**
+- **4 Live Holiday `LagrangianExtractorV18` Symplectic Conservation Theorems:**
   19–20. `WilsonFisherRecoveredLagrangian.{recovered_hamiltonian_symplectic_conservation, quadratic_hamiltonian_symplectic_flow_conservation}`
   21–22. `RgMultigridRecoveredLagrangian.{recovered_hamiltonian_symplectic_conservation, quadratic_hamiltonian_symplectic_flow_conservation}`
-- **3 Live Gojo Mode 1 `DirectAstBridgeV17` SOS PSD Certificates (ALL THREE at `rationalization_error = 0.0`!):**
-  23. `gojo_sos_critical_lattice_laplacian_10x10_psd` (`10×10` Critical 2D Lattice Laplacian + Mass Coercivity, 10 terms, `err = 0.0`)
-  24. `gojo_sos_galerkin_coarse_ptap_8x8_psd` (`8×8` Exact Galerkin Coarse-Grid $P^T A P$, 8 terms, `err = 0.0`)
-  25. `gojo_sos_two_grid_rg_contraction_6x6_psd` (`6×6` Two-Grid RG Error-Propagator Contraction, 6 terms, `err = 0.0`)
+- **3 Live Holiday Mode 1 `DirectAstBridgeV17` SOS PSD Certificates (ALL THREE at `rationalization_error = 0.0`!):**
+  23. `holiday_sos_critical_lattice_laplacian_10x10_psd` (`10×10` Critical 2D Lattice Laplacian + Mass Coercivity, 10 terms, `err = 0.0`)
+  24. `holiday_sos_galerkin_coarse_ptap_8x8_psd` (`8×8` Exact Galerkin Coarse-Grid $P^T A P$, 8 terms, `err = 0.0`)
+  25. `holiday_sos_two_grid_rg_contraction_6x6_psd` (`6×6` Two-Grid RG Error-Propagator Contraction, 6 terms, `err = 0.0`)
 
 ### 3.2 Standalone Zero-Mathlib Suite: `HolidayRgCriticalMultigridVerified.lean` (24 Verified Theorems & Certs)
 Compiled via standalone `lean HolidayRgCriticalMultigridVerified.lean` (Lean 4.37.0, exit 0, 0 warnings, 0 sorry, all 24 `#print axioms` clean).

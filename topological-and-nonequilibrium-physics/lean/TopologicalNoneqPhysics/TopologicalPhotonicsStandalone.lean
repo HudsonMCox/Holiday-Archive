@@ -4,7 +4,7 @@
   Non-Hermitian Skin Effect / Exceptional-Point Physics (Zero External Imports!)
 
 Verified under standalone Lean 4.37.0 (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`,
-standard core axioms only). Includes 16 standalone integer theorems + 3 verbatim live Gojo
+standard core axioms only). Includes 16 standalone integer theorems + 3 verbatim live Holiday
 DirectAstBridgeV17 SOS certificates (`10x10`, `8x8`, `6x6`, `err = 0.0`).
 -/
 
@@ -145,13 +145,13 @@ theorem canonical_ep_and_ssh_numerical_witness :
   decide
 
 -- ============================================================================
--- PART III: Three Live Gojo DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
--- (Verbatim from local Gojo engine POST /api/ultron/prove Mode 1, err = 0.0)
+-- PART III: Three Live Holiday DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
+-- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, err = 0.0)
 -- ============================================================================
 
-/-- Live Gojo Mode 1 SOS Certificate #1 (10x10): SSH Squared Bulk-Gap Coercivity Gram
+/-- Live Holiday Mode 1 SOS Certificate #1 (10x10): SSH Squared Bulk-Gap Coercivity Gram
     (dim = 10, scale_m = 61822464384485958513549098995285200, n_sos_terms = 10, err = 0.0). -/
-theorem gojo_sos_cert_ssh_squared_bulk_gap_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (9 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-2) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-2) * x_6 * x_5 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + x_6 * x_8 + x_7 * x_5 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + (-2) * x_7 * x_8 + x_7 * x_9 + x_8 * x_6 + (-2) * x_8 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + x_9 * x_7 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) := by
+theorem holiday_sos_cert_ssh_squared_bulk_gap_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (9 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-2) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-2) * x_6 * x_5 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + x_6 * x_8 + x_7 * x_5 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + (-2) * x_7 * x_8 + x_7 * x_9 + x_8 * x_6 + (-2) * x_8 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + x_9 * x_7 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) := by
   have h_id : 61822464384485958513549098995285200 * (9 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-2) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-2) * x_6 * x_5 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + x_6 * x_8 + x_7 * x_5 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + (-2) * x_7 * x_8 + x_7 * x_9 + x_8 * x_6 + (-2) * x_8 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + x_9 * x_7 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) = 6869162709387328723727677666142800 * ((9 * x_0 + (-2) * x_1 + x_2) * (9 * x_0 + (-2) * x_1 + x_2)) + 89209905316718554853606203456400 * ((77 * x_1 + (-16) * x_2 + 9 * x_3) * (77 * x_1 + (-16) * x_2 + 9 * x_3)) + 1223916383918394807442768035225 * ((656 * x_2 + (-138) * x_3 + 77 * x_4) * (656 * x_2 + (-138) * x_3 + 77 * x_4)) + 67556674954635412310461031335 * ((2790 * x_3 + (-587) * x_4 + 328 * x_5) * (2790 * x_3 + (-587) * x_4 + 328 * x_5)) + 933700884254189079632193590 * ((23732 * x_4 + (-4993) * x_5 + 2790 * x_6) * (23732 * x_4 + (-4993) * x_5 + 2790 * x_6)) + 3226237497144327862002378 * ((403725 * x_5 + (-84942) * x_6 + 47464 * x_7) * (403725 * x_5 + (-84942) * x_6 + 47464 * x_7)) + 401325440924146801277072 * ((1144683 * x_6 + (-240836) * x_7 + 134575 * x_8) * (1144683 * x_6 + (-240836) * x_7 + 134575 * x_8)) + 5546960137441308216400 * ((9736571 * x_7 + (-2048530) * x_8 + 1144683 * x_9) * (9736571 * x_7 + (-2048530) * x_8 + 1144683 * x_9)) + 136298453815510879200 * ((62113798 * x_8 + (-13068459) * x_9) * (62113798 * x_8 + (-13068459) * x_9)) + 525856322465573116458949826530212000 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 6869162709387328723727677666142800 * ((9 * x_0 + (-2) * x_1 + x_2) * (9 * x_0 + (-2) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -169,9 +169,9 @@ theorem gojo_sos_cert_ssh_squared_bulk_gap_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 61822464384485958513549098995285200 (9 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 9 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 9 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 9 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 9 * x_4 * x_4 + (-2) * x_4 * x_5 + x_4 * x_6 + x_5 * x_3 + (-2) * x_5 * x_4 + 9 * x_5 * x_5 + (-2) * x_5 * x_6 + x_5 * x_7 + x_6 * x_4 + (-2) * x_6 * x_5 + 9 * x_6 * x_6 + (-2) * x_6 * x_7 + x_6 * x_8 + x_7 * x_5 + (-2) * x_7 * x_6 + 9 * x_7 * x_7 + (-2) * x_7 * x_8 + x_7 * x_9 + x_8 * x_6 + (-2) * x_8 * x_7 + 9 * x_8 * x_8 + (-2) * x_8 * x_9 + x_9 * x_7 + (-2) * x_9 * x_8 + 9 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #2 (8x8): Imaginary-Gauge Symmetrized Hatano-Nelson Energy Gram
+/-- Live Holiday Mode 1 SOS Certificate #2 (8x8): Imaginary-Gauge Symmetrized Hatano-Nelson Energy Gram
     (dim = 8, scale_m = 644440556760, n_sos_terms = 8, err = 0.0). -/
-theorem gojo_sos_cert_hatano_nelson_imag_gauge_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7) := by
+theorem holiday_sos_cert_hatano_nelson_imag_gauge_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7) := by
   have h_id : 644440556760 * (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7) = 322220278380 * ((4 * x_0 + (-1) * x_1) * (4 * x_0 + (-1) * x_1)) + 21481351892 * ((15 * x_1 + (-4) * x_2) * (15 * x_1 + (-4) * x_2)) + 1534382278 * ((56 * x_2 + (-15) * x_3) * (56 * x_2 + (-15) * x_3)) + 110123130 * ((209 * x_3 + (-56) * x_4) * (209 * x_3 + (-56) * x_4)) + 7906276 * ((780 * x_4 + (-209) * x_5) * (780 * x_4 + (-209) * x_5)) + 567644 * ((2911 * x_5 + (-780) * x_6) * (2911 * x_5 + (-780) * x_6)) + 40755 * ((10864 * x_6 + (-2911) * x_7) * (10864 * x_6 + (-2911) * x_7)) + 4810169803725 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 322220278380 * ((4 * x_0 + (-1) * x_1) * (4 * x_0 + (-1) * x_1)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -187,9 +187,9 @@ theorem gojo_sos_cert_hatano_nelson_imag_gauge_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 644440556760 (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #3 (6x6): Chiral-Sublattice Topological Protection Gram
+/-- Live Holiday Mode 1 SOS Certificate #3 (6x6): Chiral-Sublattice Topological Protection Gram
     (dim = 6, scale_m = 18079141135440, n_sos_terms = 6, err = 0.0). -/
-theorem gojo_sos_cert_chiral_sublattice_protection_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_3 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) := by
+theorem holiday_sos_cert_chiral_sublattice_protection_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_3 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) := by
   have h_id : 18079141135440 * (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_3 + (-1) * x_2 * x_0 + (-2) * x_2 * x_1 + 10 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_4 + (-1) * x_3 * x_1 + (-2) * x_3 * x_2 + 10 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_5 + (-1) * x_4 * x_2 + (-2) * x_4 * x_3 + 10 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_5 * x_3 + (-2) * x_5 * x_4 + 10 * x_5 * x_5) = 1807914113544 * ((10 * x_0 + (-2) * x_1 + (-1) * x_2) * (10 * x_0 + (-2) * x_1 + (-1) * x_2)) + 75329754731 * ((48 * x_1 + (-11) * x_2 + (-5) * x_3) * (48 * x_1 + (-11) * x_2 + (-5) * x_3)) + 835141405 * ((451 * x_2 + (-107) * x_3 + (-48) * x_4) * (451 * x_2 + (-107) * x_3 + (-48) * x_4)) + 2372280 * ((8449 * x_3 + (-2018) * x_4 + (-902) * x_5) * (8449 * x_3 + (-2018) * x_4 + (-902) * x_5)) + 432960 * ((19769 * x_4 + (-4729) * x_5) * (19769 * x_4 + (-4729) * x_5)) + 169178839441920 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 1807914113544 * ((10 * x_0 + (-2) * x_1 + (-1) * x_2) * (10 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -222,8 +222,8 @@ theorem gojo_sos_cert_chiral_sublattice_protection_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 
 #print axioms ssh_squared_spectrum_nonneg_int
 #print axioms pt_discriminant_always_nonneg_disproof
 #print axioms canonical_ep_and_ssh_numerical_witness
-#print axioms gojo_sos_cert_ssh_squared_bulk_gap_10x10
-#print axioms gojo_sos_cert_hatano_nelson_imag_gauge_8x8
-#print axioms gojo_sos_cert_chiral_sublattice_protection_6x6
+#print axioms holiday_sos_cert_ssh_squared_bulk_gap_10x10
+#print axioms holiday_sos_cert_hatano_nelson_imag_gauge_8x8
+#print axioms holiday_sos_cert_chiral_sublattice_protection_6x6
 
 end HolidayTopologicalPhotonics

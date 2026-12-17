@@ -6,7 +6,7 @@
 // 3. Discrete Ollivier-Ricci Flow community separation & Curvature-Guided Shortcut Rewiring
 //    (measuring exact Fiedler spectral gap lambda_2 jump & Jacobian over-squashing cure vs Random & Degree rewiring!)
 // 4. Exact 2D Simplicial Forman-Ricci Curvature F_2D(e) = 4 - d_u - d_v + 3*t_e & Discrete Gauss-Bonnet on 3D meshes!
-// 5. Discrete Ricci-Flow edge-weight trajectory for Gojo LagrangianExtractorV18!
+// 5. Discrete Ricci-Flow edge-weight trajectory for Holiday LagrangianExtractorV18!
 //
 // Compile: rustc -O verification/src/bin/discrete_ricci_flow_oracle.rs -o verification/src/bin/discrete_ricci_flow_oracle
 

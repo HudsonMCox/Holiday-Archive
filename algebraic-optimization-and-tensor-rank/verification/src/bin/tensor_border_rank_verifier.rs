@@ -8,7 +8,7 @@
 //! 2. Bini (1979) Rank-5 border-rank approximation to 2x2 partial MatMul (a11 = 0, exact rank 6):
 //!    catastrophic 1/eps rounding explosion in FP16/BF16/FP32 (up to >10,000x worse than Exact-6!).
 //! 3. Un-equilibrated Strassen (7-mul 2x2 & recursive 49-mul 4x4) and Laderman (23-mul 3x3)
-//!    under realistic skewed dynamic range (kappa = 1..512) vs Gojo Dyadic Diagonal-Torus
+//!    under realistic skewed dynamic range (kappa = 1..512) vs Holiday Dyadic Diagonal-Torus
 //!    Equilibrated Schemes (exact power-of-2 exponent-only gauge, ZERO mantissa rounding!).
 
 use std::time::Instant;
@@ -220,7 +220,7 @@ fn exact_rank6_partial_2x2(a: [f64; 3], b: [f64; 4], p: Precision) -> [f64; 4] {
 }
 
 // =========================================================================
-// 3. Strassen 7-Mul 2x2 & Laderman 23-Mul 3x3: Raw vs Gojo Dyadic-Torus
+// 3. Strassen 7-Mul 2x2 & Laderman 23-Mul 3x3: Raw vs Holiday Dyadic-Torus
 // =========================================================================
 
 fn matmul_2x2_fp64(a: [f64; 4], b: [f64; 4]) -> [f64; 4] {
@@ -531,7 +531,7 @@ fn main() {
 
     // -----------------------------------------------------------------
     // Experiment 4: Skewed-Scale Strassen 7-Mul & Laderman 23-Mul
-    //               Raw vs Gojo Dyadic Diagonal-Torus Equilibrated!
+    //               Raw vs Holiday Dyadic Diagonal-Torus Equilibrated!
     // -----------------------------------------------------------------
     println!("\n--- Experiment 4: Skewed-Scale Strassen 7-Mul (Entry-wise & Frob Rel Err) ---");
     for prec in [Precision::Bf16, Precision::Fp16, Precision::Fp32] {
@@ -566,7 +566,7 @@ fn main() {
                 ent_eq += entrywise_mean_rel_err(&c_eq, &c_ref);
             }
             println!(
-                "  {} kappa={:5.1}: Frob Raw={:.3e} vs Gojo={:.3e} ({:.1}x) | Entrywise Raw={:.3e} vs Gojo={:.3e} ({:.1}x)",
+                "  {} kappa={:5.1}: Frob Raw={:.3e} vs Holiday={:.3e} ({:.1}x) | Entrywise Raw={:.3e} vs Holiday={:.3e} ({:.1}x)",
                 prec.name(),
                 kappa,
                 frob_raw / (trials as f64),
@@ -608,7 +608,7 @@ fn main() {
                 ent_eq += entrywise_mean_rel_err(&c_eq, &c_ref);
             }
             println!(
-                "  {} kappa={:5.1}: Frob Raw={:.3e} vs Gojo={:.3e} ({:.1}x) | Entrywise Raw={:.3e} vs Gojo={:.3e} ({:.1}x)",
+                "  {} kappa={:5.1}: Frob Raw={:.3e} vs Holiday={:.3e} ({:.1}x) | Entrywise Raw={:.3e} vs Holiday={:.3e} ({:.1}x)",
                 prec.name(),
                 kappa,
                 frob_raw / (trials as f64),

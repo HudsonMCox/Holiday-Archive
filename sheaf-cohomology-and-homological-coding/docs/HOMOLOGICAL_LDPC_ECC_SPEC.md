@@ -4,7 +4,7 @@
 
 **Module:** `wukong/src/v11_homological_ldpc_ecc.rs`
 **Domain:** Homological & Hypergraph-Product LDPC Codes, Chain-Complex Tensor Products ($\partial_X \partial_Z^T = 0$), Sipser–Spielman Expander Decoding & $H^2$ Meta-Check Single-Shot Noisy-Syndrome Healing for Wukong VRAM & NVMe Swap ECC (**Strictly Zero Twistor Theory**).
-**Autonomous Discovery Provenance:** Dedicated upgraded Gojo server (`local Gojo engine`, `tokens_seen_by_core == 0`, `sentinel_constitution_intact == true`).
+**Autonomous Discovery Provenance:** Dedicated upgraded Holiday server (`local Holiday engine`, `tokens_seen_by_core == 0`, `sentinel_constitution_intact == true`).
 
 ---
 
@@ -30,13 +30,13 @@
 For a $(d_v, d_c)$-regular Tanner graph where every error support $|S| \le \alpha N$ satisfies $|\Gamma(S)| > \gamma d_v |S|$ with $\gamma > \tfrac{3}{4}$:
 - Double-counting edges gives $|U(S)| > (2\gamma - 1) d_v |S| > \tfrac{1}{2} d_v |S|$, guaranteeing a variable $v \in S$ with $u_v > d_v / 2$ unsatisfied checks.
 - Flipping $v$ strictly reduces syndrome weight: $w_{\text{new}} = w_{\text{old}} + d_v - 2 u_v < w_{\text{old}}$, terminating in $O(N)$ linear time with **zero trapping-set stalls**.
-- At $\gamma = \tfrac{3}{4}$, the unique-neighbor descent margin $\max(0, 2\gamma - \tfrac{3}{2})$ exhibits a sharp **`NonSmoothCusp`** phase transition, independently discovered by Gojo's 3D `/v2/unified/epistemic` engine (`MSE = 3.76e-7`).
+- At $\gamma = \tfrac{3}{4}$, the unique-neighbor descent margin $\max(0, 2\gamma - \tfrac{3}{2})$ exhibits a sharp **`NonSmoothCusp`** phase transition, independently discovered by Holiday's 3D `/v2/unified/epistemic` engine (`MSE = 3.76e-7`).
 
 ---
 
-## 3. Gojo `:8807` Autonomous Discovery Summary (Round 2)
+## 3. Holiday `:8807` Autonomous Discovery Summary (Round 2)
 
-| Gojo `:8807` Endpoint | Configuration & Domain | Verified Result (`tokens_seen_by_core == 0`) |
+| Holiday `:8807` Endpoint | Configuration & Domain | Verified Result (`tokens_seen_by_core == 0`) |
 |---|---|---|
 | `POST /v2/unified/epistemic` (4D) | `[error_p, gamma, syn_q, 1/N] -> descent_margin` (5 rounds) | Converged to `MSE = 5.99e-7` |
 | `POST /v2/unified/epistemic` (3D) | `[gamma, error_p, syn_q] -> cusp_margin` (5 rounds) | Pinpointed **`NonSmoothCusp`** in 3/5 rounds (`MSE = 3.76e-7`) |
@@ -50,14 +50,14 @@ For a $(d_v, d_c)$-regular Tanner graph where every error support $|S| \le \alph
 
 ## 4. Formal Verification Inventory (Zero `sorry`, Zero `admit`, Zero `native_decide`, Zero Warnings)
 
-1. **`lean/GojoHomologicalLdpcMaster.lean`** (`lake env lean`, `rc = 0`, `0` warnings):
-   - **18 Mathlib4 theorems** (14 Gojo live-verified true theorems + 2 direct corollaries + 2 Gojo live kernel-verified disproofs), strictly standard axioms `[propext, Classical.choice, Quot.sound]`.
+1. **`lean/HolidayHomologicalLdpcMaster.lean`** (`lake env lean`, `rc = 0`, `0` warnings):
+   - **18 Mathlib4 theorems** (14 Holiday live-verified true theorems + 2 direct corollaries + 2 Holiday live kernel-verified disproofs), strictly standard axioms `[propext, Classical.choice, Quot.sound]`.
 2. **`lean/HolidayHomologicalLdpcVerified.lean`** (standalone `lean` v4.37.0, `rc = 0`, `0` warnings):
-   - **22 Zero-Mathlib theorems**: 18 core theorems (incl. 2 formal disproofs) + **4 verbatim Gojo Mode 1 SOS certificates**:
-     - `gojo_sos_petersen_tanner_expander_10x10` (`10×10`, `2*I_10 + A_Pet >= 0`, `scale_m = 60`, `6` SOS terms, `err = 0.0`)
-     - `gojo_sos_pg24_singer_expander_minor_10x10` (`10×10`, `I_10 + J_10 > 0`, `scale_m = 2520`, `10` SOS terms, `err = 0.0`)
-     - `gojo_sos_hgp_product_check_laplacian_8x8` (`8×8`, `H_X^T H_X + H_Z^T H_Z >= 0`, `scale_m = 30`, `6` SOS terms, `err = 0.0`)
-     - `gojo_sos_fano_single_shot_syndrome_6x6` (`6×6`, `2*I_6 + J_6 > 0`, `scale_m = 210`, `6` SOS terms, `err = 0.0`)
+   - **22 Zero-Mathlib theorems**: 18 core theorems (incl. 2 formal disproofs) + **4 verbatim Holiday Mode 1 SOS certificates**:
+     - `holiday_sos_petersen_tanner_expander_10x10` (`10×10`, `2*I_10 + A_Pet >= 0`, `scale_m = 60`, `6` SOS terms, `err = 0.0`)
+     - `holiday_sos_pg24_singer_expander_minor_10x10` (`10×10`, `I_10 + J_10 > 0`, `scale_m = 2520`, `10` SOS terms, `err = 0.0`)
+     - `holiday_sos_hgp_product_check_laplacian_8x8` (`8×8`, `H_X^T H_X + H_Z^T H_Z >= 0`, `scale_m = 30`, `6` SOS terms, `err = 0.0`)
+     - `holiday_sos_fano_single_shot_syndrome_6x6` (`6×6`, `2*I_6 + J_6 > 0`, `scale_m = 210`, `6` SOS terms, `err = 0.0`)
 
 ---
 
@@ -72,7 +72,7 @@ For a $(d_v, d_c)$-regular Tanner graph where every error support $|S| \le \alph
 3. **Wall A — Simultaneous Data + Corrupted-Syndrome Decoding (`N = 176`, 5 data flips + 16 corrupted syndrome bits = `9.5%` syndrome noise, 60 trials)**:
    - Uncoded: `300` residual bit errors.
    - Unhealed LDPC: **`25.0%`** block success (`252` residual bit errors).
-   - **Gojo $PG(2,4)$-Lifted $H^2$ Meta-Check Single-Shot ECC**: **`100.0%` block success (`ExactSynHeal = 100.0%`, `0` residual bit errors, `27.7 us/blk`) — `>252×` (`∞`) BER suppression vs Unhealed & `>300×` vs Uncoded with ZERO re-reads!**
+   - **Holiday $PG(2,4)$-Lifted $H^2$ Meta-Check Single-Shot ECC**: **`100.0%` block success (`ExactSynHeal = 100.0%`, `0` residual bit errors, `27.7 us/blk`) — `>252×` (`∞`) BER suppression vs Unhealed & `>300×` vs Uncoded with ZERO re-reads!**
 4. **Honest Zero-Error Identity Negative Control (`N = 88`)**:
    - `meta_syndrome_weight = 0`, `syndrome_bits_flipped = 0`, `data_bits_flipped = 0`, `passed = true`.
 

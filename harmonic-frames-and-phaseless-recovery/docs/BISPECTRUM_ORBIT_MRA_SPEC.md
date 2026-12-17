@@ -1,7 +1,7 @@
 # Orbit-Invariant Integral Geometry — Cyclic/Dihedral Bispectrum Invariant Theory, Multi-Reference Alignment (MRA) $O(\sigma^6)$ Barrier & Motion-Vector-Free Multi-Frame Reconstruction Specification
 
 **Domain:** Orbit-Invariant Harmonic Analysis, Cyclic ($\mathbb{Z}_N$, $\mathbb{Z}_H \times \mathbb{Z}_W$) & Dihedral ($D_N$) 3rd-Order Bispectrum Invariants, Bandeira–Rigollet–Weed Multi-Reference Alignment (MRA) $O(\sigma^6)$ Barrier & Motion-Vector-Free Tile Fusion (**strictly zero Twistor Theory**).  
-**Autonomous Discovery & Verification Engine:** Upgraded Gojo (`local Gojo engine`, `tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`, `sentinel_ledger_valid = true`).  
+**Autonomous Discovery & Verification Engine:** Upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`, `sentinel_ledger_valid = true`).  
 **Wukong Implementation:** [`v11_bispectrum_orbit_mra.rs`](file://wukong/src/v11_bispectrum_orbit_mra.rs) (pure Rust `std`, `#![deny(warnings)]`, `0` external crates, `0` `unsafe`, `0` `.unwrap()`/`.expect(`/`.clamp(` in non-test code, volatile `zeroize()` + `Drop`, `record_a_phys_numeric_op()`).
 
 ---
@@ -23,9 +23,9 @@
 
 ---
 
-## 2. Live Gojo `:8806` Round 4 Discovery Provenance (`gojo_bispectrum_mra_results.json`)
+## 2. Live Holiday `:8806` Round 4 Discovery Provenance (`holiday_bispectrum_mra_results.json`)
 
-| Gojo `:8806` Endpoint | Round 4 Experiment | Quantitative Result (`tokens_seen_by_core = 0`) |
+| Holiday `:8806` Endpoint | Round 4 Experiment | Quantitative Result (`tokens_seen_by_core = 0`) |
 |---|---|---|
 | `POST /v2/unified/epistemic` (`d_in = 4`) | 5-round 4D closed-loop active discovery `[sigma, log10_M, N, method] -> psnr_norm` backed live by Rust oracle | Reached `mse = 9.79e-11` (`RationalConservation`), mapping `bispectrum` (`9.0 dB`) vs `xcorr_align` (`-6.7 dB` collapse) |
 | `POST /v2/unified/epistemic` (`d_in = 2`) | 5-round 2D Low-SNR Alignment Collapse vs Bispectrum Cusp scan | Reached `mse = 3.75e-13`, `refut = 5`, tracking `31.1 dB -> 6.9 dB` (`bispectrum`) vs `-6.8 dB` (`xcorr_align`) |
@@ -39,8 +39,8 @@
 
 ## 3. Formal Lean 4 Verification Inventory (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-1. **Mathlib4 Master:** [`GojoBispectrumMraMaster.lean`](file://lean/GojoBispectrumMraMaster.lean) (`lake env lean` exit 0, `0` warnings, **20 verified theorems**: 14 theorems including complex shift-invariance over `ℂ` & `HasDerivAt` for `1 - cos(theta - beta)` + 1 Gojo counterexample disproof + 2 Gojo phase-closure symplectic theorems + 3 Gojo SOS certs including two `10×10` and one `8×8`).
-2. **Standalone Zero-Mathlib Suite:** [`HolidayBispectrumMraVerified.lean`](file://lean/HolidayBispectrumMraVerified.lean) (`lean` exit 0, `0` warnings, **21 verified theorems**: 16 standalone theorems including universal inductive proof of Frequency-Marching Phase Uniqueness for ALL $k \in \mathbb{N}$ + exact Gaussian-integer complex shift-invariance & Dihedral reflection conjugation + 2 Gojo phase-closure symplectic theorems + 3 verbatim Gojo SOS certs).
+1. **Mathlib4 Master:** [`HolidayBispectrumMraMaster.lean`](file://lean/HolidayBispectrumMraMaster.lean) (`lake env lean` exit 0, `0` warnings, **20 verified theorems**: 14 theorems including complex shift-invariance over `ℂ` & `HasDerivAt` for `1 - cos(theta - beta)` + 1 Holiday counterexample disproof + 2 Holiday phase-closure symplectic theorems + 3 Holiday SOS certs including two `10×10` and one `8×8`).
+2. **Standalone Zero-Mathlib Suite:** [`HolidayBispectrumMraVerified.lean`](file://lean/HolidayBispectrumMraVerified.lean) (`lean` exit 0, `0` warnings, **21 verified theorems**: 16 standalone theorems including universal inductive proof of Frequency-Marching Phase Uniqueness for ALL $k \in \mathbb{N}$ + exact Gaussian-integer complex shift-invariance & Dihedral reflection conjugation + 2 Holiday phase-closure symplectic theorems + 3 verbatim Holiday SOS certs).
 
 ---
 

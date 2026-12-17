@@ -2,10 +2,10 @@
 
 **Module:** `wukong/src/v11_fractional_soe_memory.rs`  
 **Dual Lean 4 Suites:**
-- Mathlib4 Master: `lean/GojoFractionalSoeMaster.lean` (**18 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
+- Mathlib4 Master: `lean/HolidayFractionalSoeMaster.lean` (**18 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 - Standalone Zero-Mathlib: `lean/HolidayFractionalSoeVerified.lean` (**20 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-**Discovery Provenance:** Gojo Dedicated Server `local Gojo engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/fractional_soe_oracle.rs`, logged in `verification/src/bin/gojo_fractional_soe_results.json`.
+**Discovery Provenance:** Holiday Dedicated Server `local Holiday engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/fractional_soe_oracle.rs`, logged in `verification/src/bin/holiday_fractional_soe_results.json`.
 
 ---
 
@@ -25,7 +25,7 @@ Classical Markovian state-space models and local heat equations decay exponentia
 
 ---
 
-## 2. Gojo (`:8803`) Autonomous Discovery Results
+## 2. Holiday (`:8803`) Autonomous Discovery Results
 
 - **4D Closed-Loop Epistemic Discovery (`/v2/unified/epistemic`, `d_in = 4`):**
   Probed `[alpha_frac, riesz_beta, num_poles_M, horizon_T] -> excess_power_law_memory` across 5 live Rust-oracle rounds, identifying `RationalConservation` (`mse = 2.836e-05`, `refutations = 4`) and pinning the exact Markov collapse point `alpha = 1.0 -> y = 0.000000`.
@@ -37,8 +37,8 @@ Classical Markovian state-space models and local heat equations decay exponentia
 - **Dimensionless OOD Power-Law vs Markov Classification (`/api/ultron/predict`, `ttt: true`):**
   Trained on `24` trajectories at `T = 10`, evaluated on `60` unseen OOD trajectories at `T = 25..60` and unseen decay scales $\lambda$: achieved **`ROC-AUC = 0.9800`**.
 - **Mode 1 Exact Integer LDL^T SOS Certificates (2/2 verified, `rationalization_error = 0.0`):**
-  1. `gojo_sos_caputo_l1_convolution_10x10_coercivity`: `10×10` exact integer LDL^T coercivity certificate (`n_sos_terms = 10`, `scale_m = 7080`).
-  2. `gojo_sos_riesz_soe_stieltjes_8x8_stability`: `8×8` exact integer LDL^T Riesz/SOE stability certificate (`n_sos_terms = 8`, `scale_m = 162316`).
+  1. `holiday_sos_caputo_l1_convolution_10x10_coercivity`: `10×10` exact integer LDL^T coercivity certificate (`n_sos_terms = 10`, `scale_m = 7080`).
+  2. `holiday_sos_riesz_soe_stieltjes_8x8_stability`: `8×8` exact integer LDL^T Riesz/SOE stability certificate (`n_sos_terms = 8`, `scale_m = 162316`).
 - **Mode 2 Zero-LLM Mathlib4 Proofs + Kernel Disproof (`/api/ultron/prove` Mode 2):**
   **13** true fractional-calculus theorems proved (including analytic `HasDerivAt` Stieltjes exponential derivative `HasDerivAt (fun x => Real.exp (-s*x)) (-s * Real.exp (-s*t)) t`, contractive Markov decay factor `0 < Real.exp (-s*dt) < 1`, complete-monotonicity quadratic coercivity & sign alternation, discrete L1 telescoping & monotone weights, Caputo annihilation of constants, discrete Grünwald–Letnikov energy identity, implicit damping ratio strict contraction, Riesz spectral semigroup power law, and power-law vs quadratic-exponential dominance) + **1/1** false exponential-dominates-power-law conjecture kernel-disproved in Lean 4!
 
@@ -48,7 +48,7 @@ Classical Markovian state-space models and local heat equations decay exponentia
 
 | Suite | File | Compiler | Theorems | `sorry` / `admit` / `native_decide` | Warnings | Axioms |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| Mathlib4 Master | `GojoFractionalSoeMaster.lean` | `lake env lean` | **18** (13 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
+| Mathlib4 Master | `HolidayFractionalSoeMaster.lean` | `lake env lean` | **18** (13 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 | Standalone Zero-Mathlib | `HolidayFractionalSoeVerified.lean` | `lean` v4.37.0 | **20** (16 Core + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 
 ---

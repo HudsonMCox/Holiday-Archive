@@ -2,10 +2,10 @@
 
 **Module:** `wukong/src/v11_rough_path_signatures.rs`  
 **Dual Lean 4 Suites:**
-- Mathlib4 Master: `lean/GojoRoughPathSigMaster.lean` (**19 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
+- Mathlib4 Master: `lean/HolidayRoughPathSigMaster.lean` (**19 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 - Standalone Zero-Mathlib: `lean/HolidayRoughPathSigVerified.lean` (**20 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-**Discovery Provenance:** Gojo Dedicated Server `local Gojo engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/rough_path_sig_oracle.rs`, logged in `verification/src/bin/gojo_rough_path_sig_results.json`.
+**Discovery Provenance:** Holiday Dedicated Server `local Holiday engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/rough_path_sig_oracle.rs`, logged in `verification/src/bin/holiday_rough_path_sig_results.json`.
 
 ---
 
@@ -29,7 +29,7 @@ Standard fixed-grid trajectory encodings (raw samples, 1D DCT, uniform-time spli
 
 ---
 
-## 2. Gojo (`:8803`) Autonomous Discovery Results
+## 2. Holiday (`:8803`) Autonomous Discovery Results
 
 - **4D Closed-Loop Epistemic Discovery (`/v2/unified/epistemic`, `d_in = 4`):**
   Probed `[warp_severity, hurst_roughness, trunc_depth, backtrack_frac] -> chiral_area_ratio` across 5 live Rust-oracle rounds:
@@ -44,8 +44,8 @@ Standard fixed-grid trajectory encodings (raw samples, 1D DCT, uniform-time spli
 - **Dimensionless OOD Chiral vs Tree-Like Classification (`/api/ultron/predict`, `ttt: true`):**
   Trained on `24` short trajectories (`len = 32`), evaluated on `60` unseen OOD trajectories (`len = 96..256`, extreme warps $t^{0.3}\dots t^{4.0}$): achieved **100.0% rank separation** (`abs_sep_auc = 1.0000`, `roc_auc = 0.0000` inverted sign).
 - **Mode 1 SOS Certificates (`/api/ultron/prove` Mode 1, `rationalization_error = 0.0`):**
-  1. `gojo_sos_signature_kernel_gram_10x10_psd`: `10×10` exact integer LDL^T certificate (`n_sos_terms = 10`, `scale_m = 51363760980306175881480`).
-  2. `gojo_sos_rough_path_lyndon_energy_8x8_coercivity`: `8×8` exact integer LDL^T coercivity certificate (`n_sos_terms = 8`, `scale_m = 21227908952656704243330`).
+  1. `holiday_sos_signature_kernel_gram_10x10_psd`: `10×10` exact integer LDL^T certificate (`n_sos_terms = 10`, `scale_m = 51363760980306175881480`).
+  2. `holiday_sos_rough_path_lyndon_energy_8x8_coercivity`: `8×8` exact integer LDL^T coercivity certificate (`n_sos_terms = 8`, `scale_m = 21227908952656704243330`).
 - **Mode 2 Zero-LLM Mathlib4 Proofs + Kernel Counterexample Disproof (`/api/ultron/prove` Mode 2):**
   **14/14** true rough-path theorems proved + **1/1** false commutativity conjecture (`∀ x1 x2 y1 y2, (x1*y2 - x2*y1)^2 ≤ 0`) kernel-disproved via explicit non-zero area witness `[2, -2, -2, -2]` (`E = -64 < 0`).
 
@@ -55,7 +55,7 @@ Standard fixed-grid trajectory encodings (raw samples, 1D DCT, uniform-time spli
 
 | Suite | File | Compiler | Theorems | `sorry` / `admit` / `native_decide` | Warnings | Axioms |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| Mathlib4 Master | `GojoRoughPathSigMaster.lean` | `lake env lean` | **19** (14 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
+| Mathlib4 Master | `HolidayRoughPathSigMaster.lean` | `lake env lean` | **19** (14 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 | Standalone Zero-Mathlib | `HolidayRoughPathSigVerified.lean` | `lean` v4.37.0 | **20** (16 Core + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 
 ---

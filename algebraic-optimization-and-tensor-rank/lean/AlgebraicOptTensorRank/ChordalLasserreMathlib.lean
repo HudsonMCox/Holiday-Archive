@@ -3,16 +3,16 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Tactic
 
 /-!
-# GojoChordalLasserreMaster.lean
+# HolidayChordalLasserreMaster.lean
 Subagent 8 ("Sparse Lasserre SOS Architect") — Formal Lean 4 + Mathlib4 Verification Suite for:
   **Chordal-Clique Sparse Sum-of-Squares (Lasserre Moment Hierarchies),
     DSOS / SDSOS Inner Approximations, Motzkin Positivstellensatz &
     Certified Control-Barrier / Neural-Layer Quadratic-Constraint Lipschitz Bounds**
   (Strictly ZERO Twistor Theory)
 
-Provenance (Dedicated Upgraded Gojo Server `http://127.0.0.1:8810`, `tokens_seen_by_core = 0`):
+Provenance (Dedicated Upgraded Holiday Server `local Holiday engine`, `tokens_seen_by_core = 0`):
 - 15 brand-new Zero-LLM theorems proved live via `POST /api/ultron/prove` (Mode 2)
-- 2 kernel-verified counterexample disproofs discovered live by Gojo (`(-2, -2)` for indefinite
+- 2 kernel-verified counterexample disproofs discovered live by Holiday (`(-2, -2)` for indefinite
   quartic `x^4 - 4 x^2 y^2 + y^4` and `(2, -2)` for indefinite coupled quadratic `x^2 + 4 x y + y^2`)
 - 5 unified companion theorems closing full Motzkin global non-negativity, full 2x2 & 3x3 DSOS
   Geršgorin sufficiency, full 2x2 SDSOS rotated-SOCP sufficiency, and quadratic CBF `HasDerivAt`
@@ -24,13 +24,13 @@ Provenance (Dedicated Upgraded Gojo Server `http://127.0.0.1:8810`, `tokens_seen
 Zero `sorry`, zero `admit`, zero `native_decide`, zero warnings, clean `#print axioms`.
 -/
 
-namespace GojoChordalLasserre
+namespace HolidayChordalLasserreMathlib
 
 -- ============================================================================
 -- PART I: Motzkin Polynomial Non-SOS Gap & Exact Level-1 Positivstellensatz
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #1:
+/-- Live Holiday Mode 2 Theorem #1:
     Exact Level-1 Positivstellensatz 3-square rational SOS identity for the Motzkin polynomial:
     `(x^2 + y^2) * M(x, y) = (xy(x^2 + y^2 - 2))^2 + (x(y^2 - 1))^2 + (y(x^2 - 1))^2`. -/
 theorem motzkin_exact_multiplier_sos_identity (x y : ℝ) :
@@ -38,7 +38,7 @@ theorem motzkin_exact_multiplier_sos_identity (x y : ℝ) :
       (x * y * (x ^ 2 + y ^ 2 - 2)) ^ 2 + (x * (y ^ 2 - 1)) ^ 2 + (y * (x ^ 2 - 1)) ^ 2 := by
   ring
 
-/-- Live Gojo Mode 2 Theorem #2:
+/-- Live Holiday Mode 2 Theorem #2:
     Positivity extraction from a strictly positive Level-1 Positivstellensatz multiplier. -/
 theorem motzkin_nonneg_from_multiplier_sos (x y M s1 s2 s3 : ℝ)
     (hpos : 0 < x ^ 2 + y ^ 2)
@@ -46,7 +46,7 @@ theorem motzkin_nonneg_from_multiplier_sos (x y M s1 s2 s3 : ℝ)
     0 ≤ M := by
   nlinarith
 
-/-- Unified Companion Theorem #3 (assembling Live Gojo Theorems #1 & #2):
+/-- Unified Companion Theorem #3 (assembling Live Holiday Theorems #1 & #2):
     Exact global non-negativity of the Motzkin polynomial `M(x, y) >= 0` for all `(x, y) ∈ ℝ²`,
     even though `M(x, y)` admits NO Level-0 Sum-of-Squares decomposition. -/
 theorem motzkin_global_nonneg (x y : ℝ) :
@@ -64,14 +64,14 @@ theorem motzkin_global_nonneg (x y : ℝ) :
       (x * y * (x ^ 2 + y ^ 2 - 2)) (x * (y ^ 2 - 1)) (y * (x ^ 2 - 1))
       hpos (motzkin_exact_multiplier_sos_identity x y)
 
-/-- Live Gojo Mode 2 Theorem #4:
+/-- Live Holiday Mode 2 Theorem #4:
     Exact 3-variable cubic AM-GM algebraic factorization identity underlying Motzkin positivity. -/
 theorem am_gm_cubic_factor_identity (a b c : ℝ) :
     2 * (a ^ 3 + b ^ 3 + c ^ 3 - 3 * a * b * c) =
       (a + b + c) * ((a - b) ^ 2 + (b - c) ^ 2 + (c - a) ^ 2) := by
   ring
 
-/-- Live Gojo Mode 2 Theorem #5:
+/-- Live Holiday Mode 2 Theorem #5:
     Exact 3-variable cubic AM-GM inequality `3abc <= a^3 + b^3 + c^3` on the nonnegative orthant. -/
 theorem am_gm_cubic_motzkin_nonneg (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     3 * a * b * c ≤ a ^ 3 + b ^ 3 + c ^ 3 := by
@@ -81,7 +81,7 @@ theorem am_gm_cubic_motzkin_nonneg (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (
 -- PART II: Exact DSOS (Geršgorin) vs SDSOS (2x2 Rotated SOCP) vs Chordal-SOS
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #6:
+/-- Live Holiday Mode 2 Theorem #6:
     Exact 2x2 DSOS algebraic decomposition into weighted binomial squares. -/
 theorem dsos_gershgorin_2x2_exact_sos_identity (a b c x y : ℝ) :
     a * x ^ 2 + 2 * b * x * y + c * y ^ 2 =
@@ -129,7 +129,7 @@ theorem dsos_gershgorin_3x3_sufficiency
   have r3 : 0 ≤ (a33 - |a13| - |a23|) * z ^ 2 := mul_nonneg (by linarith) (sq_nonneg z)
   linarith
 
-/-- Live Gojo Mode 2 Theorem #9:
+/-- Live Holiday Mode 2 Theorem #9:
     Exact 2x2 SDSOS rotated-SOCP square-completion identity. -/
 theorem sdsos_2x2_completion_identity (a b c x y : ℝ) :
     a * (a * x ^ 2 + 2 * b * x * y + c * y ^ 2) =
@@ -154,16 +154,16 @@ theorem sdsos_2x2_factorized_sufficiency (a b c x y : ℝ)
       linarith [sdsos_2x2_completion_identity a b c x y]
     nlinarith
 
-/-- Live Gojo Mode 2 Theorem #11 (`[LDL_SOS]`):
+/-- Live Holiday Mode 2 Theorem #11 (`[LDL_SOS]`):
     Strict Hierarchy Separation DSOS ⊊ SDSOS: the anisotropic 2x2 form `16 x^2 + 6 xy + y^2`
     is SDSOS/SOS-certified yet FAILS unscaled DSOS (`c = 1 < |b| = 3`). -/
 theorem sdsos_strictly_stronger_than_dsos (x y : ℝ) :
     0 ≤ 16 * x ^ 2 + 6 * x * y + y ^ 2 := by
   nlinarith [sq_nonneg (x + ((3 : ℝ) / 16) * y), sq_nonneg y]
 
-/-- Live Gojo Mode 2 Theorem #12 (`[LDL_SOS]`):
+/-- Live Holiday Mode 2 Theorem #12 (`[LDL_SOS]`):
     Strict Hierarchy Separation SDSOS ⊊ Chordal-SOS: the coherent 3-mode clique (`beta = 3/4 > 1/2`)
-    `4(x^2 + y^2 + z^2) + 6(xy + xz + yz)` is Chordal-SOS certified via Gojo's exact rational
+    `4(x^2 + y^2 + z^2) + 6(xy + xz + yz)` is Chordal-SOS certified via Holiday's exact rational
     Cholesky witness yet FAILS both DSOS and factor-width-2 SDSOS (`2*beta = 3/2 > 1`). -/
 theorem chordal_sos_strictly_stronger_than_sdsos (x y z : ℝ) :
     0 ≤ 4 * (x ^ 2 + y ^ 2 + z ^ 2) + 6 * (x * y + x * z + y * z) := by
@@ -174,7 +174,7 @@ theorem chordal_sos_strictly_stronger_than_sdsos (x y z : ℝ) :
 -- PART III: Chordal-Clique Sparse SOS Assembly & Putinar Positivstellensatz
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #13:
+/-- Live Holiday Mode 2 Theorem #13:
     Exact Chordal Clique Overlap Additive Positivity (Waki–Kim–Kojima–Muramatsu / Grone–Johnson):
     summing two overlapping PSD clique forms `Q1(x, y) >= 0` and `Q2(y, z) >= 0` yields a
     globally PSD chain form with shared separator diagonal `c1 + a2`. -/
@@ -185,7 +185,7 @@ theorem chordal_two_clique_overlap_positivity
     0 ≤ a1 * x ^ 2 + 2 * b1 * x * y + (c1 + a2) * y ^ 2 + 2 * b2 * y * z + c2 * z ^ 2 := by
   nlinarith
 
-/-- Live Gojo Mode 2 Theorem #14:
+/-- Live Holiday Mode 2 Theorem #14:
     Exact Chordal Junction Schur-Complement Factorization eliminating separator `y` across cliques. -/
 theorem chordal_junction_schur_identity (a b c d e x y z : ℝ) (hb : b ≠ 0) :
     a * x ^ 2 + 2 * c * x * y + b * y ^ 2 + 2 * d * y * z + e * z ^ 2 =
@@ -194,7 +194,7 @@ theorem chordal_junction_schur_identity (a b c d e x y z : ℝ) (hb : b ≠ 0) :
   field_simp
   ring
 
-/-- Live Gojo Mode 2 Theorem #15:
+/-- Live Holiday Mode 2 Theorem #15:
     Putinar / Schmüdgen Compact-Ball Positivstellensatz Certificate on `||x||^2 <= R^2`. -/
 theorem putinar_ball_positivstellensatz_cert (p s0 s1 R x1 x2 : ℝ)
     (hrep : p = s0 + s1 * (R ^ 2 - (x1 ^ 2 + x2 ^ 2)))
@@ -202,7 +202,7 @@ theorem putinar_ball_positivstellensatz_cert (p s0 s1 R x1 x2 : ℝ)
     0 ≤ p := by
   nlinarith
 
-/-- Live Gojo Mode 2 Theorem #16:
+/-- Live Holiday Mode 2 Theorem #16:
     Lasserre Global SOS Lower Bound Soundness (`p - gamma = SOS => gamma <= p`). -/
 theorem lasserre_global_lower_bound_soundness (p gamma s1 s2 s3 : ℝ)
     (hsos : p - gamma = s1 ^ 2 + s2 ^ 2 + s3 ^ 2) :
@@ -220,7 +220,7 @@ theorem cbf_quadratic_barrier_has_deriv_at (R x : ℝ) :
   refine HasDerivAt.congr_deriv (DifferentiableAt.hasDerivAt (by fun_prop)) ?_
   simp (disch := fun_prop) [deriv_fun_sub, deriv_fun_pow, deriv_const', deriv_id'']
 
-/-- Live Gojo Mode 2 Theorem #18:
+/-- Live Holiday Mode 2 Theorem #18:
     Control Barrier Function (CBF) Nagumo Forward-Invariance Condition on the safety boundary `h = 0`. -/
 theorem cbf_nagumo_forward_invariance (h hdot alpha : ℝ)
     (hcbf : 0 ≤ hdot + alpha * h) (hbdy : h = 0) :
@@ -228,8 +228,8 @@ theorem cbf_nagumo_forward_invariance (h hdot alpha : ℝ)
   subst hbdy
   linarith
 
-/-- Live Gojo Mode 2 Theorem #19:
-    Analytic Quartic Lyapunov / Control-Barrier `HasDerivAt` proved live via Gojo's `fun_prop` tactic. -/
+/-- Live Holiday Mode 2 Theorem #19:
+    Analytic Quartic Lyapunov / Control-Barrier `HasDerivAt` proved live via Holiday's `fun_prop` tactic. -/
 theorem lyapunov_quartic_has_deriv_at (a b x : ℝ) :
     HasDerivAt (fun u : ℝ => (1 / 2 : ℝ) * a * u ^ 2 + (1 / 4 : ℝ) * b * u ^ 4)
       (a * x + b * x ^ 3) x := by
@@ -237,7 +237,7 @@ theorem lyapunov_quartic_has_deriv_at (a b x : ℝ) :
   simp (disch := fun_prop) [deriv_fun_add, deriv_fun_pow, deriv_const', deriv_id'']
   ring
 
-/-- Live Gojo Mode 2 Theorem #20:
+/-- Live Holiday Mode 2 Theorem #20:
     Exact Neural-Layer Quadratic-Constraint (QC) Lipschitz Certification Bound:
     combining slope-restricted activation sector QC (`dphi * (w * du) - dphi^2 >= 0`) with
     a PSD dissipation matrix (`L^2 du^2 - dphi^2 - 2 lam * sector >= 0`) certifies `dphi^2 <= L^2 du^2`. -/
@@ -249,44 +249,44 @@ theorem neural_layer_qc_exact_lipschitz_bound (L w du dphi lam : ℝ)
   nlinarith
 
 -- ============================================================================
--- PART V: Live Gojo Kernel-Verified Counterexample Disproofs (Fail-Closed Honesty)
+-- PART V: Live Holiday Kernel-Verified Counterexample Disproofs (Fail-Closed Honesty)
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Disproof #1 (`world_witness:DISPROVED_counterexample`):
+/-- Live Holiday Mode 2 Disproof #1 (`world_witness:DISPROVED_counterexample`):
     Refutes the false conjecture that indefinite quartic `x^4 - 4 x^2 y^2 + y^4` is globally SOS/nonneg
-    via Gojo's autonomously discovered counterexample `(-2, -2) -> -32 < 0`. -/
+    via Holiday's autonomously discovered counterexample `(-2, -2) -> -32 < 0`. -/
 theorem ygg_conjecture_disproof_indefinite_quartic :
     ¬ (∀ (x y : ℝ), 0 ≤ x ^ 4 - 4 * x ^ 2 * y ^ 2 + y ^ 4) := by
   intro h
   have hcex := h (-2 : ℝ) (-2 : ℝ)
   norm_num at hcex
 
-/-- Live Gojo Mode 2 Disproof #2 (`world_witness:DISPROVED_counterexample`):
+/-- Live Holiday Mode 2 Disproof #2 (`world_witness:DISPROVED_counterexample`):
     Refutes the false conjecture that strongly indefinite coupled quadratic `x^2 + 4 x y + y^2` is PSD
-    via Gojo's autonomously discovered counterexample `(2, -2) -> -8 < 0`. -/
+    via Holiday's autonomously discovered counterexample `(2, -2) -> -8 < 0`. -/
 theorem ygg_conjecture_disproof_indefinite_coupled :
     ¬ (∀ (x y : ℝ), 0 ≤ x ^ 2 + 4 * x * y + y ^ 2) := by
   intro h
   have hcex := h (2 : ℝ) (-2 : ℝ)
   norm_num at hcex
 
-end GojoChordalLasserre
+end HolidayChordalLasserreMathlib
 
-#print axioms GojoChordalLasserre.motzkin_exact_multiplier_sos_identity
-#print axioms GojoChordalLasserre.motzkin_global_nonneg
-#print axioms GojoChordalLasserre.am_gm_cubic_motzkin_nonneg
-#print axioms GojoChordalLasserre.dsos_gershgorin_2x2_sufficiency
-#print axioms GojoChordalLasserre.dsos_gershgorin_3x3_sufficiency
-#print axioms GojoChordalLasserre.sdsos_2x2_factorized_sufficiency
-#print axioms GojoChordalLasserre.sdsos_strictly_stronger_than_dsos
-#print axioms GojoChordalLasserre.chordal_sos_strictly_stronger_than_sdsos
-#print axioms GojoChordalLasserre.chordal_two_clique_overlap_positivity
-#print axioms GojoChordalLasserre.chordal_junction_schur_identity
-#print axioms GojoChordalLasserre.putinar_ball_positivstellensatz_cert
-#print axioms GojoChordalLasserre.lasserre_global_lower_bound_soundness
-#print axioms GojoChordalLasserre.cbf_quadratic_barrier_has_deriv_at
-#print axioms GojoChordalLasserre.cbf_nagumo_forward_invariance
-#print axioms GojoChordalLasserre.lyapunov_quartic_has_deriv_at
-#print axioms GojoChordalLasserre.neural_layer_qc_exact_lipschitz_bound
-#print axioms GojoChordalLasserre.ygg_conjecture_disproof_indefinite_quartic
-#print axioms GojoChordalLasserre.ygg_conjecture_disproof_indefinite_coupled
+#print axioms HolidayChordalLasserreMathlib.motzkin_exact_multiplier_sos_identity
+#print axioms HolidayChordalLasserreMathlib.motzkin_global_nonneg
+#print axioms HolidayChordalLasserreMathlib.am_gm_cubic_motzkin_nonneg
+#print axioms HolidayChordalLasserreMathlib.dsos_gershgorin_2x2_sufficiency
+#print axioms HolidayChordalLasserreMathlib.dsos_gershgorin_3x3_sufficiency
+#print axioms HolidayChordalLasserreMathlib.sdsos_2x2_factorized_sufficiency
+#print axioms HolidayChordalLasserreMathlib.sdsos_strictly_stronger_than_dsos
+#print axioms HolidayChordalLasserreMathlib.chordal_sos_strictly_stronger_than_sdsos
+#print axioms HolidayChordalLasserreMathlib.chordal_two_clique_overlap_positivity
+#print axioms HolidayChordalLasserreMathlib.chordal_junction_schur_identity
+#print axioms HolidayChordalLasserreMathlib.putinar_ball_positivstellensatz_cert
+#print axioms HolidayChordalLasserreMathlib.lasserre_global_lower_bound_soundness
+#print axioms HolidayChordalLasserreMathlib.cbf_quadratic_barrier_has_deriv_at
+#print axioms HolidayChordalLasserreMathlib.cbf_nagumo_forward_invariance
+#print axioms HolidayChordalLasserreMathlib.lyapunov_quartic_has_deriv_at
+#print axioms HolidayChordalLasserreMathlib.neural_layer_qc_exact_lipschitz_bound
+#print axioms HolidayChordalLasserreMathlib.ygg_conjecture_disproof_indefinite_quartic
+#print axioms HolidayChordalLasserreMathlib.ygg_conjecture_disproof_indefinite_coupled

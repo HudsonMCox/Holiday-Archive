@@ -193,7 +193,7 @@ fn run_baseline_benchmark() {
     let d_euc_vert = 0.01;
     let dido_ratio = (d_sr_vert * d_sr_vert) / (4.0 * PI * 0.01);
 
-    // 3. Exact Integer SPD Grams for Gojo Mode 1 SOS Certification (10x10, 8x8, 6x6!)
+    // 3. Exact Integer SPD Grams for Holiday Mode 1 SOS Certification (10x10, 8x8, 6x6!)
     // (a) 10x10 Visual-Cortex SE(2) Hypoelliptic Sub-Laplacian (-X_1^2 - beta^2 X_2^2 + alpha*I)
     //     Two coupled 5-node spatial-orientation fibers (5 tangent nodes x 2 orientation layers!)
     let mut gram_10x10 = vec![0i64; 100];

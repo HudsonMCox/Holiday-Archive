@@ -154,7 +154,7 @@ fn eval_epistemic_3d(aniso: f64, gauge_frac: f64, noise_sigma: f64) -> (f64, f64
 }
 
 /// Simulate exact Solenoidal-Projected 2-Tensor Landweber / Helmholtz-Hodge flow trajectory
-/// for Gojo's LagrangianExtractorV18: damped harmonic + quartic SPD barrier dynamics.
+/// for Holiday's LagrangianExtractorV18: damped harmonic + quartic SPD barrier dynamics.
 fn emit_solenoidal_trajectory() {
     let dt = 0.06;
     let steps = 36usize;
@@ -417,7 +417,7 @@ fn run_baseline_benchmark() {
         calderon_gaps.push((k, qa, qb, qb - qa));
     }
 
-    // 3. Exact Integer SPD Grams for Gojo Mode 1 SOS Certification (10x10, 8x8, 6x6!)
+    // 3. Exact Integer SPD Grams for Holiday Mode 1 SOS Certification (10x10, 8x8, 6x6!)
     // (a) 10x10 Solenoidal Saint-Venant Biharmonic Coercivity Gram (1D 5-node coupled biharmonic + Airy stiffness, small exact integers)
     let gram_10x10: Vec<i64> = vec![
         10, -3,  1,  0,  0,  0,  0,  0,  0,  0,

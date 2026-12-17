@@ -274,7 +274,7 @@ fn run_baseline_benchmark() {
     let ai0 = airy_ai(-k_wave.powf(2.0 / 3.0) * x_near);
     let maslov_finite = 4.0 * k_wave.powf(1.0 / 3.0) * ai0 * ai0;
 
-    // 3. Exact Integer SPD Grams for Gojo Mode 1 SOS Certification (10x10 + 8x8 + 6x6!)
+    // 3. Exact Integer SPD Grams for Holiday Mode 1 SOS Certification (10x10 + 8x8 + 6x6!)
     // (a) 10x10 Multisymplectic Wave-Box Energy Gram (5 spatial cells x 2 canonical fields (v, w))
     let mut gram_10x10 = vec![0i64; 100];
     for blk in [0usize, 5] {

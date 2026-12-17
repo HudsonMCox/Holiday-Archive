@@ -2,10 +2,10 @@
 
 **Module:** `wukong/src/v11_stable_border_rank_matmul.rs`  
 **Formal Verification Suites:**
-- Mathlib4 Master Suite: `lean/GojoTensorBorderRankMaster.lean` (**24** theorems, `lake env lean` exit 0, `0 sorry`, `0 warnings`, standard Lean 4 axioms only)
+- Mathlib4 Master Suite: `lean/HolidayTensorBorderRankMaster.lean` (**24** theorems, `lake env lean` exit 0, `0 sorry`, `0 warnings`, standard Lean 4 axioms only)
 - Standalone Zero-Mathlib Suite: `lean/HolidayTensorBorderRankVerified.lean` (**20** theorems, `lean 4.37.0` exit 0, `0 sorry`, `0 warnings`, standard Lean 4 axioms only)
 
-**Discovery Provenance:** Upgraded Gojo (`127.0.0.1:8809`, `tokens_seen_by_core = 0`, strictly **ZERO Twistor Theory**).
+**Discovery Provenance:** Upgraded Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`, strictly **ZERO Twistor Theory**).
 
 ---
 
@@ -24,7 +24,7 @@ Sub-cubic tensor decompositions promise asymptotic multiplication savings ($7/8$
 
 ---
 
-## 2. Gojo `:8809` Autonomous Discovery Summary
+## 2. Holiday `:8809` Autonomous Discovery Summary
 
 | Stage | Endpoint | Quantitative Result |
 |---|---|---|

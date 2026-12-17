@@ -2,10 +2,10 @@
 
 **Module:** `wukong/src/v11_topological_nonhermitian_photonics.rs`  
 **Formal Proofs:**
-- Mathlib4 Master (`lake env lean`, 18 theorems, `0 sorry`, `0 warnings`, clean axioms): `lean/GojoTopologicalPhotonicsMaster.lean`
-- Standalone Zero-Mathlib (`lean` 4.37.0, 16 theorems + 3 verbatim Gojo SOS certificates = 19 declarations, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayTopologicalPhotonicsVerified.lean`
+- Mathlib4 Master (`lake env lean`, 18 theorems, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayTopologicalPhotonicsMaster.lean`
+- Standalone Zero-Mathlib (`lean` 4.37.0, 16 theorems + 3 verbatim Holiday SOS certificates = 19 declarations, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayTopologicalPhotonicsVerified.lean`
 
-**Discovery Provenance:** Dedicated Gojo server `local Gojo engine` (`tokens_seen_by_core == 0`, strictly zero twistor theory), backed live by the compiled Rust oracle `verification/src/bin/topological_photonics_oracle.rs`, logged in `verification/src/bin/gojo_topological_photonics_results.json`.
+**Discovery Provenance:** Dedicated Holiday server `local Holiday engine` (`tokens_seen_by_core == 0`, strictly zero twistor theory), backed live by the compiled Rust oracle `verification/src/bin/topological_photonics_oracle.rs`, logged in `verification/src/bin/holiday_topological_photonics_results.json`.
 
 ---
 
@@ -20,9 +20,9 @@ In ordinary trivial periodic waveguides ($v > w$, winding number $\nu = 0$), hop
 
 ---
 
-## 2. Gojo `:8805` Autonomous Discovery Provenance
+## 2. Holiday `:8805` Autonomous Discovery Provenance
 
-| Gojo Engine / Endpoint | Configuration & Task | Verified Outcome |
+| Holiday Engine / Endpoint | Configuration & Task | Verified Outcome |
 | :--- | :--- | :--- |
 | `POST /v2/unified/epistemic` (3D) | `[v_over_w, disorder, n_dimers] -> bulk_gap` (5 closed-loop rounds backed live by Rust oracle) | **`NonSmoothCusp`** discovered at `train_mse = 2.21e-12` across the SSH $v/w = 1$ gap-closing transition |
 | `POST /v2/unified/epistemic` (2D) | `[gamma_over_kappa, eps] -> re_split` (4 closed-loop rounds) | Pinned the **exact Exceptional Point `gamma/kappa = 1.000`** (`train_mse = 1.28e-11`, `RationalConservation` / `SmoothMolt`) |
@@ -31,12 +31,12 @@ In ordinary trivial periodic waveguides ($v > w$, winding number $\nu = 0$), hop
 | `POST /api/ultron/research` (`LagrangianExtractorV18`) | PT-unbroken dimer harmonic oscillation trajectory `[t, q(t), q'(t)]` | **`el_rms = 0.000166`**, exact kinetic term `+0.50000000 * q_dot^2` |
 | `POST /api/ultron/predict` (`ttt: true`) | Blind OOD topological ($\nu=1$) vs trivial ($\nu=0$) waveguide classifier trained on short low-disorder chains (`N=8..12, dis=0..10%`), tested OOD on unseen `N=16..24, dis=20..30%` | **`OOD_AUC = 0.9583`, `BestAcc = 95.8%`** (`n_ctx = 24, n_qry = 24`) |
 | `POST /api/ultron/prove` (Mode 1 SOS) | 3 exact integer $LDL^T$ Gram positivity certificates (`10x10`, `8x8`, `6x6`) | **3/3 `lean4_kernel_and_axioms_verified`, `rationalization_error = 0.0`** |
-| `POST /api/ultron/prove` (Mode 2 Mathlib4) | Zero-LLM Lean 4 + Mathlib4 theorem discovery + false PT-realness conjecture check | **11 live-proved Zero-LLM theorems** + false PT-realness conjecture rejected (18 total verified in `GojoTopologicalPhotonicsMaster.lean`) |
+| `POST /api/ultron/prove` (Mode 2 Mathlib4) | Zero-LLM Lean 4 + Mathlib4 theorem discovery + false PT-realness conjecture check | **11 live-proved Zero-LLM theorems** + false PT-realness conjecture rejected (18 total verified in `HolidayTopologicalPhotonicsMaster.lean`) |
 
 ### Live Mode 1 Integer $LDL^T$ SOS Certificates (`err = 0.0`)
-1. `gojo_sos_cert_ssh_squared_bulk_gap_10x10`: `dim = 10`, `scale_m = 61822464384485958513549098995285200`, `n_sos_terms = 10` (SSH Squared Bulk-Gap Coercivity $H_{\mathrm{SSH}}^2 - \Delta^2 I \succeq 0$)
-2. `gojo_sos_cert_hatano_nelson_imag_gauge_8x8`: `dim = 8`, `scale_m = 644440556760`, `n_sos_terms = 8` (Imaginary-Gauge Symmetrized Hatano–Nelson Energy Gram)
-3. `gojo_sos_cert_chiral_sublattice_protection_6x6`: `dim = 6`, `scale_m = 18079141135440`, `n_sos_terms = 6` (Chiral-Sublattice Topological Protection Gram)
+1. `holiday_sos_cert_ssh_squared_bulk_gap_10x10`: `dim = 10`, `scale_m = 61822464384485958513549098995285200`, `n_sos_terms = 10` (SSH Squared Bulk-Gap Coercivity $H_{\mathrm{SSH}}^2 - \Delta^2 I \succeq 0$)
+2. `holiday_sos_cert_hatano_nelson_imag_gauge_8x8`: `dim = 8`, `scale_m = 644440556760`, `n_sos_terms = 8` (Imaginary-Gauge Symmetrized Hatano–Nelson Energy Gram)
+3. `holiday_sos_cert_chiral_sublattice_protection_6x6`: `dim = 6`, `scale_m = 18079141135440`, `n_sos_terms = 6` (Chiral-Sublattice Topological Protection Gram)
 
 ---
 
@@ -46,8 +46,8 @@ Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`,
 
 | Suite | File | Declarations | Key Verified Theorems |
 | :--- | :--- | :---: | :--- |
-| Mathlib4 Master (`lake env lean`) | `GojoTopologicalPhotonicsMaster.lean` | **18** | SSH Bloch dispersion bulk-gap lower bound & $k=\pi$ gap closing; 2×2 chiral anticommutation $\sigma_z H + H \sigma_z = 0$; open-chain zero-mode recurrence & strict exponential decay $(v/w)^2 < 1$; PT-symmetric characteristic determinant, EP coalescence, & strict $\sqrt{\varepsilon}$ splitting dominance over linear $\varepsilon$; Hatano–Nelson imaginary-gauge similarity exactness, hopping-product invariance, PBC ellipse area factorization, & honest Hermitian zero-area limit; SSH Zak-phase winding integrand; 2 analytic `HasDerivAt` theorems (SSH Bloch group velocity & PT-unbroken oscillator energy conservation); 2 formal disproofs (PT-broken complex spectrum & trivial-phase non-decay) |
-| Standalone Zero-Mathlib (`lean` 4.37.0) | `HolidayTopologicalPhotonicsVerified.lean` | **19** | 16 exact integer counterparts + canonical EP `1414x` & SSH witnesses + all 3 verbatim Gojo `10x10`, `8x8`, `6x6` SOS certificates |
+| Mathlib4 Master (`lake env lean`) | `HolidayTopologicalPhotonicsMaster.lean` | **18** | SSH Bloch dispersion bulk-gap lower bound & $k=\pi$ gap closing; 2×2 chiral anticommutation $\sigma_z H + H \sigma_z = 0$; open-chain zero-mode recurrence & strict exponential decay $(v/w)^2 < 1$; PT-symmetric characteristic determinant, EP coalescence, & strict $\sqrt{\varepsilon}$ splitting dominance over linear $\varepsilon$; Hatano–Nelson imaginary-gauge similarity exactness, hopping-product invariance, PBC ellipse area factorization, & honest Hermitian zero-area limit; SSH Zak-phase winding integrand; 2 analytic `HasDerivAt` theorems (SSH Bloch group velocity & PT-unbroken oscillator energy conservation); 2 formal disproofs (PT-broken complex spectrum & trivial-phase non-decay) |
+| Standalone Zero-Mathlib (`lean` 4.37.0) | `HolidayTopologicalPhotonicsVerified.lean` | **19** | 16 exact integer counterparts + canonical EP `1414x` & SSH witnesses + all 3 verbatim Holiday `10x10`, `8x8`, `6x6` SOS certificates |
 
 ---
 

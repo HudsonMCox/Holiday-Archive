@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "timestamp": "2026-12-17T06:24:03Z",
   "stage1_oracle_baseline": {
     "heis_commutator_area_err": 0.0,
@@ -1601,111 +1601,111 @@
       "conjecture": "theorem heisenberg_group_associativity (x1 y1 z1 x2 y2 z2 x3 y3 z3 : \u211d) : ((z1 + z2 + (x1 * y2 - y1 * x2) / 2) + z3 + ((x1 + x2) * y3 - (y1 + y2) * x3) / 2) = (z1 + (z2 + z3 + (x2 * y3 - y2 * x3) / 2) + (x1 * (y2 + y3) - y1 * (x2 + x3)) / 2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 76
     },
     "t02_heisenberg_group_inverse_exact": {
       "conjecture": "theorem heisenberg_group_inverse_exact (x y z : \u211d) : (x + (-x) = 0) \u2227 (y + (-y) = 0) \u2227 (z + (-z) + (x * (-y) - y * (-x)) / 2 = 0)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 77
     },
     "t03_heisenberg_commutator_symplectic_area": {
       "conjecture": "theorem heisenberg_commutator_symplectic_area (x1 y1 z1 x2 y2 z2 : \u211d) : ((z1 + z2 + (x1 * y2 - y1 * x2) / 2) + (-z1) + ((x1 + x2) * (-y1) - (y1 + y2) * (-x1)) / 2) + (-z2) + (((x1 + x2) + (-x1)) * (-y2) - ((y1 + y2) + (-y1)) * (-x2)) / 2 = x1 * y2 - y1 * x2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
     },
     "t04_heisenberg_carnot_dilation_homomorphism": {
       "conjecture": "theorem heisenberg_carnot_dilation_homomorphism (lam x1 y1 z1 x2 y2 z2 : \u211d) : lam ^ 2 * (z1 + z2 + (x1 * y2 - y1 * x2) / 2) = lam ^ 2 * z1 + lam ^ 2 * z2 + ((lam * x1) * (lam * y2) - (lam * y1) * (lam * x2)) / 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 78
     },
     "t05_heisenberg_koranyi_gauge_homogeneity": {
       "conjecture": "theorem heisenberg_koranyi_gauge_homogeneity (lam x y z : \u211d) : ((lam * x) ^ 2 + (lam * y) ^ 2) ^ 2 + 16 * (lam ^ 2 * z) ^ 2 = lam ^ 4 * ((x ^ 2 + y ^ 2) ^ 2 + 16 * z ^ 2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 79
     },
     "t06_dido_ball_box_quadratic_scaling": {
       "conjecture": "theorem dido_ball_box_quadratic_scaling (lam L p z : \u211d) (hdido : L ^ 2 = 4 * p * z) : (lam * L) ^ 2 = 4 * p * (lam ^ 2 * z)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 80
     },
     "t07_dido_isoperimetric_perimeter_area_bound": {
       "conjecture": "theorem dido_isoperimetric_perimeter_area_bound (a b : \u211d) : 16 * (a * b) \u2264 (2 * (a + b)) ^ 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 81
     },
     "t08_se2_frame_orthonormality": {
       "conjecture": "theorem se2_frame_orthonormality (th : \u211d) : Real.cos th * Real.sin th + Real.sin th * (-Real.cos th) = 0 \u2227 Real.cos th ^ 2 + Real.sin th ^ 2 = 1",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 82
     },
     "t09_se2_lie_bracket_generator_hasDerivAt": {
       "conjecture": "theorem se2_lie_bracket_generator_hasDerivAt (ux uy th : \u211d) : HasDerivAt (fun s : \u211d => Real.cos s * ux + Real.sin s * uy) (-Real.sin th * ux + Real.cos th * uy) th",
       "verified": false,
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Gojo zero-LLM full-library candidates (ygg_evals=3, gojo_dec=2))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Holiday zero-LLM full-library candidates (ygg_evals=3, holiday_dec=2))",
       "v13_atlas_consolidations": 82
     },
     "t10_se2_sublaplacian_hypoelliptic_energy_nonneg": {
       "conjecture": "theorem se2_sublaplacian_hypoelliptic_energy_nonneg (x1u x2u beta : \u211d) : 0 \u2264 x1u ^ 2 + beta ^ 2 * x2u ^ 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 83
     },
     "t11_pontryagin_contact_hamiltonian_conservation": {
       "conjecture": "theorem pontryagin_contact_hamiltonian_conservation (px py omega : \u211d) : px * (-omega * py) + py * (omega * px) = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 84
     },
     "t12_pontryagin_circular_hamiltonian_hasDerivAt": {
       "conjecture": "theorem pontryagin_circular_hamiltonian_hasDerivAt (r t : \u211d) : HasDerivAt (fun s : \u211d => (r * Real.cos s) ^ 2 + (r * Real.sin s) ^ 2) 0 t",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 85
     },
     "t13_heisenberg_contact_lift_hasDerivAt": {
       "conjecture": "theorem heisenberg_contact_lift_hasDerivAt (r omega t : \u211d) : HasDerivAt (fun s : \u211d => r ^ 2 * omega * s / 2) (r ^ 2 * omega / 2) t",
       "verified": false,
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 148 Gojo zero-LLM full-library candidates (ygg_evals=3, gojo_dec=3))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 148 Holiday zero-LLM full-library candidates (ygg_evals=3, holiday_dec=3))",
       "v13_atlas_consolidations": 85
     },
     "t14_se2_rotation_composition_norm_preserved": {
       "conjecture": "theorem se2_rotation_composition_norm_preserved (c1 s1 c2 s2 : \u211d) (h1 : c1 ^ 2 + s1 ^ 2 = 1) (h2 : c2 ^ 2 + s2 ^ 2 = 1) : (c1 * c2 - s1 * s2) ^ 2 + (s1 * c2 + c1 * s2) ^ 2 = 1",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 86
     },
     "t15_elastica_bending_energy_lower_bound": {
       "conjecture": "theorem elastica_bending_energy_lower_bound (beta kappa : \u211d) : 1 \u2264 1 + beta ^ 2 * kappa ^ 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 87
     },
     "t16_ball_box_vertical_dominates_euclidean_small_z": {
       "conjecture": "theorem ball_box_vertical_dominates_euclidean_small_z (z : \u211d) (hz0 : 0 < z) (hz1 : z < 12) : z ^ 2 < 12 * z",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 5 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 5 theorems axiom-audited))",
       "v13_atlas_consolidations": 88
     },
     "t17_FALSE_heisenberg_commutativity_disproof": {

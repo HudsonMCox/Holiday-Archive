@@ -6,20 +6,20 @@
 
   Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (`0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-  Summary of Live Dedicated Gojo (`http://127.0.0.1:8805`, `tokens_seen_by_core = 0`) Certifications:
+  Summary of Live Dedicated Holiday (`local Holiday engine`, `tokens_seen_by_core = 0`) Certifications:
   - Mode 2 (Zero-LLM Lean 4 + Mathlib4): 12 brand-new theorems + 1 kernel-verified disproof
-    (consolidated in `GojoSchrodingerBirkhoffMaster.lean`).
+    (consolidated in `HolidaySchrodingerBirkhoffMaster.lean`).
   - Mode 1 (DirectAstBridgeV17 SOS Certifier): 3 exact zero-error (`rationalization_error = 0.0`)
     integer LDL^T SOS certificates — including a **10x10** Schrodinger dual Hessian + Fisher info cert,
     an **8x8** Bregman-KL doubly-stochastic curvature cert, and a **6x6** Birkhoff Hilbert-cone cert.
   - Standalone suite below verifies 16 core Birkhoff / Schrodinger / Bregman / Doubly-Stochastic
-    theorems + all 3 verbatim Gojo SOS certificates (19 verified declarations total).
+    theorems + all 3 verbatim Holiday SOS certificates (19 verified declarations total).
 -/
 
 namespace HolidaySchrodingerBirkhoff
 
 -- ============================================================================
--- Zero-Mathlib Integer SOS & Positivity Primitives (Gojo DirectAstBridgeV17)
+-- Zero-Mathlib Integer SOS & Positivity Primitives (Holiday DirectAstBridgeV17)
 -- ============================================================================
 
 private theorem sq_nonneg_int (a : Int) : 0 <= a * a := by
@@ -89,9 +89,9 @@ theorem birkhoff_hilbert_triangle_log_osc_int (a1 a2 b1 b2 c1 c2 : Int)
     (hab : a1 - b1 <= a2 - b2) (hbc : b1 - c1 <= b2 - c2) : a1 - c1 <= a2 - c2 := by
   omega
 
-/-- Theorem #8: Reducible zero-entry diagonal kernel non-contraction + Gojo disproof witness
+/-- Theorem #8: Reducible zero-entry diagonal kernel non-contraction + Holiday disproof witness
     (u1 = 2, u2 = -2 => 2 * 16 = 32 > 16, disproving strict contraction!). -/
-theorem birkhoff_reducible_kernel_obstruction_and_gojo_disproof :
+theorem birkhoff_reducible_kernel_obstruction_and_holiday_disproof :
     ¬ (∀ u1 u2 : Int, 2 * ((u1 - u2) * (u1 - u2)) <= (u1 - u2) * (u1 - u2)) := by
   intro hall
   have hcex := hall 2 (-2)
@@ -168,14 +168,14 @@ theorem doubly_stochastic_moe_load_balance_exact (p11 p12 p21 p22 s : Int)
   omega
 
 -- ============================================================================
--- PART IV: Three Live Gojo DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
--- (Verbatim from local Gojo engine POST /api/ultron/prove Mode 1, err = 0.0)
+-- PART IV: Three Live Holiday DirectAstBridgeV17 SOS Certificates (10x10, 8x8, 6x6!)
+-- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, err = 0.0)
 -- ============================================================================
 
-/-- Live Gojo Mode 1 SOS Certificate #1 (10x10!!):
+/-- Live Holiday Mode 1 SOS Certificate #1 (10x10!!):
     Schrodinger-Bridge Dual Hessian & Fisher-Information Coercivity Gram
     (dim = 10, scale_m = 270863732542428140622273739914480, n_sos_terms = 10, err = 0.0). -/
-theorem gojo_sos_cert_schrodinger_dual_hessian_fisher_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_5 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_6 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_7 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_8 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + x_4 * x_9 + x_5 * x_0 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + x_6 * x_1 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_2 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + (-1) * x_7 * x_8 + x_8 * x_3 + (-1) * x_8 * x_7 + 7 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_4 + (-1) * x_9 * x_8 + 7 * x_9 * x_9) := by
+theorem holiday_sos_cert_schrodinger_dual_hessian_fisher_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_5 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_6 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_7 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_8 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + x_4 * x_9 + x_5 * x_0 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + x_6 * x_1 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_2 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + (-1) * x_7 * x_8 + x_8 * x_3 + (-1) * x_8 * x_7 + 7 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_4 + (-1) * x_9 * x_8 + 7 * x_9 * x_9) := by
   have h_id : 270863732542428140622273739914480 * (8 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_5 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_6 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_7 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_8 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + x_4 * x_9 + x_5 * x_0 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + x_6 * x_1 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_2 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + (-1) * x_7 * x_8 + x_8 * x_3 + (-1) * x_8 * x_7 + 7 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_4 + (-1) * x_9 * x_8 + 7 * x_9 * x_9) = 33857966567803517577784217489310 * ((8 * x_0 + (-1) * x_1 + x_5) * (8 * x_0 + (-1) * x_1 + x_5)) + 537428040758785993298162182370 * ((63 * x_1 + (-8) * x_2 + x_5 + 8 * x_6) * (63 * x_1 + (-8) * x_2 + x_5 + 8 * x_6)) + 8668194205786870859647777135 * ((496 * x_2 + (-63) * x_3 + x_5 + 8 * x_6 + 63 * x_7) * (496 * x_2 + (-63) * x_3 + x_5 + 8 * x_6 + 63 * x_7)) + 139845386674666546519285521 * ((3905 * x_3 + (-496) * x_4 + x_5 + 8 * x_6 + 63 * x_7 + 496 * x_8) * (3905 * x_3 + (-496) * x_4 + x_5 + 8 * x_6 + 63 * x_7 + 496 * x_8)) + 2256157682495270851989514 * ((30744 * x_4 + x_5 + 8 * x_6 + 63 * x_7 + 496 * x_8 + 3905 * x_9) * (30744 * x_4 + x_5 + 8 * x_6 + 63 * x_7 + 496 * x_8 + 3905 * x_9)) + 41695081234738894748390 * ((211303 * x_5 + (-31240) * x_6 + (-63) * x_7 + (-8) * x_8 + (-1) * x_9) * (211303 * x_5 + (-31240) * x_6 + (-63) * x_7 + (-8) * x_8 + (-1) * x_9)) + 902661125396229560592 * ((1420105 * x_6 + (-214831) * x_7 + (-448) * x_8 + (-56) * x_9) * (1420105 * x_6 + (-214831) * x_7 + (-448) * x_8 + (-56) * x_9)) + 19995318555405696272 * ((9538983 * x_7 + (-1443841) * x_8 + (-2967) * x_9) * (9538983 * x_7 + (-1443841) * x_8 + (-2967) * x_9)) + 443168294600115865 * ((64073744 * x_8 + (-9695895) * x_9) * (64073744 * x_8 + (-9695895) * x_9)) + 1819979324286387495862440155516775 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 33857966567803517577784217489310 * ((8 * x_0 + (-1) * x_1 + x_5) * (8 * x_0 + (-1) * x_1 + x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -193,10 +193,10 @@ theorem gojo_sos_cert_schrodinger_dual_hessian_fisher_10x10 (x_0 x_1 x_2 x_3 x_4
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 270863732542428140622273739914480 (8 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_5 + (-1) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_6 + (-1) * x_2 * x_1 + 8 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_7 + (-1) * x_3 * x_2 + 8 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_8 + (-1) * x_4 * x_3 + 8 * x_4 * x_4 + x_4 * x_9 + x_5 * x_0 + 7 * x_5 * x_5 + (-1) * x_5 * x_6 + x_6 * x_1 + (-1) * x_6 * x_5 + 7 * x_6 * x_6 + (-1) * x_6 * x_7 + x_7 * x_2 + (-1) * x_7 * x_6 + 7 * x_7 * x_7 + (-1) * x_7 * x_8 + x_8 * x_3 + (-1) * x_8 * x_7 + 7 * x_8 * x_8 + (-1) * x_8 * x_9 + x_9 * x_4 + (-1) * x_9 * x_8 + 7 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #2 (8x8):
+/-- Live Holiday Mode 1 SOS Certificate #2 (8x8):
     Bregman-KL Entropy Curvature & Doubly-Stochastic Attention Gram
     (dim = 8, scale_m = 2173989172196709770760, n_sos_terms = 8, err = 0.0). -/
-theorem gojo_sos_cert_bregman_kl_doubly_stochastic_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_5 + (-1) * x_2 * x_1 + 12 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_6 + (-1) * x_3 * x_2 + 12 * x_3 * x_3 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + 12 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_1 + (-1) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_2 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_3 + (-1) * x_7 * x_6 + 12 * x_7 * x_7) := by
+theorem holiday_sos_cert_bregman_kl_doubly_stochastic_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_5 + (-1) * x_2 * x_1 + 12 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_6 + (-1) * x_3 * x_2 + 12 * x_3 * x_3 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + 12 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_1 + (-1) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_2 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_3 + (-1) * x_7 * x_6 + 12 * x_7 * x_7) := by
   have h_id : 2173989172196709770760 * (12 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_5 + (-1) * x_2 * x_1 + 12 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_6 + (-1) * x_3 * x_2 + 12 * x_3 * x_3 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + 12 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_1 + (-1) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_2 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_3 + (-1) * x_7 * x_6 + 12 * x_7 * x_7) = 181165764349725814230 * ((12 * x_0 + (-1) * x_1 + (-1) * x_4) * (12 * x_0 + (-1) * x_1 + (-1) * x_4)) + 1266893456991089610 * ((143 * x_1 + (-12) * x_2 + (-1) * x_4 + (-12) * x_5) * (143 * x_1 + (-12) * x_2 + (-1) * x_4 + (-12) * x_5)) + 8921784908387955 * ((1704 * x_2 + (-143) * x_3 + (-1) * x_4 + (-12) * x_5 + (-143) * x_6) * (1704 * x_2 + (-143) * x_3 + (-1) * x_4 + (-12) * x_5 + (-143) * x_6)) + 62832565471533 * ((20305 * x_3 + (-1) * x_4 + (-12) * x_5 + (-143) * x_6 + (-1704) * x_7) * (20305 * x_3 + (-1) * x_4 + (-12) * x_5 + (-143) * x_6 + (-1704) * x_7)) + 442504800722 * ((241956 * x_4 + (-20448) * x_5 + (-12) * x_6 + (-1) * x_7) * (241956 * x_4 + (-20448) * x_5 + (-12) * x_6 + (-1) * x_7)) + 4068092353755 * ((79512 * x_5 + (-6769) * x_6 + (-4) * x_7) * (79512 * x_5 + (-6769) * x_6 + (-4) * x_7)) + 29068089765 * ((940607 * x_6 + (-80076) * x_7) * (940607 * x_6 + (-80076) * x_7)) + 25719038948039515142350 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 181165764349725814230 * ((12 * x_0 + (-1) * x_1 + (-1) * x_4) * (12 * x_0 + (-1) * x_1 + (-1) * x_4)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -212,10 +212,10 @@ theorem gojo_sos_cert_bregman_kl_doubly_stochastic_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 2173989172196709770760 (12 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_4 + (-1) * x_1 * x_0 + 12 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_1 * x_5 + (-1) * x_2 * x_1 + 12 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_2 * x_6 + (-1) * x_3 * x_2 + 12 * x_3 * x_3 + (-1) * x_3 * x_7 + (-1) * x_4 * x_0 + 12 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_1 + (-1) * x_5 * x_4 + 12 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_2 + (-1) * x_6 * x_5 + 12 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_3 + (-1) * x_7 * x_6 + 12 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #3 (6x6):
+/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
     Birkhoff Projective Hilbert-Cone Contraction Gram
     (dim = 6, scale_m = 555450245444640, n_sos_terms = 6, err = 0.0). -/
-theorem gojo_sos_cert_birkhoff_hilbert_cone_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 14 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 14 * x_5 * x_5) := by
+theorem holiday_sos_cert_birkhoff_hilbert_cone_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 14 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 14 * x_5 * x_5) := by
   have h_id : 555450245444640 * (14 * x_0 * x_0 + (-2) * x_0 * x_1 + x_0 * x_2 + (-2) * x_1 * x_0 + 14 * x_1 * x_1 + (-2) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-2) * x_2 * x_1 + 14 * x_2 * x_2 + (-2) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-2) * x_3 * x_2 + 14 * x_3 * x_3 + (-2) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-2) * x_4 * x_3 + 14 * x_4 * x_4 + (-2) * x_4 * x_5 + x_5 * x_3 + (-2) * x_5 * x_4 + 14 * x_5 * x_5) = 39675017531760 * ((14 * x_0 + (-2) * x_1 + x_2) * (14 * x_0 + (-2) * x_1 + x_2)) + 826562865245 * ((96 * x_1 + (-13) * x_2 + 7 * x_3) * (96 * x_1 + (-13) * x_2 + 7 * x_3)) + 4406656555 * ((1313 * x_2 + (-179) * x_3 + 96 * x_4) * (1313 * x_2 + (-179) * x_3 + 96 * x_4)) + 5891088 * ((35905 * x_3 + (-4894) * x_4 + 2626 * x_5) * (35905 * x_3 + (-4894) * x_4 + 2626 * x_5)) + 504192 * ((122731 * x_4 + (-16729) * x_5) * (122731 * x_4 + (-16729) * x_5)) + 7594576332595200 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 39675017531760 * ((14 * x_0 + (-2) * x_1 + x_2) * (14 * x_0 + (-2) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -239,7 +239,7 @@ theorem gojo_sos_cert_birkhoff_hilbert_cone_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) 
 #print axioms birkhoff_contraction_factor_monotone_int
 #print axioms birkhoff_squared_contraction_strict_lt_one_int
 #print axioms birkhoff_hilbert_triangle_log_osc_int
-#print axioms birkhoff_reducible_kernel_obstruction_and_gojo_disproof
+#print axioms birkhoff_reducible_kernel_obstruction_and_holiday_disproof
 #print axioms bregman_kl_schrodinger_pythagorean_orthogonality_int
 #print axioms bregman_quadratic_pythagorean_int
 #print axioms schrodinger_dual_potential_gauge_shift_int
@@ -248,8 +248,8 @@ theorem gojo_sos_cert_birkhoff_hilbert_cone_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) 
 #print axioms doubly_stochastic_2x2_spectral_modes_int
 #print axioms birkhoff_von_neumann_2x2_convex_int
 #print axioms doubly_stochastic_moe_load_balance_exact
-#print axioms gojo_sos_cert_schrodinger_dual_hessian_fisher_10x10
-#print axioms gojo_sos_cert_bregman_kl_doubly_stochastic_8x8
-#print axioms gojo_sos_cert_birkhoff_hilbert_cone_6x6
+#print axioms holiday_sos_cert_schrodinger_dual_hessian_fisher_10x10
+#print axioms holiday_sos_cert_bregman_kl_doubly_stochastic_8x8
+#print axioms holiday_sos_cert_birkhoff_hilbert_cone_6x6
 
 end HolidaySchrodingerBirkhoff

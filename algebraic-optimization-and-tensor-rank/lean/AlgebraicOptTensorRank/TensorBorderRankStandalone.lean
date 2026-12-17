@@ -3,9 +3,9 @@
   Subagent 7 — Tensor Border-Rank Architect
   Standalone Zero-Mathlib Lean 4 (Zero-sorry, Zero-admit, Zero-native_decide, Zero-warning) Suite
 
-  Consolidated from Live Upgraded Gojo (127.0.0.1:8809, tokens_seen_by_core = 0, ZERO Twistor Theory):
+  Consolidated from Live Upgraded Holiday (local Holiday engine, tokens_seen_by_core = 0, ZERO Twistor Theory):
   - 18 core algebraic, syzygy, equilibration, sub-cubic & disproof theorems over Int/Nat
-  - 2 verbatim Gojo DirectAstBridgeV17 integer LDL^T SOS positivity certificates:
+  - 2 verbatim Holiday DirectAstBridgeV17 integer LDL^T SOS positivity certificates:
     * 10x10 Strassen-Winograd Bilinear Stability Coercivity Gram (scale_m=4198097506582980, rat_err=0.0)
     * 8x8 Diagonal-Torus Equilibration Hessian Gram (scale_m=19366583352480, rat_err=0.0)
   Total: 20 standalone kernel-verified theorems, strictly standard Lean 4 core axioms only.
@@ -14,7 +14,7 @@
 namespace HolidayTensorBorderRank
 
 -- ============================================================================
--- Helper Primitives for Gojo DirectAstBridgeV17 Zero-Mathlib SOS Certificates
+-- Helper Primitives for Holiday DirectAstBridgeV17 Zero-Mathlib SOS Certificates
 -- ============================================================================
 
 private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
@@ -256,12 +256,12 @@ theorem subcubic_exact_bilinear_rank_savings :
   decide
 
 -- ============================================================================
--- PART V: Two Live Gojo DirectAstBridgeV17 Upgraded SOS Positivity Certificates
--- (Verbatim from 127.0.0.1:8809 POST /api/ultron/prove Mode 1, rat_err = 0.0)
+-- PART V: Two Live Holiday DirectAstBridgeV17 Upgraded SOS Positivity Certificates
+-- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1, rat_err = 0.0)
 -- ============================================================================
 
-/-- Theorem 19: Live Gojo Mode 1 10x10 SOS Certificate (Strassen-Winograd Stability Coercivity Gram). -/
-theorem gojo_sos_10x10_strassen_winograd_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_6 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_0 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 5 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 5 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_8 + 5 * x_9 * x_9) := by
+/-- Theorem 19: Live Holiday Mode 1 10x10 SOS Certificate (Strassen-Winograd Stability Coercivity Gram). -/
+theorem holiday_sos_10x10_strassen_winograd_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_6 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_0 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 5 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 5 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_8 + 5 * x_9 * x_9) := by
   have h_id : 4198097506582980 * (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_6 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_0 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 5 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 5 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_8 + 5 * x_9 * x_9) = 699682917763830 * ((6 * x_0 + (-1) * x_1 + (-1) * x_6) * (6 * x_0 + (-1) * x_1 + (-1) * x_6)) + 19990940507538 * ((35 * x_1 + (-6) * x_2 + (-1) * x_6) * (35 * x_1 + (-6) * x_2 + (-1) * x_6)) + 587968838457 * ((204 * x_2 + (-35) * x_3 + (-1) * x_6) * (204 * x_2 + (-35) * x_3 + (-1) * x_6)) + 17307745455 * ((1189 * x_3 + (-204) * x_4 + (-1) * x_6) * (1189 * x_3 + (-204) * x_4 + (-1) * x_6)) + 509492074 * ((6930 * x_4 + (-1189) * x_5 + (-1) * x_6) * (6930 * x_4 + (-1189) * x_5 + (-1) * x_6)) + 856703385566 * ((169 * x_5 + (-29) * x_6) * (169 * x_5 + (-29) * x_6)) + 25984114695 * ((956 * x_6 + (-169) * x_7) * (956 * x_6 + (-169) * x_7)) + 952356405 * ((4611 * x_7 + (-956) * x_8) * (4611 * x_7 + (-956) * x_8)) + 41198820 * ((22099 * x_8 + (-4611) * x_9) * (22099 * x_8 + (-4611) * x_9)) + 20114546196073680 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 699682917763830 * ((6 * x_0 + (-1) * x_1 + (-1) * x_6) * (6 * x_0 + (-1) * x_1 + (-1) * x_6)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -279,8 +279,8 @@ theorem gojo_sos_10x10_strassen_winograd_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact ultron_sos_cert_pos_of_mul 4198097506582980 (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_6 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_0 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 5 * x_7 * x_7 + (-1) * x_7 * x_8 + (-1) * x_8 * x_7 + 5 * x_8 * x_8 + (-1) * x_8 * x_9 + (-1) * x_9 * x_8 + 5 * x_9 * x_9) (by decide) h_scaled
 
-/-- Theorem 20: Live Gojo Mode 1 8x8 SOS Certificate (Diagonal-Torus Equilibration Hessian Gram). -/
-theorem gojo_sos_8x8_diagonal_torus_hessian (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_3 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_0 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
+/-- Theorem 20: Live Holiday Mode 1 8x8 SOS Certificate (Diagonal-Torus Equilibration Hessian Gram). -/
+theorem holiday_sos_8x8_diagonal_torus_hessian (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_3 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_0 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) := by
   have h_id : 19366583352480 * (6 * x_0 * x_0 + (-1) * x_0 * x_1 + (-1) * x_0 * x_3 + (-1) * x_1 * x_0 + 6 * x_1 * x_1 + (-1) * x_1 * x_2 + (-1) * x_2 * x_1 + 6 * x_2 * x_2 + (-1) * x_2 * x_3 + (-1) * x_3 * x_0 + (-1) * x_3 * x_2 + 6 * x_3 * x_3 + (-1) * x_3 * x_4 + (-1) * x_4 * x_3 + 6 * x_4 * x_4 + (-1) * x_4 * x_5 + (-1) * x_5 * x_4 + 6 * x_5 * x_5 + (-1) * x_5 * x_6 + (-1) * x_6 * x_5 + 6 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_6 + 6 * x_7 * x_7) = 3227763892080 * ((6 * x_0 + (-1) * x_1 + (-1) * x_3) * (6 * x_0 + (-1) * x_1 + (-1) * x_3)) + 92221825488 * ((35 * x_1 + (-6) * x_2 + (-1) * x_3) * (35 * x_1 + (-6) * x_2 + (-1) * x_3)) + 390586555008 * ((17 * x_2 + (-3) * x_3) * (17 * x_2 + (-3) * x_3)) + 11866779015 * ((96 * x_3 + (-17) * x_4) * (96 * x_3 + (-17) * x_4)) + 360885945 * ((559 * x_4 + (-96) * x_5) * (559 * x_4 + (-96) * x_5)) + 10633840 * ((3258 * x_5 + (-559) * x_6) * (3258 * x_5 + (-559) * x_6)) + 313040 * ((18989 * x_6 + (-3258) * x_7) * (18989 * x_6 + (-3258) * x_7)) + 112876717000320 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 3227763892080 * ((6 * x_0 + (-1) * x_1 + (-1) * x_3) * (6 * x_0 + (-1) * x_1 + (-1) * x_3)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -317,7 +317,7 @@ theorem gojo_sos_8x8_diagonal_torus_hessian (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : I
 #print axioms false_border_rank_bounded_coeffs_disproved
 #print axioms strassen_subcubic_strict_dominance
 #print axioms subcubic_exact_bilinear_rank_savings
-#print axioms gojo_sos_10x10_strassen_winograd_coercivity
-#print axioms gojo_sos_8x8_diagonal_torus_hessian
+#print axioms holiday_sos_10x10_strassen_winograd_coercivity
+#print axioms holiday_sos_8x8_diagonal_torus_hessian
 
 end HolidayTensorBorderRank

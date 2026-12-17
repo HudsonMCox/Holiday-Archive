@@ -2,10 +2,10 @@
 
 **Module:** `wukong/src/v11_tropical_newton_relu.rs`  
 **Dual Lean 4 Suites:**
-- Mathlib4 Master: `lean/GojoTropicalNewtonReluMaster.lean` (**17 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
+- Mathlib4 Master: `lean/HolidayTropicalNewtonReluMaster.lean` (**17 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 - Standalone Zero-Mathlib: `lean/HolidayTropicalNewtonReluVerified.lean` (**20 verified theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`)
 
-**Discovery Provenance:** Gojo Dedicated Server `local Gojo engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/tropical_newton_relu_oracle.rs`, logged in `verification/src/bin/gojo_tropical_newton_relu_results.json`.
+**Discovery Provenance:** Holiday Dedicated Server `local Holiday engine` (`tokens_seen_by_core = 0`), backed live by the exact pure-Rust oracle `verification/src/bin/tropical_newton_relu_oracle.rs`, logged in `verification/src/bin/holiday_tropical_newton_relu_results.json`.
 
 ---
 
@@ -22,7 +22,7 @@ Every piecewise-linear ReLU neural network $f: \mathbb{R}^d \to \mathbb{R}$ is a
 
 ---
 
-## 2. Gojo (`:8803`) Autonomous Discovery Results
+## 2. Holiday (`:8803`) Autonomous Discovery Results
 
 - **4D Closed-Loop Epistemic Discovery (`/v2/unified/epistemic`, `d_in = 4`):**
   Probed `[width_m, dim_d, bias_spread, prune_frac] -> functional_error` across 5 live Rust-oracle rounds, observing exact `0.000000` error throughout the interior-pruning plateau (`prune_frac <= 0.70`, `RationalConservation`, `mse = 1.206e-05`) and a sharp jump (`y = 0.6135`, `SmoothMolt`) once true Newton vertices are dropped (`prune_frac = 0.88..0.90`).
@@ -34,8 +34,8 @@ Every piecewise-linear ReLU neural network $f: \mathbb{R}^d \to \mathbb{R}$ is a
 - **Dimensionless OOD Newton-Vertex Classification (`/api/ultron/predict`, `ttt: true`):**
   Trained on `24` monomials (`width = 24`), tested on `60` unseen OOD monomials (`width = 64, 96`): honest raw 4-feature `ROC-AUC = 0.6289` (reflecting the fact that exact vertex membership is a sharp zero-measure `min_deficit == 0` threshold rather than a smooth Euclidean cluster, underscoring why exact convex-hull geometry outperforms heuristic predictors!).
 - **Mode 1 Exact Integer LDL^T SOS Certificates (2/2 verified, `rationalization_error = 0.0`):**
-  1. `gojo_sos_tropical_newton_subdivision_10x10_gram`: `10×10` exact integer LDL^T certificate (`n_sos_terms = 10`, `scale_m = 58380`).
-  2. `gojo_sos_maxplus_bellman_slack_8x8_coercivity`: `8×8` exact integer LDL^T coercivity certificate (`n_sos_terms = 8`, `scale_m = 7080`).
+  1. `holiday_sos_tropical_newton_subdivision_10x10_gram`: `10×10` exact integer LDL^T certificate (`n_sos_terms = 10`, `scale_m = 58380`).
+  2. `holiday_sos_maxplus_bellman_slack_8x8_coercivity`: `8×8` exact integer LDL^T coercivity certificate (`n_sos_terms = 8`, `scale_m = 7080`).
 - **Mode 2 Zero-LLM Mathlib4 Proofs + Kernel Disproof (`/api/ultron/prove` Mode 2):**
   **12** true tropical-geometry theorems proved (`relu_tropical_binomial_abs_and_diff`, `tropical_semiring_distributivity_idempotency`, `dominated_monomial_lossless_pruning`, `tropical_rational_addition_closure`, `karp_cycle_mean_2cycle_lower_bound`, `karp_cycle_mean_3cycle_lower_bound`, `tropical_eigenvector_shift_invariance`, `upper_hull_cross_product_dominance`, `zaslavsky_2d_hyperplane_region_formula`, `tropical_bellman_2cycle_slack_sum`, `newton_polytope_minkowski_width_additive`, `parabolic_upper_hull_envelope_has_deriv`) + **1/1** false naive-magnitude-pruning conjecture kernel-disproved in Lean 4!
 
@@ -45,7 +45,7 @@ Every piecewise-linear ReLU neural network $f: \mathbb{R}^d \to \mathbb{R}$ is a
 
 | Suite | File | Compiler | Theorems | `sorry` / `admit` / `native_decide` | Warnings | Axioms |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| Mathlib4 Master | `GojoTropicalNewtonReluMaster.lean` | `lake env lean` | **17** (12 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
+| Mathlib4 Master | `HolidayTropicalNewtonReluMaster.lean` | `lake env lean` | **17** (12 Mode 2 + 1 Disproof + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 | Standalone Zero-Mathlib | `HolidayTropicalNewtonReluVerified.lean` | `lean` v4.37.0 | **20** (16 Core + 2 LagV18 + 2 SOS) | `0` / `0` / `0` | `0` | `[propext, Classical.choice, Quot.sound]` |
 
 ---

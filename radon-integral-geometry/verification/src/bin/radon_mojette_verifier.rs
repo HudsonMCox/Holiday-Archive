@@ -10,7 +10,7 @@
 //!    collapse in PSNR at matched byte budgets, whereas Warped-Characteristic Farey-Coprime
 //!    Radon-Mojette + 1D Ridgelet/rANS achieves dramatically higher PSNR AND tolerates
 //!    dropped projections (Mojette erasure recovery!).
-//! 3. Live CLI query endpoints for Gojo (:8803) closed-loop 2D/3D epistemic discovery,
+//! 3. Live CLI query endpoints for Holiday (:8803) closed-loop 2D/3D epistemic discovery,
 //!    LagrangianExtractorV18 trajectory export, 6x6 and 8x8 normal-operator R^*R Gram matrices,
 //!    and dimensionless Katz-Farey features for OOD /api/ultron/predict.
 

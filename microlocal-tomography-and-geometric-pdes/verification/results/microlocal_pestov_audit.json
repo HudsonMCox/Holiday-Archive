@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "timestamp": "2026-12-17T05:09:59Z",
   "zero_twistor_pledge": true,
   "stage1_oracle_baseline": {
@@ -1915,7 +1915,7 @@
       "verified": true,
       "strategy": "",
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 25
     },
     "t13_bolker_microlocal_wavefront_orthogonality": {
@@ -1955,7 +1955,7 @@
       "verified": true,
       "strategy": "",
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 24
     },
     "t17_hilbert_pestov_inner_product_parallelogram": {
@@ -1963,7 +1963,7 @@
       "verified": false,
       "strategy": "",
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 61 Gojo zero-LLM full-library candidates (ygg_evals=2, gojo_dec=2))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 61 Holiday zero-LLM full-library candidates (ygg_evals=2, holiday_dec=2))",
       "v13_atlas_consolidations": 25
     },
     "t18_convex_quadratic_jensen_radon_midpoint": {
@@ -1971,7 +1971,7 @@
       "verified": true,
       "strategy": "",
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 26
     },
     "t19_fderiv_linear_pestov_transport_add": {
@@ -1979,7 +1979,7 @@
       "verified": true,
       "strategy": "",
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 27
     },
     "t20_FALSE_flat_pestov_unconstrained_disproof": {

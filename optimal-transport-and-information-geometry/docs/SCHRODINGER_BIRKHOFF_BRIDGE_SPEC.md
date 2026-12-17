@@ -20,11 +20,11 @@
 
 ---
 
-## 2. Gojo (`local Gojo engine`) Autonomous Discovery Provenance
+## 2. Holiday (`local Holiday engine`) Autonomous Discovery Provenance
 
-Backed LIVE by `verification/src/bin/schrodinger_birkhoff_oracle.rs` (`rustc -O`), archived in `verification/src/bin/gojo_schrodinger_birkhoff_results.json` (`tokens_seen_by_core == 0`):
+Backed LIVE by `verification/src/bin/schrodinger_birkhoff_oracle.rs` (`rustc -O`), archived in `verification/src/bin/holiday_schrodinger_birkhoff_results.json` (`tokens_seen_by_core == 0`):
 
-| Gojo Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
+| Holiday Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
 |---|---|---|
 | `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D Birkhoff stiffness & Anderson speedup `[\log_{10}\varepsilon, C_{\max}, m] \mapsto \mathrm{speedup}` (5 rounds) | Converged on `SmoothMolt`/`RationalConservation`/`NonSmoothCusp` (`mse = 1.11e-12`), locking onto stiff $\log_{10}\varepsilon = -2.0, m = 6$ (`5.05×` speedup) |
 | `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D IEEE-754 underflow & Birkhoff stiffness cliff `[\log_{10}\varepsilon, C_{\max}]` (4 rounds) | Tracked the exact vanilla Sinkhorn underflow cliff (`mse = 4.47e-13`), probing $\log_{10}\varepsilon \in [-3.0, -2.7]$ (`vanilla_nan = True`) |
@@ -41,16 +41,16 @@ Backed LIVE by `verification/src/bin/schrodinger_birkhoff_oracle.rs` (`rustc -O`
 
 Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`**, and clean `#print axioms`:
 
-1. **Mathlib4 Master Suite** (`lean/GojoSchrodingerBirkhoffMaster.lean`, verified via `lake env lean`):
-   - **17 verified declarations** (`12` live Gojo Mode 2 + `1` Gojo kernel disproof + `4` analytic/convex companions):
-     - Birkhoff projective scale invariance, log-oscillation additive gauge invariance, Sinkhorn diagonal scaling cross-ratio invariance, strict contraction factor $0 \le (s-1)/(s+1) < 1$ & monotonicity, algebraic $\tanh$ identity, Hilbert triangle inequality, Gojo reducible-kernel disproof `ygg_conjecture_disproof_reducible_kernel`
+1. **Mathlib4 Master Suite** (`lean/HolidaySchrodingerBirkhoffMaster.lean`, verified via `lake env lean`):
+   - **17 verified declarations** (`12` live Holiday Mode 2 + `1` Holiday kernel disproof + `4` analytic/convex companions):
+     - Birkhoff projective scale invariance, log-oscillation additive gauge invariance, Sinkhorn diagonal scaling cross-ratio invariance, strict contraction factor $0 \le (s-1)/(s+1) < 1$ & monotonicity, algebraic $\tanh$ identity, Hilbert triangle inequality, Holiday reducible-kernel disproof `ygg_conjecture_disproof_reducible_kernel`
      - 12-variable Bregman-KL Schrödinger Pythagorean orthogonality, quadratic Bregman Pythagorean identity, Gibbs inequality $1+t \le e^t$, generalized KL divergence non-negativity $p\log(p/q)-p+q \ge 0$, analytic `HasDerivAt` for Schrödinger Gibbs dual kernel
      - Doubly-stochastic 2×2 Perron–Frobenius $L^2$ energy contraction $\|Px\|_2^2 \le \|x\|_2^2$, exact spectral modes ($1$ and $2p-1$), and Birkhoff–von Neumann permutation convex combination identity.
 2. **Standalone Zero-Mathlib Suite** (`lean/HolidaySchrodingerBirkhoffVerified.lean`, verified via Lean `v4.37.0`):
-   - **16 standalone theorems + 3 verbatim live Gojo Mode 1 SOS certificates = 19 verified declarations**, including:
-     - `gojo_sos_cert_schrodinger_dual_hessian_fisher_10x10` (**`dim = 10`**, `scale_m = 270863732542428140622273739914480`, `err = 0.0`)
-     - `gojo_sos_cert_bregman_kl_doubly_stochastic_8x8` (**`dim = 8`**, `scale_m = 2173989172196709770760`, `err = 0.0`)
-     - `gojo_sos_cert_birkhoff_hilbert_cone_6x6` (**`dim = 6`**, `scale_m = 555450245444640`, `err = 0.0`).
+   - **16 standalone theorems + 3 verbatim live Holiday Mode 1 SOS certificates = 19 verified declarations**, including:
+     - `holiday_sos_cert_schrodinger_dual_hessian_fisher_10x10` (**`dim = 10`**, `scale_m = 270863732542428140622273739914480`, `err = 0.0`)
+     - `holiday_sos_cert_bregman_kl_doubly_stochastic_8x8` (**`dim = 8`**, `scale_m = 2173989172196709770760`, `err = 0.0`)
+     - `holiday_sos_cert_birkhoff_hilbert_cone_6x6` (**`dim = 6`**, `scale_m = 555450245444640`, `err = 0.0`).
 
 ---
 
@@ -58,7 +58,7 @@ Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`,
 
 Compiled under `rustc --edition 2021 -O --test` with `#![deny(warnings)]` and **`#![forbid(unsafe_code)]`**: **3/3 unit tests passing in `0.01s`**, zero external crates, ZERO `.unwrap()`/`.expect()`/`.clamp()`, volatile `zeroize()` + `Drop` on all structs ($n = 32$ Schrödinger bridge & doubly-stochastic router):
 
-| Regime | Vanilla Sinkhorn | Plain Log-Sinkhorn | Gojo Scale-Invariant Anderson Bridge | Gain |
+| Regime | Vanilla Sinkhorn | Plain Log-Sinkhorn | Holiday Scale-Invariant Anderson Bridge | Gain |
 |---|---|---|---|---|
 | **$\varepsilon = 10^{-3}$ (400-iter budget, underflow wall)** | **`NaN` (iter 1!)** | `err = 1.40e-1` (stalled) | **`err = 7.69e-11`** | **`1.82×10⁹×` lower error** (no `NaN`!) |
 | **$\varepsilon = 0.01$ (`tol = 1e-11`)** | `> 370` iters | `372` iters | **`42` iters** | **`8.86×` fewer iters** |

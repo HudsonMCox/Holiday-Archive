@@ -3,7 +3,7 @@
 //
 // Exposes genuine baseline failures of Random Gaussian, Rademacher, and random-row
 // FWHT sketches vs exact Welch-saturating algebraic ETFs, and serves live queries
-// to Gojo (:8806) during closed-loop epistemic discovery & Lagrangian extraction.
+// to Holiday (:8806) during closed-loop epistemic discovery & Lagrangian extraction.
 
 use std::env;
 use std::f64::consts::PI;
@@ -597,7 +597,7 @@ fn eval_attention_sketch(phi: &[f64], d: usize, n: usize, k_sparse: usize, pairs
 }
 
 /// Interpolate a real frame between an exact ETF and a random Rademacher frame
-/// to achieve a controllable coherence excess for live Gojo 3D/2D epistemic queries.
+/// to achieve a controllable coherence excess for live Holiday 3D/2D epistemic queries.
 fn build_interpolated_frame(d: usize, n: usize, base_etf: &[f64], alpha: f64, seed: u64) -> Vec<f64> {
     let rand_f = build_rademacher_frame(d, n, seed);
     let a = alpha.max(0.0).min(1.0);
@@ -686,7 +686,7 @@ fn run_frame_flow() {
     println!("]}}");
 }
 
-/// Emit exact integer Gram matrices for Gojo Mode 1 SOS certification (dim=6 and dim=8).
+/// Emit exact integer Gram matrices for Holiday Mode 1 SOS certification (dim=6 and dim=8).
 fn emit_sos_grams() {
     // 1. Exact 6x6 Paley (3, 6) ETF Welch-certified Gram:
     //    C_6^2 = 5 I_6 -> 5 I_6 + 2 C_6 has exact eigenvalues 5 +/- 2*sqrt(5) > 0 (integer SPD!).
@@ -700,7 +700,7 @@ fn emit_sos_grams() {
     // 2. Exact 8x8 Principal Sub-Gram of the Zero-Mul (6, 16) Symplectic-Bent Walsh-Hadamard ETF:
     //    Exact integer ETF Gram is 3 * G_16 = 3 I_16 + S_16 (eigenvalues 0 and 8, exact PSD!).
     //    Wait: 4 I_8 + S_8 is strictly SPD (lambda_min >= 1), and 3 I_8 + S_8 is exact Welch-boundary PSD.
-    //    We emit BOTH so Gojo can certify the 8x8 integer Gram!
+    //    We emit BOTH so Holiday can certify the 8x8 integer Gram!
     let (d16, n16, phi16, _) = build_bent_hadamard_etf(2, false);
     let mut g_bent8_psd = vec![0i64; 64];
     let mut g_bent8_spd = vec![0i64; 64];

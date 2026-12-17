@@ -2,10 +2,10 @@
 
 **Module:** `wukong/src/v11_discrete_ricci_flow.rs`  
 **Formal Proofs:**
-- Mathlib4 Master (`lake env lean`, 18 theorems, `0 sorry`, `0 warnings`, clean axioms): `lean/GojoDiscreteRicciFlowMaster.lean`
-- Standalone Zero-Mathlib (`lean` 4.37.0, 16 theorems + 3 verbatim Gojo SOS certificates = 19 declarations, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayDiscreteRicciFlowVerified.lean`
+- Mathlib4 Master (`lake env lean`, 18 theorems, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayDiscreteRicciFlowMaster.lean`
+- Standalone Zero-Mathlib (`lean` 4.37.0, 16 theorems + 3 verbatim Holiday SOS certificates = 19 declarations, `0 sorry`, `0 warnings`, clean axioms): `lean/HolidayDiscreteRicciFlowVerified.lean`
 
-**Discovery Provenance:** Dedicated Gojo server `local Gojo engine` (`tokens_seen_by_core == 0`, strictly zero twistor theory), backed live by the compiled Rust oracle `verification/src/bin/discrete_ricci_flow_oracle.rs`, logged in `verification/src/bin/gojo_discrete_ricci_results.json`.
+**Discovery Provenance:** Dedicated Holiday server `local Holiday engine` (`tokens_seen_by_core == 0`, strictly zero twistor theory), backed live by the compiled Rust oracle `verification/src/bin/discrete_ricci_flow_oracle.rs`, logged in `verification/src/bin/holiday_discrete_ricci_results.json`.
 
 ---
 
@@ -27,9 +27,9 @@ Standard degree-only heuristics are structurally blind to negative-curvature bri
 
 ---
 
-## 2. Gojo `:8805` Autonomous Discovery Provenance
+## 2. Holiday `:8805` Autonomous Discovery Provenance
 
-| Gojo Engine / Endpoint | Configuration & Task | Verified Outcome |
+| Holiday Engine / Endpoint | Configuration & Task | Verified Outcome |
 | :--- | :--- | :--- |
 | `POST /v2/unified/epistemic` (3D) | `[bridge_width, triangles, rewire_budget] -> kappa_bridge_rew` (5 closed-loop rounds backed live by Rust oracle) | `RationalConservation`, `train_mse = 9.18e-14`, pinned exact sign-crossing cusp (`-0.1429` vs `+0.1429`) |
 | `POST /v2/unified/epistemic` (2D) | `[bridge_width, rewire_budget] -> lam2_gain_x` (4 closed-loop rounds) | `SmoothMolt` / `RationalConservation`, `train_mse = 7.37e-13`, `lam2_gain = 3.18x` |
@@ -41,9 +41,9 @@ Standard degree-only heuristics are structurally blind to negative-curvature bri
 | `POST /api/ultron/prove` (Mode 2 Mathlib4) | Zero-LLM Lean 4 + Mathlib4 theorem discovery + false-conjecture disproof | **14 live-proved theorems** + **1 kernel-verified counterexample disproof** (`du = dv = -2 -> E = -8 < 0`) |
 
 ### Live Mode 1 Integer $LDL^T$ SOS Certificates (`err = 0.0`)
-1. `gojo_sos_cert_rewired_laplacian_fiedler_10x10`: `dim = 10`, `scale_m = 11091200426423076960`, `n_sos_terms = 10` (Curvature-Rewired Graph Laplacian Fiedler Coercivity)
-2. `gojo_sos_cert_bakry_emery_lichnerowicz_8x8`: `dim = 8`, `scale_m = 15837172304636414160`, `n_sos_terms = 8` (Discrete Bakry–Émery / Ollivier–Lichnerowicz Curvature-Dimension Gram)
-3. `gojo_sos_cert_forman_ricci_bochner_6x6`: `dim = 6`, `scale_m = 186768120`, `n_sos_terms = 6` (2D Simplicial Forman–Ricci Bochner–Weitzenböck Gram)
+1. `holiday_sos_cert_rewired_laplacian_fiedler_10x10`: `dim = 10`, `scale_m = 11091200426423076960`, `n_sos_terms = 10` (Curvature-Rewired Graph Laplacian Fiedler Coercivity)
+2. `holiday_sos_cert_bakry_emery_lichnerowicz_8x8`: `dim = 8`, `scale_m = 15837172304636414160`, `n_sos_terms = 8` (Discrete Bakry–Émery / Ollivier–Lichnerowicz Curvature-Dimension Gram)
+3. `holiday_sos_cert_forman_ricci_bochner_6x6`: `dim = 6`, `scale_m = 186768120`, `n_sos_terms = 6` (2D Simplicial Forman–Ricci Bochner–Weitzenböck Gram)
 
 ---
 
@@ -53,8 +53,8 @@ Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`,
 
 | Suite | File | Declarations | Key Verified Theorems |
 | :--- | :--- | :---: | :--- |
-| Mathlib4 Master (`lake env lean`) | `GojoDiscreteRicciFlowMaster.lean` | **18** | Exact $K_n$ curvature & positivity; exact tree curvature & $d \ge 3$ strict negativity; kernel-verified disproof of non-negative tree curvature; flat path zero curvature; exact Jost–Liu triangle formula & strict triangle lift; Ollivier–Lichnerowicz spectral-gap Rayleigh bound; Bonnet–Myers diameter identity & monotonicity; analytic `HasDerivAt` continuous Ricci-flow exponential derivative; discrete Ricci-flow bridge-stretching vs clique-shrinking surgery; weighted triangle Laplacian quadratic positivity; 2D Forman–Ricci Bochner identity & canonical sphere-vs-saddle signs; Discrete Gauss–Bonnet $6V - 2E = 6\chi$ |
-| Standalone Zero-Mathlib (`lean` 4.37.0) | `HolidayDiscreteRicciFlowVerified.lean` | **19** | 16 exact integer counterparts + canonical surface Gauss–Bonnet & barbell $m=8$ bridge-vs-clique curvature gap + all 3 verbatim Gojo `10x10`, `8x8`, `6x6` SOS certificates |
+| Mathlib4 Master (`lake env lean`) | `HolidayDiscreteRicciFlowMaster.lean` | **18** | Exact $K_n$ curvature & positivity; exact tree curvature & $d \ge 3$ strict negativity; kernel-verified disproof of non-negative tree curvature; flat path zero curvature; exact Jost–Liu triangle formula & strict triangle lift; Ollivier–Lichnerowicz spectral-gap Rayleigh bound; Bonnet–Myers diameter identity & monotonicity; analytic `HasDerivAt` continuous Ricci-flow exponential derivative; discrete Ricci-flow bridge-stretching vs clique-shrinking surgery; weighted triangle Laplacian quadratic positivity; 2D Forman–Ricci Bochner identity & canonical sphere-vs-saddle signs; Discrete Gauss–Bonnet $6V - 2E = 6\chi$ |
+| Standalone Zero-Mathlib (`lean` 4.37.0) | `HolidayDiscreteRicciFlowVerified.lean` | **19** | 16 exact integer counterparts + canonical surface Gauss–Bonnet & barbell $m=8$ bridge-vs-clique curvature gap + all 3 verbatim Holiday `10x10`, `8x8`, `6x6` SOS certificates |
 
 ---
 

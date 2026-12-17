@@ -5,15 +5,15 @@
   & Perceptual Occluded-Contour Disocclusion Completion.
   Consolidated Standalone Lean 4 (Zero-Mathlib, Zero-sorry, Zero-warning) Verification Suite.
 
-  Summary of Live Gojo (127.0.0.1:8804, tokens_seen_by_core = 0) Formal Certifications:
+  Summary of Live Holiday (local Holiday engine, tokens_seen_by_core = 0) Formal Certifications:
   - Mode 2 (Zero-LLM Lean 4 + Mathlib4 Prover): 14 live-verified theorems + 2 kernel-verified
-    counterexample disproofs (verified independently in GojoSubRiemannianSe2Master.lean)
+    counterexample disproofs (verified independently in HolidaySubRiemannianSe2Master.lean)
   - Mode 1 (DirectAstBridgeV17 SOS): 3 exact integer LDL^T SOS certificates live-verified:
       * 10x10 Visual-Cortex SE(2) Hypoelliptic Sub-Laplacian Gram (dim=10, err=0.0)
       * 8x8 Heisenberg Contact Carnot Sub-Laplacian Gram (dim=8, err=0.0)
       * 6x6 Pontryagin Euler-Elastica Bending Hessian Gram (dim=6, err=0.0)
   - LagrangianExtractorV18: Auto-synthesized Zero-Mathlib Symplectic Cayley Conservation
-    theorems for the Gojo-invented SE(2) Elastica Lagrangian (euler_lagrange_rms = 0.00573)
+    theorems for the Holiday-invented SE(2) Elastica Lagrangian (euler_lagrange_rms = 0.00573)
 -/
 
 namespace HolidaySubRiemannianSe2
@@ -188,8 +188,8 @@ theorem elastica_bending_energy_lower_bound_int (beta kappa : Int) :
   omega
 
 -- ============================================================================
--- PART IV: Gojo LagrangianExtractorV18 Symplectic Conservation (SE(2) Elastica)
--- (Verbatim Zero-Mathlib Lean 4 output from 127.0.0.1:8804 /api/ultron/research)
+-- PART IV: Holiday LagrangianExtractorV18 Symplectic Conservation (SE(2) Elastica)
+-- (Verbatim Zero-Mathlib Lean 4 output from local Holiday engine /api/ultron/research)
 -- ============================================================================
 
 namespace Se2ElasticaSymplectic
@@ -248,14 +248,14 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
 end Se2ElasticaSymplectic
 
 -- ============================================================================
--- PART V: Three Live Gojo DirectAstBridgeV17 SOS Positivity Certificates
--- (Verbatim from 127.0.0.1:8804 POST /api/ultron/prove Mode 1: 10x10 + 8x8 + 6x6!)
+-- PART V: Three Live Holiday DirectAstBridgeV17 SOS Positivity Certificates
+-- (Verbatim from local Holiday engine POST /api/ultron/prove Mode 1: 10x10 + 8x8 + 6x6!)
 -- ============================================================================
 
-/-- Live Gojo Mode 1 SOS Certificate #1 (10x10!):
+/-- Live Holiday Mode 1 SOS Certificate #1 (10x10!):
     Visual-Cortex SE(2) Hypoelliptic Sub-Laplacian (-X_1^2 - beta^2 X_2^2) Gram
     (dim = 10, n_sos_terms = 10, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_se2_sublaplacian_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_6 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_8 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-1) * x_6 * x_1 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + (-1) * x_8 * x_3 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_4 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
+theorem holiday_sos_cert_se2_sublaplacian_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_6 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_8 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-1) * x_6 * x_1 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + (-1) * x_8 * x_3 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_4 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
   have h_id : 61900713908666071879440 * (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_6 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_8 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-1) * x_6 * x_1 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + (-1) * x_8 * x_3 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_4 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) = 7737589238583258984930 * ((8 * x_0 + (-2) * x_1 + (-1) * x_5) * (8 * x_0 + (-2) * x_1 + (-1) * x_5)) + 515839282572217265662 * ((30 * x_1 + (-8) * x_2 + (-1) * x_5 + (-4) * x_6) * (30 * x_1 + (-8) * x_2 + (-1) * x_5 + (-4) * x_6)) + 36845663040872661833 * ((112 * x_2 + (-30) * x_3 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7) * (112 * x_2 + (-30) * x_3 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7)) + 2644425577096124055 * ((418 * x_3 + (-112) * x_4 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7 + (-56) * x_8) * (418 * x_3 + (-112) * x_4 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7 + (-56) * x_8)) + 189856195278696086 * ((1560 * x_4 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7 + (-56) * x_8 + (-209) * x_9) * (1560 * x_4 + (-1) * x_5 + (-4) * x_6 + (-15) * x_7 + (-56) * x_8 + (-209) * x_9)) + 3233635792783594 * ((12271 * x_5 + (-3176) * x_6 + (-15) * x_7 + (-4) * x_8 + (-1) * x_9) * (12271 * x_5 + (-3176) * x_6 + (-15) * x_7 + (-4) * x_8 + (-1) * x_9)) + 14021769615139 * ((179880 * x_6 + (-50089) * x_7 + (-268) * x_8 + (-67) * x_9) * (179880 * x_6 + (-50089) * x_7 + (-268) * x_8 + (-67) * x_9)) + 65628878861 * ((2621729 * x_7 + (-734452) * x_8 + (-3733) * x_9) * (2621729 * x_7 + (-734452) * x_8 + (-3733) * x_9)) + 1226711132010 * ((606284 * x_8 + (-169689) * x_9) * (606284 * x_8 + (-169689) * x_9)) + 451589264139888920395350 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 7737589238583258984930 * ((8 * x_0 + (-2) * x_1 + (-1) * x_5) * (8 * x_0 + (-2) * x_1 + (-1) * x_5)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -273,10 +273,10 @@ theorem gojo_sos_cert_se2_sublaplacian_10x10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact pos_of_mul_int 61900713908666071879440 (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_5 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-2) * x_1 * x_2 + (-1) * x_1 * x_6 + (-2) * x_2 * x_1 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-1) * x_2 * x_7 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + (-2) * x_3 * x_4 + (-1) * x_3 * x_8 + (-2) * x_4 * x_3 + 8 * x_4 * x_4 + (-1) * x_4 * x_9 + (-1) * x_5 * x_0 + 8 * x_5 * x_5 + (-2) * x_5 * x_6 + (-1) * x_6 * x_1 + (-2) * x_6 * x_5 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-1) * x_7 * x_2 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + (-2) * x_7 * x_8 + (-1) * x_8 * x_3 + (-2) * x_8 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-1) * x_9 * x_4 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #2 (8x8):
+/-- Live Holiday Mode 1 SOS Certificate #2 (8x8):
     Heisenberg Contact Carnot Sub-Laplacian Coercivity Gram
     (dim = 8, n_sos_terms = 8, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_heisenberg_contact_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_3 + (-2) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-2) * x_5 * x_7 + (-2) * x_6 * x_4 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) := by
+theorem holiday_sos_cert_heisenberg_contact_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_3 + (-2) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-2) * x_5 * x_7 + (-2) * x_6 * x_4 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) := by
   have h_id : 464549537808943860 * (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_3 + (-2) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-2) * x_5 * x_7 + (-2) * x_6 * x_4 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) = 185819815123577544 * ((5 * x_0 + (-1) * x_1 + (-1) * x_2) * (5 * x_0 + (-1) * x_1 + (-1) * x_2)) + 7742492296815731 * ((24 * x_1 + (-1) * x_2 + (-5) * x_3) * (24 * x_1 + (-1) * x_2 + (-5) * x_3)) + 278506917151645 * ((139 * x_2 + (-25) * x_3 + (-24) * x_4) * (139 * x_2 + (-25) * x_3 + (-24) * x_4)) + 8580444174120 * ((779 * x_3 + (-25) * x_4 + (-139) * x_5) * (779 * x_3 + (-25) * x_4 + (-139) * x_5)) + 262994871048 * ((4535 * x_4 + (-804) * x_5 + (-779) * x_6) * (4535 * x_4 + (-804) * x_5 + (-779) * x_6)) + 8011927752 * ((25571 * x_5 + (-804) * x_6 + (-4535) * x_7) * (25571 * x_5 + (-804) * x_6 + (-4535) * x_7)) + 7365815025 * ((24664 * x_6 + (-5275) * x_7) * (24664 * x_6 + (-5275) * x_7)) + 4275761862553046775 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 185819815123577544 * ((5 * x_0 + (-1) * x_1 + (-1) * x_2) * (5 * x_0 + (-1) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -292,10 +292,10 @@ theorem gojo_sos_cert_heisenberg_contact_8x8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 464549537808943860 (10 * x_0 * x_0 + (-2) * x_0 * x_1 + (-2) * x_0 * x_2 + (-2) * x_1 * x_0 + 10 * x_1 * x_1 + (-2) * x_1 * x_3 + (-2) * x_2 * x_0 + 12 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_2 * x_4 + (-2) * x_3 * x_1 + (-2) * x_3 * x_2 + 12 * x_3 * x_3 + (-2) * x_3 * x_5 + (-2) * x_4 * x_2 + 12 * x_4 * x_4 + (-2) * x_4 * x_5 + (-2) * x_4 * x_6 + (-2) * x_5 * x_3 + (-2) * x_5 * x_4 + 12 * x_5 * x_5 + (-2) * x_5 * x_7 + (-2) * x_6 * x_4 + 10 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_5 + (-2) * x_7 * x_6 + 10 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Certificate #3 (6x6):
+/-- Live Holiday Mode 1 SOS Certificate #3 (6x6):
     Pontryagin Euler-Elastica Bending Hessian Gram
     (dim = 6, n_sos_terms = 6, rationalization_error = 0.0). -/
-theorem gojo_sos_cert_elastica_bending_hessian_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-4) * x_0 * x_1 + x_0 * x_2 + (-4) * x_1 * x_0 + 16 * x_1 * x_1 + (-4) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-4) * x_2 * x_1 + 16 * x_2 * x_2 + (-4) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-4) * x_3 * x_2 + 16 * x_3 * x_3 + (-4) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-4) * x_4 * x_3 + 16 * x_4 * x_4 + (-4) * x_4 * x_5 + x_5 * x_3 + (-4) * x_5 * x_4 + 14 * x_5 * x_5) := by
+theorem holiday_sos_cert_elastica_bending_hessian_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) : (0 : Int) <= (14 * x_0 * x_0 + (-4) * x_0 * x_1 + x_0 * x_2 + (-4) * x_1 * x_0 + 16 * x_1 * x_1 + (-4) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-4) * x_2 * x_1 + 16 * x_2 * x_2 + (-4) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-4) * x_3 * x_2 + 16 * x_3 * x_3 + (-4) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-4) * x_4 * x_3 + 16 * x_4 * x_4 + (-4) * x_4 * x_5 + x_5 * x_3 + (-4) * x_5 * x_4 + 14 * x_5 * x_5) := by
   have h_id : 23894973145680 * (14 * x_0 * x_0 + (-4) * x_0 * x_1 + x_0 * x_2 + (-4) * x_1 * x_0 + 16 * x_1 * x_1 + (-4) * x_1 * x_2 + x_1 * x_3 + x_2 * x_0 + (-4) * x_2 * x_1 + 16 * x_2 * x_2 + (-4) * x_2 * x_3 + x_2 * x_4 + x_3 * x_1 + (-4) * x_3 * x_2 + 16 * x_3 * x_3 + (-4) * x_3 * x_4 + x_3 * x_5 + x_4 * x_2 + (-4) * x_4 * x_3 + 16 * x_4 * x_4 + (-4) * x_4 * x_5 + x_5 * x_3 + (-4) * x_5 * x_4 + 14 * x_5 * x_5) = 1706783796120 * ((14 * x_0 + (-4) * x_1 + x_2) * (14 * x_0 + (-4) * x_1 + x_2)) + 32822765310 * ((104 * x_1 + (-26) * x_2 + 7 * x_3) * (104 * x_1 + (-26) * x_2 + 7 * x_3)) + 99562388107 * ((60 * x_2 + (-15) * x_3 + 4 * x_4) * (60 * x_2 + (-15) * x_3 + 4 * x_4)) + 36832215 * ((3119 * x_3 + (-780) * x_4 + 208 * x_5) * (3119 * x_3 + (-780) * x_4 + 208 * x_5)) + 2912 * ((350783 * x_4 + (-87720) * x_5) * (350783 * x_4 + (-87720) * x_5)) + 310528862148960 * ((x_5) * (x_5)) := by
     grind
   have ht_0 : 0 <= 1706783796120 * ((14 * x_0 + (-4) * x_1 + x_2) * (14 * x_0 + (-4) * x_1 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -330,8 +330,8 @@ theorem gojo_sos_cert_elastica_bending_hessian_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : In
 #print axioms elastica_bending_energy_lower_bound_int
 #print axioms Se2ElasticaSymplectic.recovered_hamiltonian_symplectic_conservation
 #print axioms Se2ElasticaSymplectic.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms gojo_sos_cert_se2_sublaplacian_10x10
-#print axioms gojo_sos_cert_heisenberg_contact_8x8
-#print axioms gojo_sos_cert_elastica_bending_hessian_6x6
+#print axioms holiday_sos_cert_se2_sublaplacian_10x10
+#print axioms holiday_sos_cert_heisenberg_contact_8x8
+#print axioms holiday_sos_cert_elastica_bending_hessian_6x6
 
 end HolidaySubRiemannianSe2

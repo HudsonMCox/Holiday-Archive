@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "timestamp": "2026-12-17T06:12:02Z",
   "stage1_oracle_baseline": {
     "dec_nilpotency_d1_d0_max": 2.22e-16,
@@ -1471,111 +1471,111 @@
       "conjecture": "theorem dec_cochain_nilpotency_d1_d0 (p00 p10 p11 p01 : \u211d) : (p10 - p00) + (p11 - p10) - (p11 - p01) - (p01 - p00) = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 56
     },
     "t02_dec_conilpotency_d0adj_d1adj": {
       "conjecture": "theorem dec_conilpotency_d0adj_d1adj (s00 s10 s01 s11 : \u211d) : ((s01 - s00) - (s11 - s10)) + ((s00 - s10) - (s01 - s11)) = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
     },
     "t03_dec_stokes_two_plaquette_cancellation": {
       "conjecture": "theorem dec_stokes_two_plaquette_cancellation (e_bot1 e_bot2 e_right e_top2 e_top1 e_left e_shared : \u211d) : (e_bot1 + e_shared - e_top1 - e_left) + (e_bot2 + e_right - e_top2 - e_shared) = e_bot1 + e_bot2 + e_right - e_top2 - e_top1 - e_left",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 57
     },
     "t04_hodge_3way_pythagorean_energy_identity": {
       "conjecture": "theorem hodge_3way_pythagorean_energy_identity (gx gy cx cy hx hy : \u211d) (hgc : gx * cx + gy * cy = 0) (hgh : gx * hx + gy * hy = 0) (hch : cx * hx + cy * hy = 0) : (gx + cx + hx) ^ 2 + (gy + cy + hy) ^ 2 = (gx ^ 2 + gy ^ 2) + (cx ^ 2 + cy ^ 2) + (hx ^ 2 + hy ^ 2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 58
     },
     "t05_hodge_laplacian_l1_nonneg_energy": {
       "conjecture": "theorem hodge_laplacian_l1_nonneg_energy (div_w curl_w : \u211d) : 0 \u2264 div_w ^ 2 + curl_w ^ 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 59
     },
     "t06_hodge_harmonic_kernel_characterization": {
       "conjecture": "theorem hodge_harmonic_kernel_characterization (div_w curl_w : \u211d) (hzero : div_w ^ 2 + curl_w ^ 2 = 0) : div_w = 0 \u2227 curl_w = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 60
     },
     "t07_torus_constant_harmonic_1form_exact_kernel": {
       "conjecture": "theorem torus_constant_harmonic_1form_exact_kernel (hx hy : \u211d) : (hx + hy - hx - hy = 0) \u2227 ((hx - hx) + (hy - hy) = 0)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 61
     },
     "t08_hodge_projection_energy_contraction": {
       "conjecture": "theorem hodge_projection_energy_contraction (eg ec eh : \u211d) (hec : 0 \u2264 ec) : eg + eh \u2264 eg + ec + eh",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 62
     },
     "t09_epd_3d_huygens_darboux_first_hasDerivAt": {
       "conjecture": "theorem epd_3d_huygens_darboux_first_hasDerivAt (a b r : \u211d) : HasDerivAt (fun s : \u211d => s * (a + b * s ^ 2)) (a + 3 * b * r ^ 2) r",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 63
     },
     "t10_epd_3d_huygens_darboux_second_hasDerivAt": {
       "conjecture": "theorem epd_3d_huygens_darboux_second_hasDerivAt (a b r : \u211d) : HasDerivAt (fun s : \u211d => a + 3 * b * s ^ 2) (6 * b * r) r",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 64
     },
     "t11_epd_3d_huygens_algebraic_darboux_identity": {
       "conjecture": "theorem epd_3d_huygens_algebraic_darboux_identity (r ur urr lap_u : \u211d) (hepd : r * urr + 2 * ur = r * lap_u) : r * (r * urr + 2 * ur) = r ^ 2 * lap_u",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 65
     },
     "t12_epd_wave_energy_trig_conservation_hasDerivAt": {
       "conjecture": "theorem epd_wave_energy_trig_conservation_hasDerivAt (c t : \u211d) : HasDerivAt (fun s : \u211d => (c * Real.cos s) ^ 2 + (c * Real.sin s) ^ 2) 0 t",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 66
     },
     "t13_wave_energy_symplectic_hamiltonian_zero": {
       "conjecture": "theorem wave_energy_symplectic_hamiltonian_zero (p pt ck2 : \u211d) : pt * (-ck2 * p) + ck2 * p * pt = 0",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 67
     },
     "t14_2d_wave_tail_neumann_contraction": {
       "conjecture": "theorem wave_tail_2d_neumann_contraction (rho e0 : \u211d) (hr0 : 0 \u2264 rho) (hr1 : rho \u2264 1) (he0 : 0 \u2264 e0) : rho ^ 2 * e0 \u2264 rho * e0 \u2227 rho * e0 \u2264 e0",
       "verified": false,
       "disproved": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Holiday zero-LLM full-library candidates (ygg_evals=1, holiday_dec=1))",
       "v13_atlas_consolidations": 67
     },
     "t15_dec_hodge_codec_distortion_decoupling": {
       "conjecture": "theorem dec_hodge_codec_distortion_decoupling (egx egy ecx ecy ehx ehy : \u211d) (h1 : egx * ecx + egy * ecy = 0) (h2 : egx * ehx + egy * ehy = 0) (h3 : ecx * ehx + ecy * ehy = 0) : (egx + ecx + ehx) ^ 2 + (egy + ecy + ehy) ^ 2 = (egx ^ 2 + egy ^ 2) + (ecx ^ 2 + ecy ^ 2) + (ehx ^ 2 + ehy ^ 2)",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 68
     },
     "t16_cfl_leapfrog_wave_stability_bound": {
       "conjecture": "theorem cfl_leapfrog_wave_stability_bound (c lam : \u211d) (hcfl : 2 * (c * lam) ^ 2 \u2264 1) : 0 \u2264 1 - 2 * c ^ 2 * lam ^ 2",
       "verified": true,
       "disproved": false,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "v13_atlas_consolidations": 69
     },
     "t17_FALSE_zero_harmonic_on_torus_disproof": {

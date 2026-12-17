@@ -3,7 +3,7 @@
   Subagent 4 — Round 5 Spherical Integral Geometry: Funk-Radon, Lambertian & SO(3) SH
   Standalone Zero-Mathlib Lean 4.37.0 Verification Suite (0 sorry, 0 admit, 0 native_decide, 0 warnings)
 
-  Live Gojo (127.0.0.1:8806, tokens_seen_by_core = 0, ZERO Twistor Theory) Certification Summary:
+  Live Holiday (local Holiday engine, tokens_seen_by_core = 0, ZERO Twistor Theory) Certification Summary:
   - Mode 2 (Zero-LLM Lean 4 + Mathlib4): 13 true theorems live-verified + 1 false Funk-controls-odd
     conjecture automatically disproved by counterexample (witness: e_even=-2, e_odd=2)
   - Mode 1 (DirectAstBridgeV17 Integer LDL^T SOS): 2/2 exact certificates live-verified (err = 0.0):
@@ -172,7 +172,7 @@ theorem tikhonov_regularized_denom_pos (lf lh alpha gamma : Int)
   have h2 := Int.mul_nonneg halpha (sq_nonneg_int lh)
   omega
 
-/-- Theorem 16: Formal Disproof of False Funk-Controls-Odd Conjecture (Gojo witness: -2, 2). -/
+/-- Theorem 16: Formal Disproof of False Funk-Controls-Odd Conjecture (Holiday witness: -2, 2). -/
 theorem false_funk_controls_odd_disproved :
     ¬ (∀ e_even e_odd : Int, e_even + e_odd <= 2 * e_even) := by
   intro h
@@ -180,8 +180,8 @@ theorem false_funk_controls_odd_disproved :
   omega
 
 -- ============================================================================
--- PART III: Gojo LagrangianExtractorV18 Spherical Tikhonov Symplectic Theorems
--- (Verbatim from 127.0.0.1:8806 POST /api/ultron/research)
+-- PART III: Holiday LagrangianExtractorV18 Spherical Tikhonov Symplectic Theorems
+-- (Verbatim from local Holiday engine POST /api/ultron/research)
 -- ============================================================================
 
 -- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
@@ -235,12 +235,12 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   grind
 
 -- ============================================================================
--- PART IV: 2 Live Gojo Mode-1 DirectAstBridgeV17 Integer LDL^T SOS Certificates
+-- PART IV: 2 Live Holiday Mode-1 DirectAstBridgeV17 Integer LDL^T SOS Certificates
 -- (ONE 8x8 cert + ONE 10x10 cert, verbatim from :8806, err = 0.0!)
 -- ============================================================================
 
-/-- Live Gojo Mode 1 SOS Cert #1 (dim=8, scale_m=80080): SO(3) SH Energy-Conservation Gram! -/
-theorem gojo_sos_cert_so3_sh_energy8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + (-1) * x_0 * x_3 + x_0 * x_4 + (-1) * x_0 * x_5 + x_0 * x_6 + (-1) * x_0 * x_7 + (-1) * x_1 * x_0 + 10 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + (-1) * x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_7 + x_2 * x_0 + (-1) * x_2 * x_1 + 10 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + x_3 * x_1 + (-1) * x_3 * x_2 + 10 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + x_4 * x_0 + (-1) * x_4 * x_1 + x_4 * x_2 + (-1) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_3 + (-1) * x_5 * x_4 + 10 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + (-1) * x_6 * x_3 + x_6 * x_4 + (-1) * x_6 * x_5 + 10 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_0 + x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + (-1) * x_7 * x_4 + x_7 * x_5 + (-1) * x_7 * x_6 + 10 * x_7 * x_7) := by
+/-- Live Holiday Mode 1 SOS Cert #1 (dim=8, scale_m=80080): SO(3) SH Energy-Conservation Gram! -/
+theorem holiday_sos_cert_so3_sh_energy8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (10 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + (-1) * x_0 * x_3 + x_0 * x_4 + (-1) * x_0 * x_5 + x_0 * x_6 + (-1) * x_0 * x_7 + (-1) * x_1 * x_0 + 10 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + (-1) * x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_7 + x_2 * x_0 + (-1) * x_2 * x_1 + 10 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + x_3 * x_1 + (-1) * x_3 * x_2 + 10 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + x_4 * x_0 + (-1) * x_4 * x_1 + x_4 * x_2 + (-1) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_3 + (-1) * x_5 * x_4 + 10 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + (-1) * x_6 * x_3 + x_6 * x_4 + (-1) * x_6 * x_5 + 10 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_0 + x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + (-1) * x_7 * x_4 + x_7 * x_5 + (-1) * x_7 * x_6 + 10 * x_7 * x_7) := by
   have h_id : 80080 * (10 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + (-1) * x_0 * x_3 + x_0 * x_4 + (-1) * x_0 * x_5 + x_0 * x_6 + (-1) * x_0 * x_7 + (-1) * x_1 * x_0 + 10 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + (-1) * x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_7 + x_2 * x_0 + (-1) * x_2 * x_1 + 10 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + x_3 * x_1 + (-1) * x_3 * x_2 + 10 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + x_4 * x_0 + (-1) * x_4 * x_1 + x_4 * x_2 + (-1) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_3 + (-1) * x_5 * x_4 + 10 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + (-1) * x_6 * x_3 + x_6 * x_4 + (-1) * x_6 * x_5 + 10 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_0 + x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + (-1) * x_7 * x_4 + x_7 * x_5 + (-1) * x_7 * x_6 + 10 * x_7 * x_7) = 8008 * ((10 * x_0 + (-1) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7) * (10 * x_0 + (-1) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7)) + 6552 * ((11 * x_1 + (-1) * x_2 + x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7) * (11 * x_1 + (-1) * x_2 + x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7)) + 5460 * ((12 * x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7) * (12 * x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7)) + 4620 * ((13 * x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7) * (13 * x_3 + (-1) * x_4 + x_5 + (-1) * x_6 + x_7)) + 3960 * ((14 * x_4 + (-1) * x_5 + x_6 + (-1) * x_7) * (14 * x_4 + (-1) * x_5 + x_6 + (-1) * x_7)) + 3432 * ((15 * x_5 + (-1) * x_6 + x_7) * (15 * x_5 + (-1) * x_6 + x_7)) + 3003 * ((16 * x_6 + (-1) * x_7) * (16 * x_6 + (-1) * x_7)) + 765765 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 8008 * ((10 * x_0 + (-1) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7) * (10 * x_0 + (-1) * x_1 + x_2 + (-1) * x_3 + x_4 + (-1) * x_5 + x_6 + (-1) * x_7)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -256,8 +256,8 @@ theorem gojo_sos_cert_so3_sh_energy8 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact pos_of_mul_int 80080 (10 * x_0 * x_0 + (-1) * x_0 * x_1 + x_0 * x_2 + (-1) * x_0 * x_3 + x_0 * x_4 + (-1) * x_0 * x_5 + x_0 * x_6 + (-1) * x_0 * x_7 + (-1) * x_1 * x_0 + 10 * x_1 * x_1 + (-1) * x_1 * x_2 + x_1 * x_3 + (-1) * x_1 * x_4 + x_1 * x_5 + (-1) * x_1 * x_6 + x_1 * x_7 + x_2 * x_0 + (-1) * x_2 * x_1 + 10 * x_2 * x_2 + (-1) * x_2 * x_3 + x_2 * x_4 + (-1) * x_2 * x_5 + x_2 * x_6 + (-1) * x_2 * x_7 + (-1) * x_3 * x_0 + x_3 * x_1 + (-1) * x_3 * x_2 + 10 * x_3 * x_3 + (-1) * x_3 * x_4 + x_3 * x_5 + (-1) * x_3 * x_6 + x_3 * x_7 + x_4 * x_0 + (-1) * x_4 * x_1 + x_4 * x_2 + (-1) * x_4 * x_3 + 10 * x_4 * x_4 + (-1) * x_4 * x_5 + x_4 * x_6 + (-1) * x_4 * x_7 + (-1) * x_5 * x_0 + x_5 * x_1 + (-1) * x_5 * x_2 + x_5 * x_3 + (-1) * x_5 * x_4 + 10 * x_5 * x_5 + (-1) * x_5 * x_6 + x_5 * x_7 + x_6 * x_0 + (-1) * x_6 * x_1 + x_6 * x_2 + (-1) * x_6 * x_3 + x_6 * x_4 + (-1) * x_6 * x_5 + 10 * x_6 * x_6 + (-1) * x_6 * x_7 + (-1) * x_7 * x_0 + x_7 * x_1 + (-1) * x_7 * x_2 + x_7 * x_3 + (-1) * x_7 * x_4 + x_7 * x_5 + (-1) * x_7 * x_6 + 10 * x_7 * x_7) (by decide) h_scaled
 
-/-- Live Gojo Mode 1 SOS Cert #2 (dim=10): Lambertian + Hemisphere Hybrid Coercivity! -/
-theorem gojo_sos_cert_lambert_hybrid10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (64 * x_0 * x_0 + x_0 * x_2 + 36 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 18 * x_2 * x_2 + x_2 * x_4 + x_3 * x_1 + 12 * x_3 * x_3 + x_3 * x_5 + x_4 * x_2 + 10 * x_4 * x_4 + x_4 * x_6 + x_5 * x_3 + 8 * x_5 * x_5 + x_5 * x_7 + x_6 * x_4 + 8 * x_6 * x_6 + x_6 * x_8 + x_7 * x_5 + 6 * x_7 * x_7 + x_7 * x_9 + x_8 * x_6 + 6 * x_8 * x_8 + x_9 * x_7 + 5 * x_9 * x_9) := by
+/-- Live Holiday Mode 1 SOS Cert #2 (dim=10): Lambertian + Hemisphere Hybrid Coercivity! -/
+theorem holiday_sos_cert_lambert_hybrid10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (64 * x_0 * x_0 + x_0 * x_2 + 36 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 18 * x_2 * x_2 + x_2 * x_4 + x_3 * x_1 + 12 * x_3 * x_3 + x_3 * x_5 + x_4 * x_2 + 10 * x_4 * x_4 + x_4 * x_6 + x_5 * x_3 + 8 * x_5 * x_5 + x_5 * x_7 + x_6 * x_4 + 8 * x_6 * x_6 + x_6 * x_8 + x_7 * x_5 + 6 * x_7 * x_7 + x_7 * x_9 + x_8 * x_6 + 6 * x_8 * x_8 + x_9 * x_7 + 5 * x_9 * x_9) := by
   have h_id : 842550771931146322019136 * (64 * x_0 * x_0 + x_0 * x_2 + 36 * x_1 * x_1 + x_1 * x_3 + x_2 * x_0 + 18 * x_2 * x_2 + x_2 * x_4 + x_3 * x_1 + 12 * x_3 * x_3 + x_3 * x_5 + x_4 * x_2 + 10 * x_4 * x_4 + x_4 * x_6 + x_5 * x_3 + 8 * x_5 * x_5 + x_5 * x_7 + x_6 * x_4 + 8 * x_6 * x_6 + x_6 * x_8 + x_7 * x_5 + 6 * x_7 * x_7 + x_7 * x_9 + x_8 * x_6 + 6 * x_8 * x_8 + x_9 * x_7 + 5 * x_9 * x_9) = 13164855811424161281549 * ((64 * x_0 + x_2) * (64 * x_0 + x_2)) + 23404188109198508944976 * ((36 * x_1 + x_3) * (36 * x_1 + x_3)) + 11437754831819427699 * ((1151 * x_2 + 64 * x_4) * (1151 * x_2 + 64 * x_4)) + 54302060578186795696 * ((431 * x_3 + 36 * x_5) * (431 * x_3 + 36 * x_5)) + 63953897364707616 * ((11446 * x_4 + 1151 * x_6) * (11446 * x_4 + 1151 * x_6)) + 572940850180165488 * ((3412 * x_5 + 431 * x_7) * (3412 * x_5 + 431 * x_7)) + 814127164878048 * ((90417 * x_6 + 11446 * x_8) * (90417 * x_6 + 11446 * x_8)) + 12321616008565008 * ((20041 * x_7 + 3412 * x_9) * (20041 * x_7 + 3412 * x_9)) + 4948645085975721835342848 * ((x_8) * (x_8)) + 4069308760417715979601728 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 13164855811424161281549 * ((64 * x_0 + x_2) * (64 * x_0 + x_2)) := Int.mul_nonneg (by decide) (sq_nonneg_int _)
@@ -296,7 +296,7 @@ theorem gojo_sos_cert_lambert_hybrid10 (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 
 #print axioms false_funk_controls_odd_disproved
 #print axioms recovered_hamiltonian_symplectic_conservation
 #print axioms quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms gojo_sos_cert_so3_sh_energy8
-#print axioms gojo_sos_cert_lambert_hybrid10
+#print axioms holiday_sos_cert_so3_sh_energy8
+#print axioms holiday_sos_cert_lambert_hybrid10
 
 end HolidayFunkRadonSh

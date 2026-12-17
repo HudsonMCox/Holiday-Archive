@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "timestamp": "2026-12-17T06:14:50Z",
   "oracle_bench_all": {
     "n": 32,
@@ -1091,7 +1091,7 @@
       "name": "birkhoff_projective_scale_invariance",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 10.25,
       "header": "theorem birkhoff_projective_scale_invariance (lam mu u1 u2 v1 v2 : \u211d) (hl : lam \u2260 0) (hm : mu \u2260 0) (hv1 : v1 \u2260 0) (hu2 : u2 \u2260 0) : ((lam * u1) / (mu * v1)) * ((mu * v2) / (lam * u2)) = (u1 / v1) * (v2 / u2)"
     },
@@ -1099,7 +1099,7 @@
       "name": "birkhoff_log_oscillation_gauge_invariance",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 7.15,
       "header": "theorem birkhoff_log_oscillation_gauge_invariance (a1 a2 b1 b2 c d : \u211d) : ((a1 + c) - (b1 + d)) - ((a2 + c) - (b2 + d)) = (a1 - b1) - (a2 - b2)"
     },
@@ -1107,7 +1107,7 @@
       "name": "birkhoff_cross_ratio_sinkhorn_invariance",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 9.89,
       "header": "theorem birkhoff_cross_ratio_sinkhorn_invariance (a1 a2 b1 b2 k11 k12 k21 k22 : \u211d) (ha1 : a1 \u2260 0) (ha2 : a2 \u2260 0) (hb1 : b1 \u2260 0) (hb2 : b2 \u2260 0) (hk12 : k12 \u2260 0) (hk21 : k21 \u2260 0) : ((a1 * k11 * b1) * (a2 * k22 * b2)) / ((a1 * k12 * b2) * (a2 * k21 * b1)) = (k11 * k22) / (k12 * k21)"
     },
@@ -1115,7 +1115,7 @@
       "name": "birkhoff_contraction_factor_bounds",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 13.48,
       "header": "theorem birkhoff_contraction_factor_bounds (s : \u211d) (hs : 1 \u2264 s) : 0 \u2264 s - 1 \u2227 s - 1 < s + 1 \u2227 0 < s + 1"
     },
@@ -1123,7 +1123,7 @@
       "name": "birkhoff_contraction_factor_monotone",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 7.03,
       "header": "theorem birkhoff_contraction_factor_monotone (s1 s2 : \u211d) (h1 : 1 \u2264 s1) (h12 : s1 \u2264 s2) : (s1 - 1) * (s2 + 1) \u2264 (s2 - 1) * (s1 + 1)"
     },
@@ -1131,7 +1131,7 @@
       "name": "birkhoff_tanh_algebraic_identity",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 9.6,
       "header": "theorem birkhoff_tanh_algebraic_identity (e : \u211d) (he : e \u2260 0) (hp : e + e\u207b\u00b9 \u2260 0) : (e - e\u207b\u00b9) / (e + e\u207b\u00b9) = (e^2 - 1) / (e^2 + 1)"
     },
@@ -1139,7 +1139,7 @@
       "name": "birkhoff_hilbert_triangle_log_osc",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 7.1,
       "header": "theorem birkhoff_hilbert_triangle_log_osc (a1 a2 b1 b2 c1 c2 : \u211d) (hab : a1 - b1 \u2264 a2 - b2) (hbc : b1 - c1 \u2264 b2 - c2) : a1 - c1 \u2264 a2 - c2"
     },
@@ -1147,7 +1147,7 @@
       "name": "bregman_kl_schrodinger_pythagorean_orthogonality",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 8.57,
       "header": "theorem bregman_kl_schrodinger_pythagorean_orthogonality (p11 p12 p21 p22 q11 q12 q21 q22 f1 f2 g1 g2 : \u211d) (hr1 : p11 + p12 = q11 + q12) (hr2 : p21 + p22 = q21 + q22) (hc1 : p11 + p21 = q11 + q21) (hc2 : p12 + p22 = q12 + q22) : (p11 - q11) * (f1 + g1) + (p12 - q12) * (f1 + g2) + (p21 - q21) * (f2 + g1) + (p22 - q22) * (f2 + g2) = 0"
     },
@@ -1155,7 +1155,7 @@
       "name": "bregman_quadratic_pythagorean_identity",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 6.61,
       "header": "theorem bregman_quadratic_pythagorean_identity (x y z : \u211d) (horth : (x - y) * (y - z) = 0) : (x - z)^2 = (x - y)^2 + (y - z)^2"
     },
@@ -1163,7 +1163,7 @@
       "name": "gibbs_kl_exp_tangent_lower_bound",
       "expected_true": true,
       "verified": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 27 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 27 Holiday zero-LLM full-library candidates (ygg_evals=1, holiday_dec=1))",
       "elapsed_s": 9.87,
       "header": "theorem gibbs_kl_exp_tangent_lower_bound (t : \u211d) : 1 + t \u2264 Real.exp t"
     },
@@ -1171,7 +1171,7 @@
       "name": "schrodinger_dual_gibbs_hasDerivAt",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 8.51,
       "header": "theorem schrodinger_dual_gibbs_hasDerivAt (f g c inv_eps : \u211d) : HasDerivAt (fun x : \u211d => Real.exp (inv_eps * (x + g - c))) (inv_eps * Real.exp (inv_eps * (f + g - c))) f"
     },
@@ -1179,7 +1179,7 @@
       "name": "doubly_stochastic_2x2_perron_frobenius_l2_contraction",
       "expected_true": true,
       "verified": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 68 Gojo zero-LLM full-library candidates (ygg_evals=2, gojo_dec=2))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 68 Holiday zero-LLM full-library candidates (ygg_evals=2, holiday_dec=2))",
       "elapsed_s": 28.87,
       "header": "theorem doubly_stochastic_2x2_perron_frobenius_l2_contraction (p x1 x2 : \u211d) (h0 : 0 \u2264 p) (h1 : p \u2264 1) : (p * x1 + (1 - p) * x2)^2 + ((1 - p) * x1 + p * x2)^2 \u2264 x1^2 + x2^2"
     },
@@ -1187,7 +1187,7 @@
       "name": "doubly_stochastic_2x2_spectral_modes",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 12.26,
       "header": "theorem doubly_stochastic_2x2_spectral_modes (p x1 x2 : \u211d) : (p * (x1 + x2) + (1 - p) * (x1 + x2) = x1 + x2) \u2227 (p * (x1 - x2) + (1 - p) * (x2 - x1) = (2 * p - 1) * (x1 - x2))"
     },
@@ -1195,7 +1195,7 @@
       "name": "birkhoff_von_neumann_2x2_convex_identity",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 7.42,
       "header": "theorem birkhoff_von_neumann_2x2_convex_identity (p a11 a12 a21 a22 : \u211d) : p * a11 + (1 - p) * a12 + (1 - p) * a21 + p * a22 = p * (a11 + a22) + (1 - p) * (a12 + a21)"
     },

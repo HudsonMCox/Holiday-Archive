@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "timestamp": "2026-12-17T06:47:37Z",
   "oracle_bench_all": "BENCH pyth_err=2.220e-16 flip_err=4.441e-16 kl_euclid=1.206486 kl_breg_r=0.436941 kl_gain=2.76x revkl_euclid=2.211872 revkl_breg_l=2.002758 revkl_gain=1.10x is_l_euclid=47.276823 is_l_breg=0.897338 is_l_gain=52.69x is_r_euclid=4.051378 is_r_breg=0.853387 is_r_gain=4.75x loss_ng=1.133e-7 loss_gd=3.474e0 ng_gain=30673011.86x reparam_err=8.882e-16 alpha_p1=4.961024 alpha_0=3.392279 alpha_m1=5.865104",
   "epistemic_bregman_3d": {
@@ -1102,7 +1102,7 @@
       "name": "legendre_fenchel_quadratic_duality",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 15.4,
       "header": "theorem legendre_fenchel_quadratic_duality (t e : \u211d) (he : e = t) : (t ^ 2 / 2) + (e ^ 2 / 2) = t * e"
     },
@@ -1110,7 +1110,7 @@
       "name": "bregman_dual_flat_symmetry_flip",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 20.8,
       "header": "theorem bregman_dual_flat_symmetry_flip (t1 t2 e1 e2 p1 p2 ps1 ps2 : \u211d) (h1 : p1 + ps1 = t1 * e1) (h2 : p2 + ps2 = t2 * e2) : (p1 - p2 - e2 * (t1 - t2)) = (ps2 - ps1 - t1 * (e2 - e1))"
     },
@@ -1118,7 +1118,7 @@
       "name": "bregman_generalized_pythagorean_identity",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 10.29,
       "header": "theorem bregman_generalized_pythagorean_identity (px py pz x y z gy gz : \u211d) : (px - pz - gz * (x - z)) - (px - py - gy * (x - y)) - (py - pz - gz * (y - z)) = (x - y) * (gy - gz)"
     },
@@ -1126,7 +1126,7 @@
       "name": "bregman_pythagorean_orthogonal_exact",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 12.42,
       "header": "theorem bregman_pythagorean_orthogonal_exact (px py pz x y z gy gz : \u211d) (horth : (x - y) * (gy - gz) = 0) : (px - pz - gz * (x - z)) = (px - py - gy * (x - y)) + (py - pz - gz * (y - z))"
     },
@@ -1134,7 +1134,7 @@
       "name": "bregman_right_centroid_arithmetic_optimality",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 12.85,
       "header": "theorem bregman_right_centroid_arithmetic_optimality (w1 w2 x1 x2 xb c p1 p2 pxb pc gc gxb : \u211d) (hmean : (w1 + w2) * xb = w1 * x1 + w2 * x2) : w1 * (p1 - pc - gc * (x1 - c)) + w2 * (p2 - pc - gc * (x2 - c)) = w1 * (p1 - pxb - gxb * (x1 - xb)) + w2 * (p2 - pxb - gxb * (x2 - xb)) + (w1 + w2) * (pxb - pc - gc * (xb - c))"
     },
@@ -1142,7 +1142,7 @@
       "name": "itakura_saito_scale_invariance",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 12.06,
       "header": "theorem itakura_saito_scale_invariance (a x y : \u211d) (ha : a \u2260 0) (hy : y \u2260 0) : (a * x) / (a * y) - 1 = x / y - 1"
     },
@@ -1150,7 +1150,7 @@
       "name": "itakura_saito_harmonic_centroid_identity",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 9.68,
       "header": "theorem itakura_saito_harmonic_centroid_identity (x1 x2 : \u211d) (h1 : x1 \u2260 0) (h2 : x2 \u2260 0) (hs : x1 + x2 \u2260 0) : (1 / x1 + 1 / x2) / 2 * (2 * x1 * x2 / (x1 + x2)) = 1"
     },
@@ -1158,7 +1158,7 @@
       "name": "am_hm_gap_exact_identity",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 10.48,
       "header": "theorem am_hm_gap_exact_identity (x1 x2 : \u211d) (hs : x1 + x2 \u2260 0) : (x1 + x2) / 2 - 2 * x1 * x2 / (x1 + x2) = (x1 - x2) ^ 2 / (2 * (x1 + x2))"
     },
@@ -1166,7 +1166,7 @@
       "name": "cramer_rao_cauchy_schwarz_2d",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 27.58,
       "header": "theorem cramer_rao_cauchy_schwarz_2d (a1 a2 b1 b2 : \u211d) : (a1 * b1 + a2 * b2) ^ 2 \u2264 (a1 ^ 2 + a2 ^ 2) * (b1 ^ 2 + b2 ^ 2)"
     },
@@ -1174,7 +1174,7 @@
       "name": "fisher_rao_natural_grad_1d_reparam_invariance",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 51.19,
       "header": "theorem fisher_rao_natural_grad_1d_reparam_invariance (j F g : \u211d) (hj : j \u2260 0) (hF : F \u2260 0) : j * ((j * g) / (j ^ 2 * F)) = g / F"
     },
@@ -1182,7 +1182,7 @@
       "name": "fisher_rao_gaussian_log_sigma_reparam_invariance",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 32.05,
       "header": "theorem fisher_rao_gaussian_log_sigma_reparam_invariance (s gs : \u211d) : s * ((s * gs) / 2) = (s ^ 2 / 2) * gs"
     },
@@ -1190,7 +1190,7 @@
       "name": "amari_alpha_connection_duality_midpoint",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 11.89,
       "header": "theorem amari_alpha_connection_duality_midpoint (g0 T alpha : \u211d) : ((g0 - alpha / 2 * T) + (g0 - (-alpha) / 2 * T)) / 2 = g0"
     },
@@ -1198,7 +1198,7 @@
       "name": "gaussian_log_likelihood_score_hasDerivAt",
       "expected_true": true,
       "verified": true,
-      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 3 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 3 warnings, 0 sorry, 1 theorems axiom-audited))",
       "elapsed_s": 21.08,
       "header": "theorem gaussian_log_likelihood_score_hasDerivAt (x inv_var mu : \u211d) : HasDerivAt (fun m : \u211d => -(inv_var / 2) * (x - m) ^ 2) (inv_var * (x - mu)) mu"
     },
@@ -1206,7 +1206,7 @@
       "name": "gaussian_fisher_info_neg_hessian_hasDerivAt",
       "expected_true": true,
       "verified": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Gojo zero-LLM full-library candidates (ygg_evals=3, gojo_dec=1))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Holiday zero-LLM full-library candidates (ygg_evals=3, holiday_dec=1))",
       "elapsed_s": 83.51,
       "header": "theorem gaussian_fisher_info_neg_hessian_hasDerivAt (x inv_var mu : \u211d) : HasDerivAt (fun m : \u211d => inv_var * (x - m)) (-inv_var) mu"
     },
@@ -1214,7 +1214,7 @@
       "name": "bernoulli_log_partition_expectation_hasDerivAt",
       "expected_true": true,
       "verified": false,
-      "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Gojo zero-LLM full-library candidates (ygg_evals=3, gojo_dec=3))",
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Holiday zero-LLM full-library candidates (ygg_evals=3, holiday_dec=3))",
       "elapsed_s": 84.42,
       "header": "theorem bernoulli_log_partition_expectation_hasDerivAt (t : \u211d) : HasDerivAt (fun s : \u211d => Real.log (1 + Real.exp s)) (Real.exp t / (1 + Real.exp t)) t"
     },

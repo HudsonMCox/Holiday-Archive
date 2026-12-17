@@ -30,17 +30,17 @@ import Mathlib.Tactic
 open scoped BigOperators
 
 /-!
-# GojoPersistentHomologyMaster.lean
+# HolidayPersistentHomologyMasterMathlib.lean
 Round 7 Master Mathlib4 Verification Suite for Persistent Homology & Multiparameter
 Persistence Obstructions — Exact F2 Elder-Rule Boundary Reduction, Bottleneck Stability
 & Signed-Barcode Mobius Inversion.
-- 14 live-proved Gojo (:8803) Mode 2 Zero-LLM Lean 4 + Mathlib4 theorems
-- 1 live kernel-verified Gojo counterexample disproof of multiparameter signed-barcode nonnegativity
-- 2 live Gojo LagrangianExtractorV18 Hodge persistence-flow symplectic conservation theorems (rms=4.39e-09)
-- 2 live Gojo Mode 1 SOS certificates (10x10 Simplicial Laplacian + 8x8 Persistence Kernel Gram)
+- 14 live-proved Holiday (:8803) Mode 2 Zero-LLM Lean 4 + Mathlib4 theorems
+- 1 live kernel-verified Holiday counterexample disproof of multiparameter signed-barcode nonnegativity
+- 2 live Holiday LagrangianExtractorV18 Hodge persistence-flow symplectic conservation theorems (rms=4.39e-09)
+- 2 live Holiday Mode 1 SOS certificates (10x10 Simplicial Laplacian + 8x8 Persistence Kernel Gram)
 -/
 
-namespace GojoPersistentHomologyMaster
+namespace HolidayPersistentHomologyMasterMathlib
 
 private theorem ultron_sos_cert_sq_nonneg (a : Int) : 0 <= a * a := by
   cases Int.le_total 0 a with
@@ -140,7 +140,7 @@ theorem false_signed_barcode_always_nonneg_disproof : ¬ (∀ (x : ℝ), 0 ≤ x
   have hcex := h (-2 : ℝ)
   norm_num at hcex
 
--- === Gojo LagrangianExtractorV18 Symplectic Conservation Theorems ===
+-- === Holiday LagrangianExtractorV18 Symplectic Conservation Theorems ===
 -- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
@@ -191,8 +191,8 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
 
--- === Gojo Mode 1 SOS Gram Certificates (10x10 & 8x8) ===
-theorem gojo_sos_simplicial_laplacian_10x10_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
+-- === Holiday Mode 1 SOS Gram Certificates (10x10 & 8x8) ===
+theorem holiday_sos_simplicial_laplacian_10x10_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
   have h_id : 7080 * (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) = 885 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2) * (8 * x_0 + (-2) * x_1 + (-1) * x_2)) + 59 * ((30 * x_1 + (-1) * x_2) * (30 * x_1 + (-1) * x_2)) + 16 * ((59 * x_2 + (-15) * x_3) * (59 * x_2 + (-15) * x_3)) + 53040 * ((x_3) * (x_3)) + 885 * ((8 * x_4 + (-2) * x_5 + (-1) * x_6) * (8 * x_4 + (-2) * x_5 + (-1) * x_6)) + 59 * ((30 * x_5 + (-1) * x_6) * (30 * x_5 + (-1) * x_6)) + 16 * ((59 * x_6 + (-15) * x_7) * (59 * x_6 + (-15) * x_7)) + 53040 * ((x_7) * (x_7)) + 3540 * ((4 * x_8 + (-1) * x_9) * (4 * x_8 + (-1) * x_9)) + 53100 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 885 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2) * (8 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -210,7 +210,7 @@ theorem gojo_sos_simplicial_laplacian_10x10_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact ultron_sos_cert_pos_of_mul 7080 (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
 
-theorem gojo_sos_persistence_kernel_gram_8x8_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + x_2 * x_0 + 12 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + 2 * x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_4 + 12 * x_5 * x_5 + x_6 * x_4 + 12 * x_6 * x_6 + 2 * x_6 * x_7 + 2 * x_7 * x_6 + 12 * x_7 * x_7) := by
+theorem holiday_sos_persistence_kernel_gram_8x8_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + x_2 * x_0 + 12 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + 2 * x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_4 + 12 * x_5 * x_5 + x_6 * x_4 + 12 * x_6 * x_6 + 2 * x_6 * x_7 + 2 * x_7 * x_6 + 12 * x_7 * x_7) := by
   have h_id : 58380 * (12 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + x_2 * x_0 + 12 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + 2 * x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_4 + 12 * x_5 * x_5 + x_6 * x_4 + 12 * x_6 * x_6 + 2 * x_6 * x_7 + 2 * x_7 * x_6 + 12 * x_7 * x_7) = 4865 * ((12 * x_0 + 2 * x_1 + x_2) * (12 * x_0 + 2 * x_1 + x_2)) + 139 * ((70 * x_1 + (-1) * x_2) * (70 * x_1 + (-1) * x_2)) + 4 * ((417 * x_2 + 70 * x_3) * (417 * x_2 + 70 * x_3)) + 680960 * ((x_3) * (x_3)) + 4865 * ((12 * x_4 + 2 * x_5 + x_6) * (12 * x_4 + 2 * x_5 + x_6)) + 139 * ((70 * x_5 + (-1) * x_6) * (70 * x_5 + (-1) * x_6)) + 4 * ((417 * x_6 + 70 * x_7) * (417 * x_6 + 70 * x_7)) + 680960 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 4865 * ((12 * x_0 + 2 * x_1 + x_2) * (12 * x_0 + 2 * x_1 + x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -226,24 +226,24 @@ theorem gojo_sos_persistence_kernel_gram_8x8_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7
   exact ultron_sos_cert_pos_of_mul 58380 (12 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + x_2 * x_0 + 12 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + 2 * x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_4 + 12 * x_5 * x_5 + x_6 * x_4 + 12 * x_6 * x_6 + 2 * x_6 * x_7 + 2 * x_7 * x_6 + 12 * x_7 * x_7) (by decide) h_scaled
 
-end GojoPersistentHomologyMaster
+end HolidayPersistentHomologyMasterMathlib
 
-#print axioms GojoPersistentHomologyMaster.f2_triangle_boundary_nilpotent
-#print axioms GojoPersistentHomologyMaster.f2_tetrahedron_boundary_nilpotent
-#print axioms GojoPersistentHomologyMaster.euler_poincare_edge_addition_invariant
-#print axioms GojoPersistentHomologyMaster.euler_poincare_face_addition_invariant
-#print axioms GojoPersistentHomologyMaster.elder_rule_persistence_nonneg_and_split
-#print axioms GojoPersistentHomologyMaster.bottleneck_persistence_stability_2eps
-#print axioms GojoPersistentHomologyMaster.persistence_survival_above_2eps_threshold
-#print axioms GojoPersistentHomologyMaster.mobius_2d_poset_telescoping_identity
-#print axioms GojoPersistentHomologyMaster.carlsson_zomorodian_signed_multiplicity_negative
-#print axioms GojoPersistentHomologyMaster.bottleneck_linf_triangle_bound
-#print axioms GojoPersistentHomologyMaster.spanning_tree_betti0_betti1_identity
-#print axioms GojoPersistentHomologyMaster.hodge_laplacian_dirichlet_energy_nonneg
-#print axioms GojoPersistentHomologyMaster.persistence_landscape_l2_quad_has_deriv
-#print axioms GojoPersistentHomologyMaster.morse_weak_inequalities_excess_nonneg
-#print axioms GojoPersistentHomologyMaster.false_signed_barcode_always_nonneg_disproof
-#print axioms GojoPersistentHomologyMaster.recovered_hamiltonian_symplectic_conservation
-#print axioms GojoPersistentHomologyMaster.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms GojoPersistentHomologyMaster.gojo_sos_simplicial_laplacian_10x10_coercivity
-#print axioms GojoPersistentHomologyMaster.gojo_sos_persistence_kernel_gram_8x8_psd
+#print axioms HolidayPersistentHomologyMasterMathlib.f2_triangle_boundary_nilpotent
+#print axioms HolidayPersistentHomologyMasterMathlib.f2_tetrahedron_boundary_nilpotent
+#print axioms HolidayPersistentHomologyMasterMathlib.euler_poincare_edge_addition_invariant
+#print axioms HolidayPersistentHomologyMasterMathlib.euler_poincare_face_addition_invariant
+#print axioms HolidayPersistentHomologyMasterMathlib.elder_rule_persistence_nonneg_and_split
+#print axioms HolidayPersistentHomologyMasterMathlib.bottleneck_persistence_stability_2eps
+#print axioms HolidayPersistentHomologyMasterMathlib.persistence_survival_above_2eps_threshold
+#print axioms HolidayPersistentHomologyMasterMathlib.mobius_2d_poset_telescoping_identity
+#print axioms HolidayPersistentHomologyMasterMathlib.carlsson_zomorodian_signed_multiplicity_negative
+#print axioms HolidayPersistentHomologyMasterMathlib.bottleneck_linf_triangle_bound
+#print axioms HolidayPersistentHomologyMasterMathlib.spanning_tree_betti0_betti1_identity
+#print axioms HolidayPersistentHomologyMasterMathlib.hodge_laplacian_dirichlet_energy_nonneg
+#print axioms HolidayPersistentHomologyMasterMathlib.persistence_landscape_l2_quad_has_deriv
+#print axioms HolidayPersistentHomologyMasterMathlib.morse_weak_inequalities_excess_nonneg
+#print axioms HolidayPersistentHomologyMasterMathlib.false_signed_barcode_always_nonneg_disproof
+#print axioms HolidayPersistentHomologyMasterMathlib.recovered_hamiltonian_symplectic_conservation
+#print axioms HolidayPersistentHomologyMasterMathlib.quadratic_hamiltonian_symplectic_flow_conservation
+#print axioms HolidayPersistentHomologyMasterMathlib.holiday_sos_simplicial_laplacian_10x10_coercivity
+#print axioms HolidayPersistentHomologyMasterMathlib.holiday_sos_persistence_kernel_gram_8x8_psd

@@ -6,8 +6,8 @@ Exact F2 Elder-Rule Boundary Reduction, Bottleneck Stability & Signed-Barcode Mo
 
 Total Verified Theorems: 20
 - 16 Core Standalone Persistent Homology / F2 Boundary / Euler-Poincare / Bottleneck / Mobius Theorems
-- 2 Live Gojo LagrangianExtractorV18 Symplectic Conservation Theorems (rms = 4.39e-09)
-- 2 Live Gojo Mode 1 SOS Certificates (10x10 Simplicial Laplacian + 8x8 Persistence Kernel Gram)
+- 2 Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (rms = 4.39e-09)
+- 2 Live Holiday Mode 1 SOS Certificates (10x10 Simplicial Laplacian + 8x8 Persistence Kernel Gram)
 
 Zero Mathlib, zero sorry, zero admit, zero native_decide, zero warnings.
 -/
@@ -135,7 +135,7 @@ theorem flat_field_zero_persistence_control (c b d : Int) (hb : b = c) (hd : d =
     d - b = 0 := by
   omega
 
--- === Live Gojo LagrangianExtractorV18 Symplectic Conservation Theorems (17 & 18) ===
+-- === Live Holiday LagrangianExtractorV18 Symplectic Conservation Theorems (17 & 18) ===
 -- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)
 -- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.
 
@@ -186,8 +186,8 @@ theorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :
   unfold H_quad symp_denom q_symp_step p_symp_step
   grind
 
--- === Live Gojo Mode 1 SOS Certificates (19 & 20: 10x10 & 8x8) ===
-theorem gojo_sos_simplicial_laplacian_10x10_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
+-- === Live Holiday Mode 1 SOS Certificates (19 & 20: 10x10 & 8x8) ===
+theorem holiday_sos_simplicial_laplacian_10x10_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 : Int) : (0 : Int) <= (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) := by
   have h_id : 7080 * (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) = 885 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2) * (8 * x_0 + (-2) * x_1 + (-1) * x_2)) + 59 * ((30 * x_1 + (-1) * x_2) * (30 * x_1 + (-1) * x_2)) + 16 * ((59 * x_2 + (-15) * x_3) * (59 * x_2 + (-15) * x_3)) + 53040 * ((x_3) * (x_3)) + 885 * ((8 * x_4 + (-2) * x_5 + (-1) * x_6) * (8 * x_4 + (-2) * x_5 + (-1) * x_6)) + 59 * ((30 * x_5 + (-1) * x_6) * (30 * x_5 + (-1) * x_6)) + 16 * ((59 * x_6 + (-15) * x_7) * (59 * x_6 + (-15) * x_7)) + 53040 * ((x_7) * (x_7)) + 3540 * ((4 * x_8 + (-1) * x_9) * (4 * x_8 + (-1) * x_9)) + 53100 * ((x_9) * (x_9)) := by
     grind
   have ht_0 : 0 <= 885 * ((8 * x_0 + (-2) * x_1 + (-1) * x_2) * (8 * x_0 + (-2) * x_1 + (-1) * x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -205,7 +205,7 @@ theorem gojo_sos_simplicial_laplacian_10x10_coercivity (x_0 x_1 x_2 x_3 x_4 x_5 
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (ht_0) ht_1) ht_2) ht_3) ht_4) ht_5) ht_6) ht_7) ht_8) ht_9
   exact ultron_sos_cert_pos_of_mul 7080 (8 * x_0 * x_0 + (-2) * x_0 * x_1 + (-1) * x_0 * x_2 + (-2) * x_1 * x_0 + 8 * x_1 * x_1 + (-1) * x_2 * x_0 + 8 * x_2 * x_2 + (-2) * x_2 * x_3 + (-2) * x_3 * x_2 + 8 * x_3 * x_3 + 8 * x_4 * x_4 + (-2) * x_4 * x_5 + (-1) * x_4 * x_6 + (-2) * x_5 * x_4 + 8 * x_5 * x_5 + (-1) * x_6 * x_4 + 8 * x_6 * x_6 + (-2) * x_6 * x_7 + (-2) * x_7 * x_6 + 8 * x_7 * x_7 + 8 * x_8 * x_8 + (-2) * x_8 * x_9 + (-2) * x_9 * x_8 + 8 * x_9 * x_9) (by decide) h_scaled
 
-theorem gojo_sos_persistence_kernel_gram_8x8_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + x_2 * x_0 + 12 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + 2 * x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_4 + 12 * x_5 * x_5 + x_6 * x_4 + 12 * x_6 * x_6 + 2 * x_6 * x_7 + 2 * x_7 * x_6 + 12 * x_7 * x_7) := by
+theorem holiday_sos_persistence_kernel_gram_8x8_psd (x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 : Int) : (0 : Int) <= (12 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + x_2 * x_0 + 12 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + 2 * x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_4 + 12 * x_5 * x_5 + x_6 * x_4 + 12 * x_6 * x_6 + 2 * x_6 * x_7 + 2 * x_7 * x_6 + 12 * x_7 * x_7) := by
   have h_id : 58380 * (12 * x_0 * x_0 + 2 * x_0 * x_1 + x_0 * x_2 + 2 * x_1 * x_0 + 12 * x_1 * x_1 + x_2 * x_0 + 12 * x_2 * x_2 + 2 * x_2 * x_3 + 2 * x_3 * x_2 + 12 * x_3 * x_3 + 12 * x_4 * x_4 + 2 * x_4 * x_5 + x_4 * x_6 + 2 * x_5 * x_4 + 12 * x_5 * x_5 + x_6 * x_4 + 12 * x_6 * x_6 + 2 * x_6 * x_7 + 2 * x_7 * x_6 + 12 * x_7 * x_7) = 4865 * ((12 * x_0 + 2 * x_1 + x_2) * (12 * x_0 + 2 * x_1 + x_2)) + 139 * ((70 * x_1 + (-1) * x_2) * (70 * x_1 + (-1) * x_2)) + 4 * ((417 * x_2 + 70 * x_3) * (417 * x_2 + 70 * x_3)) + 680960 * ((x_3) * (x_3)) + 4865 * ((12 * x_4 + 2 * x_5 + x_6) * (12 * x_4 + 2 * x_5 + x_6)) + 139 * ((70 * x_5 + (-1) * x_6) * (70 * x_5 + (-1) * x_6)) + 4 * ((417 * x_6 + 70 * x_7) * (417 * x_6 + 70 * x_7)) + 680960 * ((x_7) * (x_7)) := by
     grind
   have ht_0 : 0 <= 4865 * ((12 * x_0 + 2 * x_1 + x_2) * (12 * x_0 + 2 * x_1 + x_2)) := Int.mul_nonneg (by decide) (ultron_sos_cert_sq_nonneg _)
@@ -241,5 +241,5 @@ end HolidayPersistentHomologyVerified
 #print axioms HolidayPersistentHomologyVerified.flat_field_zero_persistence_control
 #print axioms HolidayPersistentHomologyVerified.recovered_hamiltonian_symplectic_conservation
 #print axioms HolidayPersistentHomologyVerified.quadratic_hamiltonian_symplectic_flow_conservation
-#print axioms HolidayPersistentHomologyVerified.gojo_sos_simplicial_laplacian_10x10_coercivity
-#print axioms HolidayPersistentHomologyVerified.gojo_sos_persistence_kernel_gram_8x8_psd
+#print axioms HolidayPersistentHomologyVerified.holiday_sos_simplicial_laplacian_10x10_coercivity
+#print axioms HolidayPersistentHomologyVerified.holiday_sos_persistence_kernel_gram_8x8_psd

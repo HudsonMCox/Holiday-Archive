@@ -9,7 +9,7 @@
 //    multi-frame sheaves AND detects frustration strictly via lambda_min(L_F) > 0 with a sharp
 //    non-smooth cusp at holonomy angle Phi = 0.
 // 4. Exports clean numeric probe tables & nonlinear SO(2) sheaf heat-flow trajectories (q, q_dot)
-//    for Gojo (:8807) blind discovery (/v2/unified/epistemic, /api/ultron/research, /api/ultron/predict).
+//    for Holiday (:8807) blind discovery (/v2/unified/epistemic, /api/ultron/research, /api/ultron/predict).
 
 use std::f64::consts::PI;
 

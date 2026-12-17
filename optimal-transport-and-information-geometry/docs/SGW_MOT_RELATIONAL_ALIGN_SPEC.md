@@ -25,11 +25,11 @@
 
 ---
 
-## 2. Gojo (`local Gojo engine`) Autonomous Discovery Provenance
+## 2. Holiday (`local Holiday engine`) Autonomous Discovery Provenance
 
-Backed LIVE by `verification/src/bin/sgw_mot_oracle.rs` (`rustc -O`), archived in `verification/src/bin/gojo_sgw_mot_results.json` (`tokens_seen_by_core == 0`):
+Backed LIVE by `verification/src/bin/sgw_mot_oracle.rs` (`rustc -O`), archived in `verification/src/bin/holiday_sgw_mot_results.json` (`tokens_seen_by_core == 0`):
 
-| Gojo Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
+| Holiday Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
 |---|---|---|
 | `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D Strassen convex-order surface `[s_r, \theta, \sigma] \mapsto \mathrm{slack}` (5 rounds) | Identified **`NonSmoothCusp`** on 4/5 rounds (`mse = 2.15e-7`, 3–5 refutations/round) pinpointing the exact $s_r = 1.0$ Strassen feasibility barrier |
 | `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D 1D-GW sorting-vs-antisorting gap `[\theta, \sigma] \mapsto |\mathrm{GW}_{\mathrm{asc}} - \mathrm{GW}_{\mathrm{desc}}|` (4 rounds) | Identified **`NonSmoothCusp`** (`mse = 1.97e-5`) and autonomously probed $\theta = 1.570 \approx \pi/2$ |
@@ -46,16 +46,16 @@ Backed LIVE by `verification/src/bin/sgw_mot_oracle.rs` (`rustc -O`), archived i
 
 Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`**, and clean `#print axioms`:
 
-1. **Mathlib4 Master Suite** (`lean/GojoSgwMotMaster.lean`, verified via `lake env lean`):
-   - **18 verified declarations** (`14` live Gojo Mode 2 + `1` Gojo kernel disproof + `3` companions):
+1. **Mathlib4 Master Suite** (`lean/HolidaySgwMotMaster.lean`, verified via `lake env lean`):
+   - **18 verified declarations** (`14` live Holiday Mode 2 + `1` Holiday kernel disproof + `3` companions):
      - 1D GW translation/reflection invariance, 4th-degree scale homogeneity, exact 2-point & $N=3$ centered $O(N)$ quartic moment expansion, sorting rearrangement optimality, sorting-vs-antisorting cusp factorization
-     - Strassen necessary variance ordering ($\mathrm{Var}(\mu) \le \mathrm{Var}(\nu)$), bracket variance surplus identity & convex-order dominance, Jensen midpoint variance monotonicity, Gojo counterexample disproof `ygg_conjecture_disproof_martingale_var_shrink`
+     - Strassen necessary variance ordering ($\mathrm{Var}(\mu) \le \mathrm{Var}(\nu)$), bracket variance surplus identity & convex-order dominance, Jensen midpoint variance monotonicity, Holiday counterexample disproof `ygg_conjecture_disproof_martingale_var_shrink`
      - MOT stochastic rounding exact conditional unbiasedness, Martingale Pythagorean Identity (`[nullstellensatz_linear_combination]`), variance-minimal upper bound $4(x-a)(b-x) \le (b-a)^2$, full **22-variable 2×2 MOT weak duality**, Radon slice martingale preservation, analytic `HasDerivAt` for the variance bridge, and multi-layer orthogonal increment additivity.
 2. **Standalone Zero-Mathlib Suite** (`lean/HolidaySgwMotVerified.lean`, verified via Lean `v4.37.0`):
-   - **16 standalone theorems + 3 verbatim live Gojo Mode 1 SOS certificates = 19 verified declarations**, including:
-     - `gojo_sos_cert_sgw_mot_relational_coercivity_10x10` (**`dim = 10`**, `scale_m = 10437899495430357037493646240`, `err = 0.0`)
-     - `gojo_sos_cert_e8_sgw_principal_frame_8x8` (**`dim = 8`**, `scale_m = 3344986552706636342625120`, `err = 0.0`)
-     - `gojo_sos_cert_strassen_potential_dominance_6x6` (**`dim = 6`**, `scale_m = 16728360`, `err = 0.0`).
+   - **16 standalone theorems + 3 verbatim live Holiday Mode 1 SOS certificates = 19 verified declarations**, including:
+     - `holiday_sos_cert_sgw_mot_relational_coercivity_10x10` (**`dim = 10`**, `scale_m = 10437899495430357037493646240`, `err = 0.0`)
+     - `holiday_sos_cert_e8_sgw_principal_frame_8x8` (**`dim = 8`**, `scale_m = 3344986552706636342625120`, `err = 0.0`)
+     - `holiday_sos_cert_strassen_potential_dominance_6x6` (**`dim = 6`**, `scale_m = 16728360`, `err = 0.0`).
 
 ---
 
@@ -63,7 +63,7 @@ Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`,
 
 Compiled under `rustc --edition 2021 -O --test` with `#![deny(warnings)]`: **3/3 unit tests passing in `0.05s`**, zero external crates, **ZERO `unsafe`**, ZERO `.unwrap()`/`.expect()`/`.clamp()` in non-test code, volatile `zeroize()` + `Drop` on all structs:
 
-| Benchmark | Baseline | Gojo Round 3 Method | Measured Improvement |
+| Benchmark | Baseline | Holiday Round 3 Method | Measured Improvement |
 |---|---|---|---|
 | **Cross-Dim ($d_1=5 \to d_2=8$) + $O(8)$ Reflection ($\det=-1$) + Translation ($N=160$)** | Naive $E_8$-SW: **`5.4022`** (broken) | **Intrinsic $E_8$-SGW: `4.552e-14`** | **Exact isometry invariance** (`< 1e-13`) |
 | **Relational Alignment Latency ($N=160$)** | Full $O(N^4)$ GW: `49.953 ms` | **Intrinsic $E_8$-SGW: `0.4037 ms`** | **`123.7×` speedup** |

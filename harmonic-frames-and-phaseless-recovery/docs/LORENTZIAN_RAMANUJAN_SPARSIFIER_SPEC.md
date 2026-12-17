@@ -1,7 +1,7 @@
 # Round 6 Specification: Real-Stable / Lorentzian Polynomials, MSS Interlacing-Family 2-Lifts & Deterministic BSS Dual-Barrier $O(N)$ Ramanujan Spectral Sparsification
 
 **Domain:** Algebraic Combinatorics, Real-Stable / Lorentzian Polynomials, Interlacing Families (MSS 2-Lifts), & Deterministic Spectral Graph Sparsification (**strictly zero twistor theory**).  
-**Discovery Engine:** Dedicated Gojo `:8806` (`tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`).  
+**Discovery Engine:** Dedicated Holiday `:8806` (`tokens_seen_by_core = 0`, `sentinel_constitution_intact = true`).  
 **Wukong Implementation:** `wukong/src/v11_lorentzian_sparsifier.rs` (`#![forbid(unsafe_code)]`, `#![deny(warnings)]`, pure `std`).
 
 ---
@@ -23,11 +23,11 @@
 
 ---
 
-## 2. Gojo `:8806` Autonomous Discovery Provenance
+## 2. Holiday `:8806` Autonomous Discovery Provenance
 
-Saved in `verification/src/bin/gojo_lorentzian_sparsifier_results.json` (`tokens_seen_by_core = 0`):
+Saved in `verification/src/bin/holiday_lorentzian_sparsifier_results.json` (`tokens_seen_by_core = 0`):
 
-| Gojo Subsystem | Configuration | Live Verified Result |
+| Holiday Subsystem | Configuration | Live Verified Result |
 |---|---|---|
 | **4D `/v2/unified/epistemic`** | `[avg_degree_d, N, skew, sampling_mode] -> 1/kappa` | **`RationalConservation`** (`mse = 3.74e-14`, `refut = 3`) & `SmoothMolt` (`mse = 2.77e-13`) |
 | **2D `/v2/unified/epistemic`** | `[avg_degree_d, mode] -> 1/kappa` (`N=16, skew=2.5`) | **`RationalConservation`** (`mse = 1.29e-7`, `refut = 4`) pinpointing `d=1.5` uniform collapse (`kappa=500`) vs `d=9` BSS (`kappa=1.77`) |
@@ -44,8 +44,8 @@ Saved in `verification/src/bin/gojo_lorentzian_sparsifier_results.json` (`tokens
 
 | Verification Artifact | Compiler Command | Theorems | Axioms |
 |---|---|---|---|
-| `lean/GojoLorentzianSparsifierMaster.lean` | `lake env lean GojoLorentzianSparsifierMaster.lean` | **20** (BSS Ramanujan gap & conservation, Sherman–Morrison rank-1 update, Newton cubic/quartic log-concavity, Lorentzian 2×2 & interlacing pencil real-rootedness, 2-lift block decomposition, analytic `HasDerivAt` BSS barrier derivative, strict barrier monotonicity, Alon–Boppana gap, false conjecture disproof, Gojo symplectic & `10×10`/`8×8` SOS certs) | Clean (`[propext, Classical.choice, Quot.sound]`) |
-| `lean/HolidayLorentzianSparsifierVerified.lean` | `lean HolidayLorentzianSparsifierVerified.lean` (Zero-Mathlib standalone) | **20** (full integer algebraic proofs + cube Ramanujan barrier + both false conjecture disproofs + Gojo symplectic & `10×10`/`8×8` SOS certs) | Clean (core + `0 axioms` on exact integer identities) |
+| `lean/HolidayLorentzianSparsifierMaster.lean` | `lake env lean HolidayLorentzianSparsifierMaster.lean` | **20** (BSS Ramanujan gap & conservation, Sherman–Morrison rank-1 update, Newton cubic/quartic log-concavity, Lorentzian 2×2 & interlacing pencil real-rootedness, 2-lift block decomposition, analytic `HasDerivAt` BSS barrier derivative, strict barrier monotonicity, Alon–Boppana gap, false conjecture disproof, Holiday symplectic & `10×10`/`8×8` SOS certs) | Clean (`[propext, Classical.choice, Quot.sound]`) |
+| `lean/HolidayLorentzianSparsifierVerified.lean` | `lean HolidayLorentzianSparsifierVerified.lean` (Zero-Mathlib standalone) | **20** (full integer algebraic proofs + cube Ramanujan barrier + both false conjecture disproofs + Holiday symplectic & `10×10`/`8×8` SOS certs) | Clean (core + `0 axioms` on exact integer identities) |
 
 ---
 

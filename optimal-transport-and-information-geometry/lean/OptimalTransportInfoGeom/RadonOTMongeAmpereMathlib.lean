@@ -8,35 +8,35 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic
 
 /-!
-# GojoRadonOTMongeAmpereMaster.lean
+# HolidayRadonOTMongeAmpereMaster.lean
 Formal Lean 4 + Mathlib4 verification suite for:
   **Nonlinear Radon-Sliced Optimal Transport (GSW), Minimal-Projection Spherical/Projective
     t-Design Quadrature & Ma–Trudinger–Wang (MTW) Monge-Ampère Curvature Obstructions**
 
-Provenance (Dedicated Upgraded Gojo Server `http://127.0.0.1:8805`, `tokens_seen_by_core = 0`):
+Provenance (Dedicated Upgraded Holiday Server `local Holiday engine`, `tokens_seen_by_core = 0`):
 - 15 brand-new Zero-LLM theorems proved live via `POST /api/ultron/prove` (Mode 2)
 - 1 kernel-verified counterexample disproof (`ygg_conjecture_disproof_log_cauchy_global`)
-  via Gojo's `World-First Contrasting Counterexample` hunter
+  via Holiday's `World-First Contrasting Counterexample` hunter
 - 3 companion algebraic/analytic extensions discharging Bessel MTW(s), Loeper power-law
   obstruction, and 2D SPD Cholesky Minkowski Monge-Ampère determinant superadditivity.
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero warnings, clean `#print axioms`.
 -/
 
-namespace GojoRadonOTMongeAmpere
+namespace HolidayRadonOTMongeAmpereMathlib
 
 -- ============================================================================
 -- PART I: Exact 1D Radon-OT Rearrangement, Kantorovich Duality & Contraction
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #1 (`[ineq_nlinarith]`):
+/-- Live Holiday Mode 2 Theorem #1 (`[ineq_nlinarith]`):
     Hardy–Littlewood–Pólya 1D monotone rearrangement optimality for quadratic Radon-OT. -/
 theorem radon_ot_1d_monotone_rearrangement_optimal
     (x1 x2 y1 y2 : ℝ) (hx : x1 ≤ x2) (hy : y1 ≤ y2) :
     (x1 - y1) ^ 2 + (x2 - y2) ^ 2 ≤ (x1 - y2) ^ 2 + (x2 - y1) ^ 2 := by
   nlinarith
 
-/-- Live Gojo Mode 2 Theorem #2 (`[ineq_nlinarith]`):
+/-- Live Holiday Mode 2 Theorem #2 (`[ineq_nlinarith]`):
     Exact Kantorovich–Radon weak duality for discrete couplings and c-conjugate potentials. -/
 theorem kantorovich_radon_weak_duality_2x2
     (p11 p12 p21 p22 f1 f2 g1 g2 c11 c12 c21 c22 : ℝ)
@@ -46,7 +46,7 @@ theorem kantorovich_radon_weak_duality_2x2
       p11 * c11 + p12 * c12 + p21 * c21 + p22 * c22 := by
   nlinarith
 
-/-- Live Gojo Mode 2 Theorem #3:
+/-- Live Holiday Mode 2 Theorem #3:
     Exact L2 contraction of iterative deterministic t-design Radon-OT polishing steps. -/
 theorem radon_ot_iterative_step_contraction (eta x y : ℝ) (h0 : 0 < eta) (h1 : eta < 1) :
     ((1 - eta) * x + eta * y - y) ^ 2 ≤ (1 - eta) ^ 2 * (x - y) ^ 2 ∧ (1 - eta) ^ 2 < 1 := by
@@ -54,7 +54,7 @@ theorem radon_ot_iterative_step_contraction (eta x y : ℝ) (h0 : 0 < eta) (h1 :
   · linarith
   · nlinarith
 
-/-- Live Gojo Mode 2 Theorem #4:
+/-- Live Holiday Mode 2 Theorem #4:
     Unit-direction Cauchy–Schwarz projection upper bound for Sliced Wasserstein slices. -/
 theorem sliced_ot_2d_unit_projection_cauchy_schwarz
     (u1 u2 v1 v2 : ℝ) (hu : u1 ^ 2 + u2 ^ 2 = 1) :
@@ -65,7 +65,7 @@ theorem sliced_ot_2d_unit_projection_cauchy_schwarz
 -- PART II: Exact Algebraic Spherical 5-Design Quadrature (24-Cell in R^4 & Icosahedron in R^3)
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #5 (`[alg_ring]`):
+/-- Live Holiday Mode 2 Theorem #5 (`[alg_ring]`):
     Exact spherical 2-design isotropy identity for the L=12 projective lines of the 24-cell (F_4)
     in R^4: (1/12) sum_l (theta_l . u)^2 = (1/4) ||u||^2 (pure dyadic {0, +-1, +-1/2} frame!). -/
 theorem design_24cell_r4_exact_2design_isotropy (a b c d : ℝ) :
@@ -77,7 +77,7 @@ theorem design_24cell_r4_exact_2design_isotropy (a b c d : ℝ) :
     3 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) := by
   ring
 
-/-- Live Gojo Mode 2 Theorem #6 (`[alg_ring]`):
+/-- Live Holiday Mode 2 Theorem #6 (`[alg_ring]`):
     Exact spherical 5-design (degree-4) kurtosis quadrature identity for the L=12 projective lines
     of the 24-cell in R^4: (1/12) sum_l (theta_l . u)^4 = (1/8) ||u||^4 = (3/(d(d+2))) ||u||^4! -/
 theorem design_24cell_r4_exact_4design_kurtosis (a b c d : ℝ) :
@@ -89,7 +89,7 @@ theorem design_24cell_r4_exact_4design_kurtosis (a b c d : ℝ) :
     (3 / 2 : ℝ) * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) ^ 2 := by
   ring
 
-/-- Live Gojo Mode 2 Theorem #7 (`[alg_ring]`):
+/-- Live Holiday Mode 2 Theorem #7 (`[alg_ring]`):
     Exact tight Delsarte–Goethals–Seidel spherical 2-design isotropy for L=6 icosahedral lines in R^3. -/
 theorem icosahedron_r3_exact_2design_isotropy (phi a b c : ℝ) :
     (a + phi * b) ^ 2 + (a - phi * b) ^ 2 +
@@ -98,7 +98,7 @@ theorem icosahedron_r3_exact_2design_isotropy (phi a b c : ℝ) :
     2 * (1 + phi ^ 2) * (a ^ 2 + b ^ 2 + c ^ 2) := by
   ring
 
-/-- Live Gojo Mode 2 Theorem #8 (`[grind]` Nullstellensatz mod phi^2 - phi - 1):
+/-- Live Holiday Mode 2 Theorem #8 (`[grind]` Nullstellensatz mod phi^2 - phi - 1):
     Exact tight spherical 5-design (degree-4) kurtosis quadrature for the L=6 golden-ratio
     icosahedral lines in R^3 achieving the Delsarte–Goethals–Seidel lower bound C(3+1, 2) = 6! -/
 theorem icosahedron_r3_exact_4design_kurtosis (phi a b c : ℝ) (hphi : phi ^ 2 = phi + 1) :
@@ -108,14 +108,14 @@ theorem icosahedron_r3_exact_4design_kurtosis (phi a b c : ℝ) (hphi : phi ^ 2 
     (6 / 5 : ℝ) * (1 + phi ^ 2) ^ 2 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 := by
   grind
 
-/-- Live Gojo Mode 2 Theorem #9 (`[LDL_SOS]`):
+/-- Live Holiday Mode 2 Theorem #9 (`[LDL_SOS]`):
     Non-negativity of 4-slice variance decomposition around the exact t-design mean. -/
 theorem tdesign_4d_slice_variance_nonneg (e1 e2 e3 e4 m : ℝ) :
     0 ≤ (e1 - m) ^ 2 + (e2 - m) ^ 2 + (e3 - m) ^ 2 + (e4 - m) ^ 2 := by
   nlinarith [sq_nonneg (e1 + (-1 : ℝ) * m), sq_nonneg (e2 + (-1 : ℝ) * m),
              sq_nonneg (e3 + (-1 : ℝ) * m), sq_nonneg (e4 + (-1 : ℝ) * m)]
 
-/-- Live Gojo Mode 2 Theorem #10 (`[general_aesop]`):
+/-- Live Holiday Mode 2 Theorem #10 (`[general_aesop]`):
     Matrix trace additivity for 4x4 Radon covariance operators in R^4. -/
 theorem matrix_trace_add_radon_cov_invariant (A B : Matrix (Fin 4) (Fin 4) ℝ) :
     Matrix.trace (A + B) = Matrix.trace A + Matrix.trace B := by
@@ -125,7 +125,7 @@ theorem matrix_trace_add_radon_cov_invariant (A B : Matrix (Fin 4) (Fin 4) ℝ) 
 -- PART III: Ma–Trudinger–Wang (MTW) 4th-Order Curvature & Monge-Ampère Regularity
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #11 (`[grind]`):
+/-- Live Holiday Mode 2 Theorem #11 (`[grind]`):
     Exact 4th-order MTW Schur-complement eigenvalues for the Relativistic Pseudo-Huber cost
     c(x, y) = (sqrt(1 + g^2 r^2) - 1) / g^2:
       S_A = g^2 / s > 0  (xi, eta perp z)   and   S_B = g^2 / s^3 > 0  (xi || z, eta perp z). -/
@@ -151,7 +151,7 @@ theorem mtw_relativistic_huber_bessel_strict_positivity
   have hdiff : 0 ≤ r ^ 2 - a ^ 2 - b ^ 2 := by linarith
   nlinarith [mul_nonneg (le_of_lt hg2) hdiff]
 
-/-- Live Gojo Mode 2 Theorem #13:
+/-- Live Holiday Mode 2 Theorem #13:
     Exact Log-Cauchy non-MTW Legendre cusp obstruction: for g * r > 1, the radial Hessian
     numerator 1 - g^2 r^2 flips strictly negative while (1 + g^2 r^2)^2 > 0! -/
 theorem mtw_log_cauchy_legendre_cusp_poly (g r : ℝ) (hgr : 1 < g * r) :
@@ -160,8 +160,8 @@ theorem mtw_log_cauchy_legendre_cusp_poly (g r : ℝ) (hgr : 1 < g * r) :
   · nlinarith
   · positivity
 
-/-- Live Gojo Mode 2 Kernel-Verified Disproof (`lean_prover_disproved_counterexample`):
-    Gojo autonomously hunted counterexample `(g = -2, r = -2) -> E = -15 < 0` disproving global
+/-- Live Holiday Mode 2 Kernel-Verified Disproof (`lean_prover_disproved_counterexample`):
+    Holiday autonomously hunted counterexample `(g = -2, r = -2) -> E = -15 < 0` disproving global
     convexity / MTW(0) regularity of the naive Log-Cauchy heavy-tail cost! -/
 theorem ygg_conjecture_disproof_log_cauchy_global : ¬ (∀ (g r : ℝ), 0 ≤ 1 - g ^ 2 * r ^ 2) := by
   intro h
@@ -182,7 +182,7 @@ theorem mtw_power_law_loeper_obstruction (p : ℝ) (hp1 : 1 < p) (hp2 : p ≠ 2)
   rw [hEq, neg_lt_zero]
   exact div_pos (mul_pos hpm2 h2p1) hpm1
 
-/-- Live Gojo Mode 2 Theorem #15 (`[LDL_SOS]`):
+/-- Live Holiday Mode 2 Theorem #15 (`[LDL_SOS]`):
     Monge-Ampère 2x2 SPD Hessian determinant AM-GM bound: 4 det(H) <= (tr H)^2. -/
 theorem monge_ampere_2d_det_am_gm_bound (a b c : ℝ) (_hdet : 0 ≤ a * c - b ^ 2) :
     4 * (a * c - b ^ 2) ≤ (a + c) ^ 2 := by
@@ -210,7 +210,7 @@ theorem monge_ampere_2d_cholesky_minkowski_superadditivity (p1 q1 r1 p2 q2 r2 : 
 -- PART IV: Analytic HasDerivAt Theorems for Warped Radon Pullback & Geodesics
 -- ============================================================================
 
-/-- Live Gojo Mode 2 Theorem #17 (`HasDerivAt` + `fun_prop`):
+/-- Live Holiday Mode 2 Theorem #17 (`HasDerivAt` + `fun_prop`):
     Exact analytic derivative of the inverse heavy-tail Radon warp sinh(g * u). -/
 theorem warped_radon_sinh_inverse_hasDerivAt (g u : ℝ) :
     HasDerivAt (fun x : ℝ => (Real.exp (g * x) - Real.exp (-(g * x))) / 2)
@@ -219,7 +219,7 @@ theorem warped_radon_sinh_inverse_hasDerivAt (g u : ℝ) :
   simp (disch := fun_prop) [deriv_fun_sub]
   ring
 
-/-- Live Gojo Mode 2 Theorem #18 (`HasDerivAt` + `fun_prop`):
+/-- Live Holiday Mode 2 Theorem #18 (`HasDerivAt` + `fun_prop`):
     Exact analytic derivative of the warped Benamou–Brenier pullback metric denominator 1 + g^2 q^2. -/
 theorem warped_radon_metric_denom_hasDerivAt (g q : ℝ) :
     HasDerivAt (fun x : ℝ => 1 + g ^ 2 * x ^ 2) (2 * g ^ 2 * q) q := by
@@ -250,4 +250,4 @@ theorem warped_radon_metric_denom_hasDerivAt (g q : ℝ) :
 #print axioms warped_radon_sinh_inverse_hasDerivAt
 #print axioms warped_radon_metric_denom_hasDerivAt
 
-end GojoRadonOTMongeAmpere
+end HolidayRadonOTMongeAmpereMathlib

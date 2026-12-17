@@ -23,11 +23,11 @@ Round 1 established balanced 2-marginal 4D 24-cell Radon-OT and MTW curvature re
 
 ---
 
-## 2. Gojo (`local Gojo engine`) Autonomous Discovery Provenance
+## 2. Holiday (`local Holiday engine`) Autonomous Discovery Provenance
 
-Backed LIVE by `verification/src/bin/wfr_e8_barycenter_oracle.rs` (`rustc -O`), archived in `verification/src/bin/gojo_wfr_e8_results.json` (`tokens_seen_by_core == 0`):
+Backed LIVE by `verification/src/bin/wfr_e8_barycenter_oracle.rs` (`rustc -O`), archived in `verification/src/bin/holiday_wfr_e8_results.json` (`tokens_seen_by_core == 0`):
 
-| Gojo Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
+| Holiday Endpoint | Experiment / Input | Autonomous Discovery & Quantitative Result |
 |---|---|---|
 | `POST /v2/unified/epistemic` (`d_in = 3`) | Blind 3D WFR cutoff surface `[d/\delta, m_{\text{ratio}}, \alpha] \mapsto W_2^2/\mathrm{WFR}^2$ (5 rounds) | Identified `NonSmoothCusp` + `RationalConservation` (`mse = 2.14e-13`, 4–7 refutations/round) across the exact $\pi\delta/2$ transport-to-teleportation barrier |
 | `POST /v2/unified/epistemic` (`d_in = 2`) | Blind 2D 8D $E_8$ variance collapse `[\alpha, \log_{10}\kappa] \mapsto \log_{10}(\mathrm{Var}_{\mathrm{MC120}}/\mathrm{Var}_{E_8})` (4 rounds) | Converged on `SmoothMolt` (`mse = 1.55e-12`), exploring up to **`574.8×` variance collapse vs MC-120** and **`67.2×` vs tiled $2\times 4\text{D}$ 24-cell** |
@@ -44,16 +44,16 @@ Backed LIVE by `verification/src/bin/wfr_e8_barycenter_oracle.rs` (`rustc -O`), 
 
 Both suites compile with **exit code 0, `0 sorry`, `0 admit`, `0 native_decide`, `0 warnings`**, and clean `#print axioms`:
 
-1. **Mathlib4 Master Suite** (`lean/GojoWfrE8BarycenterMaster.lean`, verified via `lake env lean`):
-   - **17 verified declarations** (`13` live Gojo Mode 2 + `1` Gojo kernel disproof + `3` companions):
-     - WFR cone Hellinger lower bound, Fisher–Rao cutoff upper bound, trigonometric Hellinger-vs-transport decomposition, exact $\cos(\pi/2) = 0$ teleportation reduction, short-range balanced $W_2$ bound, cone geodesic Law of Cosines, analytic `HasDerivAt` for quadratic cone mass evolution, 17-variable 2×2 unbalanced Kantorovich–WFR weak duality, ghost-transport excess & Gojo disproof `ygg_conjecture_disproof_balanced_w2_teleport`
+1. **Mathlib4 Master Suite** (`lean/HolidayWfrE8BarycenterMaster.lean`, verified via `lake env lean`):
+   - **17 verified declarations** (`13` live Holiday Mode 2 + `1` Holiday kernel disproof + `3` companions):
+     - WFR cone Hellinger lower bound, Fisher–Rao cutoff upper bound, trigonometric Hellinger-vs-transport decomposition, exact $\cos(\pi/2) = 0$ teleportation reduction, short-range balanced $W_2$ bound, cone geodesic Law of Cosines, analytic `HasDerivAt` for quadratic cone mass evolution, 17-variable 2×2 unbalanced Kantorovich–WFR weak duality, ghost-transport excess & Holiday disproof `ygg_conjecture_disproof_balanced_w2_teleport`
      - Exact $K=3$ & $K=4$ multi-marginal 1D Radon-Barycenter Fréchet optimality, WFR cone-barycenter mass subadditivity (Jensen on $\mathbb{R}^2$)
      - Full 56-line 8-variable Type-I $D_8$ 2-design isotropy, $E_8$ pair quartic & sextic identities, combined $E_8$ spherical 7-design closure across degrees 2, 4, AND 6, and exact $S^7$ moment normalization constants (`15/120 = 1/8`, `(9/2)/120 = 3/80`, `(15/8)/120 = 15/960`).
 2. **Standalone Zero-Mathlib Suite** (`lean/HolidayWfrE8BarycenterVerified.lean`, verified via Lean `v4.37.0`):
-   - **16 standalone theorems + 3 verbatim live Gojo Mode 1 SOS certificates = 19 verified declarations**, including:
-     - `gojo_sos_cert_e8_wfr_cone_coupled_10x10` (**`dim = 10`**, `scale_m = 3391538497691791731612368040`, `err = 0.0`)
-     - `gojo_sos_cert_e8_7design_cov_stability_8x8` (**`dim = 8`**, `scale_m = 53412323205339472540320`, `err = 0.0`)
-     - `gojo_sos_cert_wfr_multimarginal_barycenter_6x6` (**`dim = 6`**, `scale_m = 529202205840`, `err = 0.0`).
+   - **16 standalone theorems + 3 verbatim live Holiday Mode 1 SOS certificates = 19 verified declarations**, including:
+     - `holiday_sos_cert_e8_wfr_cone_coupled_10x10` (**`dim = 10`**, `scale_m = 3391538497691791731612368040`, `err = 0.0`)
+     - `holiday_sos_cert_e8_7design_cov_stability_8x8` (**`dim = 8`**, `scale_m = 53412323205339472540320`, `err = 0.0`)
+     - `holiday_sos_cert_wfr_multimarginal_barycenter_6x6` (**`dim = 6`**, `scale_m = 529202205840`, `err = 0.0`).
 
 ---
 
@@ -67,7 +67,7 @@ Compiled under `rustc --edition 2021 -O --test` with `#![deny(warnings)]`: **3/3
 |---|---:|---:|---:|---|
 | Random Monte Carlo SW | `120` | `7.47%` | `137.3×` worse than $E_8$ | Monte Carlo noise |
 | Tiled $2 \times 4\text{D}$ 24-Cell | `24` | `3.18%` | `24.9×` worse than $E_8$ | Misses cross-4D correlations |
-| **Gojo Zero-Mul 8D $E_8$ 7-Design** | **`120`** | **`0.64%`** | **`1.0×` (`0.339 ms`)** | `e2 = 0.00e0`, `e4 = 2.66e-15`, `e6 = 0.00e0` |
+| **Holiday Zero-Mul 8D $E_8$ 7-Design** | **`120`** | **`0.64%`** | **`1.0×` (`0.339 ms`)** | `e2 = 0.00e0`, `e4 = 2.66e-15`, `e6 = 0.00e0` |
 
 ### 4.2 Unbalanced $K=4$ Disocclusion Barycenter & 8D Multi-Head KV Barycenter
 
@@ -75,7 +75,7 @@ Compiled under `rustc --edition 2021 -O --test` with `#![deny(warnings)]`: **3/3
 |---|---|---:|---:|
 | **$K=4$ Unbalanced Disocclusion** (moving fg + sudden $+0.65$ flash at $x=5.0$) | Naive Linear Blending | `L2 = 1.0484` | 4 blurry ghost copies |
 | **$K=4$ Unbalanced Disocclusion** | Balanced $W_2$ Barycenter | `L2 = 1.0747` | **`0.5228` phantom corridor mass!** |
-| **$K=4$ Unbalanced Disocclusion** | **Gojo Cone-Lifted WFR Barycenter** | **`L2 = 0.1529` (`6.86×` / `7.03×` lower)** | **`0.000000` phantom corridor mass!** |
+| **$K=4$ Unbalanced Disocclusion** | **Holiday Cone-Lifted WFR Barycenter** | **`L2 = 0.1529` (`6.86×` / `7.03×` lower)** | **`0.000000` phantom corridor mass!** |
 | **$K=4$ 8D Multi-Head KV Merging** ($N=64, \alpha=2.8, \kappa=25$) | Naive Pointwise Linear Mean | `SW2 = 9.2123` | `8×8 Cov Err = 0.6831` (4× variance collapse) |
-| **$K=4$ 8D Multi-Head KV Merging** | **Gojo $E_8$ 7-Design Multi-Marginal Barycenter** | **`SW2 = 6.6366`** | **`8×8 Cov Err = 0.3087` (`2.21×` lower)** |
+| **$K=4$ 8D Multi-Head KV Merging** | **Holiday $E_8$ 7-Design Multi-Marginal Barycenter** | **`SW2 = 6.6366`** | **`8×8 Cov Err = 0.3087` (`2.21×` lower)** |
 | **Honest Balanced Control** (equal mass, $d=0.05 \ll \delta=1.0$) | WFR Cone vs Balanced $W_2^2$ | Rel. Err = **`2.083e-4`** (`0.02%`) | Exact balanced recovery confirmed |

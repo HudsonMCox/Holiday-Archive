@@ -1,5 +1,5 @@
 {
-  "server": "local Gojo engine",
+  "server": "local Holiday engine",
   "topic": "Chordal-Clique Sparse Lasserre SOS, DSOS/SDSOS & Certified Control-Barrier / Neural-Lipschitz Positivstellensatz",
   "strictly_zero_twistor": true,
   "epistemic_4d": {
@@ -950,37 +950,37 @@
         "name": "dsos_gershgorin_2x2_pos_coupling",
         "conjecture": "theorem dsos_gershgorin_2x2_pos_coupling (a b c x y : \u211d) (hb : 0 \u2264 b) (ha : b \u2264 a) (hc : b \u2264 c) : 0 \u2264 a * x^2 + 2 * b * x * y + c * y^2",
         "verified": false,
-        "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))"
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 31 Holiday zero-LLM full-library candidates (ygg_evals=1, holiday_dec=1))"
       },
       {
         "name": "dsos_gershgorin_2x2_neg_coupling",
         "conjecture": "theorem dsos_gershgorin_2x2_neg_coupling (a b c x y : \u211d) (hb : b \u2264 0) (ha : -b \u2264 a) (hc : -b \u2264 c) : 0 \u2264 a * x^2 + 2 * b * x * y + c * y^2",
         "verified": false,
-        "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Gojo zero-LLM full-library candidates (ygg_evals=4, gojo_dec=2))"
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Holiday zero-LLM full-library candidates (ygg_evals=4, holiday_dec=2))"
       },
       {
         "name": "sdsos_2x2_completion_identity",
         "conjecture": "theorem sdsos_2x2_completion_identity (a b c x y : \u211d) : a * (a * x^2 + 2 * b * x * y + c * y^2) = (a * x + b * y)^2 + (a * c - b^2) * y^2",
         "verified": true,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+        "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
       },
       {
         "name": "sdsos_2x2_scaled_psd_sufficiency",
         "conjecture": "theorem sdsos_2x2_scaled_psd_sufficiency (a b c x y : \u211d) (hdet : b^2 \u2264 a * c) : 0 \u2264 a * (a * x^2 + 2 * b * x * y + c * y^2)",
         "verified": false,
-        "verifier_note": "lean4_zero_llm_unverified (exhausted 61 Gojo zero-LLM full-library candidates (ygg_evals=4, gojo_dec=2))"
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 61 Holiday zero-LLM full-library candidates (ygg_evals=4, holiday_dec=2))"
       },
       {
         "name": "chordal_two_clique_overlap_positivity",
         "conjecture": "theorem chordal_two_clique_overlap_positivity (a1 b1 c1 a2 b2 c2 x y z : \u211d) (h1 : 0 \u2264 a1 * x^2 + 2 * b1 * x * y + c1 * y^2) (h2 : 0 \u2264 a2 * y^2 + 2 * b2 * y * z + c2 * z^2) : 0 \u2264 a1 * x^2 + 2 * b1 * x * y + (c1 + a2) * y^2 + 2 * b2 * y * z + c2 * z^2",
         "verified": true,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+        "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
       },
       {
         "name": "dsos_gershgorin_2x2_exact_sos_identity",
         "conjecture": "theorem dsos_gershgorin_2x2_exact_sos_identity (a b c x y : \u211d) : a * x^2 + 2 * b * x * y + c * y^2 = (a - b) * x^2 + (c - b) * y^2 + b * (x + y)^2",
         "verified": true,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+        "verifier_note": "lean_prover_holiday_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
       }
     ],
     "n_proved": 15,

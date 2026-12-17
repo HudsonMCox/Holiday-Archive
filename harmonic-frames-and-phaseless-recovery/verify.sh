@@ -16,6 +16,8 @@ LEAN_FILES=(
   "lean/HarmonicFramesPhaseless/BispectrumMraStandalone.lean"
   "lean/HarmonicFramesPhaseless/LorentzianSparsifierMathlib.lean"
   "lean/HarmonicFramesPhaseless/LorentzianSparsifierStandalone.lean"
+  "lean/HarmonicFramesPhaseless/DppSubmodularMathlib.lean"
+  "lean/HarmonicFramesPhaseless/DppSubmodularStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -41,14 +43,15 @@ print(f"PASS: zero sorry / admit / native_decide / custom axioms across all {len
 PY
 
 echo "=== 2. Verifying standalone Zero-Mathlib Lean 4 modules ==="
-LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo /Users/mainserver/.elan/bin/lean)}"
+LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo "$HOME/.elan/bin/lean")}"
 if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/HarmonicFramesPhaseless/HarmonicETFStandalone.lean"
   "$LEAN_BIN" "lean/HarmonicFramesPhaseless/FusionSubspaceFrameStandalone.lean"
   "$LEAN_BIN" "lean/HarmonicFramesPhaseless/PhaseRetrievalStandalone.lean"
   "$LEAN_BIN" "lean/HarmonicFramesPhaseless/BispectrumMraStandalone.lean"
   "$LEAN_BIN" "lean/HarmonicFramesPhaseless/LorentzianSparsifierStandalone.lean"
-  echo "PASS: all 5 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/HarmonicFramesPhaseless/DppSubmodularStandalone.lean"
+  echo "PASS: all 6 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -64,7 +67,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/harmonic_frames_and_phaseless_recovery_target
-  echo "PASS: All 5 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 6 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
