@@ -1,0 +1,91 @@
+{
+  "module": "NestedScaleDecomposition.lean",
+  "mechanism": "Type-2B opposite-side source + x_t-emptiness anti-shielding + pure-W3 split dominance (surv2<=w3, t2b<=w3) + half-W2 dual-channel tightening",
+  "adaptive_discovery": {
+    "winning_family": "NonSmoothCusp",
+    "mse": 0.000372534609,
+    "refutations": 0,
+    "lean_verified": true
+  },
+  "sos_certificates": [
+    {
+      "name": "nested_scale_coercivity_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 194121908442,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "dual_channel_separation_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 71542349268,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "t2b_left_source_exceeds_xt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_right_source_below_xt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "xt_empty_blocker_exceeds_shield_ceiling",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "split_w3_dominance_sum",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "pure_w3_phi2_row_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "pure_w3_phi2_greedy_20x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "pure_w3_tight_slack3_greedy_17x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "half_w2_dual_channel_row_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "half_w2_dual_channel_greedy_15x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_w2_only_t2b_crowding",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_w3_only_esc_zero_slack",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_span_only_cuts_plus_w2",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}
