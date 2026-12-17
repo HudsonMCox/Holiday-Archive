@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 32 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 34 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 16 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 17 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -51,6 +51,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── CramerRaoFisherStandalone.lean
 │   │   ├── GaussMarkovBlueGlsMathlib.lean
 │   │   ├── GaussMarkovBlueGlsStandalone.lean
+│   │   ├── ShannonAwgnCapacityMathlib.lean
+│   │   ├── ShannonAwgnCapacityStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -72,6 +74,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── fenchel_legendre_conjugate_verifier.rs
 │   │       ├── cramer_rao_fisher_verifier.rs
 │   │       ├── gauss_markov_blue_gls_verifier.rs
+│   │       ├── shannon_awgn_capacity_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -89,6 +92,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── fenchel_legendre_conjugate_audit.json
 │   │       ├── cramer_rao_fisher_audit.json
 │   │       ├── gauss_markov_blue_gls_audit.json
+│   │       ├── shannon_awgn_capacity_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -106,11 +110,12 @@ optimal-transport-and-information-geometry/
 │   ├── FENCHEL_LEGENDRE_CONJUGATE_SPEC.md
 │   ├── CRAMER_RAO_FISHER_SPEC.md
 │   ├── GAUSS_MARKOV_BLUE_GLS_SPEC.md
+│   ├── SHANNON_AWGN_CAPACITY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (257 Mathlib4 + 344 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (272 Mathlib4 + 365 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -130,6 +135,7 @@ optimal-transport-and-information-geometry/
 | [`FenchelLegendreConjugateMathlib.lean`](lean/OptimalTransportInfoGeom/FenchelLegendreConjugateMathlib.lean) + [`FenchelLegendreConjugateStandalone.lean`](lean/OptimalTransportInfoGeom/FenchelLegendreConjugateStandalone.lean) | 16 Mathlib4 / 21 Standalone | Legendre–Fenchel convex conjugate & Fenchel–Young inequality (`0/600` viol across $x^2/2, x^4/4, e^x$; Fenchel–Moreau $f^{*\ast} = f$ to `1.80e-5`), honest non-convex double-well $(x^2 - 1)^2$ wall (`f(0) = 1.0` vs convex hull `f**(0) = 0.0`, hull err `3.55e-15`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CramerRaoFisherMathlib.lean`](lean/OptimalTransportInfoGeom/CramerRaoFisherMathlib.lean) + [`CramerRaoFisherStandalone.lean`](lean/OptimalTransportInfoGeom/CramerRaoFisherStandalone.lean) | 15 Mathlib4 / 21 Standalone | Cramér–Rao Lower Bound & Fisher information (Gaussian $n=25, \sigma^2=4$: `CRLB = 0.16`, `MVUE_err = 0.000e0`, `0/50` unbiased viol; Bernoulli 20k MC `1.2451x` vs `1.25x`), honest biased shrinkage `0.5 * X_bar` wall (`Var = 0.04 < 0.16`, yet `MSE = 2.29 = 14.31x` worse at $\mu = 3$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GaussMarkovBlueGlsMathlib.lean`](lean/OptimalTransportInfoGeom/GaussMarkovBlueGlsMathlib.lean) + [`GaussMarkovBlueGlsStandalone.lean`](lean/OptimalTransportInfoGeom/GaussMarkovBlueGlsStandalone.lean) | 14 Mathlib4 / 21 Standalone | Gauss–Markov BLUE optimality (`0/100` PSD violations of $\mathrm{Cov}(C) - \mathrm{Cov}(\mathrm{OLS}) = D D^\top$, `max_id_err = 1.55e-15`), Aitken GLS `48.80x` sharper than OLS under `200x` heteroscedasticity, honest collinear design singularity wall (`|det(X^T X)| = 9.10e-13`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ShannonAwgnCapacityMathlib.lean`](lean/OptimalTransportInfoGeom/ShannonAwgnCapacityMathlib.lean) + [`ShannonAwgnCapacityStandalone.lean`](lean/OptimalTransportInfoGeom/ShannonAwgnCapacityStandalone.lean) | 15 Mathlib4 / 21 Standalone | Shannon AWGN capacity ($C(3)=1, C(15)=2, C(63)=3$; ultimate $E_b/N_0 = \ln 2 = -1.5917\text{ dB}$, lim err `2.35e-8`) & Gaussian max-entropy (`0/20` viol, `+0.2546` bits over Uniform, `+0.1044` over Laplace), honest Fano converse wall ($R = 2 > C = 1 \implies P_e \ge 0.500000$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -159,6 +165,7 @@ lean lean/OptimalTransportInfoGeom/PinskerKlDpiStandalone.lean
 lean lean/OptimalTransportInfoGeom/FenchelLegendreConjugateStandalone.lean
 lean lean/OptimalTransportInfoGeom/CramerRaoFisherStandalone.lean
 lean lean/OptimalTransportInfoGeom/GaussMarkovBlueGlsStandalone.lean
+lean lean/OptimalTransportInfoGeom/ShannonAwgnCapacityStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
