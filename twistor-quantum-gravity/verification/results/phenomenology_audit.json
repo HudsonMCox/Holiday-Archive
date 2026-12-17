@@ -1,0 +1,36 @@
+{
+  "linear_qec_code": {"name": "[12, 6, 3]", "hash": "0xb7ede5e8b815b887", "parity_rows": [21, 31, 61, 25, 35, 18], "d_min": 3, "num_w3": 1},
+  "window1_gw_fisher": {
+    "lvk_gwtc3": {"snr_tot": 14.0209, "snr_biref": 0.4036, "snr_echo": 0.3434, "snr_mem": 0.0426, "consistent_with_gwtc3": true},
+    "ce_pre_twistor_450hz": {"snr_tot": 166.9277, "snr_biref": 7.1691, "snr_echo": 2.3660, "snr_mem": 1.0151, "snr_comb": 7.6173, "alpha_min_snr8": 0.008933, "r_echo_min_snr8": 0.16958, "fisher_det": 1.858741e9},
+    "ce_twistor_opt_160hz": {"snr_tot": 500.5706, "snr_biref": 6.5351, "snr_echo": 13.2611, "snr_mem": 1.3056, "snr_comb": 14.8415, "alpha_min_snr8": 0.009852, "r_echo_min_snr8": 0.03028, "fisher_det": 7.942941e10},
+    "lisa_12mhz": {"snr_tot": 4811.5298, "snr_biref": 278.8792, "snr_echo": 104.6063, "snr_mem": 19.4618, "snr_comb": 298.4877, "alpha_min_snr8": 0.000230, "r_echo_min_snr8": 0.00384, "fisher_det": 2.012784e18}
+  },
+  "three_way_benchmark": {
+    "window1_gw_extraction": {
+      "arm_a_unfiltered": {"roc_auc": 0.75361, "eff_snr": 0.8282},
+      "arm_b_pre_twistor": {"roc_auc": 0.94768, "eff_snr": 2.2635, "ber_uncoded": 0.035867},
+      "arm_c_twistor_linear_qec_ecc": {"roc_auc": 0.98805, "eff_snr": 4.2324, "ber_linear_qec": 0.030533, "ber_reduction_factor": 1.1747, "snr_gain_vs_b": 1.8698, "snr_gain_vs_a": 5.1105}
+    },
+    "window2_bmv": {
+      "classical_ceiling": 1.0,
+      "arm_a_naive": {"w_bmv": 0.04513, "roc_auc": 0.03998},
+      "arm_b_pre_twistor": {"w_bmv": 1.14071, "roc_auc": 0.60820},
+      "arm_c_twistor_opt_ecc": {"w_bmv": 1.84694, "roc_auc": 0.98776}
+    },
+    "window3_cosmo_trispectrum": {
+      "arm_a_parity_even": {"roc_auc": 0.62256, "snr": 0.4292},
+      "arm_b_pre_twistor_sign": {"roc_auc": 0.87862, "snr": 1.6542},
+      "arm_c_twistor_matched_filter": {"roc_auc": 1.00000, "snr": 8.3836, "snr_gain_vs_b": 5.0682}
+    },
+    "window4_grb090510_empirical_survival": {
+      "dt_naive_n1_s": 1.174771,
+      "dt_fermi_bound_s": 0.154575,
+      "dt_twistor_n1_s": 0.000000,
+      "dt_twistor_n2_s": 6.591318e-18,
+      "arm_a_survival_pct": 0.0,
+      "arm_b_survival_pct": 100.0,
+      "arm_c_survival_pct": 100.0
+    }
+  }
+}
