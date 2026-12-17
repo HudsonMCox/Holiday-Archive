@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 22 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 11 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -39,6 +39,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── EllipticCurveHasseStandalone.lean
 │   │   ├── RamanujanPaleyExpanderMathlib.lean
 │   │   ├── RamanujanPaleyExpanderStandalone.lean
+│   │   ├── ArikanPolarCodingMathlib.lean
+│   │   ├── ArikanPolarCodingStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -54,6 +56,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── symbolic_rll_entropy_verifier.rs
 │   │       ├── elliptic_curve_hasse_verifier.rs
 │   │       ├── ramanujan_paley_expander_verifier.rs
+│   │       ├── arikan_polar_coding_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -65,6 +68,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── symbolic_rll_entropy_audit.json
 │   │       ├── elliptic_curve_hasse_audit.json
 │   │       ├── ramanujan_paley_expander_audit.json
+│   │       ├── arikan_polar_coding_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -76,11 +80,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── SYMBOLIC_RLL_ENTROPY_SPEC.md
 │   ├── ELLIPTIC_CURVE_HASSE_SPEC.md
 │   ├── RAMANUJAN_PALEY_EXPANDER_SPEC.md
+│   ├── ARIKAN_POLAR_CODING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (191 Mathlib4 + 238 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (205 Mathlib4 + 259 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -94,6 +99,7 @@ sheaf-cohomology-and-homological-coding/
 | [`SymbolicRllEntropyMathlib.lean`](lean/SheafHomologicalCoding/SymbolicRllEntropyMathlib.lean) + [`SymbolicRllEntropyStandalone.lean`](lean/SheafHomologicalCoding/SymbolicRllEntropyStandalone.lean) | 15 Mathlib4 / 23 Standalone | Symbolic Dynamics, Perron–Frobenius topological entropy ($\phi$ err `2.220e-16`), exact Shannon–Parry maximal-entropy Markov measure matching $h_{\mathrm{top}} = 0.694242$ bits to `1.110e-16` vs suboptimal uniform (`0.666667`), industrial `(1,3)`/`(2,7)`-RLL ACH capacity & `R=2/3` impossibility wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`EllipticCurveHasseMathlib.lean`](lean/SheafHomologicalCoding/EllipticCurveHasseMathlib.lean) + [`EllipticCurveHasseStandalone.lean`](lean/SheafHomologicalCoding/EllipticCurveHasseStandalone.lean) | 15 Mathlib4 / 23 Standalone | Elliptic curve group law $E(\mathbb{F}_p)$ & Hasse–Weil theorem (`46,656` exhaustive triples on $E(\mathbb{F}_{29})$ with `0` associativity/commutativity violations; `0` Hasse–Weil violations across `secp256k1` family $p=31..509$; honest singular cuspidal $\Delta=0$ wall), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RamanujanPaleyExpanderMathlib.lean`](lean/SheafHomologicalCoding/RamanujanPaleyExpanderMathlib.lean) + [`RamanujanPaleyExpanderStandalone.lean`](lean/SheafHomologicalCoding/RamanujanPaleyExpanderStandalone.lean) | 13 Mathlib4 / 23 Standalone | Paley Ramanujan expander $P(29)$ ($d=14$, exact $\lambda = (1+\sqrt{29})/2 = 3.192582$, `err = 1.33e-15` strictly below $2\sqrt{13} = 7.2111$), `0/144` Expander Mixing Lemma violations (`max ratio = 0.3727`), honest barbell bottleneck wall (`80.8x` worse spectral gap), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ArikanPolarCodingMathlib.lean`](lean/SheafHomologicalCoding/ArikanPolarCodingMathlib.lean) + [`ArikanPolarCodingStandalone.lean`](lean/SheafHomologicalCoding/ArikanPolarCodingStandalone.lean) | 14 Mathlib4 / 21 Standalone | Arikan BEC($0.40$) channel polarization ($N=1024$: `1.11e-16` martingale capacity conservation, `628/1024` polarized subchannels), `3.12x` higher throughput than repetition coding at $P_e \le 10^{-3}$ (`0.3906` vs `0.1250`), honest Shannon converse wall ($R=0.70 > C=0.60$, Bhattacharyya sum `102.07`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -117,6 +123,7 @@ lean lean/SheafHomologicalCoding/StabilizerCliffordQecStandalone.lean
 lean lean/SheafHomologicalCoding/SymbolicRllEntropyStandalone.lean
 lean lean/SheafHomologicalCoding/EllipticCurveHasseStandalone.lean
 lean lean/SheafHomologicalCoding/RamanujanPaleyExpanderStandalone.lean
+lean lean/SheafHomologicalCoding/ArikanPolarCodingStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

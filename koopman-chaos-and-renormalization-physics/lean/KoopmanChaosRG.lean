@@ -8,3 +8,5 @@ import KoopmanChaosRG.Euler2DArakawaCascadeMathlib
 import KoopmanChaosRG.Euler2DArakawaCascadeStandalone
 import KoopmanChaosRG.BoseEinsteinCondensateMathlib
 import KoopmanChaosRG.BoseEinsteinCondensateStandalone
+import KoopmanChaosRG.WeylErgodicQmcMathlib
+import KoopmanChaosRG.WeylErgodicQmcStandalone
