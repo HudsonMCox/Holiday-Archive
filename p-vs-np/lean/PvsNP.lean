@@ -27,6 +27,7 @@ import PvsNP.Front2_NEXPvsTC0.Round6_ServedioDepth3
 import PvsNP.Front2_NEXPvsTC0.Round7_DepthDGhrFrontier
 import PvsNP.Front2_NEXPvsTC0.Round8_Layer2GhrResolvent
 import PvsNP.Front2_NEXPvsTC0.Round9_BilinearCappGhr3
+import PvsNP.Front2_NEXPvsTC0.Round10_MultiChannelBilinearTC03
 import PvsNP.Front3_CircuitBarrier.Round1_NonAdditiveDAG
 import PvsNP.Front3_CircuitBarrier.Round2_AdversarialMCAI
 import PvsNP.Front3_CircuitBarrier.Round3_ExpCapacityLaw

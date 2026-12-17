@@ -1,0 +1,897 @@
+{
+  "timestamp": "2026-12-17T12:21:53",
+  "health": {
+    "ok": true,
+    "ultron_vault_loaded": false,
+    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
+    "sentinel_constitution_intact": true,
+    "sentinel_ledger_valid": true,
+    "vault_skills": 0,
+    "vault_signatures": 68,
+    "multiturn_turns": 0,
+    "multiturn_ram_kb": 5.32
+  },
+  "stage2_seed_points": [
+    {
+      "n": 8,
+      "d2": 2,
+      "mode": "mc_anticorr",
+      "mu_true": 0.316406,
+      "true_svd99": 0.78125,
+      "r_joint_frac": 0.40625,
+      "r_reuse_ratio": 0.5,
+      "indep_err": 0.093212,
+      "m1_cov_err": 0.017935,
+      "m1_ops_brute": 0.365885,
+      "m2_fmm_err": 0.011719,
+      "m2_ops_brute": 0.135417,
+      "cov_max_diff": 7.105e-15
+    },
+    {
+      "n": 8,
+      "d2": 3,
+      "mode": "mc_anticorr",
+      "mu_true": 0.576172,
+      "true_svd99": 0.75,
+      "r_joint_frac": 0.59375,
+      "r_reuse_ratio": 0.395833,
+      "indep_err": 0.016888,
+      "m1_cov_err": 0.020475,
+      "m1_ops_brute": 0.796875,
+      "m2_fmm_err": 0.048828,
+      "m2_ops_brute": 0.222656,
+      "cov_max_diff": 7.105e-15
+    },
+    {
+      "n": 8,
+      "d2": 4,
+      "mode": "mc_anticorr",
+      "mu_true": 0.490234,
+      "true_svd99": 0.75,
+      "r_joint_frac": 0.65625,
+      "r_reuse_ratio": 0.350446,
+      "indep_err": 0.191242,
+      "m1_cov_err": 0.042291,
+      "m1_ops_brute": 0.929688,
+      "m2_fmm_err": 0.041016,
+      "m2_ops_brute": 0.2625,
+      "cov_max_diff": 1.066e-14
+    },
+    {
+      "n": 10,
+      "d2": 2,
+      "mode": "mc_anticorr",
+      "mu_true": 0.312988,
+      "true_svd99": 0.765625,
+      "r_joint_frac": 0.34375,
+      "r_reuse_ratio": 0.5,
+      "indep_err": 0.090659,
+      "m1_cov_err": 0.020458,
+      "m1_ops_brute": 0.404167,
+      "m2_fmm_err": 0.025879,
+      "m2_ops_brute": 0.1375,
+      "cov_max_diff": 1.066e-14
+    },
+    {
+      "n": 10,
+      "d2": 4,
+      "mode": "mc_anticorr",
+      "mu_true": 0.329102,
+      "true_svd99": 0.765625,
+      "r_joint_frac": 0.4375,
+      "r_reuse_ratio": 0.325543,
+      "indep_err": 0.14569,
+      "m1_cov_err": 0.00354,
+      "m1_ops_brute": 0.753125,
+      "m2_fmm_err": 0.001953,
+      "m2_ops_brute": 0.21,
+      "cov_max_diff": 2.842e-14
+    },
+    {
+      "n": 12,
+      "d2": 2,
+      "mode": "mc_anticorr",
+      "mu_true": 0.0,
+      "true_svd99": 0.0,
+      "r_joint_frac": 0.328125,
+      "r_reuse_ratio": 0.5,
+      "indep_err": 0.222233,
+      "m1_cov_err": 0.0,
+      "m1_ops_brute": 0.604167,
+      "m2_fmm_err": 0.0,
+      "m2_ops_brute": 0.145833,
+      "cov_max_diff": 2.487e-14
+    },
+    {
+      "n": 12,
+      "d2": 3,
+      "mode": "mc_anticorr",
+      "mu_true": 0.336426,
+      "true_svd99": 0.742188,
+      "r_joint_frac": 0.421875,
+      "r_reuse_ratio": 0.384211,
+      "indep_err": 0.071725,
+      "m1_cov_err": 0.011788,
+      "m1_ops_brute": 1.108236,
+      "m2_fmm_err": 0.013428,
+      "m2_ops_brute": 0.210938,
+      "cov_max_diff": 2.842e-14
+    },
+    {
+      "n": 12,
+      "d2": 4,
+      "mode": "mc_anticorr",
+      "mu_true": 0.228149,
+      "true_svd99": 0.742188,
+      "r_joint_frac": 0.414062,
+      "r_reuse_ratio": 0.302083,
+      "indep_err": 0.07087,
+      "m1_cov_err": 0.011858,
+      "m1_ops_brute": 1.308984,
+      "m2_fmm_err": 0.017944,
+      "m2_ops_brute": 0.220833,
+      "cov_max_diff": 2.842e-14
+    },
+    {
+      "n": 14,
+      "d2": 2,
+      "mode": "mc_anticorr",
+      "mu_true": 0.0,
+      "true_svd99": 0.0,
+      "r_joint_frac": 0.28125,
+      "r_reuse_ratio": 0.49359,
+      "indep_err": 0.222233,
+      "m1_cov_err": 0.0,
+      "m1_ops_brute": 0.76051,
+      "m2_fmm_err": 0.0,
+      "m2_ops_brute": 0.133929,
+      "cov_max_diff": 7.816e-14
+    },
+    {
+      "n": 14,
+      "d2": 4,
+      "mode": "mc_anticorr",
+      "mu_true": 0.105469,
+      "true_svd99": 0.753906,
+      "r_joint_frac": 0.351562,
+      "r_reuse_ratio": 0.28213,
+      "indep_err": 0.079383,
+      "m1_cov_err": 0.006466,
+      "m1_ops_brute": 1.793583,
+      "m2_fmm_err": 0.003174,
+      "m2_ops_brute": 0.200893,
+      "cov_max_diff": 1.208e-13
+    }
+  ],
+  "stage2_epistemic_loop": [
+    {
+      "round": 1,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 26,
+        "winning_family": "RationalConservation",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 2,
+        "observed_train_mse": 1.31113449e-05,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.157565051,
+        "lean_verified": false,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            14.0,
+            4.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 14,
+        "d2": 4,
+        "mode": "mc_anticorr",
+        "mu_true": 0.114197,
+        "true_svd99": 0.746094,
+        "r_joint_frac": 0.367188,
+        "r_reuse_ratio": 0.278117,
+        "indep_err": 0.06996,
+        "m1_cov_err": 0.011729,
+        "m1_ops_brute": 2.050781,
+        "m2_fmm_err": 0.010193,
+        "m2_ops_brute": 0.209821,
+        "cov_max_diff": 1.883e-13
+      }
+    },
+    {
+      "round": 2,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 27,
+        "winning_family": "SmoothMolt",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 4,
+        "observed_train_mse": 9.81034258e-07,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.0952704319,
+        "lean_verified": false,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            10.0,
+            4.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 10,
+        "d2": 4,
+        "mode": "mc_anticorr",
+        "mu_true": 0.327148,
+        "true_svd99": 0.75,
+        "r_joint_frac": 0.453125,
+        "r_reuse_ratio": 0.292279,
+        "indep_err": 0.142137,
+        "m1_cov_err": 0.004885,
+        "m1_ops_brute": 0.99,
+        "m2_fmm_err": 0.005859,
+        "m2_ops_brute": 0.2175,
+        "cov_max_diff": 7.105e-15
+      }
+    },
+    {
+      "round": 3,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 28,
+        "winning_family": "RationalConservation",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 3,
+        "observed_train_mse": 3.41350025e-06,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.0957065972,
+        "lean_verified": true,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            10.0,
+            4.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 10,
+        "d2": 4,
+        "mode": "mc_anticorr",
+        "mu_true": 0.335938,
+        "true_svd99": 0.765625,
+        "r_joint_frac": 0.46875,
+        "r_reuse_ratio": 0.32971,
+        "indep_err": 0.153051,
+        "m1_cov_err": 0.009419,
+        "m1_ops_brute": 0.837812,
+        "m2_fmm_err": 0.037109,
+        "m2_ops_brute": 0.225,
+        "cov_max_diff": 5.329e-14
+      }
+    },
+    {
+      "round": 4,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 29,
+        "winning_family": "RationalConservation",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 3,
+        "observed_train_mse": 3.26326232e-05,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.0967177206,
+        "lean_verified": true,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            14.0,
+            4.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 14,
+        "d2": 4,
+        "mode": "mc_anticorr",
+        "mu_true": 0.116089,
+        "true_svd99": 0.746094,
+        "r_joint_frac": 0.332031,
+        "r_reuse_ratio": 0.287107,
+        "indep_err": 0.065911,
+        "m1_cov_err": 0.00737,
+        "m1_ops_brute": 1.544866,
+        "m2_fmm_err": 0.003296,
+        "m2_ops_brute": 0.189732,
+        "cov_max_diff": 8.882e-14
+      }
+    },
+    {
+      "round": 5,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 30,
+        "winning_family": "RationalConservation",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 4,
+        "observed_train_mse": 2.56680376e-10,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.129995304,
+        "lean_verified": true,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            10.0,
+            4.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 10,
+        "d2": 4,
+        "mode": "mc_anticorr",
+        "mu_true": 0.343262,
+        "true_svd99": 0.734375,
+        "r_joint_frac": 0.515625,
+        "r_reuse_ratio": 0.307895,
+        "indep_err": 0.16264,
+        "m1_cov_err": 0.016647,
+        "m1_ops_brute": 1.156875,
+        "m2_fmm_err": 0.005371,
+        "m2_ops_brute": 0.2475,
+        "cov_max_diff": 3.553e-14
+      }
+    }
+  ],
+  "stage3_research": {
+    "rjoint_pts": [
+      [
+        0.0,
+        0.41667
+      ],
+      [
+        0.25,
+        0.35417
+      ],
+      [
+        0.5,
+        0.34375
+      ],
+      [
+        0.75,
+        0.28125
+      ],
+      [
+        1.0,
+        0.625
+      ],
+      [
+        1.25,
+        0.48958
+      ],
+      [
+        1.5,
+        0.41667
+      ],
+      [
+        1.75,
+        0.36328
+      ],
+      [
+        2.0,
+        0.64583
+      ],
+      [
+        2.25,
+        0.44792
+      ],
+      [
+        2.5,
+        0.4375
+      ],
+      [
+        2.75,
+        0.35156
+      ]
+    ],
+    "rjoint_research": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.3516,
+        "eigenvalues": [
+          -0.0,
+          0.3516,
+          0.3516,
+          4.866804
+        ],
+        "e0_error": 1.607539e-16,
+        "gap_error": 4.996004e-15,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 2.073873,
+        "max_energy_drift": 2.978715,
+        "smallest_singular_value": 0.3868936,
+        "symbolic_lagrangian": "L(q, q_dot) = +3.74768360*q -1.17569040*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = -3.74768360*q +1.17569040*q^2 +0.50000000*q_dot^2"
+      }
+    },
+    "fmm_pts": [
+      [
+        0.0,
+        0.13889
+      ],
+      [
+        0.25,
+        0.14167
+      ],
+      [
+        0.5,
+        0.15278
+      ],
+      [
+        0.75,
+        0.13393
+      ],
+      [
+        1.0,
+        0.23438
+      ],
+      [
+        1.25,
+        0.22031
+      ],
+      [
+        1.5,
+        0.20833
+      ],
+      [
+        1.75,
+        0.19461
+      ],
+      [
+        2.0,
+        0.25833
+      ],
+      [
+        2.25,
+        0.215
+      ],
+      [
+        2.5,
+        0.23333
+      ],
+      [
+        2.75,
+        0.20089
+      ]
+    ],
+    "fmm_research": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.2009,
+        "eigenvalues": [
+          -0.0,
+          0.2009,
+          0.2009,
+          4.866804
+        ],
+        "e0_error": 5.445963e-16,
+        "gap_error": 0.0,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.1526355,
+        "max_energy_drift": 0.2474501,
+        "smallest_singular_value": 0.3416688,
+        "symbolic_lagrangian": "L(q, q_dot) = +0.31216301*q -0.09454492*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = -0.31216301*q +0.09454492*q^2 +0.50000000*q_dot^2"
+      }
+    }
+  },
+  "stage4_proving": {
+    "gram_multichannel_6x6": [
+      261,
+      204,
+      8,
+      11,
+      105,
+      55,
+      204,
+      225,
+      7,
+      8,
+      90,
+      56,
+      8,
+      7,
+      25,
+      0,
+      3,
+      1,
+      11,
+      8,
+      0,
+      26,
+      5,
+      2,
+      105,
+      90,
+      3,
+      5,
+      72,
+      25,
+      55,
+      56,
+      1,
+      2,
+      25,
+      45
+    ],
+    "gram_servedio_arb3_6x6": [
+      118,
+      54,
+      3,
+      3,
+      126,
+      43,
+      54,
+      57,
+      2,
+      1,
+      76,
+      25,
+      3,
+      2,
+      25,
+      0,
+      4,
+      2,
+      3,
+      1,
+      0,
+      25,
+      4,
+      1,
+      126,
+      76,
+      4,
+      4,
+      228,
+      57,
+      43,
+      25,
+      2,
+      1,
+      57,
+      45
+    ],
+    "sos_multichannel": {
+      "ok": true,
+      "mode": "direct_ast_bridge_v17_sos",
+      "verified": true,
+      "is_psd": true,
+      "dim": 6,
+      "scale_m": 9807382833689030163055560,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0,
+      "verifier_note": "lean4_kernel_and_axioms_verified",
+      "v13_atlas_consolidations": 59
+    },
+    "sos_servedio_arb3": {
+      "ok": true,
+      "mode": "direct_ast_bridge_v17_sos",
+      "verified": true,
+      "is_psd": true,
+      "dim": 6,
+      "scale_m": 235838326117465546888140,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0,
+      "verifier_note": "lean4_kernel_and_axioms_verified",
+      "v13_atlas_consolidations": 60
+    },
+    "theorems": {
+      "r10_01_bilinear_cross_covariance_trace_identity": {
+        "conjecture": "theorem r10_bilinear_cross_covariance_trace_identity (ua1 ua2 ua3 ua4 va1 va2 va3 va4 ub1 ub2 ub3 ub4 vb1 vb2 vb3 vb4 : \u211d) : (ua1 * va1 + ua2 * va2) * (ub1 * vb1 + ub2 * vb2) + (ua1 * va3 + ua2 * va4) * (ub1 * vb3 + ub2 * vb4) + (ua3 * va1 + ua4 * va2) * (ub3 * vb1 + ub4 * vb2) + (ua3 * va3 + ua4 * va4) * (ub3 * vb3 + ub4 * vb4) = (ua1 * ub1 + ua3 * ub3) * (va1 * vb1 + va3 * vb3) + (ua1 * ub2 + ua3 * ub4) * (va1 * vb2 + va3 * vb4) + (ua2 * ub1 + ua4 * ub3) * (va2 * vb1 + va4 * vb3) + (ua2 * ub2 + ua4 * ub4) * (va2 * vb2 + va4 * vb4)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 61,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_02_cauchy_schwarz_covariance_bound": {
+        "conjecture": "theorem r10_cauchy_schwarz_covariance_bound (a1 a2 b1 b2 : \u211d) : (a1 * b1 + a2 * b2) ^ 2 \u2264 (a1 ^ 2 + a2 ^ 2) * (b1 ^ 2 + b2 ^ 2)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 62,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_03_multichannel_joint_rank_subadditivity": {
+        "conjecture": "theorem r10_multichannel_joint_rank_subadditivity (r_joint s1 s2 s3 s4 r_max : \u2115) (hsub : r_joint \u2264 s1 + s2 + s3 + s4) (h1 : s1 \u2264 r_max) (h2 : s2 \u2264 r_max) (h3 : s3 \u2264 r_max) (h4 : s4 \u2264 r_max) : r_joint \u2264 4 * r_max",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 63,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_04_multichannel_cov_subexponential_work": {
+        "conjecture": "theorem r10_multichannel_cov_subexponential_work (d2 r N : \u2115) (hN : 0 < N) (hsub : d2 * d2 * r * r < N) : d2 * d2 * r * r * N < N * N",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 31,
+          "v13_atlas_consolidations": 64,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_05_joint_fmm_linear_d2_work_superiority": {
+        "conjecture": "theorem r10_joint_fmm_linear_d2_work_superiority (d2_cl r_joint N : \u2115) (hN : 0 < N) (hsub : d2_cl * r_joint < N) : d2_cl * r_joint * N < N * N",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 31,
+          "v13_atlas_consolidations": 70,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_06_servedio_bilinear_leaf_error_telescope": {
+        "conjecture": "theorem r10_servedio_bilinear_leaf_error_telescope (glob_err e1 e2 e3 e4 : \u211d) (havg : 4 * glob_err \u2264 e1 + e2 + e3 + e4) (h1 : 6 * e1 < 1) (h2 : 6 * e2 < 1) (h3 : 6 * e3 < 1) (h4 : 6 * e4 < 1) : 6 * glob_err < 1",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 48,
+          "v13_atlas_consolidations": 65,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_07_servedio_head_branching_rank_gain": {
+        "conjecture": "theorem r10_servedio_head_branching_rank_gain (N_leaf r_leaf r_raw : \u2115) (hN : 0 < N_leaf) (hgain : 2 * (r_leaf * r_leaf) < r_raw * r_raw) : 4 * (N_leaf * (r_leaf * r_leaf)) < (2 * N_leaf) * (r_raw * r_raw)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 63,
+          "v13_atlas_consolidations": 66,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_08_williams_nexp_not_in_multichannel_tc0_3": {
+        "conjecture": "theorem r10_williams_nexp_not_in_multichannel_tc0_3 (mc_tc03_size fmm_time : \u2115 \u2192 \u2115) (hdiag : \u2200 n : \u2115, 2 ^ n \u2264 fmm_time n * mc_tc03_size n) (hsave : \u2200 k c : \u2115, \u2203 n : \u2115, fmm_time n * (c * (n ^ k + 1)) < 2 ^ n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, mc_tc03_size n \u2264 c * (n ^ k + 1)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 67,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_09_finset_multichannel_pair_budget_induction": {
+        "conjecture": "theorem r10_finset_multichannel_pair_budget_induction (d2 : \u2115) : 2 * (\u2211 a \u2208 Finset.range d2, a) + d2 = d2 * d2",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 68,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r10_10_false_independent_marginals_product_refutation": {
+        "conjecture": "theorem r10_false_independent_marginals_product_refutation (p q : \u211d) : 2 * p * q + 1 \u2264 p + q",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 69,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      }
+    },
+    "verified_count": 10,
+    "total_count": 10
+  },
+  "elapsed_sec": 172.8
+}
