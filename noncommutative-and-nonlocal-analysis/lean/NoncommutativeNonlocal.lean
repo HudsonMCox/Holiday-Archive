@@ -6,3 +6,5 @@ import NoncommutativeNonlocal.PersistentHomologyMathlib
 import NoncommutativeNonlocal.PersistentHomologyStandalone
 import NoncommutativeNonlocal.FractionalSoeMathlib
 import NoncommutativeNonlocal.FractionalSoeStandalone
+import NoncommutativeNonlocal.DysonBetaEdgeMathlib
+import NoncommutativeNonlocal.DysonBetaEdgeStandalone
