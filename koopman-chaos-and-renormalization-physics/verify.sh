@@ -46,6 +46,14 @@ LEAN_FILES=(
   "lean/KoopmanChaosRG/ArnoldCatErgodicMixingStandalone.lean"
   "lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorMathlib.lean"
   "lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorStandalone.lean"
+  "lean/KoopmanChaosRG/FloquetMathieuParametricResMathlib.lean"
+  "lean/KoopmanChaosRG/FloquetMathieuParametricResStandalone.lean"
+  "lean/KoopmanChaosRG/LogisticBifurcationSharkovskyMathlib.lean"
+  "lean/KoopmanChaosRG/LogisticBifurcationSharkovskyStandalone.lean"
+  "lean/KoopmanChaosRG/DuffingHomoclinicMelnikovMathlib.lean"
+  "lean/KoopmanChaosRG/DuffingHomoclinicMelnikovStandalone.lean"
+  "lean/KoopmanChaosRG/HenonMapStrangeAttractorMathlib.lean"
+  "lean/KoopmanChaosRG/HenonMapStrangeAttractorStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -93,7 +101,11 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/KoopmanChaosRG/PoincareBendixsonLimitCycleStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/ArnoldCatErgodicMixingStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorStandalone.lean"
-  echo "PASS: all 20 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/KoopmanChaosRG/FloquetMathieuParametricResStandalone.lean"
+  "$LEAN_BIN" "lean/KoopmanChaosRG/LogisticBifurcationSharkovskyStandalone.lean"
+  "$LEAN_BIN" "lean/KoopmanChaosRG/DuffingHomoclinicMelnikovStandalone.lean"
+  "$LEAN_BIN" "lean/KoopmanChaosRG/HenonMapStrangeAttractorStandalone.lean"
+  echo "PASS: all 24 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -109,7 +121,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/koopman_chaos_and_renormalization_physics_target
-  echo "PASS: All 20 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 24 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

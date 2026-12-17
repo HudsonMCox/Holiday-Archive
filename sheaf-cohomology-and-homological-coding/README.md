@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 54 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 27 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -69,6 +69,10 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── MinkowskiWeylPolytopeFarkasStandalone.lean
 │   │   ├── DeRhamMayerVietorisCohomologyMathlib.lean
 │   │   ├── DeRhamMayerVietorisCohomologyStandalone.lean
+│   │   ├── TutteDeletionContractionMatroidMathlib.lean
+│   │   ├── TutteDeletionContractionMatroidStandalone.lean
+│   │   ├── KunnethProductCohomologyMathlib.lean
+│   │   ├── KunnethProductCohomologyStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -99,6 +103,8 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── riemann_hurwitz_branching_verifier.rs
 │   │       ├── minkowski_weyl_farkas_verifier.rs
 │   │       ├── mayer_vietoris_cohomology_verifier.rs
+│   │       ├── tutte_deletion_contraction_verifier.rs
+│   │       ├── kunneth_product_cohomology_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -125,6 +131,8 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── riemann_hurwitz_branching_audit.json
 │   │       ├── minkowski_weyl_farkas_audit.json
 │   │       ├── mayer_vietoris_cohomology_audit.json
+│   │       ├── tutte_deletion_contraction_audit.json
+│   │       ├── kunneth_product_cohomology_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -151,11 +159,13 @@ sheaf-cohomology-and-homological-coding/
 │   ├── RIEMANN_HURWITZ_BRANCHING_SPEC.md
 │   ├── MINKOWSKI_WEYL_FARKAS_SPEC.md
 │   ├── DE_RHAM_MAYER_VIETORIS_COHOMOLOGY_SPEC.md
+│   ├── TUTTE_DELETION_CONTRACTION_MATROID_SPEC.md
+│   ├── KUNNETH_PRODUCT_COHOMOLOGY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (419 Mathlib4 + 553 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (451 Mathlib4 + 595 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -184,6 +194,8 @@ sheaf-cohomology-and-homological-coding/
 | [`RiemannHurwitzBranchingMathlib.lean`](lean/SheafHomologicalCoding/RiemannHurwitzBranchingMathlib.lean) + [`RiemannHurwitzBranchingStandalone.lean`](lean/SheafHomologicalCoding/RiemannHurwitzBranchingStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact `i64` Riemann–Hurwitz ramification across 9 hyperelliptic covers, 12 smooth Fermat curves $g = (n-1)(n-2)/2$ & 10 étale torus covers, honest odd-ramification parity obstruction (`2g-2 = -3`) & nodal cubic wall ($p_a = 1$ vs $p_g = 0$, $\delta = 1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MinkowskiWeylPolytopeFarkasMathlib.lean`](lean/SheafHomologicalCoding/MinkowskiWeylPolytopeFarkasMathlib.lean) + [`MinkowskiWeylPolytopeFarkasStandalone.lean`](lean/SheafHomologicalCoding/MinkowskiWeylPolytopeFarkasStandalone.lean) | 15 Mathlib4 / 21 Standalone | Exact `i64` Farkas Lemma alternative (primal witness $A[1,2]^T = [5,4]$ with `0/441` dual viol) & Minkowski–Weyl cross-polytope V-rep/H-rep (`8` active incidences), honest infeasible cone Farkas certificate wall ($y = [2, -1]$ gives $A^T y = [0, 3] \ge 0, b_2^T y = -2 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DeRhamMayerVietorisCohomologyMathlib.lean`](lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyMathlib.lean) + [`DeRhamMayerVietorisCohomologyStandalone.lean`](lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Simplicial Mayer–Vietoris long exact sequence & exact integer chain-complex Betti gluing on $S^2$ (`(1,0,1)`, $\chi=2$) and $T^2$ (`(1,2,1)`, $\chi=0$, $\partial_1\partial_2 = 0$, `MV_chi_err = 0`), honest missing-connecting-$\delta$ naive additive gluing wall (misses $b_2(S^2)=1$ & $b_2(T^2)=1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`TutteDeletionContractionMatroidMathlib.lean`](lean/SheafHomologicalCoding/TutteDeletionContractionMatroidMathlib.lean) + [`TutteDeletionContractionMatroidStandalone.lean`](lean/SheafHomologicalCoding/TutteDeletionContractionMatroidStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact integer Tutte polynomial deletion–contraction & matroid specializations on self-dual $K_4$ (`0/36` grid mismatches, `16` Cayley trees, `38` forests, `24` acyclic orientations, $P_{K_4}(3)=0, P_{K_4}(4)=24$), honest bridge-recursion ($P_4$ err `9`) & non-self-dual diamond ($24 \ne 14$, gap `10`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KunnethProductCohomologyMathlib.lean`](lean/SheafHomologicalCoding/KunnethProductCohomologyMathlib.lean) + [`KunnethProductCohomologyStandalone.lean`](lean/SheafHomologicalCoding/KunnethProductCohomologyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Künneth product cohomology over $\mathbb{Q}$ & Poincaré polynomial multiplication across $T^2, T^3, S^2\times S^1, S^2\times S^2, T^2\times S^2$ (exact Euler multiplicativity & Poincaré duality), honest integral $\mathbb{Z}$-torsion wall ($\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/2,\mathbb{Z}/2)=\mathbb{Z}/2$ in $H_3(\mathbb{R}P^2 \times \mathbb{R}P^2; \mathbb{Z})$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -222,6 +234,8 @@ lean lean/SheafHomologicalCoding/SmithNormalFormTorsionStandalone.lean
 lean lean/SheafHomologicalCoding/RiemannHurwitzBranchingStandalone.lean
 lean lean/SheafHomologicalCoding/MinkowskiWeylPolytopeFarkasStandalone.lean
 lean lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyStandalone.lean
+lean lean/SheafHomologicalCoding/TutteDeletionContractionMatroidStandalone.lean
+lean lean/SheafHomologicalCoding/KunnethProductCohomologyStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

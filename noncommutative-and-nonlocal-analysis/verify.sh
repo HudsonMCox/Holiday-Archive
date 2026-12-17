@@ -50,6 +50,12 @@ LEAN_FILES=(
   "lean/NoncommutativeNonlocal/HahnBanachSeparationConeStandalone.lean"
   "lean/NoncommutativeNonlocal/FredholmAlternativeCompactOpMathlib.lean"
   "lean/NoncommutativeNonlocal/FredholmAlternativeCompactOpStandalone.lean"
+  "lean/NoncommutativeNonlocal/ParsevalPlancherelDftConvolMathlib.lean"
+  "lean/NoncommutativeNonlocal/ParsevalPlancherelDftConvolStandalone.lean"
+  "lean/NoncommutativeNonlocal/BaireCategoryUniformBoundedMathlib.lean"
+  "lean/NoncommutativeNonlocal/BaireCategoryUniformBoundedStandalone.lean"
+  "lean/NoncommutativeNonlocal/RieszRepresentationHilbertProjMathlib.lean"
+  "lean/NoncommutativeNonlocal/RieszRepresentationHilbertProjStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -99,7 +105,10 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/NoncommutativeNonlocal/FubiniTonelliIteratedStandalone.lean"
   "$LEAN_BIN" "lean/NoncommutativeNonlocal/HahnBanachSeparationConeStandalone.lean"
   "$LEAN_BIN" "lean/NoncommutativeNonlocal/FredholmAlternativeCompactOpStandalone.lean"
-  echo "PASS: all 22 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/NoncommutativeNonlocal/ParsevalPlancherelDftConvolStandalone.lean"
+  "$LEAN_BIN" "lean/NoncommutativeNonlocal/BaireCategoryUniformBoundedStandalone.lean"
+  "$LEAN_BIN" "lean/NoncommutativeNonlocal/RieszRepresentationHilbertProjStandalone.lean"
+  echo "PASS: all 25 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -115,7 +124,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/noncommutative_and_nonlocal_analysis_target
-  echo "PASS: All 22 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 25 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

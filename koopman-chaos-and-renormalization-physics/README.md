@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 40 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 48 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 20 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 24 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -59,6 +59,14 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── ArnoldCatErgodicMixingStandalone.lean
 │   │   ├── VanDerPolRelaxationOscillatorMathlib.lean
 │   │   ├── VanDerPolRelaxationOscillatorStandalone.lean
+│   │   ├── FloquetMathieuParametricResMathlib.lean
+│   │   ├── FloquetMathieuParametricResStandalone.lean
+│   │   ├── LogisticBifurcationSharkovskyMathlib.lean
+│   │   ├── LogisticBifurcationSharkovskyStandalone.lean
+│   │   ├── DuffingHomoclinicMelnikovMathlib.lean
+│   │   ├── DuffingHomoclinicMelnikovStandalone.lean
+│   │   ├── HenonMapStrangeAttractorMathlib.lean
+│   │   ├── HenonMapStrangeAttractorStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -84,6 +92,10 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── poincare_bendixson_cycle_verifier.rs
 │   │       ├── arnold_cat_mixing_verifier.rs
 │   │       ├── van_der_pol_relaxation_verifier.rs
+│   │       ├── floquet_mathieu_resonance_verifier.rs
+│   │       ├── sharkovsky_period3_verifier.rs
+│   │       ├── duffing_homoclinic_melnikov_verifier.rs
+│   │       ├── henon_attractor_dissipative_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -105,6 +117,10 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── poincare_bendixson_cycle_audit.json
 │   │       ├── arnold_cat_mixing_audit.json
 │   │       ├── van_der_pol_relaxation_audit.json
+│   │       ├── floquet_mathieu_resonance_audit.json
+│   │       ├── sharkovsky_period3_audit.json
+│   │       ├── duffing_homoclinic_melnikov_audit.json
+│   │       ├── henon_attractor_dissipative_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -126,11 +142,15 @@ koopman-chaos-and-renormalization-physics/
 │   ├── POINCARE_BENDIXSON_LIMIT_CYCLE_SPEC.md
 │   ├── ARNOLD_CAT_ERGODIC_MIXING_SPEC.md
 │   ├── VAN_DER_POL_RELAXATION_OSCILLATOR_SPEC.md
+│   ├── FLOQUET_MATHIEU_PARAMETRIC_RES_SPEC.md
+│   ├── LOGISTIC_BIFURCATION_SHARKOVSKY_SPEC.md
+│   ├── DUFFING_HOMOCLINIC_MELNIKOV_SPEC.md
+│   ├── HENON_MAP_STRANGE_ATTRACTOR_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (321 Mathlib4 + 436 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (376 Mathlib4 + 520 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -154,6 +174,10 @@ koopman-chaos-and-renormalization-physics/
 | [`PoincareBendixsonLimitCycleMathlib.lean`](lean/KoopmanChaosRG/PoincareBendixsonLimitCycleMathlib.lean) + [`PoincareBendixsonLimitCycleStandalone.lean`](lean/KoopmanChaosRG/PoincareBendixsonLimitCycleStandalone.lean) | 14 Mathlib4 / 21 Standalone | Poincaré–Bendixson trapping annulus ($\dot{r}(1)=+3, \dot{r}(3)=-15$) & Stuart–Landau limit cycle ($r^\ast=2$, RK4 err $\le 3.55\text{e-}15$, Floquet $e^{-8}$ err `1.75e-9`), honest 3D Lorenz chaotic escape wall ($\nabla\cdot F = -41/3 < 0$ yet $\lambda_{\max} = 0.849 > 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ArnoldCatErgodicMixingMathlib.lean`](lean/KoopmanChaosRG/ArnoldCatErgodicMixingMathlib.lean) + [`ArnoldCatErgodicMixingStandalone.lean`](lean/KoopmanChaosRG/ArnoldCatErgodicMixingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Arnold Cat Map $SL(2,\mathbb{Z})$ hyperbolic mixing ($\lambda_+ = \varphi^2$, $h_{\mathrm{KS}} = 2\ln\varphi$, exact Lucas periodic orbits $L_{2n}-2$, Fourier mixing tail `1.65e-16`), honest discrete pixel-torus Dyson–Falk recurrence wall ($\Pi(10)=30, \Pi(12)=12, \Pi(100)=150$, `0` mismatch), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`VanDerPolRelaxationOscillatorMathlib.lean`](lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorMathlib.lean) + [`VanDerPolRelaxationOscillatorStandalone.lean`](lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorStandalone.lean) | 15 Mathlib4 / 21 Standalone | van der Pol self-sustained limit cycle & Liénard zero-cycle-work balance (weak $\mu=0.05$ Krylov–Bogoliubov period err `6.08e-8`, strong $\mu=2.0$ work `2.96e-7`), honest stiff relaxation ($\mu=20$, $\lambda=-60$, coarse RK4 $\Delta t = 0.1$ blowup vs fine $\Delta t = 10^{-3}$) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`FloquetMathieuParametricResMathlib.lean`](lean/KoopmanChaosRG/FloquetMathieuParametricResMathlib.lean) + [`FloquetMathieuParametricResStandalone.lean`](lean/KoopmanChaosRG/FloquetMathieuParametricResStandalone.lean) | 14 Mathlib4 / 21 Standalone | Floquet–Mathieu parametric resonance & $SL(2,\mathbb{R})$ monodromy Liouville conservation (`det err <= 3.78e-15`, stable $\lvert \Delta\rvert=1.247<2$ vs $1:2$ tongue $\Delta=-2.154<-2$, $\gamma=0.1241 \approx \varepsilon/4$), honest time-averaged stability wall (`35.83x` 10-period parametric explosion missed), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`LogisticBifurcationSharkovskyMathlib.lean`](lean/KoopmanChaosRG/LogisticBifurcationSharkovskyMathlib.lean) + [`LogisticBifurcationSharkovskyStandalone.lean`](lean/KoopmanChaosRG/LogisticBifurcationSharkovskyStandalone.lean) | 14 Mathlib4 / 21 Standalone | Li–Yorke / Sharkovsky period-3 chaos ($r=3.83 > 1+\sqrt{8}$ stable cycle $\lvert \text{mult}\rvert=0.330<1$, err `0.000e0`) & Ulam–von Neumann $r=4$ conjugacy ($\sin^2(k\pi/7)$ err `2.22e-16`, $\lambda = \ln 2$ err `1.31e-6`), honest sub-critical $r=3.2 < r_c$ non-existence wall ($\min\rvertf^3(x)-x\rvert = 0.052 > 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`DuffingHomoclinicMelnikovMathlib.lean`](lean/KoopmanChaosRG/DuffingHomoclinicMelnikovMathlib.lean) + [`DuffingHomoclinicMelnikovStandalone.lean`](lean/KoopmanChaosRG/DuffingHomoclinicMelnikovStandalone.lean) | 15 Mathlib4 / 21 Standalone | Duffing double-well homoclinic separatrix ($H(x_0,v_0) \equiv 0$ err `2.22e-16`), Melnikov damping ($4/3$ err `1.11e-15`) & forcing ($\sqrt{2}\pi\,\mathrm{sech}(\pi/2)$ err `4.44e-16`) integrals & Smale horseshoe threshold $\gamma_c = 0.3765$, honest sub-threshold $\gamma=0.2 < \gamma_c$ wall ($\max M(t_0) = -0.313 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HenonMapStrangeAttractorMathlib.lean`](lean/KoopmanChaosRG/HenonMapStrangeAttractorMathlib.lean) + [`HenonMapStrangeAttractorStandalone.lean`](lean/KoopmanChaosRG/HenonMapStrangeAttractorStandalone.lean) | 12 Mathlib4 / 21 Standalone | Hénon 2D dissipative diffeomorphism ($a=1.4, b=0.3$, `det J = -0.3` err `0.000e0`, exact inverse `5.27e-16`, Liouville sum $\lambda_1+\lambda_2 = \ln 0.3$ err `6.88e-15`, $D_{\mathrm{KY}} = 1.258$), honest basin-escape (`|x_5| > 1e12` from $(2,0)$) & conservative $b=1$ walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -187,6 +211,10 @@ lean lean/KoopmanChaosRG/NavierStokesEnstrophyCascadeStandalone.lean
 lean lean/KoopmanChaosRG/PoincareBendixsonLimitCycleStandalone.lean
 lean lean/KoopmanChaosRG/ArnoldCatErgodicMixingStandalone.lean
 lean lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorStandalone.lean
+lean lean/KoopmanChaosRG/FloquetMathieuParametricResStandalone.lean
+lean lean/KoopmanChaosRG/LogisticBifurcationSharkovskyStandalone.lean
+lean lean/KoopmanChaosRG/DuffingHomoclinicMelnikovStandalone.lean
+lean lean/KoopmanChaosRG/HenonMapStrangeAttractorStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

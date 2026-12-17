@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 54 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 27 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -69,6 +69,10 @@ optimal-transport-and-information-geometry/
 │   │   ├── VonNeumannMinimaxGameStandalone.lean
 │   │   ├── KullbackLeiblerSanovExponentMathlib.lean
 │   │   ├── KullbackLeiblerSanovExponentStandalone.lean
+│   │   ├── FisherRaoHellingerGeodesicMathlib.lean
+│   │   ├── FisherRaoHellingerGeodesicStandalone.lean
+│   │   ├── Wasserstein1KantorovichDualMathlib.lean
+│   │   ├── Wasserstein1KantorovichDualStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -99,6 +103,8 @@ optimal-transport-and-information-geometry/
 │   │       ├── martingale_doob_azuma_stop_verifier.rs
 │   │       ├── von_neumann_minimax_game_verifier.rs
 │   │       ├── kl_sanov_exponent_verifier.rs
+│   │       ├── fisher_rao_hellinger_verifier.rs
+│   │       ├── kantorovich_rubinstein_w1_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -125,6 +131,8 @@ optimal-transport-and-information-geometry/
 │   │       ├── martingale_doob_azuma_stop_audit.json
 │   │       ├── von_neumann_minimax_game_audit.json
 │   │       ├── kl_sanov_exponent_audit.json
+│   │       ├── fisher_rao_hellinger_audit.json
+│   │       ├── kantorovich_rubinstein_w1_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -151,11 +159,13 @@ optimal-transport-and-information-geometry/
 │   ├── MARTINGALE_DOOB_AZUMA_STOP_SPEC.md
 │   ├── VON_NEUMANN_MINIMAX_GAME_SPEC.md
 │   ├── KULLBACK_LEIBLER_SANOV_EXPONENT_SPEC.md
+│   ├── FISHER_RAO_HELLINGER_GEODESIC_SPEC.md
+│   ├── WASSERSTEIN1_KANTOROVICH_DUAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (387 Mathlib4 + 533 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (416 Mathlib4 + 575 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -184,6 +194,8 @@ optimal-transport-and-information-geometry/
 | [`MartingaleDoobAzumaStopMathlib.lean`](lean/OptimalTransportInfoGeom/MartingaleDoobAzumaStopMathlib.lean) + [`MartingaleDoobAzumaStopStandalone.lean`](lean/OptimalTransportInfoGeom/MartingaleDoobAzumaStopStandalone.lean) | 16 Mathlib4 / 21 Standalone | Discrete martingales, Gambler's Ruin Doob optional stopping (`p_err = 5.55e-16`, `t_err = 2.13e-14`, `ost_err = 5.33e-15`) & Azuma–Hoeffding tail (`4.914x` safety margin), honest unbounded hitting-time $\tau_1$ wall ($\mathbb{E}[S_{\tau_1}] - S_0 = +1.0$ as $\mathbb{E}[\tau_1] = +\infty$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`VonNeumannMinimaxGameMathlib.lean`](lean/OptimalTransportInfoGeom/VonNeumannMinimaxGameMathlib.lean) + [`VonNeumannMinimaxGameStandalone.lean`](lean/OptimalTransportInfoGeom/VonNeumannMinimaxGameStandalone.lean) | 15 Mathlib4 / 21 Standalone | von Neumann zero-sum minimax theorem, exact mixed Nash saddle equilibrium ($v^\ast = 1$, indifference error $< 10^{-15}$, bilinear saddle decomposition) & honest pure-strategy duality gap wall ($\max\min = -1 < +3 = \min\max$, pure gap $= 4$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KullbackLeiblerSanovExponentMathlib.lean`](lean/OptimalTransportInfoGeom/KullbackLeiblerSanovExponentMathlib.lean) + [`KullbackLeiblerSanovExponentStandalone.lean`](lean/OptimalTransportInfoGeom/KullbackLeiblerSanovExponentStandalone.lean) | 15 Mathlib4 / 21 Standalone | Sanov large deviations & Csiszár I-projection Pythagorean equality (`boundary_pyth_err = 3.33e-16`, `0` violations over 5,151 simplex points, exact $n=80$ multinomial convergence), honest reverse-KL asymmetry (`gap = 0.0113`) & Gaussian CLT far-tail underestimation wall ($169/122$ vs $\ln 5$, `13.93%` error), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`FisherRaoHellingerGeodesicMathlib.lean`](lean/OptimalTransportInfoGeom/FisherRaoHellingerGeodesicMathlib.lean) + [`FisherRaoHellingerGeodesicStandalone.lean`](lean/OptimalTransportInfoGeom/FisherRaoHellingerGeodesicStandalone.lean) | 13 Mathlib4 / 21 Standalone | Fisher–Rao Riemannian geodesic & sphere–Hellinger isometry ($\mathrm{BC}=24/25$, $H=1/5=\sqrt{2}\sin(d_{\mathrm{FR}}/4)$ err `5.55e-17`, geodesic arc err `1.42e-10`), honest $\Delta_3$ linear-mixture excess length (`+0.0636`) & Euclidean metric distortion (`gap = 1.155`) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`Wasserstein1KantorovichDualMathlib.lean`](lean/OptimalTransportInfoGeom/Wasserstein1KantorovichDualMathlib.lean) + [`Wasserstein1KantorovichDualStandalone.lean`](lean/OptimalTransportInfoGeom/Wasserstein1KantorovichDualStandalone.lean) | 16 Mathlib4 / 21 Standalone | 1D Wasserstein-1 Kantorovich–Rubinstein primal–dual–CDF exact triple equality ($W_1 = 3/2$, gap `2.22e-16`, `0/81` Lip viols), honest non-1-Lipschitz (`Lip=3`, excess `3.0`) & Total-Variation blindness ($\mathrm{TV}=1$ vs $W_1=100$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -222,6 +234,8 @@ lean lean/OptimalTransportInfoGeom/CramerChernoffLargeDeviationsStandalone.lean
 lean lean/OptimalTransportInfoGeom/MartingaleDoobAzumaStopStandalone.lean
 lean lean/OptimalTransportInfoGeom/VonNeumannMinimaxGameStandalone.lean
 lean lean/OptimalTransportInfoGeom/KullbackLeiblerSanovExponentStandalone.lean
+lean lean/OptimalTransportInfoGeom/FisherRaoHellingerGeodesicStandalone.lean
+lean lean/OptimalTransportInfoGeom/Wasserstein1KantorovichDualStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

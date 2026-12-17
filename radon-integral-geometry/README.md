@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 42 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 21 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -61,6 +61,14 @@ radon-integral-geometry/
 │   │   ├── SantaloIntegralGeometryStandalone.lean
 │   │   ├── XrayHelgasonRangeMomentMathlib.lean
 │   │   ├── XrayHelgasonRangeMomentStandalone.lean
+│   │   ├── BrunnMinkowskiMixedVolumeMathlib.lean
+│   │   ├── BrunnMinkowskiMixedVolumeStandalone.lean
+│   │   ├── BesselHankelRadonTransformMathlib.lean
+│   │   ├── BesselHankelRadonTransformStandalone.lean
+│   │   ├── SteinerParallelOffsetFormulaMathlib.lean
+│   │   ├── SteinerParallelOffsetFormulaStandalone.lean
+│   │   ├── CavalieriArchimedesSliceMathlib.lean
+│   │   ├── CavalieriArchimedesSliceStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -87,6 +95,10 @@ radon-integral-geometry/
 │   │       ├── abel_radon_inversion_verifier.rs
 │   │       ├── santalo_integral_geometry_verifier.rs
 │   │       ├── xray_helgason_range_moment_verifier.rs
+│   │       ├── brunn_minkowski_mixed_vol_verifier.rs
+│   │       ├── bessel_hankel_radon_verifier.rs
+│   │       ├── steiner_parallel_offset_verifier.rs
+│   │       ├── cavalieri_archimedes_slice_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -109,6 +121,10 @@ radon-integral-geometry/
 │   │       ├── abel_radon_inversion_audit.json
 │   │       ├── santalo_integral_geometry_audit.json
 │   │       ├── xray_helgason_range_moment_audit.json
+│   │       ├── brunn_minkowski_mixed_vol_audit.json
+│   │       ├── bessel_hankel_radon_audit.json
+│   │       ├── steiner_parallel_offset_audit.json
+│   │       ├── cavalieri_archimedes_slice_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -131,11 +147,15 @@ radon-integral-geometry/
 │   ├── ABEL_RADON_INVERSION_SPEC.md
 │   ├── SANTALO_INTEGRAL_GEOMETRY_SPEC.md
 │   ├── XRAY_HELGASON_RANGE_MOMENT_SPEC.md
+│   ├── BRUNN_MINKOWSKI_MIXED_VOLUME_SPEC.md
+│   ├── BESSEL_HANKEL_RADON_TRANSFORM_SPEC.md
+│   ├── STEINER_PARALLEL_OFFSET_FORMULA_SPEC.md
+│   ├── CAVALIERI_ARCHIMEDES_SLICE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (344 Mathlib4 + 449 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (402 Mathlib4 + 533 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -160,6 +180,10 @@ radon-integral-geometry/
 | [`AbelRadonInversionMathlib.lean`](lean/RadonIntegralGeometry/AbelRadonInversionMathlib.lean) + [`AbelRadonInversionStandalone.lean`](lean/RadonIntegralGeometry/AbelRadonInversionStandalone.lean) | 15 Mathlib4 / 21 Standalone | Exact circular Abel–Radon transform & inversion ($f_1 = 1 - \rho^2$, $f_2 = (1 - \rho^2)^2$, forward/inverse err $\le 1.11\text{e-}15$), Volterra semigroup $A^2[f_1] = \frac{\pi}{2}(1-r^2)^2$ (`6.66e-16`) & mass conservation (`6.66e-16`), honest Hadamard $H^{1/2}$ high-frequency noise wall (`14.54x` half-deriv & `400x` full-deriv amplification), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SantaloIntegralGeometryMathlib.lean`](lean/RadonIntegralGeometry/SantaloIntegralGeometryMathlib.lean) + [`SantaloIntegralGeometryStandalone.lean`](lean/RadonIntegralGeometry/SantaloIntegralGeometryStandalone.lean) | 15 Mathlib4 / 21 Standalone | Blaschke–Santaló inequality & Mahler volume product ($M(Q^2) = 8 < M(H_6) = 9 < M(B_2^2) = \pi^2$, bipolar & $SL(2,\mathbb{R})$ invariance err `0.000e0`, 3D gap `6.879`), honest un-centered shift $c = (0.9, 0)$ blowup wall ($M = 800/19 = 4.266\pi^2$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`XrayHelgasonRangeMomentMathlib.lean`](lean/RadonIntegralGeometry/XrayHelgasonRangeMomentMathlib.lean) + [`XrayHelgasonRangeMomentStandalone.lean`](lean/RadonIntegralGeometry/XrayHelgasonRangeMomentStandalone.lean) | 15 Mathlib4 / 21 Standalone | Helgason–Ludwig 2D Radon range moment consistency ($m_0, m_1, m_2$ err $\le 1.78\text{e-}15$, exact 7-24-25 $m_2$ harmonic $1/8$, forbidden $\lvert n\rvert>k$ harmonics `4.41e-16`), honest inconsistent gain-drift sinogram wall ($n=3$ harmonic `0.25` in $m_0$, outside $\mathrm{Range}(R)$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BrunnMinkowskiMixedVolumeMathlib.lean`](lean/RadonIntegralGeometry/BrunnMinkowskiMixedVolumeMathlib.lean) + [`BrunnMinkowskiMixedVolumeStandalone.lean`](lean/RadonIntegralGeometry/BrunnMinkowskiMixedVolumeStandalone.lean) | 15 Mathlib4 / 21 Standalone | Brunn–Minkowski $1/d$-root volume concavity (`0` viols, midpoint surplus `0.500000`, 3D surplus `0.725681`) & Alexandrov–Fenchel mixed area ($V = 17/2$, gap $225/4$, homothetic gap `0.000e0`), honest un-rooted volume concavity failure wall ($A(\text{mid}) = 4 < 5$, deficit `-1.0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BesselHankelRadonTransformMathlib.lean`](lean/RadonIntegralGeometry/BesselHankelRadonTransformMathlib.lean) + [`BesselHankelRadonTransformStandalone.lean`](lean/RadonIntegralGeometry/BesselHankelRadonTransformStandalone.lean) | 14 Mathlib4 / 21 Standalone | 2D radial Hankel–Bessel transform Gaussian self-duality (`4.44e-15`), Laguerre–Gaussian mode (`1.11e-15`) & 2D Hankel–Plancherel energy conservation (`1.78e-15`), honest unweighted 1D cosine transform Jacobian-drop wall ($\sqrt{2\pi}$ vs $2\pi$ at $k=0$, `60.11%` error), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SteinerParallelOffsetFormulaMathlib.lean`](lean/RadonIntegralGeometry/SteinerParallelOffsetFormulaMathlib.lean) + [`SteinerParallelOffsetFormulaStandalone.lean`](lean/RadonIntegralGeometry/SteinerParallelOffsetFormulaStandalone.lean) | 16 Mathlib4 / 21 Standalone | Steiner parallel-body Minkowski polynomial in 2D ($4 \times 3$ rect, $A'=L$ err `3.68e-9`, $d^2A = 2\pi$ err `0.000e0`) & 3D ($2 \times 3 \times 4$ box decomp err `0.000e0`), honest inward erosion beyond inradius ($r=-3$ phantom area `8.274 > 0`) & reflex L-shape (`deficit = 1 - pi/4 = 0.2146`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`CavalieriArchimedesSliceMathlib.lean`](lean/RadonIntegralGeometry/CavalieriArchimedesSliceMathlib.lean) + [`CavalieriArchimedesSliceStandalone.lean`](lean/RadonIntegralGeometry/CavalieriArchimedesSliceStandalone.lean) | 13 Mathlib4 / 21 Standalone | Cavalieri–Archimedes cylinder–hemisphere–cone slice identity ($2/3$ ratio err `6.66e-16`) & Steinmetz bicylinder volume $16/3$ (`err = 0.000e0`), honest sheared-cube ($s=3$) surface-area fallacy wall (volume invariant `1.0`, lateral area jumps `2.081x` to $2 + 2\sqrt{10}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -194,6 +218,10 @@ lean lean/RadonIntegralGeometry/IsoperimetricWirtingerSteinerStandalone.lean
 lean lean/RadonIntegralGeometry/AbelRadonInversionStandalone.lean
 lean lean/RadonIntegralGeometry/SantaloIntegralGeometryStandalone.lean
 lean lean/RadonIntegralGeometry/XrayHelgasonRangeMomentStandalone.lean
+lean lean/RadonIntegralGeometry/BrunnMinkowskiMixedVolumeStandalone.lean
+lean lean/RadonIntegralGeometry/BesselHankelRadonTransformStandalone.lean
+lean lean/RadonIntegralGeometry/SteinerParallelOffsetFormulaStandalone.lean
+lean lean/RadonIntegralGeometry/CavalieriArchimedesSliceStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

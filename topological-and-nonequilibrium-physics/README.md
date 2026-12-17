@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 52 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 26 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -69,6 +69,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── ChernSimonsBerryCurvatureStandalone.lean
 │   │   ├── KramersEscapeArrheniusBarrierMathlib.lean
 │   │   ├── KramersEscapeArrheniusBarrierStandalone.lean
+│   │   ├── FermiDiracSommerfeldGasMathlib.lean
+│   │   ├── FermiDiracSommerfeldGasStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -99,6 +101,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── gronwall_bellman_peano_ode_verifier.rs
 │   │       ├── chern_simons_berry_verifier.rs
 │   │       ├── kramers_arrhenius_barrier_verifier.rs
+│   │       ├── fermi_dirac_sommerfeld_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -125,6 +128,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── gronwall_bellman_peano_ode_audit.json
 │   │       ├── chern_simons_berry_audit.json
 │   │       ├── kramers_arrhenius_barrier_audit.json
+│   │       ├── fermi_dirac_sommerfeld_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -151,11 +155,12 @@ topological-and-nonequilibrium-physics/
 │   ├── GRONWALL_BELLMAN_PEANO_ODE_SPEC.md
 │   ├── CHERN_SIMONS_BERRY_CURVATURE_SPEC.md
 │   ├── KRAMERS_ESCAPE_ARRHENIUS_BARRIER_SPEC.md
+│   ├── FERMI_DIRAC_SOMMERFELD_GAS_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (411 Mathlib4 + 549 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (422 Mathlib4 + 570 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -184,6 +189,7 @@ topological-and-nonequilibrium-physics/
 | [`GronwallBellmanPeanoOdeMathlib.lean`](lean/TopologicalNoneqPhysics/GronwallBellmanPeanoOdeMathlib.lean) + [`GronwallBellmanPeanoOdeStandalone.lean`](lean/TopologicalNoneqPhysics/GronwallBellmanPeanoOdeStandalone.lean) | 15 Mathlib4 / 21 Standalone | Grönwall–Bellman exponential envelope bound & Picard–Lipschitz uniqueness on damped Bernoulli / logistic ODEs (zero envelope violations across 2000 RK4 steps), honest non-Lipschitz Peano bifurcation wall ($\dot{y} = 2\sqrt{y}$, $y(0)=0$ admits $y_1 \equiv 0$ and $y_2 = t^2$, splitting by $4.0$ at $t=2$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ChernSimonsBerryCurvatureMathlib.lean`](lean/TopologicalNoneqPhysics/ChernSimonsBerryCurvatureMathlib.lean) + [`ChernSimonsBerryCurvatureStandalone.lean`](lean/TopologicalNoneqPhysics/ChernSimonsBerryCurvatureStandalone.lean) | 13 Mathlib4 / 21 Standalone | Fukui–Hatsugai–Suzuki discrete Berry curvature & quantized QWZ Chern number ($C_1 = -1, +1, 0$ err $\le 1.22\text{e-}15$, local $U(1)$ gauge invariance `3.33e-16` across $32^2$ BZ), honest $m=0$ Dirac gap-closing wall ($\Delta_{\min} = 2.45\text{e-}16$, jump $\Delta C_1 = +2$) & naive connection gauge drift (`8.976`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KramersEscapeArrheniusBarrierMathlib.lean`](lean/TopologicalNoneqPhysics/KramersEscapeArrheniusBarrierMathlib.lean) + [`KramersEscapeArrheniusBarrierStandalone.lean`](lean/TopologicalNoneqPhysics/KramersEscapeArrheniusBarrierStandalone.lean) | 15 Mathlib4 / 21 Standalone | Eyring–Kramers double-well barrier escape ($U(x) = \frac{1}{4}(x^2-1)^2$, exact Pontryagin MFPT matching Kramers to `4.34%` at $\Delta U/T=10$ & `2.00%` at $\Delta U/T=20$, Arrhenius slope err `5.55e-17`), honest low-barrier $T=5.0$ high-temperature breakdown wall (`81.06%` error), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`FermiDiracSommerfeldGasMathlib.lean`](lean/TopologicalNoneqPhysics/FermiDiracSommerfeldGasMathlib.lean) + [`FermiDiracSommerfeldGasStandalone.lean`](lean/TopologicalNoneqPhysics/FermiDiracSommerfeldGasStandalone.lean) | 11 Mathlib4 / 21 Standalone | Fermi–Dirac particle–hole duality (`2.22e-16`), Sommerfeld low-$T$ 2D Fermi gas expansion ($E = \frac{\mu^2}{2} + \frac{\pi^2}{6}T^2$ err `7.11e-15`) & linear specific heat $C_V = \frac{\pi^2}{3}T$ (`2.41e-9`), honest classical Maxwell–Boltzmann Pauli-violation wall ($f_{\mathrm{MB}} = e^5 = 148.41 \gg 1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -222,6 +228,7 @@ lean lean/TopologicalNoneqPhysics/OnsagerReciprocalLinearRespStandalone.lean
 lean lean/TopologicalNoneqPhysics/GronwallBellmanPeanoOdeStandalone.lean
 lean lean/TopologicalNoneqPhysics/ChernSimonsBerryCurvatureStandalone.lean
 lean lean/TopologicalNoneqPhysics/KramersEscapeArrheniusBarrierStandalone.lean
+lean lean/TopologicalNoneqPhysics/FermiDiracSommerfeldGasStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
