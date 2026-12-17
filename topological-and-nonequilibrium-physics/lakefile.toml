@@ -1,0 +1,19 @@
+name = "topological_and_nonequilibrium_physics"
+version = "1.0.0"
+keywords = ["physics", "topological-photonics", "non-hermitian", "exceptional-points", "lean4"]
+defaultTargets = ["TopologicalNoneqPhysics"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "TopologicalNoneqPhysics"
+srcDir = "lean"
