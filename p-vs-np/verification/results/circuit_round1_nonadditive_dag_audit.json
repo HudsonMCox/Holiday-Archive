@@ -1,16 +1,5 @@
 {
   "timestamp": "2026-12-16T23:00:49",
-  "health": {
-    "ok": true,
-    "ultron_vault_loaded": false,
-    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
-    "sentinel_constitution_intact": true,
-    "sentinel_ledger_valid": true,
-    "vault_skills": 0,
-    "vault_signatures": 93,
-    "multiturn_turns": 0,
-    "multiturn_ram_kb": 5.32
-  },
   "stage2_seed_oracle": [
     {
       "n": 6,
@@ -293,7 +282,7 @@
       "affine_steps": 0
     }
   ],
-  "stage2_epistemic_loop": [
+  "stage2_adaptive_discovery_loop": [
     {
       "round": 1,
       "family": "RationalConservation",
@@ -813,37 +802,6 @@
   "stage3_research": {
     "quad_potential_drop": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -878,37 +836,6 @@
     },
     "bottleneck_cut_growth": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -1048,14 +975,14 @@
         "header": "theorem cb_linear_gate_elim_induction (f : \u2115 \u2192 \u2115) (c : \u2115) (hstep : \u2200 k : \u2115, f k + c \u2264 f (k + 1)) (n : \u2115) : f 0 + c * n \u2264 f n",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 96,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1063,14 +990,14 @@
         "header": "theorem cb_superlinear_quad_range_sum (n : \u2115) : 2 * (\u2211 k \u2208 Finset.range n, (k + 1)) = n * (n + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 97,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1078,14 +1005,14 @@
         "header": "theorem cb_superlinear_cubic_range_sum (n : \u2115) : 6 * (\u2211 k \u2208 Finset.range n, (k + 1) ^ 2) = n * (n + 1) * (2 * n + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 98,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1093,14 +1020,14 @@
         "header": "theorem cb_superlinear_refutes_linear_circuit_size (S Phi : \u2115 \u2192 \u2115) (hbridge : \u2200 n m : \u2115, S n \u2264 m \u2192 Phi n \u2264 m) (hsuper : \u2200 c b : \u2115, \u2203 n : \u2115, c * n + b < Phi n) : \u00ac \u2203 c b : \u2115, \u2200 n : \u2115, S n \u2264 c * n + b",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 99,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1108,14 +1035,14 @@
         "header": "theorem cb_cauchy_schwarz_wire_sharing_4node (d1 d2 d3 d4 : \u211d) : (d1 + d2 + d3 + d4) ^ 2 \u2264 4 * (d1 ^ 2 + d2 ^ 2 + d3 ^ 2 + d4 ^ 2)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 100,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1123,14 +1050,14 @@
         "header": "theorem cb_cauchy_schwarz_exact_variance_excess_4node (d1 d2 d3 d4 : \u211d) : 4 * (d1 ^ 2 + d2 ^ 2 + d3 ^ 2 + d4 ^ 2) - (d1 + d2 + d3 + d4) ^ 2 = (d1 - d2) ^ 2 + (d1 - d3) ^ 2 + (d1 - d4) ^ 2 + (d2 - d3) ^ 2 + (d2 - d4) ^ 2 + (d3 - d4) ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 101,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1138,14 +1065,14 @@
         "header": "theorem cb_quadratic_vs_linear_hub_drop_separation (d : \u211d) (hd : 4 \u2264 d) : 31 * d / 10 < d ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 28,
           "v13_atlas_consolidations": 102,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1153,14 +1080,14 @@
         "header": "theorem cb_nonadditive_cross_wire_interaction_superadditivity (d1 d2 : \u211d) (h1 : 0 < d1) (h2 : 0 < d2) : d1 ^ 2 + d2 ^ 2 < (d1 + d2) ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 31,
           "v13_atlas_consolidations": 103,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 5 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1168,14 +1095,14 @@
         "header": "theorem cb_bottleneck_cut_energy_hasderiv (c2 c1 c0 rho : \u211d) : HasDerivAt (fun x : \u211d => c2 * x ^ 2 + c1 * x + c0) (2 * c2 * rho + c1) rho",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 104,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1183,7 +1110,7 @@
         "header": "theorem cb_false_additive_potential_shortcut (d1 d2 : \u211d) : (d1 + d2) ^ 2 \u2264 d1 ^ 2 + d2 ^ 2 + 1",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 105,

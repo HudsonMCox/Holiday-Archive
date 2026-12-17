@@ -1,16 +1,5 @@
 {
   "timestamp": "2026-12-17T00:03:42",
-  "health": {
-    "ok": true,
-    "ultron_vault_loaded": false,
-    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
-    "sentinel_constitution_intact": true,
-    "sentinel_ledger_valid": true,
-    "vault_skills": 0,
-    "vault_signatures": 402,
-    "multiturn_turns": 0,
-    "multiturn_ram_kb": 5.32
-  },
   "stage2_seed_points": [
     {
       "n": 8,
@@ -313,7 +302,7 @@
       "rank_r3_compression": 2.0
     }
   ],
-  "stage2_epistemic_loop": [
+  "stage2_adaptive_discovery_loop": [
     {
       "round": 1,
       "family": "RationalConservation",
@@ -612,37 +601,6 @@
     ],
     "capp_error_research": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -749,37 +707,6 @@
     ],
     "compression_research": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -919,14 +846,14 @@
         "conjecture": "theorem r3_williams_capp_nexp_not_in_thr2 (thr2_size capp_time : \u2115 \u2192 \u2115) (hdiag : \u2200 n : \u2115, 2 ^ n \u2264 capp_time n * thr2_size n) (hsave : \u2200 k c : \u2115, \u2203 n : \u2115, capp_time n * (c * (n ^ k + 1)) < 2 ^ n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, thr2_size n \u2264 c * (n ^ k + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 279,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -934,14 +861,14 @@
         "conjecture": "theorem r3_newman_deg2_rational_unit_ball (u a : \u211d) (ha : 0 < a) : 0 < u ^ 2 + a ^ 2 \u2227 -(u ^ 2 + a ^ 2) \u2264 2 * a * u \u2227 2 * a * u \u2264 u ^ 2 + a ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 32,
           "v13_atlas_consolidations": 280,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 32 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 32 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -949,14 +876,14 @@
         "conjecture": "theorem r3_newman_deg3_odd_even_decomposition (u a b c : \u211d) : ((u + a) * (u + b) * (u + c) - (-u + a) * (-u + b) * (-u + c) = 2 * (u ^ 3 + (a * b + a * c + b * c) * u)) \u2227 ((u + a) * (u + b) * (u + c) + (-u + a) * (-u + b) * (-u + c) = 2 * ((a + b + c) * u ^ 2 + a * b * c))",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 2,
           "v13_atlas_consolidations": 282,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -964,14 +891,14 @@
         "conjecture": "theorem r3_newman_deg3_denom_strict_pos (u a b c : \u211d) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : 0 < 2 * ((a + b + c) * u ^ 2 + a * b * c)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 189,
           "v13_atlas_consolidations": 283,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 189 verifier formal full-library candidates (ygg_evals=4, gojo_dec=4))",
+          "verifier_note": "lean_unverified (exhausted 189 verifier formal full-library candidates (evals=4, decisions=4))",
           "core_steps_trained": 1294152
         }
       },
@@ -979,14 +906,14 @@
         "conjecture": "theorem r3_linf_to_l1_to_capp_williams_threshold (capp_err l1_err linf_err tail_err : \u211d) (h1 : capp_err \u2264 l1_err) (h2 : l1_err \u2264 linf_err + tail_err) (h3 : 6 * (linf_err + tail_err) < 1) : 6 * capp_err < 1",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 48,
           "v13_atlas_consolidations": 285,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -994,14 +921,14 @@
         "conjecture": "theorem r3_rectangular_batch_eval_beats_bruteforce (R H : \u211d) (hH : 0 < H) (hcomp : 2 * R < H) : 2 * R * H < H ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 65,
           "v13_atlas_consolidations": 285,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 65 verifier formal full-library candidates (ygg_evals=2, gojo_dec=2))",
+          "verifier_note": "lean_unverified (exhausted 65 verifier formal full-library candidates (evals=2, decisions=2))",
           "core_steps_trained": 1294152
         }
       },
@@ -1009,14 +936,14 @@
         "conjecture": "theorem r3_finset_multigate_error_composition (m eps : \u2115 \u2192 \u211d) (hstep : \u2200 j : \u2115, m j - m (j + 1) \u2264 eps j) (k : \u2115) : m 0 - m k \u2264 \u2211 j \u2208 Finset.range k, eps j",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 35,
           "v13_atlas_consolidations": 286,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 35 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 35 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -1024,14 +951,14 @@
         "conjecture": "theorem r3_common_denom_degree_accumulation (D : \u2115 \u2192 \u2115) (d : \u2115) (h0 : D 0 = 0) (hstep : \u2200 j : \u2115, D (j + 1) = D j + d) (k : \u2115) : D k = k * d",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 287,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1039,14 +966,14 @@
         "conjecture": "theorem r3_chebyshev_deg3_sign_boundary_identity (u : \u211d) : ((3 / 2 * u - 1 / 2 * u ^ 3) + (3 / 2 * (-u) - 1 / 2 * (-u) ^ 3) = 0) \u2227 (1 - (3 / 2 * u - 1 / 2 * u ^ 3) = (1 - u) ^ 2 * (u + 2) / 2)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 2,
           "v13_atlas_consolidations": 289,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1054,14 +981,14 @@
         "conjecture": "theorem r3_false_zero_bias_capp_shortcut_refutation (mu : \u211d) : 36 * (mu - 1 / 2) ^ 2 \u2264 1",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 27,
           "v13_atlas_consolidations": 290,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 27 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 27 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -1069,14 +996,14 @@
         "conjecture": "theorem r3_newman_deg2_unit_ball_sq (u a : \u211d) : (2 * a * u) ^ 2 \u2264 (u ^ 2 + a ^ 2) ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 293,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1084,14 +1011,14 @@
         "conjecture": "theorem r3_newman_deg2_denom_strict_pos (u a : \u211d) (ha : 0 < a) : 0 < u ^ 2 + a ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 33,
           "v13_atlas_consolidations": 294,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 33 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 33 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -1099,14 +1026,14 @@
         "conjecture": "theorem r3_rectangular_batch_eval_cost (R H : \u211d) (hH : 0 < H) (hcomp : 2 * R < H) : (2 * R) * H < H * H",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 296,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1114,14 +1041,14 @@
         "conjecture": "theorem r3_finset_multigate_hybrid_telescope (mu : \u2115 \u2192 \u211d) (k : \u2115) : (\u2211 j \u2208 Finset.range k, (mu j - mu (j + 1))) = mu 0 - mu k",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 299,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1129,7 +1056,7 @@
         "conjecture": "theorem r3_false_zero_bias_capp_shortcut_refutation (mu eps : \u211d) : 9 * (2 * mu - 1) ^ 2 \u2264 1 + eps ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 302,

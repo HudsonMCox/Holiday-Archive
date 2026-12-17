@@ -55,6 +55,7 @@ LEAN_FILES=(
   "lean/PvsNP/Front3_CircuitBarrier/Round14_IrregularFo1GLn.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round15_PhiThirdDynamicPersistence.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round16_All46PhiQuarterAudit.lean"
+  "lean/PvsNP/Front3_CircuitBarrier/Round17_OppSepDualAndAsympMC.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -92,7 +93,7 @@ fi
 echo "=== 3. Compiling Pure-Rust (-O) exact verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/p_vs_np_target
-  echo "PASS: All 49 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 50 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

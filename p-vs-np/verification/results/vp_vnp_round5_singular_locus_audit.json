@@ -1,17 +1,5 @@
 {
   "timestamp": "2026-12-17T00:50:52",
-  "gojo_base": "local",
-  "health": {
-    "ok": true,
-    "ultron_vault_loaded": false,
-    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
-    "sentinel_constitution_intact": true,
-    "sentinel_ledger_valid": true,
-    "vault_skills": 0,
-    "vault_signatures": 0,
-    "multiturn_turns": 0,
-    "multiturn_ram_kb": 5.32
-  },
   "stage2_seed_oracles": [
     {
       "mode": "abp",
@@ -194,7 +182,7 @@
       "ky2_q": 155
     }
   ],
-  "stage2_r5_epistemic": [
+  "stage2_r5_adaptive_discovery": [
     {
       "round": 1,
       "family": "RationalConservation",
@@ -349,37 +337,6 @@
   "stage3_research": {
     "strength_sing_hess": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -414,37 +371,6 @@
     },
     "jacobian_syzygy": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -508,14 +434,14 @@
         "conjecture": "theorem r5_leibniz_singular_hessian_vanishing (A1 C1 A2 C2 daA1 dbA1 dabA1 daC1 dbC1 dabC1 daA2 dbA2 dabA2 daC2 dbC2 dabC2 : \u211d) (hA1 : A1 = 0) (hC1 : C1 = 0) (hA2 : A2 = 0) (hC2 : C2 = 0) : (dabA1 * C1 + daA1 * dbC1 + dbA1 * daC1 + A1 * dabC1) + (dabA2 * C2 + daA2 * dbC2 + dbA2 * daC2 + A2 * dabC2) = (daA1 * dbC1 + dbA1 * daC1) + (daA2 * dbC2 + dbA2 * daC2)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 3,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -523,14 +449,14 @@
         "conjecture": "theorem r5_det4_sing_pfaffian_plucker_zero (x1 x2 x3 x4 y1 y2 y3 y4 : \u211d) : ((x1 * y2 - x2 * y1) * (x3 * y4 - x4 * y3) - (x1 * y3 - x3 * y1) * (x2 * y4 - x4 * y2) + (x1 * y4 - x4 * y1) * (x2 * y3 - x3 * y2)) ^ 2 = 0",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 4,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -538,14 +464,14 @@
         "conjecture": "theorem r5_perm4_sing_m13_triple_bottleneck (w1 w2 w3 m : \u2115) (h1 : 8 \u2264 2 * w1) (h2 : 8 \u2264 2 * w2) (h3 : 8 \u2264 2 * w3) (hm : m = 1 + w1 + w2 + w3) : 13 \u2264 m",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 5,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -553,14 +479,14 @@
         "conjecture": "theorem r5_general_abp4_strength_size_lower_bound (w1 w2 w3 s m : \u2115) (h1 : s \u2264 w1) (h2 : s \u2264 w2) (h3 : s \u2264 w3) (hm : m = 1 + w1 + w2 + w3) : 3 * s + 1 \u2264 m",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 6,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -568,14 +494,14 @@
         "conjecture": "theorem r5_jacobian_koszul_syzygy_bound (N : \u2115) : N * (N - 1) \u2264 N ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 30,
           "v13_atlas_consolidations": 6,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 30 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 30 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -583,14 +509,14 @@
         "conjecture": "theorem r5_finset_strength_rank_accumulation (w : \u2115) : \u2211 j \u2208 Finset.range w, (2 * j + 2) = w * (w + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 7,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -598,14 +524,14 @@
         "conjecture": "theorem r5_euler_singular_hessian_nullity (h1 h2 h3 h4 g1 g2 g3 g4 : \u211d) (he1 : h1 = 3 * g1) (he2 : h2 = 3 * g2) (he3 : h3 = 3 * g3) (he4 : h4 = 3 * g4) (hg1 : g1 = 0) (hg2 : g2 = 0) (hg3 : g3 = 0) (hg4 : g4 = 0) : h1 = 0 \u2227 h2 = 0 \u2227 h3 = 0 \u2227 h4 = 0",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 8,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -613,14 +539,14 @@
         "conjecture": "theorem r5_quantified_strength_vp_ne_vnp (str_p str_abp abp_m : \u2115 \u2192 \u2115) (hlsc : \u2200 n m : \u2115, abp_m n \u2264 m \u2192 str_p n \u2264 str_abp m) (hgap : \u2200 k c : \u2115, \u2203 n : \u2115, str_abp (c * (n ^ k + 1)) < str_p n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, abp_m n \u2264 c * (n ^ k + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 9,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -628,14 +554,14 @@
         "conjecture": "theorem r5_sing_codim_forces_outer_width_sum (N n w1 w3 : \u2115) (h1 : w1 + w3 \u2264 N) (h2 : 2 * n \u2264 N) (hcodim : N - (w1 + w3) \u2264 N - 2 * n) : 2 * n \u2264 w1 + w3",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 31,
           "v13_atlas_consolidations": 9,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 31 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 31 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -643,7 +569,7 @@
         "conjecture": "theorem r5_false_abp_size_le_twice_strength (w1 w2 w3 : \u211d) : 1 + w1 + w2 + w3 \u2264 2 * w2 + 4",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 10,
@@ -658,14 +584,14 @@
         "conjecture": "theorem r5_jacobian_koszul_syzygy_real (N : \u211d) (hN : 0 \u2264 N) : N * (N - 1) \u2264 N ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 11,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -673,14 +599,14 @@
         "conjecture": "theorem r5_sing_codim_forces_outer_width_real (N n w1 w3 : \u211d) (hcodim : N - (w1 + w3) \u2264 N - 2 * n) : 2 * n \u2264 w1 + w3",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 12,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       }

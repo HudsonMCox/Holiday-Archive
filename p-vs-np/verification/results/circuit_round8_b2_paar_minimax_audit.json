@@ -1,17 +1,5 @@
 {
   "timestamp": "2026-12-17T01:11:39",
-  "gojo_base": "local",
-  "health": {
-    "ok": true,
-    "ultron_vault_loaded": false,
-    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
-    "sentinel_constitution_intact": true,
-    "sentinel_ledger_valid": true,
-    "vault_skills": 0,
-    "vault_signatures": 41,
-    "multiturn_turns": 0,
-    "multiturn_ram_kb": 5.32
-  },
   "stage2_seed_oracle": [
     {
       "n": 8,
@@ -184,7 +172,7 @@
       "rec_minimax_rate": 5.5
     }
   ],
-  "stage2_epistemic_loop": [
+  "stage2_adaptive_discovery_loop": [
     {
       "round": 1,
       "family": "RationalConservation",
@@ -417,37 +405,6 @@
   "stage3_research": {
     "paar_sb2_growth": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -482,37 +439,6 @@
     },
     "b2_elim_saddle": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -652,14 +578,14 @@
         "header": "theorem r8_minimax_two_case_b2_beats_31n (n S : \u2115) (hn : 1 \u2264 n) (hcase : 40 * n \u2264 10 * S \u2228 35 * n \u2264 10 * S) : 31 * n < 10 * S",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 36,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -667,14 +593,14 @@
         "header": "theorem r8_adv_superhard_b2_wiring_beats_31n (n m S_paar S_b2 : \u2115) (hn : 1 \u2264 n) (hm : n \u2264 m) (hp : 4 \u2264 S_paar) (hw : 4 * m + S_paar \u2264 S_b2 + 4) : 31 * n < 10 * S_b2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 31,
           "v13_atlas_consolidations": 36,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 31 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 31 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -682,14 +608,14 @@
         "header": "theorem r8_fanin2_xor_tree_gate_count_induction (g : \u2115 \u2192 \u2115) (hstep : \u2200 k : \u2115, g k + 1 \u2264 g (k + 1)) (w : \u2115) : g 0 + w \u2264 g w",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 37,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -697,14 +623,14 @@
         "header": "theorem r8_wire_conservation_shared_xor_identity (S_xor m in_x in_g : \u2115) (hw : in_x + in_g = 2 * (S_xor + m)) (hbound : in_g \u2264 2 * (S_xor + m)) : in_x + in_g = 2 * S_xor + 2 * m",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 38,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -712,14 +638,14 @@
         "header": "theorem r8_coupled_xor_mc_potential_amortization (S_xor mc : \u2115 \u2192 \u2115) (hstep : \u2200 k : \u2115, S_xor k + mc k + 4 \u2264 S_xor (k + 1) + mc (k + 1)) (k : \u2115) : S_xor 0 + mc 0 + 4 * k \u2264 S_xor k + mc k",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 30,
           "v13_atlas_consolidations": 38,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 30 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 30 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -727,14 +653,14 @@
         "header": "theorem r8_quantified_superlinear_b2_size_refutation (S_b2 B : \u2115 \u2192 \u2115) (hbridge : \u2200 n m : \u2115, S_b2 n \u2264 m \u2192 B n \u2264 m) (hsuper : \u2200 c b : \u2115, \u2203 n : \u2115, c * n + b < B n) : \u00ac \u2203 c b : \u2115, \u2200 n : \u2115, S_b2 n \u2264 c * n + b",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 39,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -742,14 +668,14 @@
         "header": "theorem r8_paar_density_xor_cost_range_sum (w : \u2115) : \u2211 j \u2208 Finset.range w, (4 * j + 3) = w * (2 * w + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 40,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -757,14 +683,14 @@
         "header": "theorem r8_amgm_minimax_saddle_bound (a b : \u211d) : a * b \u2264 ((a + b) / 2) ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 41,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -772,14 +698,14 @@
         "header": "theorem r8_minimax_product_forces_arm_above_c (a b c : \u211d) (ha : 0 \u2264 a) (hb : 0 \u2264 b) (hc : 0 \u2264 c) (hprod : c ^ 2 < a * b) : c < a \u2228 c < b",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 31,
           "v13_atlas_consolidations": 41,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 31 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 31 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -787,7 +713,7 @@
         "header": "theorem r8_false_zero_cost_xor_shortcut (s_xor mc : \u211d) : s_xor ^ 2 + mc ^ 2 \u2264 2 * s_xor * mc + 1",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 42,

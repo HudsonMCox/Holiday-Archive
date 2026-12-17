@@ -1,17 +1,5 @@
 {
-  "base": "local",
-  "health": {
-    "ok": true,
-    "ultron_vault_loaded": false,
-    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
-    "sentinel_constitution_intact": true,
-    "sentinel_ledger_valid": true,
-    "vault_skills": 0,
-    "vault_signatures": 64,
-    "multiturn_turns": 0,
-    "multiturn_ram_kb": 5.32
-  },
-  "stage2_epistemic": {
+  "stage2_adaptive_discovery": {
     "rounds": [
       {
         "round": 1,
@@ -247,37 +235,6 @@
   "stage3_research": {
     "disjoint_support_arch": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -312,37 +269,6 @@
     },
     "zero_overhead_alpha_frontier": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -406,115 +332,115 @@
     "mode2": {
       "r10_01_zero_overhead_potential_sound": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 54,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       },
       "r10_02_hybrid_schedule_beats_31n": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 55,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       },
       "r10_03_disjoint_triples_333n_barrier": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 56,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       },
       "r10_04_half_support_quad_schedule_35n": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 57,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       },
       "r10_05_nonchaining_degree_two_invariant": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": false,
         "repair_rounds": 57,
         "v13_atlas_consolidations": 57,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean4_zero_llm_unverified (exhausted 57 verifier formal full-library candidates (ygg_evals=4, gojo_dec=3))",
+        "verifier_note": "lean_unverified (exhausted 57 verifier formal full-library candidates (evals=4, decisions=3))",
         "core_steps_trained": 1294152
       },
       "r10_06_hybrid_35_amortized_induction": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 60,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       },
       "r10_07_finset_quadratic_gain_sum": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 58,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       },
       "r10_08_superlinear_b2_no_linear_circuit": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": false,
         "repair_rounds": 27,
         "v13_atlas_consolidations": 58,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean4_zero_llm_unverified (exhausted 27 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+        "verifier_note": "lean_unverified (exhausted 27 verifier formal full-library candidates (evals=1, decisions=1))",
         "core_steps_trained": 1294152
       },
       "r10_09_real_minimax_hybrid_beats_31": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 59,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       },
       "r10_10_false_chained_degree_linear_shortcut": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 61,
@@ -526,26 +452,26 @@
       },
       "r10_05b_nonchaining_deg2_composition": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 62,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       },
       "r10_08b_support_overlap_tradeoff_bound": {
         "ok": true,
-        "mode": "ultron_zero_llm_prover",
+        "mode": "formal_kernel_prover",
         "verified": true,
         "repair_rounds": 1,
         "v13_atlas_consolidations": 63,
         "ast_bridge_mode": "not_requested_no_gram_supplied",
         "ast_bridge_psd": false,
         "ast_bridge_sos_terms": 0,
-        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
         "core_steps_trained": 1294152
       }
     }

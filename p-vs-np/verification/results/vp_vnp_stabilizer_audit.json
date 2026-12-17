@@ -1,17 +1,6 @@
 {
   "timestamp": "2026-12-16T21:45:15",
-  "health": {
-    "ok": true,
-    "ultron_vault_loaded": false,
-    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
-    "sentinel_constitution_intact": true,
-    "sentinel_ledger_valid": true,
-    "vault_skills": 0,
-    "vault_signatures": 78,
-    "multiturn_turns": 0,
-    "multiturn_ram_kb": 5.32
-  },
-  "stage2a_closed_loop_epistemic": {
+  "stage2a_closed_loop_adaptive_discovery": {
     "betti_euler_loop": [
       {
         "round": 1,
@@ -299,7 +288,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -308,7 +297,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -317,7 +306,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -326,7 +315,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -335,7 +324,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -344,7 +333,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -353,7 +342,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -362,7 +351,7 @@
         "verified_hits": 3,
         "near_misses": 3,
         "falsified": 0,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -371,7 +360,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       },
       {
@@ -380,7 +369,7 @@
         "verified_hits": 0,
         "near_misses": 0,
         "falsified": 6,
-        "epistemic_spread": 0.0,
+        "uncertainty_spread": 0.0,
         "fisher_stiff": 0.0
       }
     ],
@@ -1041,7 +1030,7 @@
       "ttt_applied": false,
       "fisher_stiff": 0.1566,
       "holonomy_curv": 1.7603,
-      "epistemic_spread": 0.3121,
+      "uncertainty_spread": 0.3121,
       "jacobi_err": 0.0001,
       "casimir_drift": 0.023598,
       "v12_diag": {
@@ -1077,38 +1066,6 @@
         "latent_energy_drift": 2.775558e-17,
         "latent_entropy_delta": 0.034678
       },
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.371778,
-          0.636767,
-          1.069866,
-          0.0,
-          0.005295,
-          0.674241
-        ],
-        "dag_weights": [
-          0.3639,
-          0.3132,
-          0.3229
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.549493,
-          -0.351702,
-          0.045522,
-          0.507283,
-          0.833992,
-          0.371784
-        ]
-      },
-      "universal_decode": "ManifoldVoiceOperator [vault_loaded=false | tok/s=36791.0 | adm_k=3 | superpos_H=0.6863 | core_invoked=true | audit_flag=0]: syntax knowledge receipt syntax clause explain rhetoric syntax knowledge receipt syntax clause explain rhetoric syntax knowledge receipt syntax clause explain rhetoric syntax knowledge receipt | ultron_predict y_pred=[0.477000,0.484325,0.268144,0.383059,0.563635,0.524909,0.702646,0.061981,0.061981,0.065068,0.061981] fisher_stiff=0.1566 holonomy=1.7603 jacobi_err=0.000100 | Holographic Boundary Readout [valid=true]: rg_c_start=0.000000, rg_c_end=0.000000, delta_c=+0.000000 (c_end<=c_start), maslov_hbar_ir=1.000000, gauge_curvature_f=0.000000, zamolodchikov_anisotropy=2571365093.317019, proved_diamond_rank=8, ghost_free_cert=true, sheaf_h1_brains=0.000000, ontology_class_code=0, active_next_query_norm=2.000000, audit_flag=0.",
       "universal_adm_k_steps": 3,
       "core_steps_trained": 1294152,
       "params_total": 20679223
@@ -1117,37 +1074,6 @@
   "stage3b_research": {
     "orbit_dim": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -1182,37 +1108,6 @@
     },
     "strassen_comm": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -1276,14 +1171,14 @@
         "conjecture": "theorem leap_det_vs_perm_hessian_bilinear_gap (a11 a12 a21 a22 b11 b12 b21 b22 : \u211d) : ((a11 * b22 + a22 * b11 + a12 * b21 + a21 * b12) - ((a11 + a22) * (b11 + b22) - (a11 * b11 + a12 * b21 + a21 * b12 + a22 * b22))) = 2 * (a12 * b21 + a21 * b12)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 124,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1291,14 +1186,14 @@
         "conjecture": "theorem leap_lie_torus_infinitesimal_hasderiv (a1 a2 a3 a4 : \u211d) : HasDerivAt (fun t : \u211d => Real.exp (t * a1) * Real.exp (t * a2) * Real.exp (t * a3) * Real.exp (t * a4)) (a1 + a2 + a3 + a4) 0",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 91,
           "v13_atlas_consolidations": 126,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 91 verifier formal full-library candidates (ygg_evals=2, gojo_dec=2))",
+          "verifier_note": "lean_unverified (exhausted 91 verifier formal full-library candidates (evals=2, decisions=2))",
           "core_steps_trained": 1294152
         }
       },
@@ -1306,14 +1201,14 @@
         "conjecture": "theorem leap_strassen_commutator_cayley_hamilton_8var (a b c d e f g h : \u211d) : let c11 := (a * e + b * g) - (e * a + f * c); let c12 := (a * f + b * h) - (e * b + f * d); let c21 := (c * e + d * g) - (g * a + h * c); let c22 := (c * f + d * h) - (g * b + h * d); c11 + c22 = 0 \u2227 c11 * c11 + c12 * c21 = -(c11 * c22 - c12 * c21) \u2227 c11 * c12 + c12 * c22 = 0 \u2227 c21 * c11 + c22 * c21 = 0 \u2227 c21 * c12 + c22 * c22 = -(c11 * c22 - c12 * c21)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 24,
           "v13_atlas_consolidations": 126,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 24 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 24 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -1321,14 +1216,14 @@
         "conjecture": "theorem leap_nilp3_hessian_rank_2m_minus_4_bound (n m : \u2115) (hm : 2 \u2264 m) (h_perm_lb : n ^ 2 \u2264 4 * (2 * m - 4)) : n ^ 2 + 16 \u2264 8 * m",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 127,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1336,14 +1231,14 @@
         "conjecture": "theorem leap_lsc_orbit_dim_vp_ne_vnp (orb_p orb_d dc : \u2115 \u2192 \u2115) (hlsc : \u2200 n m : \u2115, dc n \u2264 m \u2192 orb_p n \u2264 orb_d m) (hgap : \u2200 k c : \u2115, \u2203 n : \u2115, orb_d (c * (n ^ k + 1)) < orb_p n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, dc n \u2264 c * (n ^ k + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 27,
           "v13_atlas_consolidations": 128,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 27 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 27 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -1351,7 +1246,7 @@
         "conjecture": "theorem leap_quartic_compression_amgm_sos (p0 q0 : \u211d) : 16 * p0 ^ 2 * q0 ^ 2 \u2264 (p0 + q0) ^ 4",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 131,
@@ -1366,14 +1261,14 @@
         "conjecture": "theorem leap_finset_cubic_accumulation_quartic_law (n : \u2115) : 4 * (Finset.range n).sum (fun k => (k + 1) ^ 3) = n ^ 2 * (n + 1) ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 134,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1381,14 +1276,14 @@
         "conjecture": "theorem leap_perm2_gl2_noninvariance_defect_identity (x11 x12 x21 x22 y11 y12 y21 y22 : \u211d) : ((x11 * y11 + x12 * y21) * (x21 * y12 + x22 * y22) + (x11 * y12 + x12 * y22) * (x21 * y11 + x22 * y21)) - ((x11 * x22 + x12 * x21) * (y11 * y22 + y12 * y21)) = 2 * (x11 * x21 * y11 * y12 + x12 * x22 * y21 * y22)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 137,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -1396,7 +1291,7 @@
         "conjecture": "theorem leap_false_3var_stabilizer_bound (x y z : \u211d) : x ^ 2 + y ^ 2 + z ^ 2 \u2264 x * y + y * z + z * x + 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 140,

@@ -47,3 +47,4 @@ import PvsNP.Front3_CircuitBarrier.Round13_D3XorReuseEntanglement
 import PvsNP.Front3_CircuitBarrier.Round14_IrregularFo1GLn
 import PvsNP.Front3_CircuitBarrier.Round15_PhiThirdDynamicPersistence
 import PvsNP.Front3_CircuitBarrier.Round16_All46PhiQuarterAudit
+import PvsNP.Front3_CircuitBarrier.Round17_OppSepDualAndAsympMC

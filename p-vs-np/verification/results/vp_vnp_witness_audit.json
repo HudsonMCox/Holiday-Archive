@@ -1,16 +1,5 @@
 {
   "timestamp": "2026-12-16T20:59:43",
-  "health": {
-    "ok": true,
-    "ultron_vault_loaded": false,
-    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
-    "sentinel_constitution_intact": true,
-    "sentinel_ledger_valid": true,
-    "vault_skills": 0,
-    "vault_signatures": 54,
-    "multiturn_turns": 0,
-    "multiturn_ram_kb": 5.32
-  },
   "stage2_discovery": {
     "ep_koszul_p2": {
       "ok": true,
@@ -92,7 +81,7 @@
       "ttt_applied": true,
       "fisher_stiff": 0.1142,
       "holonomy_curv": 1.538,
-      "epistemic_spread": 0.1699,
+      "uncertainty_spread": 0.1699,
       "jacobi_err": 9.5e-05,
       "casimir_drift": 0.022727,
       "v12_diag": {
@@ -128,38 +117,6 @@
         "latent_energy_drift": 2.775558e-17,
         "latent_entropy_delta": 0.029082
       },
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.351641,
-          0.648569,
-          1.070273,
-          0.0,
-          0.005401,
-          0.674224
-        ],
-        "dag_weights": [
-          0.3656,
-          0.311,
-          0.3234
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.537655,
-          -0.358329,
-          0.035875,
-          0.49584,
-          0.845692,
-          0.351646
-        ]
-      },
-      "universal_decode": "ManifoldVoiceOperator [vault_loaded=false | tok/s=272727.3 | adm_k=3 | superpos_H=0.6838 | core_invoked=true | audit_flag=0]: phrase receipt phrase receipt discovered phrase receipt phrase receipt phrase receipt discovered phrase receipt phrase receipt phrase receipt discovered phrase receipt phrase receipt phrase | ultron_predict y_pred=[1.707668,1.204827,0.443770,1.737268,0.685319] fisher_stiff=0.1142 holonomy=1.5380 jacobi_err=0.000095 | Holographic Boundary Readout [valid=true]: rg_c_start=0.000000, rg_c_end=0.000000, delta_c=+0.000000 (c_end<=c_start), maslov_hbar_ir=1.000000, gauge_curvature_f=0.000000, zamolodchikov_anisotropy=50.789662, proved_diamond_rank=8, ghost_free_cert=true, sheaf_h1_brains=0.000000, ontology_class_code=0, active_next_query_norm=18.867962, audit_flag=0.",
       "universal_adm_k_steps": 3,
       "core_steps_trained": 1294152,
       "params_total": 20679223
@@ -168,37 +125,6 @@
   "stage3_invention": {
     "cat2_j4": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -233,37 +159,6 @@
     },
     "koszul_p2": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -327,14 +222,14 @@
         "conjecture": "theorem vpvnp_corank1_cubic_pd1_ceiling (a b m : \u211d) (hsum : a + b = m - 1) : 4 * (a + b + a * b) \u2264 (m + 1) ^ 2 - 4",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 173,
           "v13_atlas_consolidations": 39,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 173 verifier formal full-library candidates (ygg_evals=4, gojo_dec=4))",
+          "verifier_note": "lean_unverified (exhausted 173 verifier formal full-library candidates (evals=4, decisions=4))",
           "core_steps_trained": 1294152
         }
       },
@@ -342,14 +237,14 @@
         "conjecture": "theorem vpvnp_cubic_koszul_beats_mr_at_n3 (dc_c1 : \u2115) (h_obstr : dc_c1 \u2264 6 \u2192 85 \u2264 72) : 7 \u2264 dc_c1",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 41,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -357,14 +252,14 @@
         "conjecture": "theorem vpvnp_cat2_quartic_implies_quadratic_dc (n m : \u2115) (hperm : n ^ 4 \u2264 m ^ 2) : n ^ 2 \u2264 m",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 42,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -372,14 +267,14 @@
         "conjecture": "theorem vpvnp_asymmetric_n5_vs_m2_breaks_mr (rk_perm rk_det dc : \u2115 \u2192 \u2115) (hmono : \u2200 n m : \u2115, dc n \u2264 m \u2192 rk_perm n \u2264 rk_det m) (hdet_ub : \u2200 m : \u2115, rk_det m \u2264 m ^ 2) (hperm_lb : \u2200 n : \u2115, n ^ 5 \u2264 rk_perm n) (n : \u2115) : n ^ 5 \u2264 (dc n) ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 30,
           "v13_atlas_consolidations": 42,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 30 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 30 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -387,14 +282,14 @@
         "conjecture": "theorem vpvnp_balanced_zero_block_quartic_vars (p q n : \u211d) (hpq : p + q = n + 4) : 4 * (p * q) \u2264 (n + 4) ^ 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 86,
           "v13_atlas_consolidations": 42,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 86 verifier formal full-library candidates (ygg_evals=2, gojo_dec=2))",
+          "verifier_note": "lean_unverified (exhausted 86 verifier formal full-library candidates (evals=2, decisions=2))",
           "core_steps_trained": 1294152
         }
       },
@@ -402,14 +297,14 @@
         "conjecture": "theorem vpvnp_schur_complement_corank1_identity (u v w U : \u211d) (h1 : 1 + U \u2260 0) : (1 + U) * w - u * v = (1 + U) * (w - u * v / (1 + U))",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 43,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -417,14 +312,14 @@
         "conjecture": "theorem vpvnp_quartic_cat2_exact_formula (p q : \u211d) : (p * (p - 1) / 2) * (q * (q - 1) / 2) = p * (p - 1) * q * (q - 1) / 4",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 44,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -432,14 +327,14 @@
         "conjecture": "theorem vpvnp_gct_projection_monotone_vp_ne_vnp (rk_perm rk_det dc : \u2115 \u2192 \u2115) (hmono : \u2200 n m : \u2115, dc n \u2264 m \u2192 rk_perm n \u2264 rk_det m) (hgap : \u2200 k c : \u2115, \u2203 n : \u2115, rk_det (c * (n ^ k + 1)) < rk_perm n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, dc n \u2264 c * (n ^ k + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 27,
           "v13_atlas_consolidations": 44,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 27 verifier formal full-library candidates (ygg_evals=1, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 27 verifier formal full-library candidates (evals=1, decisions=1))",
           "core_steps_trained": 1294152
         }
       }

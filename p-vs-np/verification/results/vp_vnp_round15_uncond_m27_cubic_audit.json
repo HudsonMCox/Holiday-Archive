@@ -1,17 +1,5 @@
 {
   "timestamp": "2026-12-17T12:39:46",
-  "gojo_base": "local",
-  "health": {
-    "ok": true,
-    "ultron_vault_loaded": false,
-    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
-    "sentinel_constitution_intact": true,
-    "sentinel_ledger_valid": true,
-    "vault_skills": 0,
-    "vault_signatures": 141,
-    "multiturn_turns": 0,
-    "multiturn_ram_kb": 5.32
-  },
   "stage2_seed_oracles": [
     {
       "n": 6,
@@ -114,7 +102,7 @@
       "ratio": 1.761329
     }
   ],
-  "stage2_r15_epistemic": [
+  "stage2_r15_adaptive_discovery": [
     {
       "round": 1,
       "family": "NonSmoothCusp",
@@ -229,37 +217,6 @@
   "stage3_research": {
     "cubic_m_2k": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -294,37 +251,6 @@
     },
     "cubic_layer_sum": {
       "ok": true,
-      "ultron_diag": {
-        "spectral_field": [
-          0.0,
-          0.0,
-          0.399666,
-          0.622397,
-          1.03981,
-          0.0,
-          0.00531,
-          0.674239
-        ],
-        "dag_weights": [
-          0.3658,
-          0.3114,
-          0.3228
-        ],
-        "omni_gate": 0.0,
-        "active_stages": [
-          0,
-          2
-        ],
-        "causal_diamond_valid": true,
-        "bisim_invariants": [
-          -0.555955,
-          -0.243174,
-          0.038964,
-          0.441021,
-          0.817691,
-          0.399671
-        ]
-      },
       "universal_ingestor": {
         "spectral_dim": 4,
         "eigenvalues": [
@@ -388,14 +314,14 @@
         "conjecture": "theorem r15_support_4var_prong1_ge_8 (w30 w21 w31 w22 : \u2115) (h1 : 9 \u2264 w30) (h2 : 10 \u2264 w21) (h3 : 9 \u2264 w31) (h4 : 10 \u2264 w22) : 8 \u2264 w30 \u2227 8 \u2264 w21 \u2227 8 \u2264 w31 \u2227 8 \u2264 w22",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 123,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -403,14 +329,14 @@
         "conjecture": "theorem r15_support_4var_min_le_2 (s4 s5 : \u2115) (hsum : s4 + s5 \u2264 4) (h4 : 3 \u2264 s4) : s5 \u2264 2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 124,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -418,14 +344,14 @@
         "conjecture": "theorem r15_subcase1b_case2_full_msplit_forces_w11 (w2 : \u2115) (h : 10 + 1 \u2264 w2) : 11 \u2264 w2 \u2227 31 < 1 + 5 + w2 + w2 + 5",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 125,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -433,14 +359,14 @@
         "conjecture": "theorem r15_perm6_du3_dimw_ge_3_and_w20 (a_cols dimW w2 : \u2115) (ha : a_cols \u2264 5) (hd : dimW + 3 * a_cols = 18) (hw : 15 + 5 \u2264 w2) : 3 \u2264 dimW \u2227 20 \u2264 w2",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 126,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -448,14 +374,14 @@
         "conjecture": "theorem r15_cubic_dimw_ge_3_for_all_k_ge_3 (k : \u211d) (hk : 3 \u2264 k) : 2 * k * (2 * k - 3) - k * (2 * k - 1) = 2 * k ^ 2 - 5 * k \u2227 3 \u2264 2 * k ^ 2 - 5 * k",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 2,
           "v13_atlas_consolidations": 127,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -463,14 +389,14 @@
         "conjecture": "theorem r15_cubic_worst_msplit_exact_identity (k : \u211d) : 2 * k * (2 * k - 1) - k * (k - 1) = 3 * k ^ 2 - k",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 128,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -478,14 +404,14 @@
         "conjecture": "theorem r15_cubic_m_exact_closed_form_2k (k : \u211d) : 2 * (1 + 4 * k) + (2 * k - 3) * (3 * k ^ 2 + 3 * k - 2) = 6 * k ^ 3 - 3 * k ^ 2 - 5 * k + 8",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 129,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -493,14 +419,14 @@
         "conjecture": "theorem r15_cubic_surpasses_r14_quad_for_all_k_ge_3 (k : \u211d) (hk : 3 \u2264 k) : 2 * (12 * k ^ 2 - 18 * k + 7) < 6 * k ^ 3 - 3 * k ^ 2 - 5 * k + 8",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": false,
           "repair_rounds": 28,
           "v13_atlas_consolidations": 129,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean4_zero_llm_unverified (exhausted 28 verifier formal full-library candidates (ygg_evals=2, gojo_dec=1))",
+          "verifier_note": "lean_unverified (exhausted 28 verifier formal full-library candidates (evals=2, decisions=1))",
           "core_steps_trained": 1294152
         }
       },
@@ -508,14 +434,14 @@
         "conjecture": "theorem r15_finset_sum_cubic_msplit_layers (m : \u2115) : \u2211 k \u2208 Finset.range m, (3 * k ^ 2 + 5 * k + 2) = m ^ 2 * (m + 1)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 130,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       },
@@ -523,7 +449,7 @@
         "conjecture": "theorem r15_false_cubic_le_r14_quad (k : \u211d) : 6 * k ^ 3 - 3 * k ^ 2 - 5 * k + 8 \u2264 2 * (12 * k ^ 2 - 18 * k + 7)",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 1,
           "v13_atlas_consolidations": 131,
@@ -538,14 +464,14 @@
         "conjecture": "theorem r15_cubic_surpasses_r14_quad_for_all_k_ge_3 (t : \u211d) (ht : 0 \u2264 t) : (6 * (t + 3) ^ 3 - 3 * (t + 3) ^ 2 - 5 * (t + 3) + 8) - 2 * (12 * (t + 3) ^ 2 - 18 * (t + 3) + 7) = 6 * t ^ 3 + 27 * t ^ 2 + 31 * t + 6 \u2227 0 < 6 * t ^ 3 + 27 * t ^ 2 + 31 * t + 6",
         "response": {
           "ok": true,
-          "mode": "ultron_zero_llm_prover",
+          "mode": "formal_kernel_prover",
           "verified": true,
           "repair_rounds": 2,
           "v13_atlas_consolidations": 132,
           "ast_bridge_mode": "not_requested_no_gram_supplied",
           "ast_bridge_psd": false,
           "ast_bridge_sos_terms": 0,
-          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "verifier_note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
           "core_steps_trained": 1294152
         }
       }
