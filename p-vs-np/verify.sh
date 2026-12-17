@@ -26,6 +26,7 @@ LEAN_FILES=(
   "lean/PvsNP/Front1_VPvsVNP/Round11_Stratum2BClosure.lean"
   "lean/PvsNP/Front1_VPvsVNP/Round12_Split52AndUPerpW.lean"
   "lean/PvsNP/Front1_VPvsVNP/Round13_ZeroSlackAndQuadM0.lean"
+  "lean/PvsNP/Front1_VPvsVNP/Round14_PfaffianAnd6xMR.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round1_WeightDichotomy.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round2_RegularMaj2Barrier.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round3_WilliamsCappNewman.lean"
@@ -88,7 +89,7 @@ fi
 echo "=== 3. Compiling Pure-Rust (-O) exact verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/p_vs_np_target
-  echo "PASS: All 45 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 46 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
