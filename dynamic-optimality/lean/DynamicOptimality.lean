@@ -14,3 +14,4 @@ import DynamicOptimality.DualChannelRadonWilber2
 import DynamicOptimality.RadonCutInjection
 import DynamicOptimality.NestedScaleDecomposition
 import DynamicOptimality.DirectionalRadonDescent
+import DynamicOptimality.DualChannelNecessityAndShielding

@@ -1,0 +1,91 @@
+{
+  "module": "DualChannelNecessityAndShielding.lean",
+  "mechanism": "Constructive OneScaleT2B linear refutation of pure-W3 + RightEnv opposite-side sandwich for surv2 + scale-plus-shield dual decomposition",
+  "adaptive_discovery": {
+    "winning_family": "SmoothMolt",
+    "mse": 9.22864375e-13,
+    "refutations": 2,
+    "lean_verified": true
+  },
+  "sos_certificates": [
+    {
+      "name": "dual_channel_necessity_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 411162,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "right_env_sandwich_coercivity_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 362387520,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "refute_pure_w3_t2b_on_one_scale_k64",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_naive_descent_const_collision",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "one_scale_t2b_caught_by_w2_family",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "one_scale_t2b_k64_zero_slack_dual",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "strict_two_way_dual_channel_necessity",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "surv2_right_wall_exceeds_xt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "surv2_earliest_wall_source_exceeds_xt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "surv2_opposite_side_sandwich_gap",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "outward_shield_monotone_gap",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "scale_plus_shield_t2b_decomposition",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "scale_plus_shield_phi2_row_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "scale_plus_shield_greedy_16x_opt",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}

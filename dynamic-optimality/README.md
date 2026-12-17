@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 16 Lean 4 modules (**210 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 17 Lean 4 modules (**224 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 16 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests up to `n = 512`).
+- **Zero external Rust crates** across all 17 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests up to `n = 512`).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 16 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 17 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -36,20 +36,21 @@ dynamic-optimality/
 │       ├── DualChannelRadonWilber2.lean                # Dual-channel Three-Grid Radon (W3) + Wilber-2 (W2) + Phi1/Phi2 & 10-16*OPT bridges (14 theorems)
 │       ├── RadonCutInjection.lean                      # 1-to-1 Three-Grid Radon-cut injection, arboral pre-flipper exclusion & scale dichotomy (14 theorems)
 │       ├── NestedScaleDecomposition.lean               # Type-2B opposite-side source law, x_t anti-shielding, pure-W3 & half-W2 bounds (14 theorems)
-│       └── DirectionalRadonDescent.lean                # Directional w3 = w3_R2L + w3_L2R partition, finite descent & flip conservation (14 theorems)
+│       ├── DirectionalRadonDescent.lean                # Directional w3 = w3_R2L + w3_L2R partition, finite descent & flip conservation (14 theorems)
+│       └── DualChannelNecessityAndShielding.lean       # Constructive OneScaleT2B refutation of pure-W3, RightEnv sandwich & Scale+Shield (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 16 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (16 files)
+│   │   └── bin/                                        # 17 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (17 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (210 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (224 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -69,6 +70,7 @@ dynamic-optimality/
 | `RadonCutInjection` | **14** | **1-to-1 Three-Grid Radon-cut injection & scale dichotomy bridge**: arboral empty-rectangle pre-flipper exclusion (`x < m, m ≤ z, ¬(x < z < x_t), z ≠ x_t ⟹ x_t < z`), scale dichotomy (`n_scales = matched + unmatched ≤ w₃ + w₂`), exact assembly with unconditional `Φ₂` monotonicity (`out_h + ΔEnv ≤ 2`, `kill₂ + ΔDVYCap2 ≤ 4`) yielding **`Greedy ≤ 16·OPT`** (and `22·OPT` under double-Radon), bounded per-scale multiplicity reduction `(8 + 8M)·OPT`, zero-slack `(2, 1)` telescoping, corridor separation guarantees, and two `6×6` SOS certificates. |
 | `NestedScaleDecomposition` | **14** | **Nested multi-hit scale decomposition, Type-2B source law & pure-`W₃` reductions**: unconditional Type-2B opposite-side source laws (via exact interval exclusion `(px - x)(px - x_t) > 0`: left hit `x < x_t ⟹ x_t < perm[y]`, right hit `x > x_t ⟹ perm[y] < x_t`), unconditional `x_t`-emptiness anti-shielding (`max_le < y ≤ ly_u ⟹ max_le < ly_u`, forcing any blocker strictly right of `x_t`), **pure Three-Grid `W₃` + `Φ₂` reductions with zero Wilber-2** (`surv₂ ≤ w₃ ∧ t₂B ≤ w₃ ⟹ Greedy ≤ 20·OPT`, tightening to `17·OPT` under row slack `+3`), **half-`W₂` tightening** (`2(surv₂ + t₂B) ≤ 2w₃ + w₂ ⟹ Greedy ≤ 15·OPT`), channel-separation refutations (`t₂B > w₂`, `esc > w₃`, `esc > cuts_span + w₂`), and two `6×6` SOS certificates. |
 | `DirectionalRadonDescent` | **14** | **Directional Three-Grid Radon-cut descent & flip conservation**: exact directional partition `w₃ = w₃_R2L + w₃_L2R`; **finite-descent pre-flipper dichotomy** (Case-2b pre-flipper `z ∈ (x_t, m)` strictly shrinks distance `0 < z - x_t < p - x_t` and terminates at finest width-2 cut `x_t + 1 ≤ z`; Case-2a pre-flipper `z < x < x_t` creates a left-to-right gap `2 ≤ x_t - z`, transferring stolen flips to the opposite crossing direction); two-sided flip conservation & opposite-side scale matching (`unm_opp ≤ w₂`); directional `Φ₂` master reduction (`Greedy ≤ 20·OPT`); refutations of single-grid `w₁` (`b - w₁ = +5`), one-directional bounds without conservation (`rb - L2R = +2`), and strict source monotonicity; two `6×6` SOS certificates. |
+| `DualChannelNecessityAndShielding` | **14** | **Strict two-way necessity of `W₃ + W₂`, constructive one-scale refutation of pure-`W₃`, & `RightEnv` sandwich**: honest linear refutation of pure-`W₃` (`OneScaleT2B_out_k64`: `t₂B = 63, w₃ = 11`, `b - w₃ = +52`) and naive finite-descent collision bounds (`c_src = 32, c_hit = 50`); exact Wilber-2 capture of `OneScaleT2B_out(k)` (`w₂ = 2k - 1 ≥ k - 1 = t₂B`) & zero-slack dual closure (`(1, 2) ≤ 0, (2, 1) ≤ 0`); strict two-way necessity witness (`W₂` fails to `+4`, `W₃` fails to `+52`, `W₃ + W₂` dominates both); unconditional `RightEnv` equal-or-taller opposite-side wall & sandwich theorems for `exact_surv₂`; **Scale-Plus-Shield decomposition** (`esc_scale + esc_shield ≤ w₃ + w₂ ⟹ Greedy ≤ 16·OPT`); two `6×6` SOS certificates. |
 
 ---
 
@@ -164,6 +166,9 @@ $$
 - **Directional Three-Grid Radon-Cut Descent (`w₃ = w₃_R2L + w₃_L2R`) & `n = 512` Kill-Test (`BitRev_2048`, `Stair_1024`, `InterTwin_k320`, `8!` exhaustive, `955` random up to `n = 512`, and 16 direct directional evolutionary killers up to `n = 512`):**
   - **Exact Separations:** Single-grid `w₁` fails (`b - w₁ = +5` on `ATK_b_w3 n=128`), and one-directional channels without conservation fail (`lb - w₃_R2L = +2`, `rb - w₃_L2R = +2`, `rs₂ - w₃_R2L = +3`, `(lb + rs₂) - w₃_R2L = +5`).
   - **Zero-Violation Conservation:** Summing both crossing directions (`w₃ = w₃_R2L + w₃_L2R`) collapses every single attack up to `n = 512` back to **`0` violations**: **`t₂B ≥ 1 ⟹ w₃ ≥ 1`** (`0` violations), **`t₂B - w₃ ≤ +0`**, **`exact_surv₂ - w₃ ≤ +0`**, and **`unm_opp - w₂ ≤ +0`**.
+- **Constructive One-Scale Shielding Refutation of Pure-`W₃` & Dual-Channel Necessity Audit (`OneScaleT2B_out/rev k = 8..64`, `Surv2Band/Walled/JumpWall k = 8..64`, `8!` exhaustive, random `n = 64..512`, and collision killers):**
+  - **Honest Constructive Refutation of Pure-`W₃`:** Our 2-step recursive shielding gadget `OneScaleT2B_out(k)` stacks `k - 1` `t₂B` hits into a single dyadic band (`t₂B = 63, w₃ = 11` at `k = 64`), linearly refuting pure `t₂B ≤ w₃` (`b - w₃ = +4, +22, +52`) and naive constant finite-descent collisions (`coll = 32, 50`).
+  - **Forced Outward Shielding & Exact Dual-Channel Lock:** Reversing the shields inward (`OneScaleT2B_rev_k64`) collapses `t₂B` from `63 → 1`, while outward shielding forces `w₂ = 2k - 1 = 127`, locking **`(exact_surv₂ + t₂B) - (w₃ + w₂) ≤ +0`**, **`(1, 2) ≤ +0`**, and **`(2, 1) ≤ +0`** with **`0` violations** across every constructive gadget, all `40,320` `n = 8` permutations, and random sweeps; `0` violations of unconditional opposite-side equal-or-taller `RightEnv` wall existence (`ly_before[r] ≥ y`, `r > x_t`) for every `exact_surv₂` hit.
 
 ---
 
