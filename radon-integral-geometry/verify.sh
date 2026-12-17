@@ -28,6 +28,8 @@ LEAN_FILES=(
   "lean/RadonIntegralGeometry/RadonProjectionSliceStandalone.lean"
   "lean/RadonIntegralGeometry/PoissonJacobiThetaMathlib.lean"
   "lean/RadonIntegralGeometry/PoissonJacobiThetaStandalone.lean"
+  "lean/RadonIntegralGeometry/VandermondeLagrangeInterpMathlib.lean"
+  "lean/RadonIntegralGeometry/VandermondeLagrangeInterpStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -66,7 +68,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/RadonIntegralGeometry/GaussQuadraticReciprocityStandalone.lean"
   "$LEAN_BIN" "lean/RadonIntegralGeometry/RadonProjectionSliceStandalone.lean"
   "$LEAN_BIN" "lean/RadonIntegralGeometry/PoissonJacobiThetaStandalone.lean"
-  echo "PASS: all 11 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/RadonIntegralGeometry/VandermondeLagrangeInterpStandalone.lean"
+  echo "PASS: all 12 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -82,7 +85,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/radon_integral_geometry_target
-  echo "PASS: All 11 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 12 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
