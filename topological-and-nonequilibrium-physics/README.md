@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 38 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 19 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -55,6 +55,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── QuantumTunnelingTransferStandalone.lean
 │   │   ├── CarnotClausiusThermoMathlib.lean
 │   │   ├── CarnotClausiusThermoStandalone.lean
+│   │   ├── LorentzMinkowskiBoostMathlib.lean
+│   │   ├── LorentzMinkowskiBoostStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -78,6 +80,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── noether_symmetry_conservation_verifier.rs
 │   │       ├── quantum_tunneling_transfer_verifier.rs
 │   │       ├── carnot_clausius_thermo_verifier.rs
+│   │       ├── lorentz_minkowski_boost_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -97,6 +100,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── noether_symmetry_conservation_audit.json
 │   │       ├── quantum_tunneling_transfer_audit.json
 │   │       ├── carnot_clausius_thermo_audit.json
+│   │       ├── lorentz_minkowski_boost_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -116,11 +120,12 @@ topological-and-nonequilibrium-physics/
 │   ├── NOETHER_SYMMETRY_CONSERVATION_SPEC.md
 │   ├── QUANTUM_TUNNELING_TRANSFER_SPEC.md
 │   ├── CARNOT_CLAUSIUS_THERMO_SPEC.md
+│   ├── LORENTZ_MINKOWSKI_BOOST_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (308 Mathlib4 + 402 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (320 Mathlib4 + 423 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -142,6 +147,7 @@ topological-and-nonequilibrium-physics/
 | [`NoetherSymmetryConservationMathlib.lean`](lean/TopologicalNoneqPhysics/NoetherSymmetryConservationMathlib.lean) + [`NoetherSymmetryConservationStandalone.lean`](lean/TopologicalNoneqPhysics/NoetherSymmetryConservationStandalone.lean) | 16 Mathlib4 / 21 Standalone | Noether's First Theorem exact symmetry-conservation bijection (2-body central Verlet `10,000` steps: `dP = 6.96e-14`, `dL = 1.48e-13`, `dE = 1.15e-5`), anisotropic $\mathrm{SO}(2)$ breaking (`dE = 2.32e-6` vs `dL = 1.7433`), honest parametric pumping $k(t)$ wall (`dE = 6.9469` = `13.9x` initial energy), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`QuantumTunnelingTransferMathlib.lean`](lean/TopologicalNoneqPhysics/QuantumTunnelingTransferMathlib.lean) + [`QuantumTunnelingTransferStandalone.lean`](lean/TopologicalNoneqPhysics/QuantumTunnelingTransferStandalone.lean) | 11 Mathlib4 / 21 Standalone | 1D Quantum Tunneling barrier & transfer-matrix unitarity ($E = 2 < V_0 = 4$: `T = 0.055861` err `6.94e-18`, $\lvert R\rvert^2+\lvert T\rvert^2-1 = 3.33\mathrm{e-}16$, 100-energy sweep `6.66e-16`), Ramsauer–Townsend transparency (`1 - T = 0.000e0`), Gamow `4,317.6x` decay, honest classical turning-point `T = 0.0` wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CarnotClausiusThermoMathlib.lean`](lean/TopologicalNoneqPhysics/CarnotClausiusThermoMathlib.lean) + [`CarnotClausiusThermoStandalone.lean`](lean/TopologicalNoneqPhysics/CarnotClausiusThermoStandalone.lean) | 12 Mathlib4 / 21 Standalone | Reversible Carnot cycle (`600K/300K`: $\eta_C = 0.500000$, err `0.000e0`, Clausius $\oint dQ/T = 0.000\mathrm{e}0$) & 100-pair Curzon–Ahlborn domination (`0/100` viol, min gap `0.155504`), honest irreversible mixing wall (`600K+300K -> 450K`: $\Delta S_{\mathrm{univ}} = \ln(9/8) = 0.117783$, err `2.78e-17`, `51.47 J` lost exergy), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`LorentzMinkowskiBoostMathlib.lean`](lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostMathlib.lean) + [`LorentzMinkowskiBoostStandalone.lean`](lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostStandalone.lean) | 12 Mathlib4 / 21 Standalone | Special relativity Lorentz boost $\mathrm{SO}^{+}(1,1)$ across 76 event checks (`max_det_err = 8.882e-16`, `max_interval_err = 1.013e-13`, rapidity err `0.000e0`, $v_{\mathrm{rel}} = 40/41 < 1$, mass-shell err `0.000e0`), honest Galilean superluminal (`1.6c > c`) & null light-cone destruction (`0.96 != 0`) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -173,6 +179,7 @@ lean lean/TopologicalNoneqPhysics/KeplerLrlSymplecticStandalone.lean
 lean lean/TopologicalNoneqPhysics/NoetherSymmetryConservationStandalone.lean
 lean lean/TopologicalNoneqPhysics/QuantumTunnelingTransferStandalone.lean
 lean lean/TopologicalNoneqPhysics/CarnotClausiusThermoStandalone.lean
+lean lean/TopologicalNoneqPhysics/LorentzMinkowskiBoostStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
