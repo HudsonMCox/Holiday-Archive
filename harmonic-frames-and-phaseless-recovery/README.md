@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 34 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 17 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -53,6 +53,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── GershgorinBrauerOvalsStandalone.lean
 │   │   ├── NyquistParsevalAliasingMathlib.lean
 │   │   ├── NyquistParsevalAliasingStandalone.lean
+│   │   ├── HouseholderQrLauchliMathlib.lean
+│   │   ├── HouseholderQrLauchliStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -75,6 +77,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── gauss_legendre_quadrature_verifier.rs
 │   │       ├── gershgorin_brauer_ovals_verifier.rs
 │   │       ├── nyquist_parseval_aliasing_verifier.rs
+│   │       ├── householder_qr_lauchli_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -93,6 +96,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── gauss_legendre_quadrature_audit.json
 │   │       ├── gershgorin_brauer_ovals_audit.json
 │   │       ├── nyquist_parseval_aliasing_audit.json
+│   │       ├── householder_qr_lauchli_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -111,11 +115,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── GAUSS_LEGENDRE_QUADRATURE_SPEC.md
 │   ├── GERSHGORIN_BRAUER_OVALS_SPEC.md
 │   ├── NYQUIST_PARSEVAL_ALIASING_SPEC.md
+│   ├── HOUSEHOLDER_QR_LAUCHLI_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (312 Mathlib4 + 378 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (328 Mathlib4 + 399 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -136,6 +141,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`GaussLegendreQuadratureMathlib.lean`](lean/HarmonicFramesPhaseless/GaussLegendreQuadratureMathlib.lean) + [`GaussLegendreQuadratureStandalone.lean`](lean/HarmonicFramesPhaseless/GaussLegendreQuadratureStandalone.lean) | 16 Mathlib4 / 21 Standalone | Gauss–Legendre $2n - 1$ quadrature (`n = 8`: exact through degree 15 to `5.55e-17`, weight sum `2.0` err `0.00e0`, `0.00e0` error on $e^x$ = `1.60e14x` sharper than 8-point Trapezoid), honest degree-$2n = 16$ orthogonal-polynomial wall ($P_8(x)^2$: exact `2/17` vs GL `9.47e-32`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GershgorinBrauerOvalsMathlib.lean`](lean/HarmonicFramesPhaseless/GershgorinBrauerOvalsMathlib.lean) + [`GershgorinBrauerOvalsStandalone.lean`](lean/HarmonicFramesPhaseless/GershgorinBrauerOvalsStandalone.lean) | 13 Mathlib4 / 21 Standalone | Gershgorin circles & Brauer Cassini ovals (`0` viol on `6x6` SDD, $\lambda_{\min} = 5.4147 \ge \text{Brauer } 3.9324 > \text{Gershgorin } 3.1000$), Levy–Desplanques nonsingularity (`0/200` viol on random `5x5` SDD), honest weak-DD $C_4$ graph Laplacian singularity wall ($\lambda_{\min} = 2.22\mathrm{e-}16$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`NyquistParsevalAliasingMathlib.lean`](lean/HarmonicFramesPhaseless/NyquistParsevalAliasingMathlib.lean) + [`NyquistParsevalAliasingStandalone.lean`](lean/HarmonicFramesPhaseless/NyquistParsevalAliasingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Nyquist–Shannon bandlimited reconstruction ($f_{\max}=11, f_s=32 > 22$: `1.47e-14` off-grid err across 500 pts, `7.11e-15` Parseval $E = 52.0$ err), exact $f_s/2$ phase-blind boundary (`1.08e-14`), honest sub-Nyquist $f_s=16$ aliasing wall (`11 Hz -> 5 Hz`, err `1.1797` = `8.05e13x` worse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HouseholderQrLauchliMathlib.lean`](lean/HarmonicFramesPhaseless/HouseholderQrLauchliMathlib.lean) + [`HouseholderQrLauchliStandalone.lean`](lean/HarmonicFramesPhaseless/HouseholderQrLauchliStandalone.lean) | 16 Mathlib4 / 21 Standalone | Householder QR unconditional orthogonality vs CGS cancellation on Lauchli matrix ($\varepsilon = 10^{-7}$: `2.22e-16` vs MGS `1.63e-9` vs CGS `0.01328`; $\varepsilon = 10^{-8}$: `2.22e-16` vs CGS `0.5000` = `2.25e15x` tighter), honest rank-1 $\varepsilon = 0$ wall (`det = 0.00e0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -166,6 +172,7 @@ lean lean/HarmonicFramesPhaseless/MinkowskiLatticePackingStandalone.lean
 lean lean/HarmonicFramesPhaseless/GaussLegendreQuadratureStandalone.lean
 lean lean/HarmonicFramesPhaseless/GershgorinBrauerOvalsStandalone.lean
 lean lean/HarmonicFramesPhaseless/NyquistParsevalAliasingStandalone.lean
+lean lean/HarmonicFramesPhaseless/HouseholderQrLauchliStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

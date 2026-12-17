@@ -12,3 +12,5 @@ import KoopmanChaosRG.WeylErgodicQmcMathlib
 import KoopmanChaosRG.WeylErgodicQmcStandalone
 import KoopmanChaosRG.LorenzLyapunovKaplanMathlib
 import KoopmanChaosRG.LorenzLyapunovKaplanStandalone
+import KoopmanChaosRG.IsingOnsagerTransferMathlib
+import KoopmanChaosRG.IsingOnsagerTransferStandalone
