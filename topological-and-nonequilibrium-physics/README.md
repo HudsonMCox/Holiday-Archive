@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 14 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 16 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 7 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 8 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -33,6 +33,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── LiePoissonNambuStandalone.lean
 │   │   ├── StochasticThermoMathlib.lean
 │   │   ├── StochasticThermoStandalone.lean
+│   │   ├── MagneticLaplacianChiralMathlib.lean
+│   │   ├── MagneticLaplacianChiralStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -45,6 +47,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── generic_metriplectic_verifier.rs
 │   │       ├── lie_poisson_nambu_verifier.rs
 │   │       ├── stochastic_thermo_verifier.rs
+│   │       ├── magnetic_laplacian_chiral_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -53,6 +56,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── generic_metriplectic_audit.json
 │   │       ├── lie_poisson_nambu_audit.json
 │   │       ├── stochastic_thermo_audit.json
+│   │       ├── magnetic_laplacian_chiral_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -61,11 +65,12 @@ topological-and-nonequilibrium-physics/
 │   ├── GENERIC_METRIPLECTIC_THERMO_SPEC.md
 │   ├── LIE_POISSON_NAMBU_SPEC.md
 │   ├── STOCHASTIC_THERMO_TUR_SPEC.md
+│   ├── MAGNETIC_LAPLACIAN_CHIRAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (146 Mathlib4 + 161 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (165 Mathlib4 + 184 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -76,6 +81,7 @@ topological-and-nonequilibrium-physics/
 | [`GenericMetriplecticMathlib.lean`](lean/TopologicalNoneqPhysics/GenericMetriplecticMathlib.lean) + [`GenericMetriplecticStandalone.lean`](lean/TopologicalNoneqPhysics/GenericMetriplecticStandalone.lean) | 18 Mathlib4 / 25 Standalone | Exact Gonzalez discrete-gradient GENERIC metriplectic integrator (`0.000e0` $L\nabla S$ & `1.24e-16` $M\nabla E$ degeneracy, `5.60e8x` tighter energy conservation than Coupled RK4 / `1.06e14x` vs naive damped RK4, `0/5,000` Second-Law violations & `1.25e6x` tighter on 8-node viscoelastic+Fourier lattice), `OOD AUC = 0.875`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LiePoissonNambuMathlib.lean`](lean/TopologicalNoneqPhysics/LiePoissonNambuMathlib.lean) + [`LiePoissonNambuStandalone.lean`](lean/TopologicalNoneqPhysics/LiePoissonNambuStandalone.lean) | 24 Mathlib4 / 24 Standalone | Lie–Poisson `LP-Split4` coadjoint-orbit & Nambu 3-bracket double-invariant integrator (`6.45e-14` Casimir drift over 50,000 steps / `195` Dzhanibekov flips = `1.06e6x` tighter than RK4, `33.7x` tighter energy), Zeitlin $\mathfrak{su}(N)$ 2D-Euler vorticity (`2.79e5x` tighter $C_2$, `5.66e4x` tighter $C_3$), `20/20` live proofs, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`StochasticThermoMathlib.lean`](lean/TopologicalNoneqPhysics/StochasticThermoMathlib.lean) + [`StochasticThermoStandalone.lean`](lean/TopologicalNoneqPhysics/StochasticThermoStandalone.lean) | 17 Mathlib4 / 20 Standalone | Schmiedl–Seifert optimal jump protocols (`11.00x` vs adiabatic / `1.135x` vs linear) & Wasserstein-2 breathing-trap geodesic (`3.212x` dissipation cut), bidirectional Crooks `BAR` (`6.95x` lower RMSE than Jarzynski at high dissipation), exact Barato–Seifert TUR saturation (`Q = 2.0000165 >= 2.0`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`MagneticLaplacianChiralMathlib.lean`](lean/TopologicalNoneqPhysics/MagneticLaplacianChiralMathlib.lean) + [`MagneticLaplacianChiralStandalone.lean`](lean/TopologicalNoneqPhysics/MagneticLaplacianChiralStandalone.lean) | 19 Mathlib4 / 23 Standalone | Directed Hermitian Magnetic Graph Laplacian $H^{(q)}$ & Aharonov–Bohm flux (`0.00e0–4.85e-17` $C_8$ spectrum err, `18/18 = 100%` chiral 3-cluster cyclic flow recovery with exact $2\pi/3$ phase lock where undirected Laplacian is blind, `2.35e-15` bidirectional control), `13` live proofs/disproofs, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -96,6 +102,7 @@ lean lean/TopologicalNoneqPhysics/FokkerPlanckLangevinStandalone.lean
 lean lean/TopologicalNoneqPhysics/GenericMetriplecticStandalone.lean
 lean lean/TopologicalNoneqPhysics/LiePoissonNambuStandalone.lean
 lean lean/TopologicalNoneqPhysics/StochasticThermoStandalone.lean
+lean lean/TopologicalNoneqPhysics/MagneticLaplacianChiralStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
