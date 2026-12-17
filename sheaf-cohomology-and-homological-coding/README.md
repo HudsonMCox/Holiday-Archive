@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 10 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 12 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 5 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 6 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -29,6 +29,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── TamoBargLrcStandalone.lean
 │   │   ├── HermitianAgCodesMathlib.lean
 │   │   ├── HermitianAgCodesStandalone.lean
+│   │   ├── MatroidHodgeMathlib.lean
+│   │   ├── MatroidHodgeStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -39,23 +41,26 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── high_dim_expanders_verifier.rs
 │   │       ├── tamo_barg_lrc_verifier.rs
 │   │       ├── hermitian_ag_codes_verifier.rs
+│   │       ├── matroid_hodge_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
 │   │       ├── high_dim_expanders_audit.json
 │   │       ├── tamo_barg_lrc_audit.json
 │   │       ├── hermitian_ag_codes_audit.json
+│   │       ├── matroid_hodge_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
 │   ├── HIGH_DIM_EXPANDER_SPEC.md
 │   ├── TAMO_BARG_LRC_STORAGE_SPEC.md
 │   ├── HERMITIAN_AG_CODES_SPEC.md
+│   ├── MATROID_HODGE_SAMPLER_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (108 Mathlib4 + 124 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (127 Mathlib4 + 146 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -64,6 +69,7 @@ sheaf-cohomology-and-homological-coding/
 | [`HighDimExpandersMathlib.lean`](lean/SheafHomologicalCoding/HighDimExpandersMathlib.lean) + [`HighDimExpandersStandalone.lean`](lean/SheafHomologicalCoding/HighDimExpandersStandalone.lean) | 34 Mathlib4 / 29 Standalone | Exact weighted two-cluster extremizer $K_{m,m}^{(2)}(\alpha)$ simultaneously saturating Oppenheim trickling-down, Kaufman–Oppenheim $M_1^+$, and triangle Down-Up walks (`3.89e-16`), sparse Paley 2-complexes $P^{(2)}(29)$ (`9.00x` sparse, `45.8x–52.0x` better mixing, `17.0x` 3-body Garland attention margin over softmax), `OOD AUC = 1.0000`, `10x10` + `8x8` + two `6x6` SOS certs. |
 | [`TamoBargLrcMathlib.lean`](lean/SheafHomologicalCoding/TamoBargLrcMathlib.lean) + [`TamoBargLrcStandalone.lean`](lean/SheafHomologicalCoding/TamoBargLrcStandalone.lean) | 18 Mathlib4 / 23 Standalone | Tamo–Barg multiplicative-coset LRC saturating the Gopalan bound on byte-native Fermat-prime $\mathbb{F}_{257}$ `[32, 18, r=3, d=10]` (`6.00x` exact wire repair-bandwidth cut, `7.67x` 4 KiB shard / `14.68x` raw symbol repair speedup vs Reed–Solomon, surviving ANY 9 simultaneous or 11 distributed failures), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HermitianAgCodesMathlib.lean`](lean/SheafHomologicalCoding/HermitianAgCodesMathlib.lean) + [`HermitianAgCodesStandalone.lean`](lean/SheafHomologicalCoding/HermitianAgCodesStandalone.lean) | 20 Mathlib4 / 23 Standalone | Algebraic-Geometric Goppa codes on maximal Hermitian curves $\mathcal{H}_q(\mathbb{F}_{q^2})$ saturating Hasse–Weil (`n=q^3`: `2x/3x/4x` longer than Reed–Solomon on $\mathbb{F}_4/\mathbb{F}_9/\mathbb{F}_{16}$), 4-bit $\mathbb{F}_{16}$ `[64, 42, d>=17]` surviving `16`-shard contiguous bursts (`3.20x` vs striped RS) + exact Berlekamp–Welch `t=5` decoding (`201.8 us`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`MatroidHodgeMathlib.lean`](lean/SheafHomologicalCoding/MatroidHodgeMathlib.lean) + [`MatroidHodgeStandalone.lean`](lean/SheafHomologicalCoding/MatroidHodgeStandalone.lean) | 19 Mathlib4 / 22 Standalone | Combinatorial Hodge–Riemann $(1, n-1)$ Lorentzian signature (pinpointing sharp $C_4(\eta)$ wall $\eta_c = 3/4$), Mason ultra-log-concavity, and ALOV $\lambda_2 \le 1 - 1/r$ basis-exchange walks (`24.4x–34.0x` lower 20-step TV vs Metropolis on graphic $M(K_4), M(W_5), M(K_5)$), `16/16` live proofs, `10x10` + `8x8` + two `6x6` SOS certs. |
 
 ---
 
@@ -82,6 +88,7 @@ lean lean/SheafHomologicalCoding/HomologicalLdpcStandalone.lean
 lean lean/SheafHomologicalCoding/HighDimExpandersStandalone.lean
 lean lean/SheafHomologicalCoding/TamoBargLrcStandalone.lean
 lean lean/SheafHomologicalCoding/HermitianAgCodesStandalone.lean
+lean lean/SheafHomologicalCoding/MatroidHodgeStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

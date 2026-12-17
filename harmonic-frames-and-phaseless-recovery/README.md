@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 14 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 18 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 7 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 9 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -33,6 +33,10 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── DppSubmodularStandalone.lean
 │   │   ├── LatticeVoronoiCvpMathlib.lean
 │   │   ├── LatticeVoronoiCvpStandalone.lean
+│   │   ├── OctonionMoufangMathlib.lean
+│   │   ├── OctonionMoufangStandalone.lean
+│   │   ├── CyclotomicNttLweMathlib.lean
+│   │   ├── CyclotomicNttLweStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -45,6 +49,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── lorentzian_sparsifier_verifier.rs
 │   │       ├── dpp_submodular_verifier.rs
 │   │       ├── lattice_voronoi_cvp_verifier.rs
+│   │       ├── octonion_moufang_verifier.rs
+│   │       ├── cyclotomic_ntt_lwe_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -53,6 +59,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── lorentzian_sparsifier_audit.json
 │   │       ├── dpp_submodular_audit.json
 │   │       ├── lattice_voronoi_cvp_audit.json
+│   │       ├── octonion_moufang_audit.json
+│   │       ├── cyclotomic_ntt_lwe_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -61,11 +69,13 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── LORENTZIAN_RAMANUJAN_SPARSIFIER_SPEC.md
 │   ├── DPP_SUBMODULAR_DIVERSITY_SPEC.md
 │   ├── LATTICE_VORONOI_CVP_SPEC.md
+│   ├── OCTONION_MOUFANG_G2_SPEC.md
+│   ├── CYCLOTOMIC_NTT_LWE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (157 Mathlib4 + 163 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (191 Mathlib4 + 204 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -76,6 +86,8 @@ harmonic-frames-and-phaseless-recovery/
 | [`LorentzianSparsifierMathlib.lean`](lean/HarmonicFramesPhaseless/LorentzianSparsifierMathlib.lean) + [`LorentzianSparsifierStandalone.lean`](lean/HarmonicFramesPhaseless/LorentzianSparsifierStandalone.lean) | 22 Mathlib4 / 22 Standalone | Deterministic BSS dual-barrier `O(N)` sparsifier (`kappa = 3.87` vs `97.0` Leverage / `259.6` Uniform), `100%` deterministic MSS 2-lift Ramanujan expanders, `OOD AUC = 1.0000` on 32 unseen degree `5..12` polynomials, `10x10` + `8x8` SOS certs. |
 | [`DppSubmodularMathlib.lean`](lean/HarmonicFramesPhaseless/DppSubmodularMathlib.lean) + [`DppSubmodularStandalone.lean`](lean/HarmonicFramesPhaseless/DppSubmodularStandalone.lean) | 22 Mathlib4 / 22 Standalone | Fast `O(k^2 N)` Cholesky-DPP (`1.78e-15` log-det err) & exact Koteljanskii 3x3 submodular identity (`100%` orthogonal needle recall vs `0%` Top-k, `17.0x` larger volume, `0` negative-association violations across `4,560` pairs), periodic `T^2` blue-noise rays (`4.32x` lower quadrature error), `OOD AUC = 1.0000`, `10x10` + `8x8` SOS certs. |
 | [`LatticeVoronoiCvpMathlib.lean`](lean/HarmonicFramesPhaseless/LatticeVoronoiCvpMathlib.lean) + [`LatticeVoronoiCvpStandalone.lean`](lean/HarmonicFramesPhaseless/LatticeVoronoiCvpStandalone.lean) | 22 Mathlib4 / 24 Standalone | LLL + exact Schnorr–Euchner Voronoi-cell CVP collapsing orthogonality defect `2.68e9x` (`216.4x` lower MSE vs unreduced Babai / `334.8x` vs naive at `d=8`), Conway–Sloane algebraic $E_8$ quantizer (`64.3 ns/vec`, `+0.655 dB` / `1.1627x` lower MSE at unit covolume), `OOD AUC = 1.0000`, `10x10` + exact `8x8` $E_8$ Cartan + exact `6x6` $E_6$ SOS certs. |
+| [`OctonionMoufangMathlib.lean`](lean/HarmonicFramesPhaseless/OctonionMoufangMathlib.lean) + [`OctonionMoufangStandalone.lean`](lean/HarmonicFramesPhaseless/OctonionMoufangStandalone.lean) | 15 Mathlib4 / 20 Standalone | 8D Octonion ($\mathbb{O}$) Degen–Graves composition (`0.00e0` err), Moufang alternativity (`1.12e-15`), 7D $G_2$ cross product (`2.78e-16`), 1,000-layer deep 8D unit-octonion mixing (`8x` fewer params, `9.99e-16` drift vs dense `1.79e-21` collapse), 16D Sedenion Hurwitz zero-divisor wall, `OOD AUC = 1.0000`, `10x10` + `8x8` SOS certs. |
+| [`CyclotomicNttLweMathlib.lean`](lean/HarmonicFramesPhaseless/CyclotomicNttLweMathlib.lean) + [`CyclotomicNttLweStandalone.lean`](lean/HarmonicFramesPhaseless/CyclotomicNttLweStandalone.lean) | 19 Mathlib4 / 21 Standalone | Negacyclic Cooley–Tukey / Gentleman–Sande NTT in $\mathbb{Z}_{12289}[x]/(x^N+1)$ (`18.8x` speedup at `N=1024`, `0` bit errors), Micciancio–Peikert base-4 gadget decomposition (`27.2x` homomorphic noise collapse, `40/40` vs `0/40` decryption), Kyber/Dilithium `ZMod` roots, `OOD AUC = 1.0000` (`100%` acc), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -96,6 +108,8 @@ lean lean/HarmonicFramesPhaseless/BispectrumMraStandalone.lean
 lean lean/HarmonicFramesPhaseless/LorentzianSparsifierStandalone.lean
 lean lean/HarmonicFramesPhaseless/DppSubmodularStandalone.lean
 lean lean/HarmonicFramesPhaseless/LatticeVoronoiCvpStandalone.lean
+lean lean/HarmonicFramesPhaseless/OctonionMoufangStandalone.lean
+lean lean/HarmonicFramesPhaseless/CyclotomicNttLweStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

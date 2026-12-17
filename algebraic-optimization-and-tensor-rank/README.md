@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 14 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 18 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 7 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 9 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -33,6 +33,10 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── MinPlusNetCalcStandalone.lean
 │   │   ├── MeraScaleNetMathlib.lean
 │   │   ├── MeraScaleNetStandalone.lean
+│   │   ├── SubmodularLovaszMathlib.lean
+│   │   ├── SubmodularLovaszStandalone.lean
+│   │   ├── StiefelGrassmannMathlib.lean
+│   │   ├── StiefelGrassmannStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -45,6 +49,8 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── riemannian_matcomp_verifier.rs
 │   │       ├── minplus_netcalc_verifier.rs
 │   │       ├── mera_scale_net_verifier.rs
+│   │       ├── submodular_lovasz_verifier.rs
+│   │       ├── stiefel_grassmann_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -53,6 +59,8 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── riemannian_matcomp_audit.json
 │   │       ├── minplus_netcalc_audit.json
 │   │       ├── mera_scale_net_audit.json
+│   │       ├── submodular_lovasz_audit.json
+│   │       ├── stiefel_grassmann_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -61,11 +69,13 @@ algebraic-optimization-and-tensor-rank/
 │   ├── RIEMANNIAN_MATCOMP_BRDF_SPEC.md
 │   ├── MINPLUS_NETCALC_FABRIC_SPEC.md
 │   ├── MERA_SCALE_NET_SPEC.md
+│   ├── SUBMODULAR_LOVASZ_SFM_SPEC.md
+│   ├── STIEFEL_GRASSMANN_OPT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (156 Mathlib4 + 162 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (188 Mathlib4 + 204 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -76,6 +86,8 @@ algebraic-optimization-and-tensor-rank/
 | [`RiemannianMatCompMathlib.lean`](lean/AlgebraicOptTensorRank/RiemannianMatCompMathlib.lean) + [`RiemannianMatCompStandalone.lean`](lean/AlgebraicOptTensorRank/RiemannianMatCompStandalone.lean) | 28 Mathlib4 / 23 Standalone | Zero-dense-SVD Vandereycken Riemannian-CG on fixed-rank manifold $\mathcal{M}_r$ (`3.66e-11` rel err, `220.40 dB` PSNR in `3.27 ms` — `36.6x` faster & `+196.17 dB` over dense SVT on `48x48`; `106.95 dB` at `< 10%` samples on `128x128`), Candès–Recht incoherence guard, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MinPlusNetCalcMathlib.lean`](lean/AlgebraicOptTensorRank/MinPlusNetCalcMathlib.lean) + [`MinPlusNetCalcStandalone.lean`](lean/AlgebraicOptTensorRank/MinPlusNetCalcStandalone.lean) | 21 Mathlib4 / 22 Standalone | Min-plus dioid inf-convolution (`3.55e-15` parity) & Pay-Bursts-Only-Once (PBOO) multi-fabric 120-FPS certifier (`5.43 ms` vs `5.41 ms` adversarial sim, `3.23x` tighter on 5-fabric / `5.21x` tighter on 8-hop pipelines where naive bounds falsely fail 120 FPS; `0/40` soundness violations), `OOD AUC = 0.9622`, `10x10` + `8x8` SOS certs. |
 | [`MeraScaleNetMathlib.lean`](lean/AlgebraicOptTensorRank/MeraScaleNetMathlib.lean) + [`MeraScaleNetStandalone.lean`](lean/AlgebraicOptTensorRank/MeraScaleNetStandalone.lean) | 20 Mathlib4 / 25 Standalone | Binary Multiscale Entanglement Renormalization Ansatz (`MERA`) exact $O(\log N)$ causal-cone contraction (`2.25e-15` parity vs `2^16 = 65,536` full statevector at `166.0x` speedup, `3.89e-16` at `N=8`, `1.18e-16` unitarity), disentangled critical power-law (`Delta=1/8`) cutting detail energy `4.25x` vs plain TTN (`0.00e0` norm err), `10x10` + `8x8` + two `6x6` SOS certs. |
+| [`SubmodularLovaszMathlib.lean`](lean/AlgebraicOptTensorRank/SubmodularLovaszMathlib.lean) + [`SubmodularLovaszStandalone.lean`](lean/AlgebraicOptTensorRank/SubmodularLovaszStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Submodular Function Minimization (`SFM`) via Lovász Choquet extension (`0/100` convexity violations, `4.44e-16` corner parity) & Fujishige–Wolfe Min-Norm-Point (`0.000e0–5.68e-14` duality gap across `n=16, 32, 64` vs Greedy trapped at `0.0`), `OOD ROC-AUC = 0.9678`, `14/14` live proofs, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`StiefelGrassmannMathlib.lean`](lean/AlgebraicOptTensorRank/StiefelGrassmannMathlib.lean) + [`StiefelGrassmannStandalone.lean`](lean/AlgebraicOptTensorRank/StiefelGrassmannStandalone.lean) | 16 Mathlib4 / 21 Standalone | Zero-QR Wen–Yin `2p x 2p` Cayley retraction on `St(128, 8)` (`4.05e-14` orthogonality drift = `4.24e12x` tighter than Periodic-QR, `9.5x` smaller Brockett gap vs `3.53e38` Euclidean blowup), Grassmannian Karcher mean on `Gr(64, 4)` (`8.0x` lower geodesic err, `5.68e-15` drift), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -96,6 +108,8 @@ lean lean/AlgebraicOptTensorRank/IsoTns2DStandalone.lean
 lean lean/AlgebraicOptTensorRank/RiemannianMatCompStandalone.lean
 lean lean/AlgebraicOptTensorRank/MinPlusNetCalcStandalone.lean
 lean lean/AlgebraicOptTensorRank/MeraScaleNetStandalone.lean
+lean lean/AlgebraicOptTensorRank/SubmodularLovaszStandalone.lean
+lean lean/AlgebraicOptTensorRank/StiefelGrassmannStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
