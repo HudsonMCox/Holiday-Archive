@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 38 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 40 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 19 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 20 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -57,6 +57,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── HouseholderQrLauchliStandalone.lean
 │   │   ├── HeisenbergGaborUncertaintyMathlib.lean
 │   │   ├── HeisenbergGaborUncertaintyStandalone.lean
+│   │   ├── HilbertLegendreOrthogMathlib.lean
+│   │   ├── HilbertLegendreOrthogStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -81,6 +83,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── nyquist_parseval_aliasing_verifier.rs
 │   │       ├── householder_qr_lauchli_verifier.rs
 │   │       ├── heisenberg_gabor_uncertainty_verifier.rs
+│   │       ├── hilbert_legendre_orthog_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -101,6 +104,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── nyquist_parseval_aliasing_audit.json
 │   │       ├── householder_qr_lauchli_audit.json
 │   │       ├── heisenberg_gabor_uncertainty_audit.json
+│   │       ├── hilbert_legendre_orthog_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -121,11 +125,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── NYQUIST_PARSEVAL_ALIASING_SPEC.md
 │   ├── HOUSEHOLDER_QR_LAUCHLI_SPEC.md
 │   ├── HEISENBERG_GABOR_UNCERTAINTY_SPEC.md
+│   ├── HILBERT_LEGENDRE_ORTHOG_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (340 Mathlib4 + 420 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (356 Mathlib4 + 441 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -148,6 +153,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`NyquistParsevalAliasingMathlib.lean`](lean/HarmonicFramesPhaseless/NyquistParsevalAliasingMathlib.lean) + [`NyquistParsevalAliasingStandalone.lean`](lean/HarmonicFramesPhaseless/NyquistParsevalAliasingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Nyquist–Shannon bandlimited reconstruction ($f_{\max}=11, f_s=32 > 22$: `1.47e-14` off-grid err across 500 pts, `7.11e-15` Parseval $E = 52.0$ err), exact $f_s/2$ phase-blind boundary (`1.08e-14`), honest sub-Nyquist $f_s=16$ aliasing wall (`11 Hz -> 5 Hz`, err `1.1797` = `8.05e13x` worse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HouseholderQrLauchliMathlib.lean`](lean/HarmonicFramesPhaseless/HouseholderQrLauchliMathlib.lean) + [`HouseholderQrLauchliStandalone.lean`](lean/HarmonicFramesPhaseless/HouseholderQrLauchliStandalone.lean) | 16 Mathlib4 / 21 Standalone | Householder QR unconditional orthogonality vs CGS cancellation on Lauchli matrix ($\varepsilon = 10^{-7}$: `2.22e-16` vs MGS `1.63e-9` vs CGS `0.01328`; $\varepsilon = 10^{-8}$: `2.22e-16` vs CGS `0.5000` = `2.25e15x` tighter), honest rank-1 $\varepsilon = 0$ wall (`det = 0.00e0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HeisenbergGaborUncertaintyMathlib.lean`](lean/HarmonicFramesPhaseless/HeisenbergGaborUncertaintyMathlib.lean) + [`HeisenbergGaborUncertaintyStandalone.lean`](lean/HarmonicFramesPhaseless/HeisenbergGaborUncertaintyStandalone.lean) | 12 Mathlib4 / 21 Standalone | Heisenberg–Gabor time-frequency uncertainty saturation across 6 Gaussian scales ($\sigma_x \sigma_k = 0.500000000$, err `3.015e-7`) & Hermite–Gauss ladder $n = 0..3$ (`0.5, 1.5, 2.5, 3.5`, err `7.425e-8`), honest compact boxcar wall (`3.988x` linear $\sigma_k^2$ blowup, $\sigma_x \sigma_k = 4.6115 \gg 0.5$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HilbertLegendreOrthogMathlib.lean`](lean/HarmonicFramesPhaseless/HilbertLegendreOrthogMathlib.lean) + [`HilbertLegendreOrthogStandalone.lean`](lean/HarmonicFramesPhaseless/HilbertLegendreOrthogStandalone.lean) | 16 Mathlib4 / 21 Standalone | Legendre $L^2[-1,1]$ orthogonality (`P_0..P_6`, `28` inner products: max err `2.012e-11`) & Christoffel–Darboux identity (`50` pairs: max err `1.332e-15`), honest Hilbert monomial Gram matrix $H_8$ ill-conditioning wall ($\kappa_\infty(H_8) = 3.387 \times 10^{10}$ vs $\kappa(\text{Legendre}) = 1.0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -180,6 +186,7 @@ lean lean/HarmonicFramesPhaseless/GershgorinBrauerOvalsStandalone.lean
 lean lean/HarmonicFramesPhaseless/NyquistParsevalAliasingStandalone.lean
 lean lean/HarmonicFramesPhaseless/HouseholderQrLauchliStandalone.lean
 lean lean/HarmonicFramesPhaseless/HeisenbergGaborUncertaintyStandalone.lean
+lean lean/HarmonicFramesPhaseless/HilbertLegendreOrthogStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

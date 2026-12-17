@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 44 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 46 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 22 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 23 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -63,6 +63,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── TaylorGreenVorticityStandalone.lean
 │   │   ├── DalembertHuygensWaveMathlib.lean
 │   │   ├── DalembertHuygensWaveStandalone.lean
+│   │   ├── SphereGeodesicClairautMathlib.lean
+│   │   ├── SphereGeodesicClairautStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -90,6 +92,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── brachistochrone_cycloid_verifier.rs
 │   │       ├── taylor_green_vorticity_verifier.rs
 │   │       ├── dalembert_huygens_wave_verifier.rs
+│   │       ├── sphere_geodesic_clairaut_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -113,6 +116,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── brachistochrone_cycloid_audit.json
 │   │       ├── taylor_green_vorticity_audit.json
 │   │       ├── dalembert_huygens_wave_audit.json
+│   │       ├── sphere_geodesic_clairaut_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -136,11 +140,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── BRACHISTOCHRONE_CYCLOID_SPEC.md
 │   ├── TAYLOR_GREEN_VORTICITY_SPEC.md
 │   ├── DALEMBERT_HUYGENS_WAVE_SPEC.md
+│   ├── SPHERE_GEODESIC_CLAIRAUT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (369 Mathlib4 + 494 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (384 Mathlib4 + 515 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -166,6 +171,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`BrachistochroneCycloidMathlib.lean`](lean/MicrolocalGeometricPDEs/BrachistochroneCycloidMathlib.lean) + [`BrachistochroneCycloidStandalone.lean`](lean/MicrolocalGeometricPDEs/BrachistochroneCycloidStandalone.lean) | 14 Mathlib4 / 21 Standalone | Euler–Lagrange Brachistochrone cycloid & Beltrami integral (`T = pi`, err `2.84e-14`, Beltrami res `9.85e-11`, beating parabola by `+0.86%` & straight line by `+18.54%`), honest shortest-distance paradox wall (`L_cyc = 4.0000` is `+7.41%` longer than straight line `3.7242` yet `18.54%` faster), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TaylorGreenVorticityMathlib.lean`](lean/MicrolocalGeometricPDEs/TaylorGreenVorticityMathlib.lean) + [`TaylorGreenVorticityStandalone.lean`](lean/MicrolocalGeometricPDEs/TaylorGreenVorticityStandalone.lean) | 16 Mathlib4 / 21 Standalone | 2D Navier–Stokes Taylor–Green vortex on `64x64` torus (`max_div = 0.000e0`, `max|u.grad(w)| = 0.000e0`, `Z/E = 2.000000000000`, `dE/dt + 2 nu Z = 0.000e0`, RK4 err `2.22e-15`), honest inviscid Euler & backward Navier–Stokes ($\nu = -0.05$: `54.60x` exponential blowup) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DalembertHuygensWaveMathlib.lean`](lean/MicrolocalGeometricPDEs/DalembertHuygensWaveMathlib.lean) + [`DalembertHuygensWaveStandalone.lean`](lean/MicrolocalGeometricPDEs/DalembertHuygensWaveStandalone.lean) | 14 Mathlib4 / 21 Standalone | 1D d'Alembert wave equation & symplectic Leapfrog (magic-CFL $\nu = 1.0$ zero-dispersion exact over `256` steps to `2.49e-14`; sub-CFL $\nu = 0.5$ energy drift `4.40e-15`), honest super-CFL $\nu = 1.15$ blowup (`6.01e31`) & 2D Huygens light-cone wake (`0.1838 > 0`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SphereGeodesicClairautMathlib.lean`](lean/MicrolocalGeometricPDEs/SphereGeodesicClairautMathlib.lean) + [`SphereGeodesicClairautStandalone.lean`](lean/MicrolocalGeometricPDEs/SphereGeodesicClairautStandalone.lean) | 15 Mathlib4 / 21 Standalone | Spherical geodesics on $S^2$ ($60^\circ$ parallel $\Delta\lambda = 180^\circ$: great circle $\pi/3$ err `4.44e-16` beats parallel $\pi/2$ by exact `1.500x`; Clairaut `100`-pt max err `1.11e-16`; octant Girard err `0.000e0`), honest Euclidean chord wall (`||m|| = 0.866025 < 1`, tunnels `13.4%` off $S^2$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -201,6 +207,7 @@ lean lean/MicrolocalGeometricPDEs/HeatCrankNicolsonStandalone.lean
 lean lean/MicrolocalGeometricPDEs/BrachistochroneCycloidStandalone.lean
 lean lean/MicrolocalGeometricPDEs/TaylorGreenVorticityStandalone.lean
 lean lean/MicrolocalGeometricPDEs/DalembertHuygensWaveStandalone.lean
+lean lean/MicrolocalGeometricPDEs/SphereGeodesicClairautStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

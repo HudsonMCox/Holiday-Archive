@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 24 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 26 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 12 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 13 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -43,6 +43,8 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── RiemannEulerBaselStandalone.lean
 │   │   ├── BerryEsseenEdgeworthMathlib.lean
 │   │   ├── BerryEsseenEdgeworthStandalone.lean
+│   │   ├── BanachContractionMathlib.lean
+│   │   ├── BanachContractionStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -60,6 +62,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── stirling_robbins_factorial_verifier.rs
 │   │       ├── riemann_euler_basel_verifier.rs
 │   │       ├── berry_esseen_edgeworth_verifier.rs
+│   │       ├── banach_contraction_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -73,6 +76,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── stirling_robbins_factorial_audit.json
 │   │       ├── riemann_euler_basel_audit.json
 │   │       ├── berry_esseen_edgeworth_audit.json
+│   │       ├── banach_contraction_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -86,11 +90,12 @@ noncommutative-and-nonlocal-analysis/
 │   ├── STIRLING_ROBBINS_FACTORIAL_SPEC.md
 │   ├── RIEMANN_EULER_BASEL_SPEC.md
 │   ├── BERRY_ESSEEN_EDGEWORTH_SPEC.md
+│   ├── BANACH_CONTRACTION_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (210 Mathlib4 + 265 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (225 Mathlib4 + 286 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -106,6 +111,7 @@ noncommutative-and-nonlocal-analysis/
 | [`StirlingRobbinsFactorialMathlib.lean`](lean/NoncommutativeNonlocal/StirlingRobbinsFactorialMathlib.lean) + [`StirlingRobbinsFactorialStandalone.lean`](lean/NoncommutativeNonlocal/StirlingRobbinsFactorialStandalone.lean) | 14 Mathlib4 / 21 Standalone | Stirling's asymptotic factorial & exact Robbins bounds (`0/100` viol for $n = 1..100$, width `6.939e-7` at $n=100$; 2-term Bernoulli `1.68e7x` sharper at $20!$: `2.476e-10` vs `4.158e-3`), honest naive $(n/e)^n$ prefactor wall (`25.0872x` underprediction at `100!`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RiemannEulerBaselMathlib.lean`](lean/NoncommutativeNonlocal/RiemannEulerBaselMathlib.lean) + [`RiemannEulerBaselStandalone.lean`](lean/NoncommutativeNonlocal/RiemannEulerBaselStandalone.lean) | 15 Mathlib4 / 21 Standalone | Riemann zeta Euler product & Basel $\zeta(2) = \pi^2/6$ (`1.55e-15`), $\zeta(4) = \pi^4/90$ (`1.78e-15`), `1,229`-prime Euler product (`2.07e-14` at $s=4$) & Euler-accelerated $\eta(1) = \ln 2$ (`2.22e-16`), honest $s=1$ harmonic pole ($H_{10^6} = 14.393$) & Mertens (`20.512`) divergence wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BerryEsseenEdgeworthMathlib.lean`](lean/NoncommutativeNonlocal/BerryEsseenEdgeworthMathlib.lean) + [`BerryEsseenEdgeworthStandalone.lean`](lean/NoncommutativeNonlocal/BerryEsseenEdgeworthStandalone.lean) | 13 Mathlib4 / 21 Standalone | Berry–Esseen $O(1/\sqrt{n})$ CLT rate (Rademacher `n = 16, 64, 256` matching Esseen $1/\sqrt{2\pi n}$ to ratio `0.99902`), Edgeworth skewness correction `40.86x` sharper on skewed Bernoulli(`0.1, n=100`), honest infinite-variance Pareto $\alpha = 1.5$ wall (`15.66x` 99th-pct blowup), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BanachContractionMathlib.lean`](lean/NoncommutativeNonlocal/BanachContractionMathlib.lean) + [`BanachContractionStandalone.lean`](lean/NoncommutativeNonlocal/BanachContractionStandalone.lean) | 15 Mathlib4 / 21 Standalone | Banach contraction fixed-point theorem (1D $L = 0.5$: $x^{\ast} = 0.835430$, `fp_res = 0.000e0`, `0/40` a priori bound viol; 2D linear err `5.551e-17`), honest non-expansive $L = 1$ wall (`90`-deg rotation step `sqrt(2)` never converges; translation shift diverges to `1,000.0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -131,6 +137,7 @@ lean lean/NoncommutativeNonlocal/BlackScholesItoHedgingStandalone.lean
 lean lean/NoncommutativeNonlocal/StirlingRobbinsFactorialStandalone.lean
 lean lean/NoncommutativeNonlocal/RiemannEulerBaselStandalone.lean
 lean lean/NoncommutativeNonlocal/BerryEsseenEdgeworthStandalone.lean
+lean lean/NoncommutativeNonlocal/BanachContractionStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
