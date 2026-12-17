@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 74 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 76 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 37 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 38 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -93,6 +93,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── LaxMilgramCoercivePdeStandalone.lean
 │   │   ├── CalderonZygmundSingularMathlib.lean
 │   │   ├── CalderonZygmundSingularStandalone.lean
+│   │   ├── PoincareHopfIndexMathlib.lean
+│   │   ├── PoincareHopfIndexStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -135,6 +137,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── sinai_billiard_dispersing_verifier.rs
 │   │       ├── lax_milgram_coercive_pde_verifier.rs
 │   │       ├── calderon_zygmund_singular_verifier.rs
+│   │       ├── poincare_hopf_index_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -173,6 +176,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── sinai_billiard_dispersing_audit.json
 │   │       ├── lax_milgram_coercive_pde_audit.json
 │   │       ├── calderon_zygmund_singular_audit.json
+│   │       ├── poincare_hopf_index_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -211,11 +215,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── SINAI_BILLIARD_DISPERSING_SPEC.md
 │   ├── LAX_MILGRAM_COERCIVE_PDE_SPEC.md
 │   ├── CALDERON_ZYGMUND_SINGULAR_SPEC.md
+│   ├── POINCARE_HOPF_INDEX_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (599 Mathlib4 + 803 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (615 Mathlib4 + 823 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -256,6 +261,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`SinaiBilliardDispersingMathlib.lean`](lean/MicrolocalGeometricPDEs/SinaiBilliardDispersingMathlib.lean) + [`SinaiBilliardDispersingStandalone.lean`](lean/MicrolocalGeometricPDEs/SinaiBilliardDispersingStandalone.lean) | 16 Mathlib4 / 20 Standalone | Sinai dispersing billiard ($R = 0.35$) convex-scatterer exponential divergence (`spd_err = 2.22e-16`, positive Lyapunov growth across collisions), honest flat integrable torus wall ($R = 0$: linear drift without exponential chaos), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LaxMilgramCoercivePdeMathlib.lean`](lean/MicrolocalGeometricPDEs/LaxMilgramCoercivePdeMathlib.lean) + [`LaxMilgramCoercivePdeStandalone.lean`](lean/MicrolocalGeometricPDEs/LaxMilgramCoercivePdeStandalone.lean) | 16 Mathlib4 / 20 Standalone | Lax–Milgram coercive non-symmetric FEM for $-\nu u'' + b u' + c u = f$ (Galerkin orthogonality `2.21e-14`, exact $O(h^2)$ Aubin–Nitsche convergence ratio `3.9981`), honest indefinite Helmholtz resonance wall ($c = -\pi^2 \implies O(N^2)$ blowup `126.2 -> 504.7`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CalderonZygmundSingularMathlib.lean`](lean/MicrolocalGeometricPDEs/CalderonZygmundSingularMathlib.lean) + [`CalderonZygmundSingularStandalone.lean`](lean/MicrolocalGeometricPDEs/CalderonZygmundSingularStandalone.lean) | 16 Mathlib4 / 20 Standalone | Calderón–Zygmund decomposition & 2D Riesz/Hessian $L^2$ isometries (`riesz_iso_err = 0.000e0`, `hess_iso_err = 3.13e-16`, `bad_mean_err = 0.000e0`, $good_linf = 3.25 <= 2\lambda$), honest $L^1 \not\to L^1$ Poisson kernel wall (`1.469 -> 4.398 -> 8.795`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`PoincareHopfIndexMathlib.lean`](lean/MicrolocalGeometricPDEs/PoincareHopfIndexMathlib.lean) + [`PoincareHopfIndexStandalone.lean`](lean/MicrolocalGeometricPDEs/PoincareHopfIndexStandalone.lean) | 16 Mathlib4 / 20 Standalone | Poincaré–Hopf vector-field index theorem (`src = +1, sink = +1, saddle = -1, dipole = +2`; $S^2$ dipole & quadrupole $\sum \operatorname{ind} = \chi(S^2) = 2$, torus $T^2$ $\chi = 0$), honest Hairy Ball $S^2$ wall (unit equatorial flow forced to `wall_pole_norm = 0.000e0` at poles), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -306,6 +312,7 @@ lean lean/MicrolocalGeometricPDEs/GodunovFluxConservationStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SinaiBilliardDispersingStandalone.lean
 lean lean/MicrolocalGeometricPDEs/LaxMilgramCoercivePdeStandalone.lean
 lean lean/MicrolocalGeometricPDEs/CalderonZygmundSingularStandalone.lean
+lean lean/MicrolocalGeometricPDEs/PoincareHopfIndexStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 78 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 80 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 39 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 40 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -97,6 +97,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── HallMarriageBipartiteStandalone.lean
 │   │   ├── SchauderBrouwerFixedPtMathlib.lean
 │   │   ├── SchauderBrouwerFixedPtStandalone.lean
+│   │   ├── SauerShelahVcDimMathlib.lean
+│   │   ├── SauerShelahVcDimStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -141,6 +143,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── gordon_minmax_gaussian_verifier.rs
 │   │       ├── hall_marriage_bipartite_verifier.rs
 │   │       ├── schauder_brouwer_fixed_pt_verifier.rs
+│   │       ├── sauer_shelah_vc_dim_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -181,6 +184,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── gordon_minmax_gaussian_audit.json
 │   │       ├── hall_marriage_bipartite_audit.json
 │   │       ├── schauder_brouwer_fixed_pt_audit.json
+│   │       ├── sauer_shelah_vc_dim_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -221,11 +225,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── GORDON_MINMAX_GAUSSIAN_SPEC.md
 │   ├── HALL_MARRIAGE_BIPARTITE_SPEC.md
 │   ├── SCHAUDER_BROUWER_FIXED_PT_SPEC.md
+│   ├── SAUER_SHELAH_VC_DIM_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (640 Mathlib4 + 835 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (656 Mathlib4 + 855 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -268,6 +273,7 @@ algebraic-optimization-and-tensor-rank/
 | [`GordonMinmaxGaussianMathlib.lean`](lean/AlgebraicOptTensorRank/GordonMinmaxGaussianMathlib.lean) + [`GordonMinmaxGaussianStandalone.lean`](lean/AlgebraicOptTensorRank/GordonMinmaxGaussianStandalone.lean) | 16 Mathlib4 / 20 Standalone | Gordon Gaussian min-max singular value theorem on tall $16\times 4$ matrices (exact $\sqrt{m}\pm\sqrt{n} = 4 \pm 2$ sandwich with bounded condition number), honest square $4\times 4$ Edelman heavy-tail condition-number explosion wall (`> 5000x` worst-case blowup), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HallMarriageBipartiteMathlib.lean`](lean/AlgebraicOptTensorRank/HallMarriageBipartiteMathlib.lean) + [`HallMarriageBipartiteStandalone.lean`](lean/AlgebraicOptTensorRank/HallMarriageBipartiteStandalone.lean) | 16 Mathlib4 / 20 Standalone | Hall's Marriage Theorem & Birkhoff–von Neumann decomposition ($3$-regular $8+8$: `0/255` Hall viols, perfect matching `8/8`, BvN `0.000e0`), honest Hall-deficient obstruction wall ($\lvert S\rvert=5, \lvert N(S)\rvert=3 \implies \delta=2$, exact König–Ore matching `6/8`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SchauderBrouwerFixedPtMathlib.lean`](lean/AlgebraicOptTensorRank/SchauderBrouwerFixedPtMathlib.lean) + [`SchauderBrouwerFixedPtStandalone.lean`](lean/AlgebraicOptTensorRank/SchauderBrouwerFixedPtStandalone.lean) | 16 Mathlib4 / 20 Standalone | Brouwer–Schauder fixed point & Sperner rainbow parity on $\Delta^2$ ($N=32$: `rainbow = 1`, fixed-point residual `9.62e-17`, `simp_err = 0.000e0`), honest non-convex punctured annulus wall ($\pi/3$ rotation yields uniform displacement `0.4000`, zero fixed points), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SauerShelahVcDimMathlib.lean`](lean/AlgebraicOptTensorRank/SauerShelahVcDimMathlib.lean) + [`SauerShelahVcDimStandalone.lean`](lean/AlgebraicOptTensorRank/SauerShelahVcDimStandalone.lean) | 16 Mathlib4 / 20 Standalone | Sauer–Shelah–Perles VC-dimension shatter lemma (sharp $\Phi(10,3)=176$, `0/210` 4-sets shattered, `177`-th set triggers `16`-subset shatter; intervals `56 = Phi(10,2)`), honest unbounded-VC exponential $2^n$ wall ($2^{20} = 1{,}048{,}576$ vs $\Phi(20,3)=1{,}351$, `776.15x` blowup), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -320,6 +326,7 @@ lean lean/AlgebraicOptTensorRank/GinibreCircularLawMatrixStandalone.lean
 lean lean/AlgebraicOptTensorRank/GordonMinmaxGaussianStandalone.lean
 lean lean/AlgebraicOptTensorRank/HallMarriageBipartiteStandalone.lean
 lean lean/AlgebraicOptTensorRank/SchauderBrouwerFixedPtStandalone.lean
+lean lean/AlgebraicOptTensorRank/SauerShelahVcDimStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

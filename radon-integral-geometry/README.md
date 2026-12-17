@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 72 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 74 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 36 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 37 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -91,6 +91,8 @@ radon-integral-geometry/
 │   │   ├── BerryPhaseGeometricHolonomyStandalone.lean
 │   │   ├── BunimovichStadiumErgodicMathlib.lean
 │   │   ├── BunimovichStadiumErgodicStandalone.lean
+│   │   ├── SzemerediTrotterIncidenceMathlib.lean
+│   │   ├── SzemerediTrotterIncidenceStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -132,6 +134,7 @@ radon-integral-geometry/
 │   │       ├── fubini_study_projective_geom_verifier.rs
 │   │       ├── berry_phase_holonomy_verifier.rs
 │   │       ├── bunimovich_stadium_ergodic_verifier.rs
+│   │       ├── szemeredi_trotter_incidence_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -169,6 +172,7 @@ radon-integral-geometry/
 │   │       ├── fubini_study_projective_geom_audit.json
 │   │       ├── berry_phase_holonomy_audit.json
 │   │       ├── bunimovich_stadium_ergodic_audit.json
+│   │       ├── szemeredi_trotter_incidence_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -206,11 +210,12 @@ radon-integral-geometry/
 │   ├── FUBINI_STUDY_PROJECTIVE_GEOM_SPEC.md
 │   ├── BERRY_PHASE_GEOMETRIC_HOLONOMY_SPEC.md
 │   ├── BUNIMOVICH_STADIUM_ERGODIC_SPEC.md
+│   ├── SZEMEREDI_TROTTER_INCIDENCE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (578 Mathlib4 + 756 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (594 Mathlib4 + 776 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -250,6 +255,7 @@ radon-integral-geometry/
 | [`FubiniStudyProjectiveGeomMathlib.lean`](lean/RadonIntegralGeometry/FubiniStudyProjectiveGeomMathlib.lean) + [`FubiniStudyProjectiveGeomStandalone.lean`](lean/RadonIntegralGeometry/FubiniStudyProjectiveGeomStandalone.lean) | 16 Mathlib4 / 21 Standalone | Fubini–Study projective geometry on $\mathbb{CP}^1 \cong S^2$ (`gauge_err = 3.89e-16`, `u_err = 3.89e-16`, Hopf isometry `5.55e-17`, Bargmann octant `0.000e0`, Wirtinger vol $\pi$ err `1.06e-13`), honest dual chordal gauge (`2.0000`) & $SL(2,\mathbb{C})$ boost (`0.7357` rad) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BerryPhaseGeometricHolonomyMathlib.lean`](lean/RadonIntegralGeometry/BerryPhaseGeometricHolonomyMathlib.lean) + [`BerryPhaseGeometricHolonomyStandalone.lean`](lean/RadonIntegralGeometry/BerryPhaseGeometricHolonomyStandalone.lean) | 16 Mathlib4 / 20 Standalone | Berry geometric phase & Pancharatnam–Bargmann holonomy ($\theta \in \lbrace\pi/3,\pi/2,2\pi/3\rbrace$: `max_berry_err = 2.31e-7`, exact $U(1)$ gauge invariance `3.11e-15`, adiabatic RK4 survival `0.99999968`), honest conical $B=0$ monopole crossing wall (`wall_p_cross = 3.75e-33`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BunimovichStadiumErgodicMathlib.lean`](lean/RadonIntegralGeometry/BunimovichStadiumErgodicMathlib.lean) + [`BunimovichStadiumErgodicStandalone.lean`](lean/RadonIntegralGeometry/BunimovichStadiumErgodicStandalone.lean) | 16 Mathlib4 / 20 Standalone | Bunimovich stadium defocusing billiard chaos ($25$ bounces: specular isometry `1.11e-15`, `6,595,371x` separation amplification), honest integrable circle $L=0$ wall (exact angular momentum drift `3.89e-16`, `22.30x` shear, `295,771x` quieter), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SzemerediTrotterIncidenceMathlib.lean`](lean/RadonIntegralGeometry/SzemerediTrotterIncidenceMathlib.lean) + [`SzemerediTrotterIncidenceStandalone.lean`](lean/RadonIntegralGeometry/SzemerediTrotterIncidenceStandalone.lean) | 16 Mathlib4 / 20 Standalone | Szemerédi–Trotter real point–line incidence bound $I(P,L) = O(n^{2/3}m^{2/3}+n+m)$ on integer grids (`ratios = [0.6478, 0.6669, 0.6768]`, `max_real = 0.6768`), honest finite-field $PG(2,\mathbb{F}_q)$ projective plane wall (`PG(2,7)`: `57` points, `456` incidences, $O(n^{3/2})$ ratios `[2.079, 4.688, 10.037]`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -299,6 +305,7 @@ lean lean/RadonIntegralGeometry/SelbergTraceLaplacianStandalone.lean
 lean lean/RadonIntegralGeometry/FubiniStudyProjectiveGeomStandalone.lean
 lean lean/RadonIntegralGeometry/BerryPhaseGeometricHolonomyStandalone.lean
 lean lean/RadonIntegralGeometry/BunimovichStadiumErgodicStandalone.lean
+lean lean/RadonIntegralGeometry/SzemerediTrotterIncidenceStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

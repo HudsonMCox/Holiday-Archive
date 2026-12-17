@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 80 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 82 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 40 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 41 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -99,6 +99,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── LevyKhintchineInfDivStandalone.lean
 │   │   ├── DoobMartingaleOptimalMathlib.lean
 │   │   ├── DoobMartingaleOptimalStandalone.lean
+│   │   ├── FordFulkersonMaxFlowMathlib.lean
+│   │   ├── FordFulkersonMaxFlowStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -144,6 +146,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── feynman_kac_path_semigroup_verifier.rs
 │   │       ├── levy_khintchine_infdiv_verifier.rs
 │   │       ├── doob_martingale_stopping_verifier.rs
+│   │       ├── ford_fulkerson_maxflow_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -185,6 +188,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── feynman_kac_path_semigroup_audit.json
 │   │       ├── levy_khintchine_infdiv_audit.json
 │   │       ├── doob_martingale_stopping_audit.json
+│   │       ├── ford_fulkerson_maxflow_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -226,11 +230,12 @@ optimal-transport-and-information-geometry/
 │   ├── FEYNMAN_KAC_PATH_SEMIGROUP_SPEC.md
 │   ├── LEVY_KHINTCHINE_INFDIV_SPEC.md
 │   ├── DOOB_MARTINGALE_OPTIMAL_SPEC.md
+│   ├── FORD_FULKERSON_MAXFLOW_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (624 Mathlib4 + 838 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (640 Mathlib4 + 858 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -274,6 +279,7 @@ optimal-transport-and-information-geometry/
 | [`FeynmanKacPathSemigroupMathlib.lean`](lean/OptimalTransportInfoGeom/FeynmanKacPathSemigroupMathlib.lean) + [`FeynmanKacPathSemigroupStandalone.lean`](lean/OptimalTransportInfoGeom/FeynmanKacPathSemigroupStandalone.lean) | 16 Mathlib4 / 21 Standalone | Feynman–Kac harmonic path-integral semigroup & Mehler kernel (`semi_err = 8.33e-17`, Hermite decay `1.67e-16`, exact trace `0.000e0`, $E_0 = 1/2$ err `3.16e-15`), honest unbounded-below $V(x) = -x^4$ wall (`E(L=2..4) = -8.125 -> -168.125`, `20.69x` collapse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LevyKhintchineInfDivMathlib.lean`](lean/OptimalTransportInfoGeom/LevyKhintchineInfDivMathlib.lean) + [`LevyKhintchineInfDivStandalone.lean`](lean/OptimalTransportInfoGeom/LevyKhintchineInfDivStandalone.lean) | 16 Mathlib4 / 21 Standalone | Lévy–Khintchine representation & infinite divisibility (Gaussian/Poisson/Cauchy `max_id_err = 3.14e-16`, Gamma($k=2$) LK integral err `1.76e-14`), honest bounded-support Rademacher wall ($\cos \pi = -1 < 0$, real square gap `1.0000`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DoobMartingaleOptimalMathlib.lean`](lean/OptimalTransportInfoGeom/DoobMartingaleOptimalMathlib.lean) + [`DoobMartingaleOptimalStandalone.lean`](lean/OptimalTransportInfoGeom/DoobMartingaleOptimalStandalone.lean) | 16 Mathlib4 / 20 Standalone | Doob Optional Stopping & $L^2$ maximal martingale inequalities ($[-4,+6]$ barrier: `ost_err = 4.89e-15`, $E[\tau] = 24$ err `2.13e-14`, exhaustive $2^{12}$ check `l2_ratio = 1.5176 <= 4`), honest unbounded one-sided stopping $\tau_1$ wall (`wall_viol = 1.0`, $O(\sqrt{K})$ blowup `15.92 -> 159.57`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`FordFulkersonMaxFlowMathlib.lean`](lean/OptimalTransportInfoGeom/FordFulkersonMaxFlowMathlib.lean) + [`FordFulkersonMaxFlowStandalone.lean`](lean/OptimalTransportInfoGeom/FordFulkersonMaxFlowStandalone.lean) | 16 Mathlib4 / 20 Standalone | Ford–Fulkerson / Edmonds–Karp Max-Flow Min-Cut strong duality (CLRS 6-node network `max_flow = min_cut = 23`, `0` conservation & capacity viols), honest no-backward-edge greedy diamond wall (`wall_greedy = 1` vs `diamond_opt = 2`, strictly stuck without residual reversal), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -327,6 +333,7 @@ lean lean/OptimalTransportInfoGeom/DudleyEntropyIntegralStandalone.lean
 lean lean/OptimalTransportInfoGeom/FeynmanKacPathSemigroupStandalone.lean
 lean lean/OptimalTransportInfoGeom/LevyKhintchineInfDivStandalone.lean
 lean lean/OptimalTransportInfoGeom/DoobMartingaleOptimalStandalone.lean
+lean lean/OptimalTransportInfoGeom/FordFulkersonMaxFlowStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

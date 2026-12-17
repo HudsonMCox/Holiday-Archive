@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 74 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 76 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 37 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 38 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -93,6 +93,8 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── KreinRutmanPositiveConeStandalone.lean
 │   │   ├── HilbertSchmidtTraceClassMathlib.lean
 │   │   ├── HilbertSchmidtTraceClassStandalone.lean
+│   │   ├── EfronSteinVarianceMathlib.lean
+│   │   ├── EfronSteinVarianceStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -135,6 +137,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── yang_baxter_rmat_verifier.rs
 │   │       ├── krein_rutman_positive_cone_verifier.rs
 │   │       ├── hilbert_schmidt_trace_class_verifier.rs
+│   │       ├── efron_stein_variance_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -173,6 +176,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── yang_baxter_rmat_audit.json
 │   │       ├── krein_rutman_positive_cone_audit.json
 │   │       ├── hilbert_schmidt_trace_class_audit.json
+│   │       ├── efron_stein_variance_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -211,11 +215,12 @@ noncommutative-and-nonlocal-analysis/
 │   ├── YANG_BAXTER_INTEGRABLE_RMAT_SPEC.md
 │   ├── KREIN_RUTMAN_POSITIVE_CONE_SPEC.md
 │   ├── HILBERT_SCHMIDT_TRACE_CLASS_SPEC.md
+│   ├── EFRON_STEIN_VARIANCE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (594 Mathlib4 + 782 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (610 Mathlib4 + 803 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -256,6 +261,7 @@ noncommutative-and-nonlocal-analysis/
 | [`YangBaxterIntegrableRMatMathlib.lean`](lean/NoncommutativeNonlocal/YangBaxterIntegrableRMatMathlib.lean) + [`YangBaxterIntegrableRMatStandalone.lean`](lean/NoncommutativeNonlocal/YangBaxterIntegrableRMatStandalone.lean) | 16 Mathlib4 / 20 Standalone | Yang–Baxter equation for rational XXX $R(u) = uI + \eta P$ (`ybe_err = 2.63e-15`, unitarity `0.000e0` across 5 pairs), honest broken-permutation wall (`6.7764` residual, `> 2.5e15x` amplification), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KreinRutmanPositiveConeMathlib.lean`](lean/NoncommutativeNonlocal/KreinRutmanPositiveConeMathlib.lean) + [`KreinRutmanPositiveConeStandalone.lean`](lean/NoncommutativeNonlocal/KreinRutmanPositiveConeStandalone.lean) | 16 Mathlib4 / 20 Standalone | Krein–Rutman strictly positive Fredholm cone theorem (`res1 = 5.74e-16`, simple gap `1.3533`, `v1 > 0`, `v2` sign change, `0/64` Collatz–Wielandt viols, `cw_spread = 6.66e-16`), honest imprimitive $6\times 6$ cyclic shift wall (`gap = 0.0000`, eternal $\sqrt{2}$ oscillation), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HilbertSchmidtTraceClassMathlib.lean`](lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassMathlib.lean) + [`HilbertSchmidtTraceClassStandalone.lean`](lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassStandalone.lean) | 16 Mathlib4 / 21 Standalone | Hilbert–Schmidt & trace-class Schatten ideal duality ($12\times 12$ compact operator: `parseval_err = 2.22e-16`, `trace_err = 4.44e-16`, strict chain `1.090 <= 1.095 <= 1.213`), honest identity non-compactness wall ($\lVert I_{1024}\rVert_{\mathrm{op}} = 1$ vs $\lVert I_{1024}\rVert_{\mathrm{HS}} = 32$, $\lVert I_{1024}\rVert_1 = 1024$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`EfronSteinVarianceMathlib.lean`](lean/NoncommutativeNonlocal/EfronSteinVarianceMathlib.lean) + [`EfronSteinVarianceStandalone.lean`](lean/NoncommutativeNonlocal/EfronSteinVarianceStandalone.lean) | 16 Mathlib4 / 21 Standalone | Efron–Stein tensorized variance inequality on independent product spaces (exact linear saturation `var = es = 7.0575`, `gap = 2.24e-13`; nonlinear interaction `43.36 <= 44.22`, slack `0.8579`), honest correlated-copy wall ($X_i \equiv Z$: `var = 25.0` vs naive ES `2.5`, exact `10.0x` violation), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -306,6 +312,7 @@ lean lean/NoncommutativeNonlocal/HusimiQFunctionWehrlStandalone.lean
 lean lean/NoncommutativeNonlocal/YangBaxterIntegrableRMatStandalone.lean
 lean lean/NoncommutativeNonlocal/KreinRutmanPositiveConeStandalone.lean
 lean lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassStandalone.lean
+lean lean/NoncommutativeNonlocal/EfronSteinVarianceStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
