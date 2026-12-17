@@ -46,6 +46,8 @@ LEAN_FILES=(
   "lean/SheafHomologicalCoding/BrouwerDegreeWindingStandalone.lean"
   "lean/SheafHomologicalCoding/MinkowskiGeometryNumbersMathlib.lean"
   "lean/SheafHomologicalCoding/MinkowskiGeometryNumbersStandalone.lean"
+  "lean/SheafHomologicalCoding/GershgorinBirkhoffDoublyStochasticMathlib.lean"
+  "lean/SheafHomologicalCoding/GershgorinBirkhoffDoublyStochasticStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -93,7 +95,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/SheafHomologicalCoding/GaloisFieldFftNttStandalone.lean"
   "$LEAN_BIN" "lean/SheafHomologicalCoding/BrouwerDegreeWindingStandalone.lean"
   "$LEAN_BIN" "lean/SheafHomologicalCoding/MinkowskiGeometryNumbersStandalone.lean"
-  echo "PASS: all 20 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/SheafHomologicalCoding/GershgorinBirkhoffDoublyStochasticStandalone.lean"
+  echo "PASS: all 21 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -109,7 +112,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/sheaf_cohomology_and_homological_coding_target
-  echo "PASS: All 20 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 21 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

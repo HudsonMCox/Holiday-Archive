@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 54 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 56 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 27 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 28 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -73,6 +73,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── BesselZerosDrumsStandalone.lean
 │   │   ├── SturmLiouvilleEigenMathlib.lean
 │   │   ├── SturmLiouvilleEigenStandalone.lean
+│   │   ├── FrenetSerretCurvatureMathlib.lean
+│   │   ├── FrenetSerretCurvatureStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -105,6 +107,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── stokes_green_circulation_verifier.rs
 │   │       ├── bessel_zeros_drums_verifier.rs
 │   │       ├── sturm_liouville_eigen_verifier.rs
+│   │       ├── frenet_serret_curvature_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -133,6 +136,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── stokes_green_circulation_audit.json
 │   │       ├── bessel_zeros_drums_audit.json
 │   │       ├── sturm_liouville_eigen_audit.json
+│   │       ├── frenet_serret_curvature_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -161,11 +165,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── STOKES_GREEN_CIRCULATION_SPEC.md
 │   ├── BESSEL_ZEROS_DRUMS_SPEC.md
 │   ├── STURM_LIOUVILLE_EIGEN_SPEC.md
+│   ├── FRENET_SERRET_CURVATURE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (444 Mathlib4 + 599 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (457 Mathlib4 + 620 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -196,6 +201,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`StokesGreenCirculationMathlib.lean`](lean/MicrolocalGeometricPDEs/StokesGreenCirculationMathlib.lean) + [`StokesGreenCirculationStandalone.lean`](lean/MicrolocalGeometricPDEs/StokesGreenCirculationStandalone.lean) | 15 Mathlib4 / 21 Standalone | Green–Stokes circulation theorem on ellipse (`10.371026`, err `1.776e-15`), conservative gradient vanishing (`-3.296e-16`), and annulus (`6.395e-14`), honest Aharonov–Bohm punctured-plane vortex 1-form wall ($d\omega = 0$ locally, yet enclosing circulation $= 2\pi = 6.283185$, err `6.217e-15`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BesselZerosDrumsMathlib.lean`](lean/MicrolocalGeometricPDEs/BesselZerosDrumsMathlib.lean) + [`BesselZerosDrumsStandalone.lean`](lean/MicrolocalGeometricPDEs/BesselZerosDrumsStandalone.lean) | 14 Mathlib4 / 21 Standalone | Circular drumhead Bessel eigenmodes ($j_{0,1} = 2.404826 < j_{1,1} = 3.831706 < j_{0,2} = 5.520078$), Bessel–Fourier orthogonality (`max_orth_err = 1.895e-13`, norm `1.175e-12`) & McMahon $\pi$ spacing (`2.21e-3`), honest inharmonic overtone wall ($j_{0,2}/j_{0,1} = 2.2954$ vs octave `2.0`, $+29.5\%$ off), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SturmLiouvilleEigenMathlib.lean`](lean/MicrolocalGeometricPDEs/SturmLiouvilleEigenMathlib.lean) + [`SturmLiouvilleEigenStandalone.lean`](lean/MicrolocalGeometricPDEs/SturmLiouvilleEigenStandalone.lean) | 16 Mathlib4 / 21 Standalone | Sturm–Liouville self-adjoint $L^2$ orthogonality (`4.885e-15`), potential monotonicity (`0/24` viol, `min_shift = 5.2279`) & Sturm oscillation theorem (`0/8` viol, exact $k-1$ zeros), honest non-self-adjoint convection $-u'' + 8 u'$ wall (eigenfunction overlap cosine `0.8597`, `>1.7e14x` above orth err), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`FrenetSerretCurvatureMathlib.lean`](lean/MicrolocalGeometricPDEs/FrenetSerretCurvatureMathlib.lean) + [`FrenetSerretCurvatureStandalone.lean`](lean/MicrolocalGeometricPDEs/FrenetSerretCurvatureStandalone.lean) | 13 Mathlib4 / 21 Standalone | 3D Frenet–Serret moving frame $(T, N, B)$ on 3-4-5 helix ($\kappa = 0.12, \tau = 0.16$, `frame_err = 1.11e-16`, `det_err = 2.22e-16`, `fs_err = 2.78e-17`), honest semicubical cusp singularity wall ($\gamma'(0) = 0$, curvature explodes `1,033.94x` to `7,500.00`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -236,6 +242,7 @@ lean lean/MicrolocalGeometricPDEs/GaussBonnetEllipsoidStandalone.lean
 lean lean/MicrolocalGeometricPDEs/StokesGreenCirculationStandalone.lean
 lean lean/MicrolocalGeometricPDEs/BesselZerosDrumsStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SturmLiouvilleEigenStandalone.lean
+lean lean/MicrolocalGeometricPDEs/FrenetSerretCurvatureStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 40 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 42 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 20 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 21 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -59,6 +59,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── BrouwerDegreeWindingStandalone.lean
 │   │   ├── MinkowskiGeometryNumbersMathlib.lean
 │   │   ├── MinkowskiGeometryNumbersStandalone.lean
+│   │   ├── GershgorinBirkhoffDoublyStochasticMathlib.lean
+│   │   ├── GershgorinBirkhoffDoublyStochasticStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -84,6 +86,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── galois_field_fft_ntt_verifier.rs
 │   │       ├── brouwer_degree_winding_verifier.rs
 │   │       ├── minkowski_geometry_numbers_verifier.rs
+│   │       ├── birkhoff_von_neumann_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -105,6 +108,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── galois_field_fft_ntt_audit.json
 │   │       ├── brouwer_degree_winding_audit.json
 │   │       ├── minkowski_geometry_numbers_audit.json
+│   │       ├── birkhoff_von_neumann_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -126,11 +130,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── GALOIS_FIELD_FFT_NTT_SPEC.md
 │   ├── BROUWER_DEGREE_WINDING_SPEC.md
 │   ├── MINKOWSKI_GEOMETRY_NUMBERS_SPEC.md
+│   ├── BIRKHOFF_VON_NEUMANN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (342 Mathlib4 + 448 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (357 Mathlib4 + 469 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -154,6 +159,7 @@ sheaf-cohomology-and-homological-coding/
 | [`GaloisFieldFftNttMathlib.lean`](lean/SheafHomologicalCoding/GaloisFieldFftNttMathlib.lean) + [`GaloisFieldFftNttStandalone.lean`](lean/SheafHomologicalCoding/GaloisFieldFftNttStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Number-Theoretic Transform (`NTT`) over Proth prime $\mathbb{F}_{998244353}$ ($119 \cdot 2^{23} + 1$: `0/256` schoolbook convolution mismatches, exact finite-field Parseval), honest non-NTT prime $10^9+7$ ($v_2 = 1$, no 4th root) & cyclic wrap-around aliasing (`247` vs `56,332,224`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BrouwerDegreeWindingMathlib.lean`](lean/SheafHomologicalCoding/BrouwerDegreeWindingMathlib.lean) + [`BrouwerDegreeWindingStandalone.lean`](lean/SheafHomologicalCoding/BrouwerDegreeWindingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Brouwer topological degree, Cauchy argument principle winding number & Rouché homotopy invariance across complex polynomial roots, honest boundary-zero singularity & non-analytic fold cancellation walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MinkowskiGeometryNumbersMathlib.lean`](lean/SheafHomologicalCoding/MinkowskiGeometryNumbersMathlib.lean) + [`MinkowskiGeometryNumbersStandalone.lean`](lean/SheafHomologicalCoding/MinkowskiGeometryNumbersStandalone.lean) | 15 Mathlib4 / 21 Standalone | Minkowski convex body theorem ($\operatorname{vol}(K) > 2^n \det(\Lambda)$ guarantees nonzero lattice point), Blichfeldt pigeonhole volume bound & Hermite short-vector inequality, honest sub-threshold/non-centrally-symmetric lattice-free body wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GershgorinBirkhoffDoublyStochasticMathlib.lean`](lean/SheafHomologicalCoding/GershgorinBirkhoffDoublyStochasticMathlib.lean) + [`GershgorinBirkhoffDoublyStochasticStandalone.lean`](lean/SheafHomologicalCoding/GershgorinBirkhoffDoublyStochasticStandalone.lean) | 15 Mathlib4 / 21 Standalone | Birkhoff–von Neumann polytope decomposition of $4 \times 4$ doubly stochastic matrices into sparse permutation vertices within Carathéodory bound $n^2 - 2n + 2 = 10$ (exact reconstruction), honest non-bistochastic column-defect & Hall matching failure wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -187,6 +193,7 @@ lean lean/SheafHomologicalCoding/EulerPolyhedraGenusStandalone.lean
 lean lean/SheafHomologicalCoding/GaloisFieldFftNttStandalone.lean
 lean lean/SheafHomologicalCoding/BrouwerDegreeWindingStandalone.lean
 lean lean/SheafHomologicalCoding/MinkowskiGeometryNumbersStandalone.lean
+lean lean/SheafHomologicalCoding/GershgorinBirkhoffDoublyStochasticStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
