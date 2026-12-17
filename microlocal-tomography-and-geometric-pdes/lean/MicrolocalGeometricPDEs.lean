@@ -14,3 +14,5 @@ import MicrolocalGeometricPDEs.ContactHerglotzMathlib
 import MicrolocalGeometricPDEs.ContactHerglotzStandalone
 import MicrolocalGeometricPDEs.HopfLaxHjbMathlib
 import MicrolocalGeometricPDEs.HopfLaxHjbStandalone
+import MicrolocalGeometricPDEs.FinslerRandersMathlib
+import MicrolocalGeometricPDEs.FinslerRandersStandalone
