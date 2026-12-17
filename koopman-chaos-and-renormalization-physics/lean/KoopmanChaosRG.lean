@@ -54,3 +54,5 @@ import KoopmanChaosRG.KuramotoPhaseSyncOrderMathlib
 import KoopmanChaosRG.KuramotoPhaseSyncOrderStandalone
 import KoopmanChaosRG.KuboGreenLinearResponseMathlib
 import KoopmanChaosRG.KuboGreenLinearResponseStandalone
+import KoopmanChaosRG.RosslerSpiralChaosMathlib
+import KoopmanChaosRG.RosslerSpiralChaosStandalone

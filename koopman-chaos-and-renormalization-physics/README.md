@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 56 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 58 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 28 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 29 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -75,6 +75,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── KuramotoPhaseSyncOrderStandalone.lean
 │   │   ├── KuboGreenLinearResponseMathlib.lean
 │   │   ├── KuboGreenLinearResponseStandalone.lean
+│   │   ├── RosslerSpiralChaosMathlib.lean
+│   │   ├── RosslerSpiralChaosStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -108,6 +110,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── poincare_recurrence_circle_verifier.rs
 │   │       ├── kuramoto_phase_sync_verifier.rs
 │   │       ├── kubo_green_linear_response_verifier.rs
+│   │       ├── rossler_spiral_chaos_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -137,6 +140,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── poincare_recurrence_circle_audit.json
 │   │       ├── kuramoto_phase_sync_audit.json
 │   │       ├── kubo_green_linear_response_audit.json
+│   │       ├── rossler_spiral_chaos_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -166,11 +170,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── BIRKHOFF_POINCARE_RECURRENCE_SHIFT_SPEC.md
 │   ├── KURAMOTO_PHASE_SYNC_ORDER_SPEC.md
 │   ├── KUBO_GREEN_LINEAR_RESPONSE_SPEC.md
+│   ├── ROSSLER_SPIRAL_CHAOS_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (440 Mathlib4 + 601 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (456 Mathlib4 + 621 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -202,6 +207,7 @@ koopman-chaos-and-renormalization-physics/
 | [`BirkhoffPoincareRecurrenceShiftMathlib.lean`](lean/KoopmanChaosRG/BirkhoffPoincareRecurrenceShiftMathlib.lean) + [`BirkhoffPoincareRecurrenceShiftStandalone.lean`](lean/KoopmanChaosRG/BirkhoffPoincareRecurrenceShiftStandalone.lean) | 16 Mathlib4 / 20 Standalone | Golden irrational circle rotation Weyl equidistribution ($N=10^5$ Fourier means `< 1.02e-5`), Kac exact return-time lemma ($\bar{\tau} = 5.00002$ vs $1/0.2 = 5.0$, err `2.00e-5`, Fibonacci `max_gap = 8`), honest rational $\alpha=2/5$ non-ergodic splitting wall (`freq = 0.20` vs `0.00`, split `0.20`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KuramotoPhaseSyncOrderMathlib.lean`](lean/KoopmanChaosRG/KuramotoPhaseSyncOrderMathlib.lean) + [`KuramotoPhaseSyncOrderStandalone.lean`](lean/KoopmanChaosRG/KuramotoPhaseSyncOrderStandalone.lean) | 16 Mathlib4 / 20 Standalone | Kuramoto $N=512$ Lorentzian oscillator synchronization ($K_c=2.0$, Ott–Antonsen supercritical $r(4)=0.7074$ err `2.48e-4`, $r(8)=0.8668$ err `8.10e-4`, $U(1)$ gauge err `4.44e-16`), honest subcritical $K=0.5 < K_c$ incoherent collapse wall (`r_sub = 0.0144`, `sync_drop = 0.693`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KuboGreenLinearResponseMathlib.lean`](lean/KoopmanChaosRG/KuboGreenLinearResponseMathlib.lean) + [`KuboGreenLinearResponseStandalone.lean`](lean/KoopmanChaosRG/KuboGreenLinearResponseStandalone.lean) | 16 Mathlib4 / 20 Standalone | Green–Kubo diffusion integral & Einstein–Smoluchowski FDT ($D = k_B T/(m\gamma) = 0.5$ err `2.15e-13`) & Lorentzian Wiener–Khinchin PSD Parseval sum rule ($S_v(0) = 2D$, var err `7.99e-14`), honest undamped ballistic ($\gamma = 0$) linear divergence wall (`D(10) = 20, D(100) = 200`, `400x` damped $D$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RosslerSpiralChaosMathlib.lean`](lean/KoopmanChaosRG/RosslerSpiralChaosMathlib.lean) + [`RosslerSpiralChaosStandalone.lean`](lean/KoopmanChaosRG/RosslerSpiralChaosStandalone.lean) | 16 Mathlib4 / 20 Standalone | Rössler 3D dissipative strange attractor ($c=5.7$: fixed-point residual `7.49e-16`, inner divergence `-5.493 < 0`, chaotic perturbation amplification `1.42e6x` over $T=160$), honest sub-chaotic limit-cycle wall ($c=2.0$: separation stays `9.16e-7`, `1.55e6x` smaller than chaos), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -243,6 +249,7 @@ lean lean/KoopmanChaosRG/LaplaceBeltramiHeatKernelStandalone.lean
 lean lean/KoopmanChaosRG/BirkhoffPoincareRecurrenceShiftStandalone.lean
 lean lean/KoopmanChaosRG/KuramotoPhaseSyncOrderStandalone.lean
 lean lean/KoopmanChaosRG/KuboGreenLinearResponseStandalone.lean
+lean lean/KoopmanChaosRG/RosslerSpiralChaosStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
