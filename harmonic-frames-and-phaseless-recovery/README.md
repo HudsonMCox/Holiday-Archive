@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 64 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 66 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 32 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 33 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -83,6 +83,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── JohnsonLindenstraussEmbedStandalone.lean
 │   │   ├── BonamiBecknerHypercontractMathlib.lean
 │   │   ├── BonamiBecknerHypercontractStandalone.lean
+│   │   ├── PronyExponentialSpectralMathlib.lean
+│   │   ├── PronyExponentialSpectralStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -120,6 +122,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── haar_wavelet_mra_verifier.rs
 │   │       ├── johnson_lindenstrauss_verifier.rs
 │   │       ├── bonami_beckner_hypercontract_verifier.rs
+│   │       ├── prony_exponential_spectral_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -153,6 +156,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── haar_wavelet_mra_audit.json
 │   │       ├── johnson_lindenstrauss_audit.json
 │   │       ├── bonami_beckner_hypercontract_audit.json
+│   │       ├── prony_exponential_spectral_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -186,11 +190,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── HAAR_MULTIRESOLUTION_WAVELET_SPEC.md
 │   ├── JOHNSON_LINDENSTRAUSS_EMBED_SPEC.md
 │   ├── BONAMI_BECKNER_HYPERCONTRACT_SPEC.md
+│   ├── PRONY_EXPONENTIAL_SPECTRAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (528 Mathlib4 + 690 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (544 Mathlib4 + 710 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -226,6 +231,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`HaarMultiresolutionWaveletMathlib.lean`](lean/HarmonicFramesPhaseless/HaarMultiresolutionWaveletMathlib.lean) + [`HaarMultiresolutionWaveletStandalone.lean`](lean/HarmonicFramesPhaseless/HaarMultiresolutionWaveletStandalone.lean) | 16 Mathlib4 / 20 Standalone | Orthonormal Haar MRA fast wavelet transform ($N=64$ Parseval err `3.98e-13`, inverse recon `4.00e-15`, step jump sparse in `7/64` coeffs, constant detail `0.000e0`), honest 1-vanishing-moment wall ($\int t\psi(t)\,dt = -1/4 \ne 0$, 8-term staircase RMS `0.0413` on $t^2$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`JohnsonLindenstraussEmbedMathlib.lean`](lean/HarmonicFramesPhaseless/JohnsonLindenstraussEmbedMathlib.lean) + [`JohnsonLindenstraussEmbedStandalone.lean`](lean/HarmonicFramesPhaseless/JohnsonLindenstraussEmbedStandalone.lean) | 16 Mathlib4 / 20 Standalone | Johnson–Lindenstrauss Rademacher embedding across `66` pairs in $\mathbb{R}^{128}$ (exact $H_{128}$ isometry err `9.99e-16`, monotone distortion decay `k=64->0.392, 256->0.242, 512->0.154`), honest sub-critical $k=2$ dimension-collapse wall (`max_eps = 2.0258`, `13.13x` worse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BonamiBecknerHypercontractMathlib.lean`](lean/HarmonicFramesPhaseless/BonamiBecknerHypercontractMathlib.lean) + [`BonamiBecknerHypercontractStandalone.lean`](lean/HarmonicFramesPhaseless/BonamiBecknerHypercontractStandalone.lean) | 16 Mathlib4 / 20 Standalone | Bonami–Beckner $(2 \to 4)$ Boolean hypercontractivity on $\lbrace -1, +1 \rbrace^4$ ($\rho_c = 1/\sqrt{3}$: `0/6` viols, `max_ratio = 1.0000`, Walsh Parseval err `8.88e-16`), honest super-critical noise ($\rho = 0.90$) Dirac violation wall (`ratio = 1.629025 > 1`, err `0.000e0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`PronyExponentialSpectralMathlib.lean`](lean/HarmonicFramesPhaseless/PronyExponentialSpectralMathlib.lean) + [`PronyExponentialSpectralStandalone.lean`](lean/HarmonicFramesPhaseless/PronyExponentialSpectralStandalone.lean) | 16 Mathlib4 / 20 Standalone | Prony 2-pole exponential super-resolution from 4 samples (`pole_err = 7.55e-15`, `amp_err = 1.33e-14`, Hankel $\det = c_1 c_2 (z_1-z_2)^2 = 0.27$ err `4.44e-16`), honest coalescing-poles ($\Delta z = 10^{-4}$) ill-conditioned wall (`det` collapses `9e6x` to `3e-8`, `2.38e6x` noise amplification), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -271,6 +277,7 @@ lean lean/HarmonicFramesPhaseless/GaborFrameBalianLowObstructionStandalone.lean
 lean lean/HarmonicFramesPhaseless/HaarMultiresolutionWaveletStandalone.lean
 lean lean/HarmonicFramesPhaseless/JohnsonLindenstraussEmbedStandalone.lean
 lean lean/HarmonicFramesPhaseless/BonamiBecknerHypercontractStandalone.lean
+lean lean/HarmonicFramesPhaseless/PronyExponentialSpectralStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

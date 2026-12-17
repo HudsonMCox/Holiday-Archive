@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 60 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 64 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 30 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 32 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -79,6 +79,10 @@ optimal-transport-and-information-geometry/
 │   │   ├── RenyisAlphaDivergenceStandalone.lean
 │   │   ├── McdiarmidBoundedDiffsMathlib.lean
 │   │   ├── McdiarmidBoundedDiffsStandalone.lean
+│   │   ├── FannesAudenaertQuantumEntMathlib.lean
+│   │   ├── FannesAudenaertQuantumEntStandalone.lean
+│   │   ├── TalagrandConvexDistanceMathlib.lean
+│   │   ├── TalagrandConvexDistanceStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -114,6 +118,8 @@ optimal-transport-and-information-geometry/
 │   │       ├── sinkhorn_knopp_ot_verifier.rs
 │   │       ├── renyi_alpha_divergence_verifier.rs
 │   │       ├── mcdiarmid_bounded_diff_verifier.rs
+│   │       ├── fannes_audenaert_entropy_verifier.rs
+│   │       ├── talagrand_convex_dist_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -145,6 +151,8 @@ optimal-transport-and-information-geometry/
 │   │       ├── sinkhorn_knopp_ot_audit.json
 │   │       ├── renyi_alpha_divergence_audit.json
 │   │       ├── mcdiarmid_bounded_diff_audit.json
+│   │       ├── fannes_audenaert_entropy_audit.json
+│   │       ├── talagrand_convex_dist_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -176,11 +184,13 @@ optimal-transport-and-information-geometry/
 │   ├── SINKHORN_ENTROPIC_REGULARIZED_OT_SPEC.md
 │   ├── RENYI_ALPHA_DIVERGENCE_SPEC.md
 │   ├── MCDIARMID_BOUNDED_DIFFS_SPEC.md
+│   ├── FANNES_AUDENAERT_QUANTUM_ENT_SPEC.md
+│   ├── TALAGRAND_CONVEX_DISTANCE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (464 Mathlib4 + 635 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (496 Mathlib4 + 675 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -214,6 +224,8 @@ optimal-transport-and-information-geometry/
 | [`SinkhornEntropicRegularizedOtMathlib.lean`](lean/OptimalTransportInfoGeom/SinkhornEntropicRegularizedOtMathlib.lean) + [`SinkhornEntropicRegularizedOtStandalone.lean`](lean/OptimalTransportInfoGeom/SinkhornEntropicRegularizedOtStandalone.lean) | 16 Mathlib4 / 20 Standalone | Sinkhorn–Knopp entropic OT convergence to exact $W_1 = 1.0$ (`gap = 2.22e-16`, `marg_err = 5.55e-17` at $\varepsilon = 0.05$, vs independent product `1.42`), honest large-$\varepsilon$ entropic blur (`+0.3952` excess at $\varepsilon = 20$) & unstabilized exp-domain IEEE-754 underflow (`marg_err = 0.30` / instant `NaN` at $\varepsilon = 10^{-4}$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RenyisAlphaDivergenceMathlib.lean`](lean/OptimalTransportInfoGeom/RenyisAlphaDivergenceMathlib.lean) + [`RenyisAlphaDivergenceStandalone.lean`](lean/OptimalTransportInfoGeom/RenyisAlphaDivergenceStandalone.lean) | 16 Mathlib4 / 20 Standalone | Rényi $\alpha$-divergence strict monotone ladder ($0.25 \to 0.5 \to 1 \to 2 \to 4 \to \infty$), exact Bhattacharyya (`err = 0.000e0`), $\chi^2$ (`1 + chi^2 = 1.42`, err `1.67e-16`), KL limit (`1.52e-8`) & $D_\infty = \ln 2$, honest $D_2$ asymmetry (`gap = 0.3107`) & $\alpha=\infty$ tail-blowup (`D_inf = ln 500 = 6.215`, `126.83x` over $D_{0.5}$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`McdiarmidBoundedDiffsMathlib.lean`](lean/OptimalTransportInfoGeom/McdiarmidBoundedDiffsMathlib.lean) + [`McdiarmidBoundedDiffsStandalone.lean`](lean/OptimalTransportInfoGeom/McdiarmidBoundedDiffsStandalone.lean) | 16 Mathlib4 / 20 Standalone | McDiarmid bounded-differences concentration (`0/6` tail viols, `3.60x` margin at $t=1/3$) & Efron–Stein variance exact saturation on $\lbrace 0,1 \rbrace^{12}$ (`Var = 1/48` err `1.04e-15`), honest high-sensitivity XOR parity wall (`144x` sensitivity blowup, `12x` variance inflation, vacuous McDiarmid `0.959`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`FannesAudenaertQuantumEntMathlib.lean`](lean/OptimalTransportInfoGeom/FannesAudenaertQuantumEntMathlib.lean) + [`FannesAudenaertQuantumEntStandalone.lean`](lean/OptimalTransportInfoGeom/FannesAudenaertQuantumEntStandalone.lean) | 16 Mathlib4 / 20 Standalone | Fannes–Audenaert sharp von Neumann entropy continuity (exact isotropic saturation at $d=4, T=0.25$, `err = 1.11e-16`; `0/5` viols), honest high-dimension $O(\ln d)$ non-Lipschitz wall at fixed $T=0.05$ ($d=2 \to 10^9$ inflates jump `6.22x` to `1.235`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`TalagrandConvexDistanceMathlib.lean`](lean/OptimalTransportInfoGeom/TalagrandConvexDistanceMathlib.lean) + [`TalagrandConvexDistanceStandalone.lean`](lean/OptimalTransportInfoGeom/TalagrandConvexDistanceStandalone.lean) | 16 Mathlib4 / 20 Standalone | Talagrand convex distance inequality on $\lbrace 0, 1 \rbrace^{10}$ ($A=\lbrace k\le 3\rbrace$, $\mathbb{P}(A)=11/64$, exact $\mathbb{E}[e^{d_T^2/4}]\mathbb{P}(A)=0.2273 \le 1$, max $d_T = 7/\sqrt{10}$ err `0.000e0`), honest non-convex XOR parity cap wall ($\mathbb{P}(B)=0.5$, $d_T$ capped at `1.0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -257,6 +269,8 @@ lean lean/OptimalTransportInfoGeom/Wasserstein1KantorovichDualStandalone.lean
 lean lean/OptimalTransportInfoGeom/SinkhornEntropicRegularizedOtStandalone.lean
 lean lean/OptimalTransportInfoGeom/RenyisAlphaDivergenceStandalone.lean
 lean lean/OptimalTransportInfoGeom/McdiarmidBoundedDiffsStandalone.lean
+lean lean/OptimalTransportInfoGeom/FannesAudenaertQuantumEntStandalone.lean
+lean lean/OptimalTransportInfoGeom/TalagrandConvexDistanceStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
