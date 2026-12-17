@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 34 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 17 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -53,6 +53,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── KirchhoffMatrixTreeStandalone.lean
 │   │   ├── EulerPolyhedraGenusMathlib.lean
 │   │   ├── EulerPolyhedraGenusStandalone.lean
+│   │   ├── GaloisFieldFftNttMathlib.lean
+│   │   ├── GaloisFieldFftNttStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -75,6 +77,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── reed_solomon_mds_verifier.rs
 │   │       ├── kirchhoff_matrix_tree_verifier.rs
 │   │       ├── euler_polyhedra_genus_verifier.rs
+│   │       ├── galois_field_fft_ntt_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -93,6 +96,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── reed_solomon_mds_audit.json
 │   │       ├── kirchhoff_matrix_tree_audit.json
 │   │       ├── euler_polyhedra_genus_audit.json
+│   │       ├── galois_field_fft_ntt_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -111,11 +115,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── REED_SOLOMON_MDS_SPEC.md
 │   ├── KIRCHHOFF_MATRIX_TREE_SPEC.md
 │   ├── EULER_POLYHEDRA_GENUS_SPEC.md
+│   ├── GALOIS_FIELD_FFT_NTT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (296 Mathlib4 + 385 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (312 Mathlib4 + 406 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -136,6 +141,7 @@ sheaf-cohomology-and-homological-coding/
 | [`ReedSolomonMdsMathlib.lean`](lean/SheafHomologicalCoding/ReedSolomonMdsMathlib.lean) + [`ReedSolomonMdsStandalone.lean`](lean/SheafHomologicalCoding/ReedSolomonMdsStandalone.lean) | 16 Mathlib4 / 21 Standalone | Reed–Solomon $\mathrm{RS}(16, 10)$ MDS codes over Fermat prime $\mathbb{F}_{257}$ (Singleton $d = 7$ exact witness; `100/100` exact Lagrange recovery under maximum `t = 6` erasures), honest `t = 7 > 6` erasure-threshold wall (`257` distinct codewords agree on all 9 surviving coordinates), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KirchhoffMatrixTreeMathlib.lean`](lean/SheafHomologicalCoding/KirchhoffMatrixTreeMathlib.lean) + [`KirchhoffMatrixTreeStandalone.lean`](lean/SheafHomologicalCoding/KirchhoffMatrixTreeStandalone.lean) | 16 Mathlib4 / 21 Standalone | Kirchhoff Matrix-Tree Theorem & Cayley $n^{n-2}$ ($K_3..K_8$ through `262,144`, `max_err = 2.33e-10`; exact brute-force parity on $W_5 = 45, K_{3,3} = 81$, plus $Q_3 = 384$ & Petersen `2,000`), honest disconnected $K_4 \sqcup K_4$ zero-cofactor wall (`det = 0.000e0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`EulerPolyhedraGenusMathlib.lean`](lean/SheafHomologicalCoding/EulerPolyhedraGenusMathlib.lean) + [`EulerPolyhedraGenusStandalone.lean`](lean/SheafHomologicalCoding/EulerPolyhedraGenusStandalone.lean) | 13 Mathlib4 / 21 Standalone | Euler–Poincaré polyhedral formula & Descartes total angular defect across all 5 Platonic solids + $C_{60}$ fullerene ($\chi = 2$, defect err `7.11e-15`, $C_{60}$ `1.78e-14`), $T^2$ ($\chi = 0$) & $g = 2$ double torus ($\chi = -2$), honest toroidal $K_7$ non-planarity wall (`E = 21 > 3V - 6 = 15`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GaloisFieldFftNttMathlib.lean`](lean/SheafHomologicalCoding/GaloisFieldFftNttMathlib.lean) + [`GaloisFieldFftNttStandalone.lean`](lean/SheafHomologicalCoding/GaloisFieldFftNttStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Number-Theoretic Transform (`NTT`) over Proth prime $\mathbb{F}_{998244353}$ ($119 \cdot 2^{23} + 1$: `0/256` schoolbook convolution mismatches, exact finite-field Parseval), honest non-NTT prime $10^9+7$ ($v_2 = 1$, no 4th root) & cyclic wrap-around aliasing (`247` vs `56,332,224`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -166,6 +172,7 @@ lean lean/SheafHomologicalCoding/CheegerIsoperimetricSpectralStandalone.lean
 lean lean/SheafHomologicalCoding/ReedSolomonMdsStandalone.lean
 lean lean/SheafHomologicalCoding/KirchhoffMatrixTreeStandalone.lean
 lean lean/SheafHomologicalCoding/EulerPolyhedraGenusStandalone.lean
+lean lean/SheafHomologicalCoding/GaloisFieldFftNttStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

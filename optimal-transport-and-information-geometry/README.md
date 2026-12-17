@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 38 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 19 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -55,6 +55,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── ShannonAwgnCapacityStandalone.lean
 │   │   ├── McmcDetailedBalanceMathlib.lean
 │   │   ├── McmcDetailedBalanceStandalone.lean
+│   │   ├── JensenBregmanDivergenceMathlib.lean
+│   │   ├── JensenBregmanDivergenceStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -78,6 +80,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── gauss_markov_blue_gls_verifier.rs
 │   │       ├── shannon_awgn_capacity_verifier.rs
 │   │       ├── mcmc_detailed_balance_verifier.rs
+│   │       ├── jensen_bregman_divergence_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -97,6 +100,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── gauss_markov_blue_gls_audit.json
 │   │       ├── shannon_awgn_capacity_audit.json
 │   │       ├── mcmc_detailed_balance_audit.json
+│   │       ├── jensen_bregman_divergence_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -116,11 +120,12 @@ optimal-transport-and-information-geometry/
 │   ├── GAUSS_MARKOV_BLUE_GLS_SPEC.md
 │   ├── SHANNON_AWGN_CAPACITY_SPEC.md
 │   ├── MCMC_DETAILED_BALANCE_SPEC.md
+│   ├── JENSEN_BREGMAN_DIVERGENCE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (285 Mathlib4 + 386 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (297 Mathlib4 + 407 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -142,6 +147,7 @@ optimal-transport-and-information-geometry/
 | [`GaussMarkovBlueGlsMathlib.lean`](lean/OptimalTransportInfoGeom/GaussMarkovBlueGlsMathlib.lean) + [`GaussMarkovBlueGlsStandalone.lean`](lean/OptimalTransportInfoGeom/GaussMarkovBlueGlsStandalone.lean) | 14 Mathlib4 / 21 Standalone | Gauss–Markov BLUE optimality (`0/100` PSD violations of $\mathrm{Cov}(C) - \mathrm{Cov}(\mathrm{OLS}) = D D^\top$, `max_id_err = 1.55e-15`), Aitken GLS `48.80x` sharper than OLS under `200x` heteroscedasticity, honest collinear design singularity wall (`|det(X^T X)| = 9.10e-13`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ShannonAwgnCapacityMathlib.lean`](lean/OptimalTransportInfoGeom/ShannonAwgnCapacityMathlib.lean) + [`ShannonAwgnCapacityStandalone.lean`](lean/OptimalTransportInfoGeom/ShannonAwgnCapacityStandalone.lean) | 15 Mathlib4 / 21 Standalone | Shannon AWGN capacity ($C(3)=1, C(15)=2, C(63)=3$; ultimate $E_b/N_0 = \ln 2 = -1.5917\text{ dB}$, lim err `2.35e-8`) & Gaussian max-entropy (`0/20` viol, `+0.2546` bits over Uniform, `+0.1044` over Laplace), honest Fano converse wall ($R = 2 > C = 1 \implies P_e \ge 0.500000$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`McmcDetailedBalanceMathlib.lean`](lean/OptimalTransportInfoGeom/McmcDetailedBalanceMathlib.lean) + [`McmcDetailedBalanceStandalone.lean`](lean/OptimalTransportInfoGeom/McmcDetailedBalanceStandalone.lean) | 13 Mathlib4 / 21 Standalone | Metropolis–Hastings detailed balance (`max_db_err = 0.000e0`, `stat_err = 7.18e-16`), spectral-gap $\chi^2$ contraction (`well_gap = 0.192785`, `max_chi2_ratio = 0.4613 <= 1`, `tv_30 = 0.001458`), honest metastable double-well (`>66,000x` gap collapse to `2.89e-6`, `99.97%` trapped) & broken Kolmogorov cycle (`0.2865`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`JensenBregmanDivergenceMathlib.lean`](lean/OptimalTransportInfoGeom/JensenBregmanDivergenceMathlib.lean) + [`JensenBregmanDivergenceStandalone.lean`](lean/OptimalTransportInfoGeom/JensenBregmanDivergenceStandalone.lean) | 12 Mathlib4 / 21 Standalone | Exact Jensen–Bregman gap identity (KL `0.596748`, err `1.11e-16`; Itakura–Saito `0.284201`, err `0.000e0`), Banerjee universal centroid optimality (`1.11e-16`) & generalized 3-point identity (`1.11e-16`), honest concave $\sqrt{x}$ inversion (`-0.1001`) & KL asymmetry/triangle-violation (`+0.3107`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -173,6 +179,7 @@ lean lean/OptimalTransportInfoGeom/CramerRaoFisherStandalone.lean
 lean lean/OptimalTransportInfoGeom/GaussMarkovBlueGlsStandalone.lean
 lean lean/OptimalTransportInfoGeom/ShannonAwgnCapacityStandalone.lean
 lean lean/OptimalTransportInfoGeom/McmcDetailedBalanceStandalone.lean
+lean lean/OptimalTransportInfoGeom/JensenBregmanDivergenceStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
