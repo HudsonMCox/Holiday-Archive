@@ -1,0 +1,128 @@
+{
+  "stage1_adaptive_discovery": [
+    {
+      "round": 1,
+      "n_obs": 10,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 4.10709004e-05,
+      "refutations_triggered": 1,
+      "lean_verified": false,
+      "active_next_query": [
+        0.166667,
+        0.417085
+      ]
+    },
+    {
+      "round": 2,
+      "n_obs": 14,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 0.000143104158,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.166667,
+        0.665025
+      ]
+    },
+    {
+      "round": 3,
+      "n_obs": 18,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 0.000216882932,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.166667,
+        0.665025
+      ]
+    },
+    {
+      "round": 4,
+      "n_obs": 20,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 0.00237272628,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.142857,
+        0.703276
+      ]
+    }
+  ],
+  "stage2_research": {
+    "euler_lagrange_rms": 0.01393051,
+    "gap_error": 7.327472e-15
+  },
+  "stage3_sos": [
+    {
+      "name": "PrepaidBuryingReuseSOS6",
+      "verified": true
+    },
+    {
+      "name": "Wilber2FunnelTightnessSOS6",
+      "verified": true
+    }
+  ],
+  "stage4_theorems": [
+    {
+      "name": "r5_01_prepaid_token_single_use_induction",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_02_t2a_internal_injected_split",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_03_wilber2_three_times_implies_six_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_04_sharp_three_piece_funnel_bound",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_05_dual_channel_radon_funnel_combination",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_06_bitreversal_asymptotic_funnel_envelope",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_07_funnel_zswitch_strict_slack",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 5 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_08_greedy_twice_funnel_implies_four_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_09_injection_bounce_scale_climb",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_10_finset_token_cascade_linear_sum",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_11_parameterized_funnel_master_reduction",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r5_12_false_all_injections_shrink_shortcut_disproof",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "stage1_adaptive_discovery": [
+    {
+      "round": 1,
+      "n_obs": 5,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 2.43347244e-11,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.166667,
+        0.078125
+      ]
+    },
+    {
+      "round": 2,
+      "n_obs": 7,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 4.51294944e-08,
+      "refutations_triggered": 2,
+      "lean_verified": true,
+      "active_next_query": [
+        0.111111,
+        0.015625
+      ]
+    },
+    {
+      "round": 3,
+      "n_obs": 9,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 4.67885343e-06,
+      "refutations_triggered": 1,
+      "lean_verified": false,
+      "active_next_query": [
+        0.111111,
+        0.013672
+      ]
+    },
+    {
+      "round": 4,
+      "n_obs": 11,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 1.10066614e-11,
+      "refutations_triggered": 2,
+      "lean_verified": false,
+      "active_next_query": [
+        0.1,
+        0.008789
+      ]
+    }
+  ],
+  "stage2_research": {
+    "euler_lagrange_rms": 0.02048605,
+    "gap_error": 2.442491e-15
+  },
+  "stage3_sos": [
+    {
+      "name": "UnifiedSkylinePotentialSOS6",
+      "verified": true
+    },
+    {
+      "name": "NonNegBoundaryCoercivitySOS6",
+      "verified": true
+    }
+  ],
+  "stage4_theorems": [
+    {
+      "name": "r7_01_phi_clean_nonneg_zero_boundary",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_02_superlinear_potential_zero_boundary_penalty",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_03_quarter_integer_potential_scaling",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_04_cw2_funnel_weighted_dynopt_bridge",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_05_staircase_constant_two_discharge",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_06_stairdrop_512_seventy_eight_fold_collapse",
+      "verified": false,
+      "note": "lean_unverified (exhausted 27 verifier formal full-library candidates (evals=1, decisions=1))"
+    },
+    {
+      "name": "r7_07_nested_512_twenty_four_fold_collapse",
+      "verified": false,
+      "note": "lean_unverified (exhausted 27 verifier formal full-library candidates (evals=1, decisions=1))"
+    },
+    {
+      "name": "r7_08_isolated_log_spike_stays_linear",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_09_convex_potential_nonneg_closure",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_10_finset_quarter_potential_sum",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_11_dual_potential_min_le_avg",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r7_12_false_unmerged_cartlog_shortcut_disproof",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    }
+  ]
+}

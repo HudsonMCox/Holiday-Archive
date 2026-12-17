@@ -1,0 +1,128 @@
+{
+  "stage1_adaptive_discovery": [
+    {
+      "round": 1,
+      "n_obs": 14,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 2.53216649e-15,
+      "refutations_triggered": 0,
+      "lean_verified": true,
+      "active_next_query": [
+        0.25,
+        0.238938
+      ]
+    },
+    {
+      "round": 2,
+      "n_obs": 21,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 5.66364334e-06,
+      "refutations_triggered": 2,
+      "lean_verified": true,
+      "active_next_query": [
+        0.142857,
+        0.285156
+      ]
+    },
+    {
+      "round": 3,
+      "n_obs": 28,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 1.02402409e-07,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.166667,
+        0.261628
+      ]
+    },
+    {
+      "round": 4,
+      "n_obs": 35,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 2.93300539e-05,
+      "refutations_triggered": 2,
+      "lean_verified": true,
+      "active_next_query": [
+        0.125,
+        0.0
+      ]
+    }
+  ],
+  "stage2_research": {
+    "euler_lagrange_rms": 0.003622321,
+    "gap_error": 4.662937e-15
+  },
+  "stage3_sos": [
+    {
+      "name": "Piece2FunnelSqueezeSOS6",
+      "verified": true
+    },
+    {
+      "name": "Piece3GlobalZSwitchSOS6",
+      "verified": true
+    }
+  ],
+  "stage4_theorems": [
+    {
+      "name": "r4_01_type1_burying_universal_bound",
+      "verified": false,
+      "note": "lean_unverified (exhausted 35 verifier formal full-library candidates (evals=1, decisions=1))"
+    },
+    {
+      "name": "r4_02_type1_burying_induction",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_03_piece2_funnel_squeeze_implies_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_04_piece3_zswitch_third_w3_implies_two_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_05_master_three_piece_five_opt_theorem",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_06_global_extra_two_thirds_w3_implies_five_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_07_funnel_dominated_three_piece_five_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_08_bitreversal_three_piece_identity",
+      "verified": false,
+      "note": "lean_unverified (exhausted 73 verifier formal full-library candidates (evals=2, decisions=2))"
+    },
+    {
+      "name": "r4_09_average_three_shift_wilber_zswitch",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_10_finset_dyadic_powers_sum",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_11_adversarial_t2b_slack_still_constant_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r4_12_false_local_window_t2a_bound_disproof",
+      "verified": false,
+      "note": "lean_unverified (exhausted 30 verifier formal full-library candidates (evals=1, decisions=1))"
+    }
+  ]
+}

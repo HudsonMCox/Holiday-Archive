@@ -1,0 +1,129 @@
+{
+  "stage1_adaptive_discovery": [
+    {
+      "round": 1,
+      "n_obs": 14,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 3.8727173e-17,
+      "refutations_triggered": 0,
+      "lean_verified": true,
+      "active_next_query": [
+        0.25,
+        1.0
+      ]
+    },
+    {
+      "round": 2,
+      "n_obs": 21,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 1.45609897e-05,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.166667,
+        0.996479
+      ]
+    },
+    {
+      "round": 3,
+      "n_obs": 28,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 0.000172200594,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.142857,
+        1.0
+      ]
+    },
+    {
+      "round": 4,
+      "n_obs": 35,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 3.52454422e-13,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.125,
+        0.996741
+      ]
+    }
+  ],
+  "stage2_research": {
+    "max_trap_ratio": 1.652174,
+    "euler_lagrange_rms": 0.002032975,
+    "gap_error": 1.487699e-14
+  },
+  "stage3_sos": [
+    {
+      "name": "SeamFreePeelingCaptureSOS6",
+      "verified": true
+    },
+    {
+      "name": "AdversarialTrapCeilingSOS6",
+      "verified": true
+    }
+  ],
+  "stage4_theorems": [
+    {
+      "name": "r2_01_three_grid_seamfree_window_bound",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_02_three_grid_middle_third_margin",
+      "verified": false,
+      "note": "lean_unverified (exhausted 65 verifier formal full-library candidates (evals=2, decisions=2))"
+    },
+    {
+      "name": "r2_03_peeling_monotonicity_chain",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_04_mojette_4angle_parseval_coercivity",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_05_katz_axis_only_ghost_refutation",
+      "verified": false,
+      "note": "lean_unverified (exhausted 161 verifier formal full-library candidates (evals=5, decisions=5))"
+    },
+    {
+      "name": "r2_06_corridor_interloper_peel_bound",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_07_local_charging_implies_dynamic_optimality",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_08_ninety_nine_percent_capture_ratio_bound",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_09_trap_ceiling_two_implies_two_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_10_finset_three_shift_window_sum",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_11_peeling_strict_psychic_tightening",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))"
+    },
+    {
+      "name": "r2_12_false_rigid_haar_completeness_disproof",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    }
+  ]
+}

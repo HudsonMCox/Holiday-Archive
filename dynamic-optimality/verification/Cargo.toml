@@ -1,0 +1,7 @@
+[package]
+name = "dynamic_optimality_verifiers"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency Pure-Rust exact 2D-grid, 1D Mojette-Radon, and skyline potential verifiers for Dynamic Optimality"
+
+[dependencies]

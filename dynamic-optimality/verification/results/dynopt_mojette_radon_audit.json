@@ -1,0 +1,138 @@
+{
+  "stage1_adaptive_discovery": [
+    {
+      "round": 1,
+      "n_obs": 27,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 2.3567586e-14,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        0.278943,
+        0.851852
+      ]
+    },
+    {
+      "round": 2,
+      "n_obs": 36,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 1.56250479e-05,
+      "refutations_triggered": 3,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        0.166667,
+        0.915751
+      ]
+    },
+    {
+      "round": 3,
+      "n_obs": 45,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 1.21466412e-05,
+      "refutations_triggered": 2,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        0.166667,
+        0.915751
+      ]
+    },
+    {
+      "round": 4,
+      "n_obs": 54,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 8.88035869e-07,
+      "refutations_triggered": 3,
+      "lean_verified": true,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        0.166667,
+        0.915751
+      ]
+    }
+  ],
+  "stage2_research": {
+    "target_gap": 0.312,
+    "euler_lagrange_rms": 0.005803968,
+    "gap_error": 4.773959e-15,
+    "has_lag_lean": false
+  },
+  "stage3_sos": [
+    {
+      "name": "Radon4GainGramSOS6",
+      "verified": true,
+      "is_psd": true,
+      "n_sos_terms": 6
+    },
+    {
+      "name": "CompetitiveRatioStabilitySOS6",
+      "verified": true,
+      "is_psd": true,
+      "n_sos_terms": 6
+    }
+  ],
+  "stage4_theorems": [
+    {
+      "name": "r1_01_radon_backproj_toll_duality",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 4 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_02_transpose_symmetry_both_wilber",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_03_irb_psychic_lower_bound",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_04_radon4_dominates_single_angles",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_05_identity_antidiag_radon_exact",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_06_radon4_irb_implies_dynamic_optimality",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_07_no_counterexample_under_radon4_bound",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_08_radon4_capture_amplification",
+      "verified": false,
+      "note": "lean_unverified (exhausted 141 verifier formal full-library candidates (evals=3, decisions=3))"
+    },
+    {
+      "name": "r1_09_mojette_four_angle_mass_conservation",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_10_finset_dyadic_radon_layer_sum",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_11_diagonal_gain_strict_improvement",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))"
+    },
+    {
+      "name": "r1_12_false_vertical_only_tight_shortcut_disproof",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    }
+  ]
+}

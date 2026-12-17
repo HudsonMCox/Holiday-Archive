@@ -1,0 +1,128 @@
+{
+  "stage1_adaptive_discovery": [
+    {
+      "round": 1,
+      "n_obs": 9,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 1.68959814e-13,
+      "refutations_triggered": 2,
+      "lean_verified": true,
+      "active_next_query": [
+        0.166667,
+        1.71875
+      ]
+    },
+    {
+      "round": 2,
+      "n_obs": 12,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 5.83413029e-13,
+      "refutations_triggered": 3,
+      "lean_verified": true,
+      "active_next_query": [
+        0.166667,
+        1.484375
+      ]
+    },
+    {
+      "round": 3,
+      "n_obs": 15,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 8.7508372e-07,
+      "refutations_triggered": 2,
+      "lean_verified": true,
+      "active_next_query": [
+        0.125,
+        2.609375
+      ]
+    },
+    {
+      "round": 4,
+      "n_obs": 18,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 4.89028986e-05,
+      "refutations_triggered": 5,
+      "lean_verified": true,
+      "active_next_query": [
+        0.111111,
+        3.142578
+      ]
+    }
+  ],
+  "stage2_research": {
+    "euler_lagrange_rms": 0.008038754,
+    "gap_error": 6.661338e-16
+  },
+  "stage3_sos": [
+    {
+      "name": "RowSurplusMarginSOS6",
+      "verified": true
+    },
+    {
+      "name": "SkylinePotentialDischargeSOS6",
+      "verified": true
+    }
+  ],
+  "stage4_theorems": [
+    {
+      "name": "r6_01_row_potential_telescope_induction",
+      "verified": false,
+      "note": "lean_unverified (exhausted 33 verifier formal full-library candidates (evals=1, decisions=1))"
+    },
+    {
+      "name": "r6_02_real_potential_telescope_induction",
+      "verified": false,
+      "note": "lean_unverified (exhausted 31 verifier formal full-library candidates (evals=1, decisions=1))"
+    },
+    {
+      "name": "r6_03_skyline_potential_implies_linear_surplus",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r6_04_negative_surplus_implies_four_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r6_05_adversarial_surplus_margin_below_five_opt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r6_06_staircase_drop_discharge_cancellation",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r6_07_bitrev_log_surplus_le_n",
+      "verified": false,
+      "note": "lean_unverified (exhausted 29 verifier formal full-library candidates (evals=1, decisions=1))"
+    },
+    {
+      "name": "r6_08_dirsw_final_row_exact_cancellation",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r6_09_greedy_skyline_switches_bridge",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r6_10_finset_exact_potential_telescope",
+      "verified": false,
+      "note": "lean_unverified (exhausted 139 verifier formal full-library candidates (evals=4, decisions=4))"
+    },
+    {
+      "name": "r6_11_row_potential_master_dynopt_bridge",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r6_12_false_zero_potential_row_bound_disproof",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    }
+  ]
+}

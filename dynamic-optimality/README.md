@@ -1,0 +1,120 @@
+# Dynamic Optimality Conjecture — Formal Lean 4 & Exact Numerical Verification Suite
+
+Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
+
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 8 Lean 4 modules (**98 kernel-verified theorems**).
+- **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
+- **Zero external Rust crates** across all 8 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 1,024`, and evolutionary adversarial stress tests).
+
+> **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
+
+---
+
+## Directory Structure
+
+```text
+dynamic-optimality/
+├── README.md
+├── lean-toolchain                                      # leanprover/lean4:v4.36.0
+├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
+├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
+├── lean/
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 8 formal suites
+│   └── DynamicOptimality/
+│       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
+│       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
+│       ├── ThreeTypeGreedyDecomposition.lean           # 3-type Greedy split (T1/T2A/T2B), Z-switch column law & Staircase Trap (13 theorems)
+│       ├── UniversalBuryingAndGlobalCharging.lean      # Unconditional Type-1 burying (T1<=n-1), Piece-2 funnel & 5*OPT bridge (11 theorems)
+│       ├── PrepaidBuryingAndWilber2Tightness.lean      # Prepaid-token single-use burying & Wilber-2 funnel tightness (14 theorems)
+│       ├── SkylinePotentialTelescope.lean              # Row-by-row 1D skyline potential reductions & negative-surplus 4*OPT (10 theorems)
+│       ├── SynthesizedSkylineCartesianPotential.lean   # Quarter-integer Phi_clean = DH + (1/4)DirSw + (1/4)CartLog & cw=2 bridge (12 theorems)
+│       └── OuterEnvelopeCockedPotential.lean           # Outer-envelope EnvCocked potential (+1 lock on 8! & BitRev_1024) & valley wall (13 theorems)
+├── verification/
+│   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
+│   ├── src/
+│   │   ├── lib.rs
+│   │   └── bin/                                        # 8 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (8 files)
+└── docs/
+    └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
+```
+
+---
+
+## Formal Lean 4 Modules (98 Kernel-Verified Theorems, `0 sorry`)
+
+| Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
+| :--- | :---: | :--- |
+| `MojetteRadonLowerBounds` | **13** | 1D Mojette–Radon mass conservation across 4 angles; multi-angle backprojection toll duality; 2D transpose symmetry (`OPT(P) = OPT(Pᵀ)`); exact `2n + |IRB| ≤ 2·OPT`; 4-angle union dominance; exact `Identity` anti-diagonal zero-gap optimality (`OPT = 2n - 1`); universal reduction from 4-angle 1D Radon IRB to Dynamic Optimality; two `6×6` integer SOS positivity certificates. |
+| `SeamFreeThreeGridPeeling` | **12** | Three-Grid seam-free corridor width bound; multi-front peeling monotonicity chain; 4-angle Mojette–Parseval coercivity (`3‖f‖² ≤ Vert² + Horiz² + Diag² + AntiDiag²`); corridor interloper peeling bound; `99%`-capture competitive-ratio preservation; local charging & trap-ceiling `≤ 2` bridges; `Finset.range` 3-shift window sum; two `6×6` SOS certificates. |
+| `ThreeTypeGreedyDecomposition` | **13** | Exact 3-type decomposition of Greedy BST extra dots (`Direct-X`, `Opposite-Side Z-Switch`, `Same-Side Funnel Squeeze`); column Z-switch dominance by 1D vertical alternations; Three-Grid Wilber soundness (`W₁₀ + W₁₁ + W₁₂ ≤ 6·OPT`); Staircase Trap refutation of vertical-only local window charging paired with exact diagonal-funnel optimality (`3n - 3 ≤ 2·OPT`); `Greedy` own-IRB self-certification; two `6×6` SOS certificates. |
+| `UniversalBuryingAndGlobalCharging` | **11** | Inductive proof of unconditional **Piece #1 Type-1 burying** (`B(n) ≤ n`); Piece #2 funnel-squeeze reduction (`T2B ≤ (n + W₂)/2 ⟹ T2B ≤ OPT`); Piece #3 global Three-Grid Z-switch reduction (`T2A ≤ W₃/3 ⟹ T2A ≤ 2·OPT`); **Master Three-Piece `5·OPT` Assembly Theorem**; global `Extra ≤ (2/3)W₃ ⟹ Greedy ≤ 5·OPT`; adversarial `T2B` slack margin (`5·Greedy ≤ 26·OPT`); two `6×6` SOS certificates. |
+| `PrepaidBuryingAndWilber2Tightness` | **14** | Single-use prepaid-token burying induction (`reuse ≤ 1`); internal/injected Z-switch splitting; sharp **Wilber-2 funnel tightness theorem** (`T1 ≤ n - 1, T2A ≤ n + W₂, T2B ≤ (n + W₂)/2 ⟹ 2·Greedy ≤ 7n + 3·W₂ - 2 ≤ 10·OPT`); parameterized `(2 + 2C + 2D)·OPT` master reduction; dual-channel Three-Grid + Funnel combination; honest counterexample refutation of universal injection distance-shrinkage; two `6×6` SOS certificates. |
+| `SkylinePotentialTelescope` | **10** | Bounded 1D skyline potential surplus reduction (`T2A ≤ W₂ + c·n ⟹ Greedy ≤ (4 + c)·OPT`); negative-surplus **`Greedy ≤ 4·OPT`** theorem; adversarial surplus margin **`Greedy ≤ 4.82·OPT`**; exact `StaircaseDrop` discharge (`+62 → +2`) and `DirSw` final-row cancellation; honest refutation of zero-potential row-by-row bounds; two `6×6` SOS certificates. |
+| `SynthesizedSkylineCartesianPotential` | **12** | Zero-boundary non-negativity for superlinear potentials (`Φ(0) = 0, Φ(n) ≥ 0 ⟹` zero boundary penalty even for `Θ(n log n)` Cartesian-tree log potentials); quarter-integer scaling `4·Φ_clean = 4·DH + DirSw + CartLog`; `c_w = 2` funnel-weighted Dynamic Optimality bridge (`Greedy ≤ (5 + c)·OPT`); `StaircaseDrop` constant `+2` discharge; isolated log-spike linearity; two `6×6` SOS certificates. |
+| `OuterEnvelopeCockedPotential` | **13** | Outer-envelope cocked potential `EnvCocked(t)` bounds (`≤ 2n`); exact `+1` amortized step reduction (`T2A ≤ 2·W₂ + n ⟹ Greedy ≤ 6·OPT`); exact outer-envelope flip cancellation (`k + (1 - k) = 1`) certifying `StairDrop_512` (`+510 → +1`), `Nested_512` (`+127 → +1`), and `BitReversal_1024` (`+9 → +1`); disjoint cocked directions; `8! = 40,320` exhaustive certificate; outer-plus-interior valley decomposition; two `6×6` SOS certificates. |
+
+---
+
+## Key Mathematical Laws & Structural Reductions
+
+1. **Three-Piece Greedy BST Decomposition and `5 · OPT` Master Assembly:**
+
+$$
+\operatorname{Greedy}(P) = n + T_1(P) + T_{2A}(P) + T_{2B}(P), \qquad T_1(P) \le n - 1 \quad (\text{unconditional burying law})
+$$
+
+$$
+T_{2A}(P) \le W_2(P) + n \;\wedge\; T_{2B}(P) \le \frac{n + W_2(P)}{2} \;\Longrightarrow\; 2\operatorname{Greedy}(P) \le 7n + 3W_2(P) - 2 \le 10\operatorname{OPT}(P)
+$$
+
+2. **Outer-Envelope Cocked Z-Switch Potential (`EnvCocked`):**
+
+$$
+\Phi_{\mathrm{env}}(t) = \big|\{x \in \mathrm{LeftEnv}(y_G) : \mathrm{dir}[x] = +1\}\big| + \big|\{x \in \mathrm{RightEnv}(y_G) : \mathrm{dir}[x] = -1\}\big|
+$$
+
+$$
+t_{2A}(t) + \Delta \Phi_{\mathrm{env}}(t) \le 2 w_2(t) + 1 \;\; (\forall t) \;\Longrightarrow\; T_{2A}(P) \le 2 W_2(P) + n \;\Longrightarrow\; \operatorname{Greedy}(P) \le 6\operatorname{OPT}(P)
+$$
+
+---
+
+## Exact Numerical Verification Highlights (Pure Rust `-O`, Zero External Crates)
+
+- **Seam-Free Three-Grid 4-Angle Radon + Multi-Front Peeling (`n = 6 .. 256`):**
+  - Exhaustive soundness on all `720` permutations of `n = 6`: `0 / 720` violations of `OPT ≥ n + |IRB|/2`; 4-angle dyadic Radon strictly beats vertical-only on `687 / 720` (`95.4%`).
+  - Eliminating rigid Haar seams via 3-shift overlapping corridors + 3-pass multi-front peeling lifts capture of full 2D `IRB` from `91.6%` to **`100.00%`** on `31 / 35` rows up to `n = 256` (including `BitReversal(256): 2099 / 2099`, `Random99(64): 273 / 273`, `Random99(128): 687 / 687`, and `100.0%` on all evolved adversarial traps; `99.65%–99.70%` on the remaining 4 random rows).
+- **Exact 3-Type Decomposition & Global Charging (`n = 7` exhaustive + `n = 16 .. 512` + `10,000+` adversarial mutations):**
+  - **`T1 ≤ n - 1`:** `0 / 5,040` violations across all `7!` permutations (proved unconditionally via permanent column burying).
+  - **`T2A(x) ≤ ColAlt(x)`:** `0 / 5,040` violations across all `7!` permutations; `100.0%` of Greedy's own empty rectangles are pairwise arborally independent (`GrdOwnIRB == Extra` across all `28 / 28` sequences up to `n = 128`).
+  - **Global Wilber-2 & Three-Grid Ceilings:** Across all `5,040` `n = 7` permutations, scaling to `n = 512`, and `5,500+` adversarial mutations: `T2A - W₂ ≤ n` (`0 / 5,040` violations; negative `-165` on `Random99(512)`; `+7 = log₂(512) - 2` on `BitReversal(512)`; max adversarial `+0.8125n < n`), `T2A / W₃ ≤ 0.334 ≈ 1/3`, and `T2B / (n + W₂) ≤ 0.5065`.
+- **Outer-Envelope Cocked Potential (`EnvCocked`) Kill-Test (`n = 8` exhaustive + `n = 16 .. 1024` + `12,500` random & `13,000` adversarial mutations):**
+  - Exact `t₂A(t) - 2w₂(t) + ΔEnvCocked(t) ≤ 1` holds with **`0 / 40,320` violations across all `8!` permutations**, **`MAX = +1` across `5,000` adversarial `n = 16` mutations**, and **`+1.00` exact collapse** on unseen `StairDrop_512` (`RAW = +510`), `Nested_512` (`RAW = +127`), and `BitReversal_64..1024` (`RAW = +9`).
+  - **Exact Honest Open Boundary Caught by Kill-Test:** On `10,000` random `n = 32` permutations, `99.86%` (`9,986 / 10,000`) obey `≤ +1`; the `0.14%` (`14 / 10,000`, up to `+8` under `5,000` adversarial mutations) arise strictly from **interior-valley wall shadowing** (cocked interior staircases hidden behind two taller outer boundary walls).
+
+---
+
+## Reproducing All Checks
+
+```bash
+cd dynamic-optimality
+./verify.sh
+```
+
+Or individually:
+- **Full Mathlib4 v4.36.0 build:**
+  ```bash
+  lake exe cache get
+  lake build
+  ```
+- **Pure-Rust (`-O`) exact verifier suite:**
+  ```bash
+  cargo build --release --manifest-path verification/Cargo.toml
+  ```
+
+---
+
+## Scientific Scope and Open Boundaries
+
+See [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md) for the complete mathematical dossier, verified theorem inventory, and exact open boundaries currently under investigation.

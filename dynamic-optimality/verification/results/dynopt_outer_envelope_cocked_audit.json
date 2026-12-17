@@ -1,0 +1,128 @@
+{
+  "stage1_adaptive_discovery": [
+    {
+      "round": 1,
+      "n_obs": 10,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 2.71952919e-05,
+      "refutations_triggered": 0,
+      "lean_verified": false,
+      "active_next_query": [
+        0.333333,
+        1.0
+      ]
+    },
+    {
+      "round": 2,
+      "n_obs": 11,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 5.84569023e-12,
+      "refutations_triggered": 1,
+      "lean_verified": false,
+      "active_next_query": [
+        0.1,
+        2.0
+      ]
+    },
+    {
+      "round": 3,
+      "n_obs": 12,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 0.00440036337,
+      "refutations_triggered": 2,
+      "lean_verified": true,
+      "active_next_query": [
+        0.1,
+        2.0
+      ]
+    },
+    {
+      "round": 4,
+      "n_obs": 13,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 0.00103065333,
+      "refutations_triggered": 2,
+      "lean_verified": true,
+      "active_next_query": [
+        0.1,
+        2.0
+      ]
+    }
+  ],
+  "stage2_research": {
+    "euler_lagrange_rms": 1.825517e-17,
+    "gap_error": 2.597922e-14
+  },
+  "stage3_sos": [
+    {
+      "name": "EnvCockedExactLockSOS6",
+      "verified": true
+    },
+    {
+      "name": "InteriorValleyGapSOS6",
+      "verified": true
+    }
+  ],
+  "stage4_theorems": [
+    {
+      "name": "r8_01_envcocked_bounds",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_02_envcocked_plus_one_implies_two_w2_plus_n",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_03_envcocked_master_six_opt_theorem",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_04_outer_envelope_flip_exact_cancellation",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_05_stairdrop_512_exact_plus_one",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_06_nested_512_exact_plus_one",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_07_bitrev_1024_exact_plus_one",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_08_disjoint_cocked_directions",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_09_eight_factorial_exact_count",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_10_finset_unit_amortized_budget",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_11_outer_plus_interior_valley_split",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r8_12_false_outer_only_universal_bound_disproof",
+      "verified": false,
+      "note": "lean_unverified (exhausted 30 verifier formal full-library candidates (evals=1, decisions=1))"
+    }
+  ]
+}

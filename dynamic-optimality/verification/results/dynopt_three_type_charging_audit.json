@@ -1,0 +1,128 @@
+{
+  "stage1_adaptive_discovery": [
+    {
+      "round": 1,
+      "n_obs": 14,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 1.92649857e-14,
+      "refutations_triggered": 0,
+      "lean_verified": true,
+      "active_next_query": [
+        0.25,
+        0.789474
+      ]
+    },
+    {
+      "round": 2,
+      "n_obs": 19,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 7.30380788e-10,
+      "refutations_triggered": 0,
+      "lean_verified": true,
+      "active_next_query": [
+        0.25,
+        0.789474
+      ]
+    },
+    {
+      "round": 3,
+      "n_obs": 24,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 3.7860274e-13,
+      "refutations_triggered": 1,
+      "lean_verified": true,
+      "active_next_query": [
+        0.2,
+        0.654545
+      ]
+    },
+    {
+      "round": 4,
+      "n_obs": 28,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 3.77742141e-08,
+      "refutations_triggered": 0,
+      "lean_verified": true,
+      "active_next_query": [
+        0.25,
+        0.789474
+      ]
+    }
+  ],
+  "stage2_research": {
+    "euler_lagrange_rms": 0.005295096,
+    "gap_error": 1.409983e-14
+  },
+  "stage3_sos": [
+    {
+      "name": "ThreeTypeChargingSOS6",
+      "verified": true
+    },
+    {
+      "name": "WindowChargingSurplusSOS6",
+      "verified": true
+    }
+  ],
+  "stage4_theorems": [
+    {
+      "name": "r3_01_three_type_greedy_partition",
+      "verified": false,
+      "note": "lean_unverified (exhausted 76 verifier formal full-library candidates (evals=2, decisions=2))"
+    },
+    {
+      "name": "r3_02_column_zswitch_le_vertical_alts",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_03_three_grid_wilber_sum_soundness",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_04_three_type_charging_implies_dynopt",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_05_sameside_funnel_strict_distance_shrink",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_06_zswitch_vertical_line_crossing",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_07_staircase_trap_exact_formula",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_08_staircase_optimality_via_diagonal_radon",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_09_three_grid_window_charging_bridge",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_10_finset_cascade_distance_sum",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_11_greedy_own_irb_nonneg_slack",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    },
+    {
+      "name": "r3_12_false_vertical_only_local_window_bound_disproof",
+      "verified": true,
+      "note": "lean_kernel_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))"
+    }
+  ]
+}
