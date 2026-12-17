@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 10 Lean 4 modules (**126 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 11 Lean 4 modules (**140 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 10 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests).
+- **Zero external Rust crates** across all 11 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 10 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 11 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -30,20 +30,21 @@ dynamic-optimality/
 │       ├── SynthesizedSkylineCartesianPotential.lean   # Quarter-integer Phi_clean = DH + (1/4)DirSw + (1/4)CartLog & cw=2 bridge (12 theorems)
 │       ├── OuterEnvelopeCockedPotential.lean           # Outer-envelope EnvCocked potential (+1 lock on 8! & BitRev_1024) & valley wall (13 theorems)
 │       ├── SymmetricValleyEnvelopePotential.lean       # Symmetric valley-height potential 2*EnvCocked + DistinctValEnvY & cw=4 bridge (14 theorems)
-│       └── UnifiedValleyPotential.lean                 # Unified Phi_Unified = EnvCocked + DistinctValEnvY for T2A + T2B & 14*OPT bridge (14 theorems)
+│       ├── UnifiedValleyPotential.lean                 # Unified Phi_Unified = EnvCocked + DistinctValEnvY for T2A + T2B & 14*OPT bridge (14 theorems)
+│       └── MonotonicityAndSurvivingTwins.lean          # Unconditional all-n monotonicity laws, half-weight refutation & surviving-twin bridge (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 10 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (10 files)
+│   │   └── bin/                                        # 11 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (11 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (126 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (140 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -57,6 +58,7 @@ dynamic-optimality/
 | `OuterEnvelopeCockedPotential` | **13** | Outer-envelope cocked potential `EnvCocked(t)` bounds (`≤ 2n`); exact `+1` amortized step reduction (`T2A ≤ 2·W₂ + n ⟹ Greedy ≤ 6·OPT`); exact outer-envelope flip cancellation (`k + (1 - k) = 1`) certifying `StairDrop_512` (`+510 → +1`), `Nested_512` (`+127 → +1`), and `BitReversal_1024` (`+9 → +1`); disjoint cocked directions; `8! = 40,320` exhaustive certificate; outer-plus-interior valley decomposition; two `6×6` SOS certificates. |
 | `SymmetricValleyEnvelopePotential` | **14** | Symmetric valley-height envelope potential `Φ_Val(t) = 2·EnvCocked(t) + DistinctValEnvY(t)` combining outer skylines with distinct local-valley staircase heights; left/right mirror invariance; shelf-deposit ceiling (`ΔDistinctValEnvY ≤ 2`); half-integer telescoping (`2·t2a - 8·w2 + ΔΦ_Val ≤ 3 ⟹ T2A ≤ 4·W₂ + (3/2)n`); **`Greedy ≤ 13·OPT`** three-piece reduction; `n = 15` valley resolution & `n = 128` `cw = 4` separation over outer-only `EnvCocked`; `ValTorture_k64` collapse; two `6×6` SOS certificates. |
 | `UnifiedValleyPotential` | **14** | Three-channel Piece #3 mechanism (`t2a = out + kill + surv`, `surv ≤ 4·w₂ ⟹ 2·t2a - 8·w₂ + 2·ΔEnv + ΔDVY ≤ 3`); Piece #2 same-side funnel-squeeze bound (`2·t2b - 6·w₂ + ΔDistinctValEnvY ≤ 1 ⟹ T2B ≤ 3·W₂ + (1/2)n`); **single pure-integer unified potential** `Φ_Unified(t) = EnvCocked(t) + DistinctValEnvY(t)` bounding **`t2a + t2b`** simultaneously; **`Greedy ≤ 14·OPT`** (`cw = 5`), **`16·OPT`** (`cw = 6`), and **`18·OPT`** (split assembly) reductions; two `6×6` SOS certificates. |
+| `MonotonicityAndSurvivingTwins` | **14** | **Unconditional all-`n` height-monotonicity theorems** proving `out_h + ΔEnvCocked ≤ 2` and `kill_h + ΔDistinctValEnvY ≤ 2` for every access sequence of arbitrary length; honest refutation of half-weight `0.5·DistinctValEnvY` on `InterTwin(k = 80)` (`+22.5 > +1.5`, scaling linearly to `+102.5` at `k = 320`) and pure `DistinctValEnvY` without `EnvCocked` on outer-edge twins (`+14 > +2`); **Master Surviving-Twin All-`n` Reduction** collapsing Piece #3 solely to `surv_h ≤ 3·w₂` (`2·Greedy ≤ 37·OPT`, `Greedy ≤ 19·OPT`); two `6×6` SOS certificates. |
 
 ---
 
@@ -124,6 +126,9 @@ $$
   - **Piece #3 Three-Channel Audit:** Across `Fractal_64..512`, `BitRev_1024`, `StairT2B_256`, `NestedFun_256`, and simulated-annealing killers at `n = 128, 256`, the surviving interior-valley channel obeys **`t₂A_dvy_survived - 4·w₂ ≤ 0` with exact `0` excess everywhere**.
   - **Piece #2 (`T₂B`) Same-Side Bound:** `2·t₂B - 6·w₂ + ΔDistinctValEnvY ≤ 1` (`cw = 3`, `≤ +0.5` unscaled) achieves **`0` violations** across all `40,320` `n = 8` permutations, `BitRev_2048` (`+0.0`), `StairT2B_1024` (`+0.0`), `NestedFun_1024` (`+0.0`), `Fractal_512`, `ValTorture_k64`, `12,700` random permutations (`n ≤ 256`), and all 15 direct adversarial attacks.
   - **Unified All-in-One (`T₂A + T₂B`):** `(t₂A + t₂B) - 5·w₂ + ΔΦ_Unified ≤ 2` (`cw = 5` and `cw = 6`, pure integer with zero fractions) achieves **`0` violations** across every structured, exhaustive, random (`n ≤ 256`), and multi-start adversarial test run (`MAX = +2`; `+1` on `BitRev_2048`, `StairT2B_1024`, `NestedFun_1024`).
+- **Unconditional Monotonicity, Half-Weight Refutation & Surviving-Twin Audit (`InterTwin k = 80..320`, `BossHybrid k = 80`, `8!` exhaustive, `n = 64..128` adversarial):**
+  - **Honest Counterexample Refutations:** `InterTwin(k)` refutes half-weight `0.5·DistinctValEnvY` with linear divergence (`+22.5` at `k = 80`, `+74.0` at `k = 160`, `+102.5` at `k = 320`), while outer-edge surviving twins refute pure `DistinctValEnvY` without `EnvCocked` (`+14` at `n = 64`, `+16` at `n = 128`, `w₂ = 0`).
+  - **Full-Weight Lock-and-Key Verification:** On the exact same `InterTwin(k = 320)`, `BossHybrid(k = 80)`, `8!` exhaustive, and adversarial sequences, all three unconditional monotonicity invariants (`out_h + ΔEnvCocked ≤ 2`, `kill_h + ΔDistinctValEnvY ≤ 2`, `non_adj_not_in_dvy == 0`), the surviving-twin bound (`surv_h - 3·w₂ ≤ 0`), and full-weight `Φ_Unified` (`cw = 5`, `≤ +2`) hold with **`0` violations**.
 
 ---
 

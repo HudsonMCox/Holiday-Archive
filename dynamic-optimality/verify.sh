@@ -16,6 +16,7 @@ LEAN_FILES=(
   "lean/DynamicOptimality/OuterEnvelopeCockedPotential.lean"
   "lean/DynamicOptimality/SymmetricValleyEnvelopePotential.lean"
   "lean/DynamicOptimality/UnifiedValleyPotential.lean"
+  "lean/DynamicOptimality/MonotonicityAndSurvivingTwins.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -53,7 +54,7 @@ fi
 echo "=== 3. Compiling Pure-Rust (-O) exact verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/dynopt_target
-  echo "PASS: All 10 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 11 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

@@ -1,0 +1,102 @@
+{
+  "module": "MonotonicityAndSurvivingTwins.lean",
+  "unconditional_theorems": {
+    "outer_envelope_monotonicity": "out_h(t) + Delta_EnvCocked(t) <= 2 (all n -> infinity)",
+    "valley_height_monotonicity": "kill_h(t) + Delta_DistinctValEnvY(t) <= 2 (all n -> infinity)",
+    "non_adjacent_dvy_containment": "non_adj_not_in_dvy == 0 (all n -> infinity)"
+  },
+  "honest_refutations": {
+    "half_weight_0_5_dvy_intertwin_k80": 22.5,
+    "half_weight_0_5_dvy_intertwin_k160": 74.0,
+    "half_weight_0_5_dvy_intertwin_k320": 102.5,
+    "pure_dvy_without_env_outer_twins_n64": 14,
+    "pure_dvy_without_env_outer_twins_n128": 16
+  },
+  "full_weight_unified_verification": {
+    "intertwin_k80_k160_k320_max": 2,
+    "boss_hybrid_k80_max": 2,
+    "surv_h_minus_3w2_max_everywhere": 0,
+    "non_adj_not_in_dvy_everywhere": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "monotonicity_channel_balance_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 626280,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "surviving_twin_reduction_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 228925107360,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "skyline_height_increase_preserves_visibility",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_downhill_walk_preserves_visibility",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "outer_envelope_monotone_deposit_kill_law",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_height_monotone_deposit_kill_law",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "combined_monotone_outer_and_valley_cancellation",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_half_weight_dvy_on_intertwin_k80",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "full_weight_unified_holds_on_intertwin_k80",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_pure_dvy_without_outer_env_on_edge_twins",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "surviving_twin_3w2_implies_unified_t2a_row_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "surviving_twin_row_bound_telescopes_to_global_t2a",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "surviving_twin_plus_piece2_greedy_19x_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "surviving_twin_19x_opt_nonneg_reduction",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}
