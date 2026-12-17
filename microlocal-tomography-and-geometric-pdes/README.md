@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 66 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 68 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 33 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 34 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -85,6 +85,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── RankineHugoniotBurgersShockStandalone.lean
 │   │   ├── PerronSylvesterLyapunovMathlib.lean
 │   │   ├── PerronSylvesterLyapunovStandalone.lean
+│   │   ├── GodunovFluxConservationMathlib.lean
+│   │   ├── GodunovFluxConservationStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -123,6 +125,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── gauss_divergence_flux_verifier.rs
 │   │       ├── rankine_hugoniot_burgers_verifier.rs
 │   │       ├── sylvester_lyapunov_eq_verifier.rs
+│   │       ├── godunov_flux_conservation_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -157,6 +160,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── gauss_divergence_flux_audit.json
 │   │       ├── rankine_hugoniot_burgers_audit.json
 │   │       ├── sylvester_lyapunov_eq_audit.json
+│   │       ├── godunov_flux_conservation_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -191,11 +195,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── GAUSS_DIVERGENCE_FLUX_THEOREM_SPEC.md
 │   ├── RANKINE_HUGONIOT_BURGERS_SHOCK_SPEC.md
 │   ├── PERRON_SYLVESTER_LYAPUNOV_SPEC.md
+│   ├── GODUNOV_FLUX_CONSERVATION_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (535 Mathlib4 + 723 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (551 Mathlib4 + 743 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -232,6 +237,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`GaussDivergenceFluxTheoremMathlib.lean`](lean/MicrolocalGeometricPDEs/GaussDivergenceFluxTheoremMathlib.lean) + [`GaussDivergenceFluxTheoremStandalone.lean`](lean/MicrolocalGeometricPDEs/GaussDivergenceFluxTheoremStandalone.lean) | 16 Mathlib4 / 21 Standalone | 3D Gauss–Ostrogradsky divergence theorem on box $[0,2]\times[0,3]\times[0,4]$ (exact flux `696`, err `0.000e0`) and unit ball $B^3$ (exact flux $12\pi/5 = 7.539822$, err `0.000e0`), honest Coulomb $1/r^2$ inverse-square singularity wall ($\nabla\cdot F = 0$ away from origin to `2.27e-13` yet $\oint_{S^2} F\cdot n\,dS = 4\pi = 12.566371$, err `5.33e-15`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RankineHugoniotBurgersShockMathlib.lean`](lean/MicrolocalGeometricPDEs/RankineHugoniotBurgersShockMathlib.lean) + [`RankineHugoniotBurgersShockStandalone.lean`](lean/MicrolocalGeometricPDEs/RankineHugoniotBurgersShockStandalone.lean) | 16 Mathlib4 / 20 Standalone | Inviscid Burgers conservation law & Rankine–Hugoniot compressive shock (`2 -> 0`, speed $s=1$ err `4.44e-16`, Godunov conservative mass balance err `8.88e-16`, sharp jump `2.000000`), honest entropy-violating expansion shock (`0 -> 2`) rarefaction wall (`raref_L1_err = 0.0408`, $L^1$ discrepancy `1.036` vs naive shock), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PerronSylvesterLyapunovMathlib.lean`](lean/MicrolocalGeometricPDEs/PerronSylvesterLyapunovMathlib.lean) + [`PerronSylvesterLyapunovStandalone.lean`](lean/MicrolocalGeometricPDEs/PerronSylvesterLyapunovStandalone.lean) | 16 Mathlib4 / 20 Standalone | Continuous-time Lyapunov equation $A^\top P + P A = -I_2$ for Hurwitz damped oscillator (exact SPD $P = [[5/4, 1/4], [1/4, 1/4]]$, `alg_res = 0.000e0`, Simpson matrix-exponential integral err `9.59e-13`), honest undamped center ($\lambda = \pm i$) singularity wall ($\operatorname{Tr}(A_0^\top P + P A_0) \equiv 0 \ne -2$, Frobenius gap $\ge \sqrt{2}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GodunovFluxConservationMathlib.lean`](lean/MicrolocalGeometricPDEs/GodunovFluxConservationMathlib.lean) + [`GodunovFluxConservationStandalone.lean`](lean/MicrolocalGeometricPDEs/GodunovFluxConservationStandalone.lean) | 16 Mathlib4 / 20 Standalone | Godunov order-barrier theorem & 1st-order upwind TVD advection (`mass_err = 0.000e0`, `tv_up = 2.0000`, `0` viols, `0.000e0` overshoot at $\nu=0.5$), honest dual walls: (A) 2nd-order Lax–Wendroff Gibbs oscillations (`0.1977`, `+60.45%` TV inflation) & (B) CFL violation ($\nu=1.25 \implies$ `9.52e5` blowup), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -278,6 +284,7 @@ lean lean/MicrolocalGeometricPDEs/GaussCodazziTheoremaEgregiumStandalone.lean
 lean lean/MicrolocalGeometricPDEs/GaussDivergenceFluxTheoremStandalone.lean
 lean lean/MicrolocalGeometricPDEs/RankineHugoniotBurgersShockStandalone.lean
 lean lean/MicrolocalGeometricPDEs/PerronSylvesterLyapunovStandalone.lean
+lean lean/MicrolocalGeometricPDEs/GodunovFluxConservationStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

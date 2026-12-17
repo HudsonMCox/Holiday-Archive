@@ -72,6 +72,8 @@ LEAN_FILES=(
   "lean/MicrolocalGeometricPDEs/RankineHugoniotBurgersShockStandalone.lean"
   "lean/MicrolocalGeometricPDEs/PerronSylvesterLyapunovMathlib.lean"
   "lean/MicrolocalGeometricPDEs/PerronSylvesterLyapunovStandalone.lean"
+  "lean/MicrolocalGeometricPDEs/GodunovFluxConservationMathlib.lean"
+  "lean/MicrolocalGeometricPDEs/GodunovFluxConservationStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -132,7 +134,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/MicrolocalGeometricPDEs/GaussDivergenceFluxTheoremStandalone.lean"
   "$LEAN_BIN" "lean/MicrolocalGeometricPDEs/RankineHugoniotBurgersShockStandalone.lean"
   "$LEAN_BIN" "lean/MicrolocalGeometricPDEs/PerronSylvesterLyapunovStandalone.lean"
-  echo "PASS: all 33 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/MicrolocalGeometricPDEs/GodunovFluxConservationStandalone.lean"
+  echo "PASS: all 34 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -148,7 +151,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/microlocal_tomography_and_geometric_pdes_target
-  echo "PASS: All 33 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 34 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

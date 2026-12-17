@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 66 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 68 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 33 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 34 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -85,6 +85,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── DilworthPosetAntichainStandalone.lean
 │   │   ├── KruskalKatonaShadowMathlib.lean
 │   │   ├── KruskalKatonaShadowStandalone.lean
+│   │   ├── SzemerediRegularityGraphMathlib.lean
+│   │   ├── SzemerediRegularityGraphStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -123,6 +125,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── erdos_ko_rado_verifier.rs
 │   │       ├── dilworth_poset_antichain_verifier.rs
 │   │       ├── kruskal_katona_shadow_verifier.rs
+│   │       ├── szemeredi_regularity_graph_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -157,6 +160,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── erdos_ko_rado_audit.json
 │   │       ├── dilworth_poset_antichain_audit.json
 │   │       ├── kruskal_katona_shadow_audit.json
+│   │       ├── szemeredi_regularity_graph_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -191,11 +195,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── ERDOS_KO_RADO_INTERSECTING_SPEC.md
 │   ├── DILWORTH_POSET_ANTICHAIN_SPEC.md
 │   ├── KRUSKAL_KATONA_SHADOW_SPEC.md
+│   ├── SZEMEREDI_REGULARITY_GRAPH_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (547 Mathlib4 + 717 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (563 Mathlib4 + 737 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -232,6 +237,7 @@ sheaf-cohomology-and-homological-coding/
 | [`ErdosKoRadoIntersectingMathlib.lean`](lean/SheafHomologicalCoding/ErdosKoRadoIntersectingMathlib.lean) + [`ErdosKoRadoIntersectingStandalone.lean`](lean/SheafHomologicalCoding/ErdosKoRadoIntersectingStandalone.lean) | 16 Mathlib4 / 20 Standalone | Erdős–Ko–Rado intersecting family ceiling at $n=8, k=3$ (star $\lvert S_0\rvert = 21$, `0/210` disjoint pairs, Katona cyclic slice `3 = k`) & Hilton–Milner non-trivial family (`|HM| = 16 < 21`, gap `5`), honest sub-critical $n=5 < 2k=6$ pigeonhole wall (`C(5,3) = 10 > C(4,2) = 6`, excess `+4`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DilworthPosetAntichainMathlib.lean`](lean/SheafHomologicalCoding/DilworthPosetAntichainMathlib.lean) + [`DilworthPosetAntichainStandalone.lean`](lean/SheafHomologicalCoding/DilworthPosetAntichainStandalone.lean) | 16 Mathlib4 / 20 Standalone | Dilworth chain–antichain duality & Mirsky dual on Boolean poset $B_4$ (explicit 6-chain SCD covering `16/16` with `0` viols matching Sperner width `C(4,2) = 6` and height `5`), honest $N$-poset greedy chain-peeling wall (`3` chains vs exact Dilworth width `2`, `+50%` excess), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KruskalKatonaShadowMathlib.lean`](lean/SheafHomologicalCoding/KruskalKatonaShadowMathlib.lean) + [`KruskalKatonaShadowStandalone.lean`](lean/SheafHomologicalCoding/KruskalKatonaShadowStandalone.lean) | 16 Mathlib4 / 20 Standalone | Kruskal–Katona colexicographic $k$-uniform hypergraph shadow minimization ($k=3$: `m=4->6, 10->10, 13->13, 20->15`, `0/16` cascade viols), honest disjoint-triples shadow-explosion wall (`shadow = 12` vs Kruskal–Katona minimum `6`, `2.0x` blowup), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SzemerediRegularityGraphMathlib.lean`](lean/SheafHomologicalCoding/SzemerediRegularityGraphMathlib.lean) + [`SzemerediRegularityGraphStandalone.lean`](lean/SheafHomologicalCoding/SzemerediRegularityGraphStandalone.lean) | 16 Mathlib4 / 20 Standalone | Szemerédi regularity & Expander Mixing Lemma on Paley-17 tripartite blowup ($d=8/17$ err `0.000e0`, `408` triangles, `tri_gap = 0.0212`, `0/2000` EML viols, `max_disc = 0.0254`), honest Half-Graph $H_{16}$ irregularity wall (`wall_eps = 17/32 = 0.5313`, `wall_disc = 0.1172`, `4.61x` Paley), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -278,6 +284,7 @@ lean lean/SheafHomologicalCoding/BorsukUlamSpernerParityStandalone.lean
 lean lean/SheafHomologicalCoding/ErdosKoRadoIntersectingStandalone.lean
 lean lean/SheafHomologicalCoding/DilworthPosetAntichainStandalone.lean
 lean lean/SheafHomologicalCoding/KruskalKatonaShadowStandalone.lean
+lean lean/SheafHomologicalCoding/SzemerediRegularityGraphStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

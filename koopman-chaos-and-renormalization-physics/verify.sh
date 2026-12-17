@@ -66,6 +66,10 @@ LEAN_FILES=(
   "lean/KoopmanChaosRG/RosslerSpiralChaosStandalone.lean"
   "lean/KoopmanChaosRG/TakensDelayEmbeddingMathlib.lean"
   "lean/KoopmanChaosRG/TakensDelayEmbeddingStandalone.lean"
+  "lean/KoopmanChaosRG/HofstadterButterflyHarperMathlib.lean"
+  "lean/KoopmanChaosRG/HofstadterButterflyHarperStandalone.lean"
+  "lean/KoopmanChaosRG/NekhoroshevExponentialStabMathlib.lean"
+  "lean/KoopmanChaosRG/NekhoroshevExponentialStabStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -123,7 +127,9 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/KoopmanChaosRG/KuboGreenLinearResponseStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/RosslerSpiralChaosStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/TakensDelayEmbeddingStandalone.lean"
-  echo "PASS: all 30 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/KoopmanChaosRG/HofstadterButterflyHarperStandalone.lean"
+  "$LEAN_BIN" "lean/KoopmanChaosRG/NekhoroshevExponentialStabStandalone.lean"
+  echo "PASS: all 32 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -139,7 +145,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/koopman_chaos_and_renormalization_physics_target
-  echo "PASS: All 30 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 32 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

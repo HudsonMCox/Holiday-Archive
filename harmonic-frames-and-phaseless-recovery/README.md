@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 70 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 72 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 35 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 36 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -89,6 +89,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── KhintchineRademacherMomentStandalone.lean
 │   │   ├── RemezEquioscillationChebyshevMathlib.lean
 │   │   ├── RemezEquioscillationChebyshevStandalone.lean
+│   │   ├── HardyLittlewoodMaximalMathlib.lean
+│   │   ├── HardyLittlewoodMaximalStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -129,6 +131,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── prony_exponential_spectral_verifier.rs
 │   │       ├── khintchine_rademacher_verifier.rs
 │   │       ├── remez_equioscillation_verifier.rs
+│   │       ├── hardy_littlewood_maximal_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -165,6 +168,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── prony_exponential_spectral_audit.json
 │   │       ├── khintchine_rademacher_audit.json
 │   │       ├── remez_equioscillation_audit.json
+│   │       ├── hardy_littlewood_maximal_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -201,11 +205,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── PRONY_EXPONENTIAL_SPECTRAL_SPEC.md
 │   ├── KHINTCHINE_RADEMACHER_MOMENT_SPEC.md
 │   ├── REMEZ_EQUIOSCILLATION_CHEBYSHEV_SPEC.md
+│   ├── HARDY_LITTLEWOOD_MAXIMAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (576 Mathlib4 + 750 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (592 Mathlib4 + 770 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -244,6 +249,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`PronyExponentialSpectralMathlib.lean`](lean/HarmonicFramesPhaseless/PronyExponentialSpectralMathlib.lean) + [`PronyExponentialSpectralStandalone.lean`](lean/HarmonicFramesPhaseless/PronyExponentialSpectralStandalone.lean) | 16 Mathlib4 / 20 Standalone | Prony 2-pole exponential super-resolution from 4 samples (`pole_err = 7.55e-15`, `amp_err = 1.33e-14`, Hankel $\det = c_1 c_2 (z_1-z_2)^2 = 0.27$ err `4.44e-16`), honest coalescing-poles ($\Delta z = 10^{-4}$) ill-conditioned wall (`det` collapses `9e6x` to `3e-8`, `2.38e6x` noise amplification), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KhintchineRademacherMomentMathlib.lean`](lean/HarmonicFramesPhaseless/KhintchineRademacherMomentMathlib.lean) + [`KhintchineRademacherMomentStandalone.lean`](lean/HarmonicFramesPhaseless/KhintchineRademacherMomentStandalone.lean) | 16 Mathlib4 / 20 Standalone | Khintchine–Haagerup Rademacher $L^p$ moment equivalence (exact $A_1 = 1/\sqrt{2}$ saturation err `1.11e-16`, `0/4` viols, $\max r_4 = 1.2878 \le 3^{1/4}$, $L^2$ err `0.000e0`), honest $L^\infty$ non-equivalence wall ($\lVert S \rVert_\infty / \lVert a \rVert_2 = \sqrt{8} = 2.8284$ err `4.44e-16`, $O(\sqrt{n})$ divergence), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RemezEquioscillationChebyshevMathlib.lean`](lean/HarmonicFramesPhaseless/RemezEquioscillationChebyshevMathlib.lean) + [`RemezEquioscillationChebyshevStandalone.lean`](lean/HarmonicFramesPhaseless/RemezEquioscillationChebyshevStandalone.lean) | 16 Mathlib4 / 20 Standalone | Chebyshev equioscillation & Remez minimax exchange ($E_5(x^6) = 1/32$ err `0.000e0`; degree-4 minimax for $e^x$ attains `E4 = 0.0005467`, de la Vallée Poussin gap `4.44e-16`), honest Taylor (`18.20x` worse) & Legendre $L^2$ (`2.21x` worse) $L^\infty$ suboptimality walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HardyLittlewoodMaximalMathlib.lean`](lean/HarmonicFramesPhaseless/HardyLittlewoodMaximalMathlib.lean) + [`HardyLittlewoodMaximalStandalone.lean`](lean/HarmonicFramesPhaseless/HardyLittlewoodMaximalStandalone.lean) | 16 Mathlib4 / 20 Standalone | Hardy–Littlewood centered maximal operator (Vitali weak-$(1,1)$ `0/25` viols, `max_C = 0.980 <= 2`; strong-$(2,2)$ `1.212`; exact $M(\delta_0)(k) = 1/(2\lvert k\rvert + 1)$ err `0.000e0`), honest $L^1$ non-integrability wall ($\lVert M\delta_0 \rVert_1$ diverges logarithmically `3.797 -> 6.513 -> 9.282`, step $\approx \ln 16$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -292,6 +298,7 @@ lean lean/HarmonicFramesPhaseless/BonamiBecknerHypercontractStandalone.lean
 lean lean/HarmonicFramesPhaseless/PronyExponentialSpectralStandalone.lean
 lean lean/HarmonicFramesPhaseless/KhintchineRademacherMomentStandalone.lean
 lean lean/HarmonicFramesPhaseless/RemezEquioscillationChebyshevStandalone.lean
+lean lean/HarmonicFramesPhaseless/HardyLittlewoodMaximalStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

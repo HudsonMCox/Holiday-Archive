@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 70 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 72 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 35 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 36 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -89,6 +89,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── BorellTisGaussianConcStandalone.lean
 │   │   ├── GirsanovCameronMartinMathlib.lean
 │   │   ├── GirsanovCameronMartinStandalone.lean
+│   │   ├── SchumacherQuantumCompressMathlib.lean
+│   │   ├── SchumacherQuantumCompressStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -129,6 +131,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── holevo_quantum_bound_verifier.rs
 │   │       ├── borell_tis_gaussian_verifier.rs
 │   │       ├── girsanov_cameron_martin_verifier.rs
+│   │       ├── schumacher_quantum_compress_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -165,6 +168,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── holevo_quantum_bound_audit.json
 │   │       ├── borell_tis_gaussian_audit.json
 │   │       ├── girsanov_cameron_martin_audit.json
+│   │       ├── schumacher_quantum_compress_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -201,11 +205,12 @@ optimal-transport-and-information-geometry/
 │   ├── HOLEVO_QUANTUM_CAPACITY_SPEC.md
 │   ├── BORELL_TIS_GAUSSIAN_CONC_SPEC.md
 │   ├── GIRSANOV_CAMERON_MARTIN_SPEC.md
+│   ├── SCHUMACHER_QUANTUM_COMPRESS_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (544 Mathlib4 + 736 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (560 Mathlib4 + 756 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -244,6 +249,7 @@ optimal-transport-and-information-geometry/
 | [`HolevoQuantumCapacityMathlib.lean`](lean/OptimalTransportInfoGeom/HolevoQuantumCapacityMathlib.lean) + [`HolevoQuantumCapacityStandalone.lean`](lean/OptimalTransportInfoGeom/HolevoQuantumCapacityStandalone.lean) | 16 Mathlib4 / 20 Standalone | Holevo quantum accessible-information bound (orthogonal qubit $\chi = \ln 2$ err `0.000e0`; non-orthogonal overlap $1/2$ hierarchy $I_{\mathrm{Helstrom}} = 0.4474 < \chi = H_2(3/4) = 0.5623 < \ln 2$), honest super-Holevo 4-state-in-1-qubit wall (`50.0%` irreversible information loss), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BorellTisGaussianConcMathlib.lean`](lean/OptimalTransportInfoGeom/BorellTisGaussianConcMathlib.lean) + [`BorellTisGaussianConcStandalone.lean`](lean/OptimalTransportInfoGeom/BorellTisGaussianConcStandalone.lean) | 16 Mathlib4 / 20 Standalone | Borell–TIS Gaussian isoperimetric concentration on 1-Lipschitz Rayleigh norm $\lVert g \rVert_2$ ($\mu = \sqrt{\pi/2}$ err `5.55e-15`, $\mathrm{Var} = 2 - \pi/2 \le 1$ err `1.57e-13`, `0/5` viols, `94.19x` safety margin at $t=3$), honest non-Lipschitz quadratic $R^2$ tail wall (`5.32e11x` sub-Gaussian violation at $t=8$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GirsanovCameronMartinMathlib.lean`](lean/OptimalTransportInfoGeom/GirsanovCameronMartinMathlib.lean) + [`GirsanovCameronMartinStandalone.lean`](lean/OptimalTransportInfoGeom/GirsanovCameronMartinStandalone.lean) | 16 Mathlib4 / 21 Standalone | Girsanov–Cameron–Martin Brownian measure change ($\mathbb{E}_P[Z_T]=1$ err `2.44e-15`, mean shift err `8.44e-15`, variance invariance err `4.00e-15`, $D_{\mathrm{KL}}(Q\Vert P) = \frac{1}{2}\theta^2 T$ err `1.02e-14`), honest uncompensated Itô drift wall (`naive_mass = 20.09` at $\theta=2, T=1.5$; `90.02x` blowup at $\theta=3, T=1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SchumacherQuantumCompressMathlib.lean`](lean/OptimalTransportInfoGeom/SchumacherQuantumCompressMathlib.lean) + [`SchumacherQuantumCompressStandalone.lean`](lean/OptimalTransportInfoGeom/SchumacherQuantumCompressStandalone.lean) | 16 Mathlib4 / 20 Standalone | Schumacher quantum source coding on $\rho^{\otimes n}$ ($S(\rho) = H_2(0.85) = 0.60984$ bits, `tr_err = 8.88e-16`; at $R=0.80 > S(\rho)$, `64x` dim reduction with `F30 = 0.9825, F60 = 0.9946`), honest sub-entropy converse wall ($R=0.35 < S(\rho)$ collapses optimal fidelity to `0.0581` at $n=60$, `17.1x` loss), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -292,6 +298,7 @@ lean lean/OptimalTransportInfoGeom/TalagrandConvexDistanceStandalone.lean
 lean lean/OptimalTransportInfoGeom/HolevoQuantumCapacityStandalone.lean
 lean lean/OptimalTransportInfoGeom/BorellTisGaussianConcStandalone.lean
 lean lean/OptimalTransportInfoGeom/GirsanovCameronMartinStandalone.lean
+lean lean/OptimalTransportInfoGeom/SchumacherQuantumCompressStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
