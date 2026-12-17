@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 40 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 42 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 20 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 21 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -59,6 +59,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── SpernerBrouwerFixedPointStandalone.lean
 │   │   ├── CayleyHamiltonJordanMathlib.lean
 │   │   ├── CayleyHamiltonJordanStandalone.lean
+│   │   ├── PerronCollatzWielandtMathlib.lean
+│   │   ├── PerronCollatzWielandtStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -84,6 +86,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── hall_konig_bipartite_verifier.rs
 │   │       ├── sperner_brouwer_fixed_point_verifier.rs
 │   │       ├── cayley_hamilton_jordan_verifier.rs
+│   │       ├── perron_collatz_wielandt_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -105,6 +108,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── hall_konig_bipartite_audit.json
 │   │       ├── sperner_brouwer_fixed_point_audit.json
 │   │       ├── cayley_hamilton_jordan_audit.json
+│   │       ├── perron_collatz_wielandt_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -126,11 +130,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── HALL_KONIG_BIPARTITE_SPEC.md
 │   ├── SPERNER_BROUWER_FIXED_POINT_SPEC.md
 │   ├── CAYLEY_HAMILTON_JORDAN_SPEC.md
+│   ├── PERRON_COLLATZ_WIELANDT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (351 Mathlib4 + 443 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (362 Mathlib4 + 464 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -154,6 +159,7 @@ algebraic-optimization-and-tensor-rank/
 | [`HallKonigBipartiteMathlib.lean`](lean/AlgebraicOptTensorRank/HallKonigBipartiteMathlib.lean) + [`HallKonigBipartiteStandalone.lean`](lean/AlgebraicOptTensorRank/HallKonigBipartiteStandalone.lean) | 15 Mathlib4 / 21 Standalone | Hall's Marriage Theorem & König–Ore bipartite duality (3-regular $n=12$: `0` Hall deficiency across all `4,095` subsets, `|M|=|C|=12`; `24/24` exact König & Ore parity on `10x10` sweep; 4-regular 1-factorization `32` edges), honest Hall-deficient wall (`|S|=5, |N(S)|=3 => |M| <= 6 < 8`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SpernerBrouwerFixedPointMathlib.lean`](lean/AlgebraicOptTensorRank/SpernerBrouwerFixedPointMathlib.lean) + [`SpernerBrouwerFixedPointStandalone.lean`](lean/AlgebraicOptTensorRank/SpernerBrouwerFixedPointStandalone.lean) | 16 Mathlib4 / 21 Standalone | 2D Sperner's Lemma (`50/50` odd rainbow counts `[41, 73]` on $T_{16}$) & constructive Brouwer fixed point on $\Delta^2$ (`N=64` rainbow centroid polished to `5.55e-17`), honest discontinuous jump wall (`min |g(x) - x| = 0.500000` => zero fixed points), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CayleyHamiltonJordanMathlib.lean`](lean/AlgebraicOptTensorRank/CayleyHamiltonJordanMathlib.lean) + [`CayleyHamiltonJordanStandalone.lean`](lean/AlgebraicOptTensorRank/CayleyHamiltonJordanStandalone.lean) | 14 Mathlib4 / 21 Standalone | Cayley–Hamilton theorem via Faddeev–LeVerrier (`0/50` viol on random `4x4`, `max ||p_A(A)|| = 2.84e-14`; algebraic matrix inverse `4.58e-16`), honest defective Jordan nilpotent ($N_4^3 = 1 \ne 0 = N_4^4$) & `5.0x` secular shear $J_2(2)^{10} = [[1024, 5120], [0, 1024]]$ wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`PerronCollatzWielandtMathlib.lean`](lean/AlgebraicOptTensorRank/PerronCollatzWielandtMathlib.lean) + [`PerronCollatzWielandtStandalone.lean`](lean/AlgebraicOptTensorRank/PerronCollatzWielandtStandalone.lean) | 11 Mathlib4 / 21 Standalone | Perron–Frobenius positive dominance & Collatz–Wielandt min–max sandwich (`rho = 5.106089`, res `2.22e-16`, `0/200` CW viol, `0/50` Frobenius row-sum viol, eigen spread `8.88e-16`), honest imprimitive 3-cycle $P_3$ non-convergence wall (`||P_3^(k+1) x0 - P_3^k x0|| = sqrt(2)` after `1,000` steps), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -187,6 +193,7 @@ lean lean/AlgebraicOptTensorRank/MaxFlowMinCutDualityStandalone.lean
 lean lean/AlgebraicOptTensorRank/HallKonigBipartiteStandalone.lean
 lean lean/AlgebraicOptTensorRank/SpernerBrouwerFixedPointStandalone.lean
 lean lean/AlgebraicOptTensorRank/CayleyHamiltonJordanStandalone.lean
+lean lean/AlgebraicOptTensorRank/PerronCollatzWielandtStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
