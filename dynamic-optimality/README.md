@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 8 Lean 4 modules (**98 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 9 Lean 4 modules (**112 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 8 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 1,024`, and evolutionary adversarial stress tests).
+- **Zero external Rust crates** across all 9 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 8 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 9 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -28,20 +28,21 @@ dynamic-optimality/
 │       ├── PrepaidBuryingAndWilber2Tightness.lean      # Prepaid-token single-use burying & Wilber-2 funnel tightness (14 theorems)
 │       ├── SkylinePotentialTelescope.lean              # Row-by-row 1D skyline potential reductions & negative-surplus 4*OPT (10 theorems)
 │       ├── SynthesizedSkylineCartesianPotential.lean   # Quarter-integer Phi_clean = DH + (1/4)DirSw + (1/4)CartLog & cw=2 bridge (12 theorems)
-│       └── OuterEnvelopeCockedPotential.lean           # Outer-envelope EnvCocked potential (+1 lock on 8! & BitRev_1024) & valley wall (13 theorems)
+│       ├── OuterEnvelopeCockedPotential.lean           # Outer-envelope EnvCocked potential (+1 lock on 8! & BitRev_1024) & valley wall (13 theorems)
+│       └── SymmetricValleyEnvelopePotential.lean       # Symmetric valley-height potential 2*EnvCocked + DistinctValEnvY & cw=4 bridge (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 8 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (8 files)
+│   │   └── bin/                                        # 9 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (9 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (98 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (112 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -53,6 +54,7 @@ dynamic-optimality/
 | `SkylinePotentialTelescope` | **10** | Bounded 1D skyline potential surplus reduction (`T2A ≤ W₂ + c·n ⟹ Greedy ≤ (4 + c)·OPT`); negative-surplus **`Greedy ≤ 4·OPT`** theorem; adversarial surplus margin **`Greedy ≤ 4.82·OPT`**; exact `StaircaseDrop` discharge (`+62 → +2`) and `DirSw` final-row cancellation; honest refutation of zero-potential row-by-row bounds; two `6×6` SOS certificates. |
 | `SynthesizedSkylineCartesianPotential` | **12** | Zero-boundary non-negativity for superlinear potentials (`Φ(0) = 0, Φ(n) ≥ 0 ⟹` zero boundary penalty even for `Θ(n log n)` Cartesian-tree log potentials); quarter-integer scaling `4·Φ_clean = 4·DH + DirSw + CartLog`; `c_w = 2` funnel-weighted Dynamic Optimality bridge (`Greedy ≤ (5 + c)·OPT`); `StaircaseDrop` constant `+2` discharge; isolated log-spike linearity; two `6×6` SOS certificates. |
 | `OuterEnvelopeCockedPotential` | **13** | Outer-envelope cocked potential `EnvCocked(t)` bounds (`≤ 2n`); exact `+1` amortized step reduction (`T2A ≤ 2·W₂ + n ⟹ Greedy ≤ 6·OPT`); exact outer-envelope flip cancellation (`k + (1 - k) = 1`) certifying `StairDrop_512` (`+510 → +1`), `Nested_512` (`+127 → +1`), and `BitReversal_1024` (`+9 → +1`); disjoint cocked directions; `8! = 40,320` exhaustive certificate; outer-plus-interior valley decomposition; two `6×6` SOS certificates. |
+| `SymmetricValleyEnvelopePotential` | **14** | Symmetric valley-height envelope potential `Φ_Val(t) = 2·EnvCocked(t) + DistinctValEnvY(t)` combining outer skylines with distinct local-valley staircase heights; left/right mirror invariance; shelf-deposit ceiling (`ΔDistinctValEnvY ≤ 2`); half-integer telescoping (`2·t2a - 8·w2 + ΔΦ_Val ≤ 3 ⟹ T2A ≤ 4·W₂ + (3/2)n`); **`Greedy ≤ 13·OPT`** three-piece reduction; `n = 15` valley resolution & `n = 128` `cw = 4` separation over outer-only `EnvCocked`; `ValTorture_k64` collapse; two `6×6` SOS certificates. |
 
 ---
 
@@ -78,6 +80,16 @@ $$
 t_{2A}(t) + \Delta \Phi_{\mathrm{env}}(t) \le 2 w_2(t) + 1 \;\; (\forall t) \;\Longrightarrow\; T_{2A}(P) \le 2 W_2(P) + n \;\Longrightarrow\; \operatorname{Greedy}(P) \le 6\operatorname{OPT}(P)
 $$
 
+3. **Symmetric Valley-Height Envelope Potential (`Φ_Val = 2·EnvCocked + DistinctValEnvY`):**
+
+$$
+\Phi_{\mathrm{Val}}(t) = 2\,\Phi_{\mathrm{env}}(t) + \big|\{y_G[x] : x \in \mathrm{ValleyEnv}_{-1}\}\big| + \big|\{y_G[x] : x \in \mathrm{ValleyEnv}_{+1}\}\big|
+$$
+
+$$
+2\,t_{2A}(t) - 8\,w_2(t) + \Delta \Phi_{\mathrm{Val}}(t) \le 3 \;\; (\forall t) \;\Longrightarrow\; 2\,T_{2A}(P) \le 8\,W_2(P) + 3n \;\Longrightarrow\; \operatorname{Greedy}(P) \le 13\operatorname{OPT}(P)
+$$
+
 ---
 
 ## Exact Numerical Verification Highlights (Pure Rust `-O`, Zero External Crates)
@@ -92,6 +104,10 @@ $$
 - **Outer-Envelope Cocked Potential (`EnvCocked`) Kill-Test (`n = 8` exhaustive + `n = 16 .. 1024` + `12,500` random & `13,000` adversarial mutations):**
   - Exact `t₂A(t) - 2w₂(t) + ΔEnvCocked(t) ≤ 1` holds with **`0 / 40,320` violations across all `8!` permutations**, **`MAX = +1` across `5,000` adversarial `n = 16` mutations**, and **`+1.00` exact collapse** on unseen `StairDrop_512` (`RAW = +510`), `Nested_512` (`RAW = +127`), and `BitReversal_64..1024` (`RAW = +9`).
   - **Exact Honest Open Boundary Caught by Kill-Test:** On `10,000` random `n = 32` permutations, `99.86%` (`9,986 / 10,000`) obey `≤ +1`; the `0.14%` (`14 / 10,000`, up to `+8` under `5,000` adversarial mutations) arise strictly from **interior-valley wall shadowing** (cocked interior staircases hidden behind two taller outer boundary walls).
+- **Symmetric Valley-Height Envelope Potential (`Φ_Val = 2·EnvCocked + DistinctValEnvY`) Stress-Test (`n = 8` exhaustive + `n = 15 .. 2,048` + `12,860` random & `34,800+` adversarial mutations):**
+  - Resolves the `n = 15` interior-valley counterexample (`+2.0 → +1.5`) while capping wide horizontal shelf deposits at `ΔDistinctValEnvY ≤ +2` (`+1.0` unscaled).
+  - At `cw = 3`: **`0 / 12,860` violations** across all random sweeps (`n = 32, 64, 128, 256, 512`), whereas outer-only `EnvCocked` breaks to `+3.0` at `n = 128..512` (adversarial multi-start search finds crafted `cw = 3` witnesses at `n = 32` (`+2.0`) and `n = 64` (`+3.5`)).
+  - At **`cw = 4`** (`2·t₂A - 8·w₂ + ΔΦ_Val ≤ 3`, i.e., `≤ +1.5`): **`0` violations across every test run**—all `40,320` permutations of `n = 8`, `BitRev_2048` (`+1.0`), `Stair_1024` (`+1.5`), `Nested_1024` (`+1.0`), 64-step hidden-valley torture (`ValTorture_k64`, `+1.5`), all `12,860` random permutations up to `n = 512`, `34,800` direct `cw = 4` evolutionary mutations (`n = 32, 64, 128`), and `Env`-guided attacks reaching raw spikes `t₂A - 4w₂ = +34` (including the `n = 128` witness where outer-only `EnvCocked` violates `cw = 4` at `+2.0`).
 
 ---
 

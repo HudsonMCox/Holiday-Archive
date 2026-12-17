@@ -1,0 +1,117 @@
+{
+  "module": "SymmetricValleyEnvelopePotential.lean",
+  "potential_formula": "Phi_Val(t) = 2 * EnvCocked(t) + DistinctValEnvY(t)",
+  "amortized_row_law": "2 * t2a(t) - 8 * w2(t) + Delta_Phi_Val(t) <= 3",
+  "discovery_summary": {
+    "top_ood_observable": "DistinctValEnvY",
+    "ood_auc": 0.9062,
+    "ood_mse": 0.007497,
+    "rational_conservation_mse": 3.755e-13,
+    "optimal_blend_weights": [
+      1.0,
+      0.5
+    ]
+  },
+  "empirical_verification": {
+    "exhaustive_n8_40320_max": 1.5,
+    "n15_valley_max_cw4": 1.5,
+    "bitrev_2048_max_cw4": 1.0,
+    "stair_1024_max_cw4": 1.5,
+    "nested_1024_max_cw4": 1.0,
+    "valley_torture_k64_max_cw4": 1.5,
+    "random_n32_10000_violations_cw4": 0,
+    "random_n64_2000_violations_cw4": 0,
+    "random_n128_500_violations_cw4": 0,
+    "random_n256_300_violations_cw4": 0,
+    "random_n512_60_violations_cw4": 0,
+    "adversarial_cw4_n32_18000_muts_max": 1.5,
+    "adversarial_cw4_n64_12000_muts_max": 1.5,
+    "adversarial_cw4_n128_4800_muts_max": 1.5,
+    "env_guided_cw4_n48_n80_n128_max": 1.5,
+    "env_guided_raw_spike_max": 34,
+    "cw3_adversarial_boundary_witness_n32": 2.0,
+    "cw3_adversarial_boundary_witness_n64": 3.5,
+    "outer_env_only_cw4_violation_n128": 2.0
+  },
+  "sos_certificates": [
+    {
+      "name": "val_env_coupling_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 23113704380391,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "val_env_lr_symmetry_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 76004714730,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "valley_env_potential_nonneg",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_env_left_right_mirror_invariance",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_shelf_deposit_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_scaled_step_ceiling",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_potential_telescope_global_t2a",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_real_half_scaled_t2a_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_three_type_greedy_linear_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_dynamic_optimality_13x_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_n15_resolution_certificate",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_cw4_strict_separation_over_outer_env",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_torture_k64_amortized_collapse",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "valley_potential_sum_telescope_identity",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}

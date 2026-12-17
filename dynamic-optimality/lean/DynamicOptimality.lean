@@ -6,3 +6,4 @@ import DynamicOptimality.PrepaidBuryingAndWilber2Tightness
 import DynamicOptimality.SkylinePotentialTelescope
 import DynamicOptimality.SynthesizedSkylineCartesianPotential
 import DynamicOptimality.OuterEnvelopeCockedPotential
+import DynamicOptimality.SymmetricValleyEnvelopePotential
