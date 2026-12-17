@@ -19,12 +19,14 @@ LEAN_FILES=(
   "lean/PvsNP/Front1_VPvsVNP/Round4_KillingABP.lean"
   "lean/PvsNP/Front1_VPvsVNP/Round5_StrengthJacYoung.lean"
   "lean/PvsNP/Front1_VPvsVNP/Round6_SingPencilOrderK.lean"
+  "lean/PvsNP/Front1_VPvsVNP/Round7_ExactGrenetM15.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round1_WeightDichotomy.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round2_RegularMaj2Barrier.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round3_WilliamsCappNewman.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round4_ExpSumRankCapp.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round5_LaplaceNewmanUnified.lean"
   "lean/PvsNP/Front2_NEXPvsTC0/Round6_ServedioDepth3.lean"
+  "lean/PvsNP/Front2_NEXPvsTC0/Round7_DepthDGhrFrontier.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round1_NonAdditiveDAG.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round2_AdversarialMCAI.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round3_ExpCapacityLaw.lean"
@@ -71,7 +73,7 @@ fi
 echo "=== 3. Compiling Pure-Rust (-O) exact verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/p_vs_np_target
-  echo "PASS: All 26 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 28 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

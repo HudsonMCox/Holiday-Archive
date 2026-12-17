@@ -11,12 +11,14 @@ import PvsNP.Front1_VPvsVNP.Round3_LogHessianJointJ5
 import PvsNP.Front1_VPvsVNP.Round4_KillingABP
 import PvsNP.Front1_VPvsVNP.Round5_StrengthJacYoung
 import PvsNP.Front1_VPvsVNP.Round6_SingPencilOrderK
+import PvsNP.Front1_VPvsVNP.Round7_ExactGrenetM15
 import PvsNP.Front2_NEXPvsTC0.Round1_WeightDichotomy
 import PvsNP.Front2_NEXPvsTC0.Round2_RegularMaj2Barrier
 import PvsNP.Front2_NEXPvsTC0.Round3_WilliamsCappNewman
 import PvsNP.Front2_NEXPvsTC0.Round4_ExpSumRankCapp
 import PvsNP.Front2_NEXPvsTC0.Round5_LaplaceNewmanUnified
 import PvsNP.Front2_NEXPvsTC0.Round6_ServedioDepth3
+import PvsNP.Front2_NEXPvsTC0.Round7_DepthDGhrFrontier
 import PvsNP.Front3_CircuitBarrier.Round1_NonAdditiveDAG
 import PvsNP.Front3_CircuitBarrier.Round2_AdversarialMCAI
 import PvsNP.Front3_CircuitBarrier.Round3_ExpCapacityLaw
