@@ -1,2 +1,4 @@
 import AlgebraicOptTensorRank.ChordalLasserreMathlib
 import AlgebraicOptTensorRank.ChordalLasserreStandalone
+import AlgebraicOptTensorRank.TensorBorderRankMathlib
+import AlgebraicOptTensorRank.TensorBorderRankStandalone

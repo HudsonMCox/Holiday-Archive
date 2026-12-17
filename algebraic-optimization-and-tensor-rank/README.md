@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 2 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 4 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 1 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 2 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -21,25 +21,31 @@ algebraic-optimization-and-tensor-rank/
 │   └── AlgebraicOptTensorRank/
 │   │   ├── ChordalLasserreMathlib.lean
 │   │   ├── ChordalLasserreStandalone.lean
+│   │   ├── TensorBorderRankMathlib.lean
+│   │   ├── TensorBorderRankStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
 │   │   └── bin/
 │   │       ├── chordal_lasserre_verifier.rs
+│   │       ├── tensor_border_rank_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
+│   │       ├── tensor_border_rank_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
+│   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (22 Mathlib4 + 24 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (48 Mathlib4 + 46 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
 | [`ChordalLasserreMathlib.lean`](lean/AlgebraicOptTensorRank/ChordalLasserreMathlib.lean) + [`ChordalLasserreStandalone.lean`](lean/AlgebraicOptTensorRank/ChordalLasserreStandalone.lean) | 22 Mathlib4 / 24 Standalone | 4-tier DSOS/SDSOS/Chordal-SOS/Motzkin hierarchy (`4,905.8x` wall-clock / `22,774.6x` raw LDL^T speedup at `n=64` with exact parity where DSOS/SDSOS fail), `5.39x` tighter QC neural Lipschitz (`77.6 us`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`TensorBorderRankMathlib.lean`](lean/AlgebraicOptTensorRank/TensorBorderRankMathlib.lean) + [`TensorBorderRankStandalone.lean`](lean/AlgebraicOptTensorRank/TensorBorderRankStandalone.lean) | 26 Mathlib4 / 22 Standalone | Dyadic diagonal-torus equilibration (`14,787.4x` lower FP16 error on Laderman 23-mul `3x3`, `53.6x` on `8x8` Strassen), Bini-5 border-rank guard (`1,409.9x` gain), exact W-state rank >= 3 syzygy, `OOD AUC = 1.0000` on unseen BF16/INT8/FP16, `10x10` + `8x8` SOS certs. |
 
 ---
 
@@ -54,6 +60,7 @@ Or individually:
 - **Standalone Zero-Mathlib Lean 4 modules (Lean 4.36+):**
 ```bash
 lean lean/AlgebraicOptTensorRank/ChordalLasserreStandalone.lean
+lean lean/AlgebraicOptTensorRank/TensorBorderRankStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

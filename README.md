@@ -17,6 +17,6 @@ Each top-level folder corresponds to an overarching mathematical or physical pro
 | [`noncommutative-and-nonlocal-analysis/`](noncommutative-and-nonlocal-analysis/) | Free Probability, Rough Paths, Persistent Homology & Fractional PDEs | 4 | 83 Mathlib4 / 88 Standalone |
 | [`sheaf-cohomology-and-homological-coding/`](sheaf-cohomology-and-homological-coding/) | Cellular Sheaf Cohomology & Homological Coding | 1 | 18 Mathlib4 / 25 Standalone |
 | [`koopman-chaos-and-renormalization-physics/`](koopman-chaos-and-renormalization-physics/) | Continuous-Spectrum Koopman Operator Theory & Renormalization Physics | 1 | 28 Mathlib4 / 26 Standalone |
-| [`algebraic-optimization-and-tensor-rank/`](algebraic-optimization-and-tensor-rank/) | Sparse Lasserre Sum-of-Squares & Algebraic Optimization | 1 | 22 Mathlib4 / 24 Standalone |
+| [`algebraic-optimization-and-tensor-rank/`](algebraic-optimization-and-tensor-rank/) | Sparse Lasserre Sum-of-Squares & Algebraic Optimization | 2 | 48 Mathlib4 / 46 Standalone |
 
-**Non-Twistor Expansion Totals:** `28` formally verified problem suites across `8` overarching domains — **`563` Mathlib4 + `632` Standalone = `1195` verified Lean 4 declarations** (in addition to `penrose-googly-problem/`), all audited with zero external Rust crates and automated `./verify.sh` verification.
+**Non-Twistor Expansion Totals:** `29` formally verified problem suites across `8` overarching domains — **`589` Mathlib4 + `654` Standalone = `1243` verified Lean 4 declarations** (in addition to `penrose-googly-problem/`), all audited with zero external Rust crates and automated `./verify.sh` verification.
