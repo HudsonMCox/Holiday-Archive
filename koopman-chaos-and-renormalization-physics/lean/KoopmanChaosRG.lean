@@ -2,3 +2,5 @@ import KoopmanChaosRG.KoopmanChaosMathlib
 import KoopmanChaosRG.KoopmanChaosStandalone
 import KoopmanChaosRG.RgCriticalMultigridMathlib
 import KoopmanChaosRG.RgCriticalMultigridStandalone
+import KoopmanChaosRG.SpinGlassTapOnsagerMathlib
+import KoopmanChaosRG.SpinGlassTapOnsagerStandalone

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 14 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 16 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 7 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 8 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -33,6 +33,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── AmariInfoGeomStandalone.lean
 │   │   ├── KalmanDareRiccatiMathlib.lean
 │   │   ├── KalmanDareRiccatiStandalone.lean
+│   │   ├── CausalDoCalculusIvMathlib.lean
+│   │   ├── CausalDoCalculusIvStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -45,6 +47,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── discrete_ricci_flow_verifier.rs
 │   │       ├── amari_info_geom_verifier.rs
 │   │       ├── kalman_dare_riccati_verifier.rs
+│   │       ├── causal_docalculus_iv_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -53,6 +56,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── discrete_ricci_flow_audit.json
 │   │       ├── amari_info_geom_audit.json
 │   │       ├── kalman_dare_riccati_audit.json
+│   │       ├── causal_docalculus_iv_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -61,11 +65,12 @@ optimal-transport-and-information-geometry/
 │   ├── DISCRETE_RICCI_FLOW_SPEC.md
 │   ├── AMARI_INFO_GEOM_BREGMAN_SPEC.md
 │   ├── KALMAN_DARE_RICCATI_SPEC.md
+│   ├── CAUSAL_DOCALCULUS_IV_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (121 Mathlib4 + 149 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (138 Mathlib4 + 172 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -76,6 +81,7 @@ optimal-transport-and-information-geometry/
 | [`DiscreteRicciFlowMathlib.lean`](lean/OptimalTransportInfoGeom/DiscreteRicciFlowMathlib.lean) + [`DiscreteRicciFlowStandalone.lean`](lean/OptimalTransportInfoGeom/DiscreteRicciFlowStandalone.lean) | 18 Mathlib4 / 21 Standalone | Voronoi-cut Ollivier–Ricci over-squashing surgery (`4.65x` Fiedler gap lift, `4.11x` vs degree-only, `1.43x` vs random; `0.000` curvature on flat tori), `16.69x` Ricci-flow separation, `OOD AUC = 1.0000`, Forman–Ricci + Gauss–Bonnet link guard, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`AmariInfoGeomMathlib.lean`](lean/OptimalTransportInfoGeom/AmariInfoGeomMathlib.lean) + [`AmariInfoGeomStandalone.lean`](lean/OptimalTransportInfoGeom/AmariInfoGeomStandalone.lean) | 18 Mathlib4 / 21 Standalone | Amari dual-flat Bregman–Voronoi quantization (`52.69x` lower Left-IS spectral distortion, `2.76x` lower KL on peaked simplices, `1.0000x` flat control), Fisher–Rao natural gradient (`3.07e7x` lower KL loss, `0.000` reparam error, `OOD AUC = 0.9931`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KalmanDareRiccatiMathlib.lean`](lean/OptimalTransportInfoGeom/KalmanDareRiccatiMathlib.lean) + [`KalmanDareRiccatiStandalone.lean`](lean/OptimalTransportInfoGeom/KalmanDareRiccatiStandalone.lean) | 14 Mathlib4 / 23 Standalone | Discrete Algebraic Riccati (`DARE`) global contraction (`10,000x` spread -> `1.210e-16` parity, `dare_res = 2.776e-17`, `0` Loewner monotonicity violations), Joseph stabilized covariance staying strictly PSD (`+6.706e-14`) at `R=1e-13` where naive `(I-KC)P` collapses (`-3.828e-11`), unobservable divergence wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`CausalDoCalculusIvMathlib.lean`](lean/OptimalTransportInfoGeom/CausalDoCalculusIvMathlib.lean) + [`CausalDoCalculusIvStandalone.lean`](lean/OptimalTransportInfoGeom/CausalDoCalculusIvStandalone.lean) | 17 Mathlib4 / 23 Standalone | Causal Do-Calculus: Simpson confounder reversal (`-0.30` naive wrong sign vs `+0.10` Pearl backdoor ATE, `err = 2.776e-17`), Balke–Pearl sharp IV polytope `[+0.15, +0.45]` (`3.33x` tighter than Manski width `1.0`, strictly certifying `ACE > 0`), honest weak-instrument collapse wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -96,6 +102,7 @@ lean lean/OptimalTransportInfoGeom/SchrodingerBirkhoffStandalone.lean
 lean lean/OptimalTransportInfoGeom/DiscreteRicciFlowStandalone.lean
 lean lean/OptimalTransportInfoGeom/AmariInfoGeomStandalone.lean
 lean lean/OptimalTransportInfoGeom/KalmanDareRiccatiStandalone.lean
+lean lean/OptimalTransportInfoGeom/CausalDoCalculusIvStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
