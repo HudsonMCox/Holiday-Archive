@@ -1,0 +1,19 @@
+name = "optimal_transport_and_information_geometry"
+version = "1.0.0"
+keywords = ["math", "optimal-transport", "ricci-flow", "information-geometry", "lean4"]
+defaultTargets = ["OptimalTransportInfoGeom"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "OptimalTransportInfoGeom"
+srcDir = "lean"

@@ -1,0 +1,1869 @@
+{
+  "server": "local Gojo engine",
+  "timestamp": "2026-12-17T04:59:28Z",
+  "oracle_bench_all": {
+    "n": 256,
+    "sinkhorn_w2": 151.80502,
+    "sinkhorn_ms": 22.4256,
+    "tdesign_sw2": 2.39333,
+    "tdesign_ms": 0.065,
+    "speedup_vs_sinkhorn": 345.01,
+    "mc12_sw2": 1.661672,
+    "mc12_ms": 0.0595,
+    "heavy_unif_sqnr": 15.3328,
+    "heavy_unif_cov": 0.030426,
+    "heavy_unif_sw": 0.288325,
+    "heavy_gojo_sqnr": 18.6963,
+    "heavy_gojo_cov": 0.012774,
+    "heavy_gojo_sw": 0.108122,
+    "negctrl_unif_sqnr": 23.6774,
+    "negctrl_unif_cov": 0.017719,
+    "negctrl_unif_sw": 0.000839,
+    "negctrl_gojo_sqnr": 24.0962,
+    "negctrl_gojo_cov": 0.015678,
+    "negctrl_gojo_sw": 0.000473
+  },
+  "epistemic_mtw_3d": {
+    "d_in": 3,
+    "n_points": 17,
+    "history": [
+      {
+        "round": 1,
+        "winning_family": "NonSmoothCusp",
+        "observed_train_mse": 3.44381791e-13,
+        "refutations_triggered": 7,
+        "lean_verified": false,
+        "ghost_free_cert": null,
+        "raw_query": [
+          1.5,
+          0.2,
+          2.0
+        ],
+        "evaluated_query": [
+          1.5,
+          0.2,
+          2.0
+        ],
+        "oracle_h11": 0.0092982213,
+        "oracle_s_min": 0.2109571205
+      },
+      {
+        "round": 2,
+        "winning_family": "NonSmoothCusp",
+        "observed_train_mse": 2.25115358e-13,
+        "refutations_triggered": 8,
+        "lean_verified": false,
+        "ghost_free_cert": null,
+        "raw_query": [
+          0.5,
+          0.5,
+          0.8
+        ],
+        "evaluated_query": [
+          0.5,
+          0.5,
+          0.8
+        ],
+        "oracle_h11": 0.7123338888,
+        "oracle_s_min": 0.3252056575
+      },
+      {
+        "round": 3,
+        "winning_family": "SmoothMolt",
+        "observed_train_mse": 1.29001866e-12,
+        "refutations_triggered": 7,
+        "lean_verified": false,
+        "ghost_free_cert": null,
+        "raw_query": [
+          0.5,
+          0.5,
+          0.8
+        ],
+        "evaluated_query": [
+          0.5,
+          0.5,
+          0.8
+        ],
+        "oracle_h11": 0.7123338888,
+        "oracle_s_min": 0.3252056575
+      },
+      {
+        "round": 4,
+        "winning_family": "SmoothMolt",
+        "observed_train_mse": 1.90368422e-12,
+        "refutations_triggered": 6,
+        "lean_verified": false,
+        "ghost_free_cert": null,
+        "raw_query": [
+          1.5,
+          0.2,
+          2.0
+        ],
+        "evaluated_query": [
+          1.5,
+          0.2,
+          2.0
+        ],
+        "oracle_h11": 0.0092982213,
+        "oracle_s_min": 0.2109571205
+      },
+      {
+        "round": 5,
+        "winning_family": "SmoothMolt",
+        "observed_train_mse": 7.71981356e-13,
+        "refutations_triggered": 6,
+        "lean_verified": false,
+        "ghost_free_cert": null,
+        "raw_query": [
+          1.0,
+          0.5,
+          1.8
+        ],
+        "evaluated_query": [
+          1.0,
+          0.5,
+          1.8
+        ],
+        "oracle_h11": -0.0050305372,
+        "oracle_s_min": -1.0050305372
+      }
+    ]
+  },
+  "epistemic_sw_variance_3d": {
+    "d_in": 3,
+    "n_points": 14,
+    "history": [
+      {
+        "round": 1,
+        "winning_family": "SmoothMolt",
+        "observed_train_mse": 5.3081948e-12,
+        "refutations_triggered": 4,
+        "lean_verified": false,
+        "evaluated_query": [
+          4.5,
+          1.0,
+          0.03125
+        ],
+        "slices": 32,
+        "variance_collapse_x": 46.3871978877,
+        "rel_rmse_mc": 0.135152413,
+        "rel_err_tdesign": 0.0198437951
+      },
+      {
+        "round": 2,
+        "winning_family": "RationalConservation",
+        "observed_train_mse": 2.08669032e-12,
+        "refutations_triggered": 5,
+        "lean_verified": false,
+        "evaluated_query": [
+          2.8,
+          1.8,
+          0.05
+        ],
+        "slices": 20,
+        "variance_collapse_x": 2012.0702045519,
+        "rel_rmse_mc": 0.2431997302,
+        "rel_err_tdesign": 0.0054217754
+      },
+      {
+        "round": 3,
+        "winning_family": "NonSmoothCusp",
+        "observed_train_mse": 2.76404888e-13,
+        "refutations_triggered": 6,
+        "lean_verified": false,
+        "evaluated_query": [
+          3.2,
+          1.3,
+          0.125
+        ],
+        "slices": 8,
+        "variance_collapse_x": 592.5671046022,
+        "rel_rmse_mc": 0.3085660965,
+        "rel_err_tdesign": 0.0126759185
+      },
+      {
+        "round": 4,
+        "winning_family": "RationalConservation",
+        "observed_train_mse": 8.48679029e-13,
+        "refutations_triggered": 2,
+        "lean_verified": false,
+        "evaluated_query": [
+          2.8,
+          1.8,
+          0.05
+        ],
+        "slices": 20,
+        "variance_collapse_x": 2012.0702045519,
+        "rel_rmse_mc": 0.2431997302,
+        "rel_err_tdesign": 0.0054217754
+      }
+    ]
+  },
+  "epistemic_warp_2d": {
+    "d_in": 2,
+    "n_points": 18,
+    "best_discovered": {
+      "alpha": 5.0,
+      "kappa": 30.0,
+      "gamma": 0.3,
+      "sqnr_unif": 12.022948,
+      "sqnr_warp": 17.423543,
+      "sqnr_radon": 17.776457,
+      "gain_db": 5.400596,
+      "cov_unif": 0.04993974,
+      "cov_warp": 0.03908673,
+      "cov_radon": 0.01971797,
+      "sw_unif": 0.42908228,
+      "sw_warp": 0.12535046,
+      "sw_radon": 0.08255699
+    },
+    "history": [
+      {
+        "round": 1,
+        "winning_family": "RationalConservation",
+        "observed_train_mse": 3.60389288e-13,
+        "refutations_triggered": 8,
+        "evaluated_query": [
+          2.6,
+          0.1
+        ],
+        "gain_db": 3.286511,
+        "sqnr_radon": 17.509279,
+        "sqnr_unif": 14.018937
+      },
+      {
+        "round": 2,
+        "winning_family": "RationalConservation",
+        "observed_train_mse": 5.70652773e-13,
+        "refutations_triggered": 5,
+        "evaluated_query": [
+          2.6,
+          0.45
+        ],
+        "gain_db": 3.038734,
+        "sqnr_radon": 17.641391,
+        "sqnr_unif": 14.018937
+      },
+      {
+        "round": 3,
+        "winning_family": "RationalConservation",
+        "observed_train_mse": 1.40054139e-12,
+        "refutations_triggered": 6,
+        "evaluated_query": [
+          3.5,
+          0.1
+        ],
+        "gain_db": 2.035655,
+        "sqnr_radon": 18.133268,
+        "sqnr_unif": 15.96146
+      },
+      {
+        "round": 4,
+        "winning_family": "RationalConservation",
+        "observed_train_mse": 1.74752436e-12,
+        "refutations_triggered": 7,
+        "evaluated_query": [
+          5.0,
+          0.3
+        ],
+        "gain_db": 5.400596,
+        "sqnr_radon": 17.776457,
+        "sqnr_unif": 12.022948
+      },
+      {
+        "round": 5,
+        "winning_family": "RationalConservation",
+        "observed_train_mse": 1.46103748e-11,
+        "refutations_triggered": 7,
+        "evaluated_query": [
+          5.0,
+          0.8
+        ],
+        "gain_db": 4.453315,
+        "sqnr_radon": 17.075595,
+        "sqnr_unif": 12.022948
+      }
+    ]
+  },
+  "borges": {
+    "keys": [
+      "ok",
+      "realms_executed",
+      "batch_size_per_realm",
+      "top_k",
+      "rounds",
+      "ledger",
+      "tokens_seen_by_core"
+    ],
+    "realms_executed": 10,
+    "ledger": {
+      "tokens_seen_by_core": 0,
+      "elapsed_secs": 605.467204,
+      "tier1_used_gpu": false,
+      "tier1_candidates_scored": 2560,
+      "tier1_total_ms": 0.715415,
+      "tier1_kernel_total_ms": 0.474292,
+      "tier1_wall_total_ms": 0.715415,
+      "tier1_cands_per_ms": 3578.34264,
+      "tier1_kernel_cands_per_ms": 5397.518828,
+      "tier1_wall_cands_per_ms": 3578.34264,
+      "tier2_evaluations": 120,
+      "verified_total_hits": 4,
+      "verified_unique_discoveries": 4,
+      "near_miss_candidates": 7,
+      "falsified_candidates": 109,
+      "online_vjp_steps": 20,
+      "online_loss_first": 0.486452,
+      "online_loss_last": 0.357923,
+      "per_realm": [
+        {
+          "realm": "math_pcf",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 12,
+          "best_residual": 0.016296
+        },
+        {
+          "realm": "discrete_soliton",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 12,
+          "best_residual": 0.00198
+        },
+        {
+          "realm": "quantum_css_codes",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 12,
+          "best_residual": 2.0
+        },
+        {
+          "realm": "ramsey_colorings",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 12,
+          "best_residual": 10.0
+        },
+        {
+          "realm": "tensor_matmul",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 12,
+          "best_residual": 51.0
+        },
+        {
+          "realm": "physics_poisson_invariants",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 1,
+          "verified_unique": 1,
+          "near_misses": 0,
+          "falsified": 11,
+          "best_residual": 0.0
+        },
+        {
+          "realm": "sorting_networks",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 12,
+          "best_residual": 500.0
+        },
+        {
+          "realm": "coding_theory",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 3,
+          "verified_unique": 3,
+          "near_misses": 7,
+          "falsified": 2,
+          "best_residual": 0.0
+        },
+        {
+          "realm": "number_theory_bjorck",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 12,
+          "best_residual": 0.501724
+        },
+        {
+          "realm": "m_theory_geometry",
+          "tier1_scored": 256,
+          "tier2_promoted": 12,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 12,
+          "best_residual": 12.0
+        }
+      ],
+      "top_discoveries": [
+        {
+          "realm": "coding_theory",
+          "canonical_hash": "0x09a4d7fdff6b5967",
+          "seed_id": 17418742259747381532,
+          "tier1_score": -0.00367,
+          "tier2_neural_score": 0.452576,
+          "residual": 0.0,
+          "quality_metric": 3.0,
+          "discovered_at_secs": 501.462797,
+          "raw_params": [
+            12,
+            6,
+            40,
+            49,
+            30,
+            60,
+            33,
+            21,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Code [12, 6, 3] (d_GV=3, Singleton<=7)",
+          "lean4_skeleton": "-- Post-hoc Borges Linear Code [12, 6, 3] (hash=0x09a4d7fdff6b5967, gv_gap=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove systematic binary linear code attains minimum Hamming distance d >= d_GV(n, k).\ndef borges_code_witness_9a4d7fdff6b5967 : List Int := [12, 6, 40, 49, 30, 60, 33, 21]"
+        },
+        {
+          "realm": "coding_theory",
+          "canonical_hash": "0xff6d9b88e7ee8c27",
+          "seed_id": 17418742259747381536,
+          "tier1_score": -0.003443,
+          "tier2_neural_score": 0.448058,
+          "residual": 0.0,
+          "quality_metric": 3.0,
+          "discovered_at_secs": 501.462797,
+          "raw_params": [
+            12,
+            6,
+            29,
+            17,
+            26,
+            35,
+            6,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Code [12, 6, 3] (d_GV=3, Singleton<=7)",
+          "lean4_skeleton": "-- Post-hoc Borges Linear Code [12, 6, 3] (hash=0xff6d9b88e7ee8c27, gv_gap=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove systematic binary linear code attains minimum Hamming distance d >= d_GV(n, k).\ndef borges_code_witness_ff6d9b88e7ee8c27 : List Int := [12, 6, 29, 17, 26, 35, 6, 60]"
+        },
+        {
+          "realm": "physics_poisson_invariants",
+          "canonical_hash": "0x36e0a6d3e9cb6490",
+          "seed_id": 16390740445785211301,
+          "tier1_score": -0.110947,
+          "tier2_neural_score": 0.673815,
+          "residual": 0.0,
+          "quality_metric": 0.996809,
+          "discovered_at_secs": 605.251218,
+          "raw_params": [
+            2,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Poisson {I,H} max_rel=0.000e0, indep=0.997",
+          "lean4_skeleton": "-- Post-hoc Borges Poisson Invariant {I, H} = 0 witness (hash=0x36e0a6d3e9cb6490, res=0.000e0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove {I, H} = 0 identically on R^4 for non-degenerate H and I linearly independent of H.\ndef borges_poisson_witness_36e0a6d3e9cb6490 : List Int := [2, 1, 1, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]"
+        },
+        {
+          "realm": "coding_theory",
+          "canonical_hash": "0x6b89e034717b6000",
+          "seed_id": 2298681937012505051,
+          "tier1_score": -0.117468,
+          "tier2_neural_score": 1.526986,
+          "residual": 0.0,
+          "quality_metric": 3.0,
+          "discovered_at_secs": 605.251218,
+          "raw_params": [
+            12,
+            6,
+            23,
+            42,
+            5,
+            50,
+            31,
+            53,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Code [12, 6, 3] (d_GV=3, Singleton<=7)",
+          "lean4_skeleton": "-- Post-hoc Borges Linear Code [12, 6, 3] (hash=0x6b89e034717b6000, gv_gap=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove systematic binary linear code attains minimum Hamming distance d >= d_GV(n, k).\ndef borges_code_witness_6b89e034717b6000 : List Int := [12, 6, 23, 42, 5, 50, 31, 53]"
+        }
+      ]
+    },
+    "rounds_count": 10,
+    "last_round": {
+      "realm": "m_theory_geometry",
+      "promoted_count": 6,
+      "verified_hits": 0,
+      "near_misses": 0,
+      "falsified": 6,
+      "epistemic_spread": 0.0,
+      "fisher_stiff": 0.0,
+      "tokens_seen_by_core": 0
+    }
+  },
+  "ultron_research": {
+    "inverse_world": {
+      "ok": true,
+      "engine": "ygg_ultron_unified_pure_rust",
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ],
+        "tokens_seen_by_core": 0
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null,
+        "tokens_seen_by_core": 0
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.333333,
+        "eigenvalues": [
+          -0.0,
+          0.333333,
+          0.333333,
+          4.866804
+        ],
+        "e0_error": 1.487454e-16,
+        "gap_error": 4.718448e-15,
+        "commutant_dim": 10,
+        "iterations": 8,
+        "tokens_seen_by_core": 0
+      },
+      "lagrangian_extractor": null,
+      "tokens_seen_by_core": 0
+    },
+    "lagrangian_extractor": {
+      "ok": true,
+      "engine": "ygg_ultron_unified_pure_rust",
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ],
+        "tokens_seen_by_core": 0
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null,
+        "tokens_seen_by_core": 0
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.5,
+        "eigenvalues": [
+          0.0,
+          0.5,
+          0.5,
+          4.866804
+        ],
+        "e0_error": 5.318092e-17,
+        "gap_error": 9.825474e-15,
+        "commutant_dim": 10,
+        "iterations": 8,
+        "tokens_seen_by_core": 0
+      },
+      "lagrangian_extractor": null,
+      "tokens_seen_by_core": 0
+    },
+    "traj_gamma": 0.65,
+    "lagrangian_extractor_v18": {
+      "ok": true,
+      "engine": "ygg_ultron_unified_pure_rust",
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ],
+        "tokens_seen_by_core": 0
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null,
+        "tokens_seen_by_core": 0
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.333333,
+        "eigenvalues": [
+          -0.0,
+          0.333333,
+          0.333333,
+          4.866804
+        ],
+        "e0_error": 1.487454e-16,
+        "gap_error": 4.718448e-15,
+        "commutant_dim": 10,
+        "iterations": 8,
+        "tokens_seen_by_core": 0
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 4.457738e-06,
+        "max_energy_drift": 1.391038,
+        "smallest_singular_value": 2.592848e-06,
+        "symbolic_lagrangian": "L(q, q_dot) = +1.21021773*q -0.17976999*q^2 +0.50000000*q_dot^2 +0.08000882*q^3 -0.04608511*q*q_dot^2 +0.01012893*q_dot^3",
+        "symbolic_hamiltonian": "H(q, q_dot) = -1.21021773*q +0.17976999*q^2 +0.50000000*q_dot^2 -0.08000882*q^3 -0.04608511*q*q_dot^2 +0.02025786*q_dot^3",
+        "lean4_theorem": "-- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)\n-- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.\n\ndef k2 : Int := 500000\ndef c1 : Int := -1210218\ndef c2 : Int := 179770\ndef c3 : Int := -80009\ndef c4 : Int := 0\n\ndef H_recovered (q p : Int) : Int :=\n  k2 * p * p + c1 * q + c2 * q * q + c3 * q * q * q + c4 * q * q * q * q\n\ndef dH_dq (q : Int) : Int :=\n  c1 + 2 * c2 * q + 3 * c3 * q * q + 4 * c4 * q * q * q\n\ndef dH_dp (p : Int) : Int :=\n  2 * k2 * p\n\n/-- Exact time derivative of the recovered Hamiltonian along Hamilton's symplectic flow\n    (dq/dt = dH/dp, dp/dt = -dH/dq). -/\ndef dH_dt (q p : Int) : Int :=\n  (dH_dq q) * (dH_dp p) + (dH_dp p) * (-(dH_dq q))\n\ntheorem recovered_hamiltonian_symplectic_conservation (q p : Int) :\n    dH_dt q p = 0 := by\n  unfold dH_dt dH_dq dH_dp\n  grind\n\n/-- Exact recovered quadratic Hamiltonian `H_quad(q, p) = k2 * p^2 + c2 * q^2`. -/\ndef H_quad (q p : Int) : Int :=\n  k2 * p * p + c2 * q * q\n\n/-- Denominator `1 + h^2 * c2 * k2` of the exact Cayley / implicit-midpoint symplectic step. -/\ndef symp_denom (h : Int) : Int :=\n  1 + h * h * c2 * k2\n\ndef q_symp_step (q p h : Int) : Int :=\n  (1 - h * h * c2 * k2) * q + 2 * h * k2 * p\n\ndef p_symp_step (q p h : Int) : Int :=\n  -(2 * h * c2 * q) + (1 - h * h * c2 * k2) * p\n\n/-- Exact finite-step conservation of the recovered quadratic Hamiltonian along the\n    symplectic Cayley / implicit-midpoint flow for all phase states `(q, p)` and step sizes `h`. -/\ntheorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :\n    H_quad (q_symp_step q p h) (p_symp_step q p h) =\n      (symp_denom h) * (symp_denom h) * H_quad q p := by\n  unfold H_quad symp_denom q_symp_step p_symp_step\n  grind\n\n#print axioms recovered_hamiltonian_symplectic_conservation\n#print axioms quadratic_hamiltonian_symplectic_flow_conservation\n",
+        "tokens_seen_by_core": 0
+      },
+      "tokens_seen_by_core": 0
+    }
+  },
+  "ood_predict": {
+    "n_ctx": 32,
+    "n_qry": 45,
+    "ood_accuracy": 0.3333333333333333,
+    "ood_auc": 0.008888888888888889,
+    "y_true": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "predictions": [
+      0.844699,
+      1.139763,
+      1.43908,
+      0.870592,
+      1.208268,
+      1.552136,
+      0.990714,
+      1.549693,
+      1.787728,
+      1.454127,
+      1.758007,
+      1.882423,
+      1.859472,
+      1.985281,
+      2.015854,
+      1.031287,
+      1.330779,
+      1.625232,
+      1.088271,
+      1.435354,
+      1.737595,
+      1.31626,
+      1.716978,
+      1.928983,
+      1.614837,
+      1.853237,
+      1.931149,
+      1.8892,
+      2.017962,
+      2.001143,
+      1.136993,
+      1.53633,
+      1.720873,
+      1.204635,
+      1.650189,
+      1.83194,
+      1.544949,
+      1.85494,
+      2.032313,
+      1.754756,
+      1.906755,
+      1.962332,
+      1.983365,
+      2.009857,
+      1.988438
+    ],
+    "telemetry": {
+      "fisher_stiff": 0.1895,
+      "holonomy_curv": 1.2588,
+      "jacobi_err": 0.000142
+    }
+  },
+  "sos_certs": [
+    {
+      "name": "mtw_monge_ampere_8x8",
+      "dim": 8,
+      "matrix": [
+        [
+          10,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          10,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          10,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          10,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          10,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          2,
+          10,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          10,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          10
+        ]
+      ],
+      "response": {
+        "ok": true,
+        "mode": "direct_ast_bridge_v17_sos",
+        "verified": true,
+        "is_psd": true,
+        "dim": 8,
+        "scale_m": 940799990239223280,
+        "n_sos_terms": 8,
+        "rationalization_error": 0.0,
+        "verifier_note": "lean4_kernel_and_axioms_verified",
+        "v13_atlas_consolidations": 2,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "tdesign_24cell_frame_6x6",
+      "dim": 6,
+      "matrix": [
+        [
+          12,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          12,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          8,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          8
+        ]
+      ],
+      "response": {
+        "ok": true,
+        "mode": "direct_ast_bridge_v17_sos",
+        "verified": true,
+        "is_psd": true,
+        "dim": 6,
+        "scale_m": 504,
+        "n_sos_terms": 6,
+        "rationalization_error": 0.0,
+        "verifier_note": "lean4_kernel_and_axioms_verified",
+        "v13_atlas_consolidations": 3,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "benamou_brenier_radon_6x6",
+      "dim": 6,
+      "matrix": [
+        [
+          16,
+          -3,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          -3,
+          14,
+          -2,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -2,
+          12,
+          -2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -2,
+          11,
+          -2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          -2,
+          10,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          -1,
+          9
+        ]
+      ],
+      "response": {
+        "ok": true,
+        "mode": "direct_ast_bridge_v17_sos",
+        "verified": true,
+        "is_psd": true,
+        "dim": 6,
+        "scale_m": 1410567956785680,
+        "n_sos_terms": 6,
+        "rationalization_error": 0.0,
+        "verifier_note": "lean4_kernel_and_axioms_verified",
+        "v13_atlas_consolidations": 4,
+        "tokens_seen_by_core": 0
+      }
+    }
+  ],
+  "mode2_theorems": [
+    {
+      "name": "radon_ot_1d_monotone_rearrangement_optimal",
+      "expected_true": true,
+      "verified": true,
+      "tactic": "",
+      "elapsed_s": 19.39,
+      "header": "theorem radon_ot_1d_monotone_rearrangement_optimal (x1 x2 y1 y2 : \u211d) (hx : x1 \u2264 x2) (hy : y1 \u2264 y2) : (x1 - y1)^2 + (x2 - y2)^2 \u2264 (x1 - y2)^2 + (x2 - y1)^2",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "kantorovich_radon_weak_duality_2x2",
+      "expected_true": true,
+      "verified": true,
+      "tactic": "",
+      "elapsed_s": 15.32,
+      "header": "theorem kantorovich_radon_weak_duality_2x2 (p11 p12 p21 p22 f1 f2 g1 g2 c11 c12 c21 c22 : \u211d) (hp11 : 0 \u2264 p11) (hp12 : 0 \u2264 p12) (hp21 : 0 \u2264 p21) (hp22 : 0 \u2264 p22) (h11 : f1 + g1 \u2264 c11) (h12 : f1 + g2 \u2264 c12) (h21 : f2 + g1 \u2264 c21) (h22 : f2 + g2 \u2264 c22) : f1 * (p11 + p12) + f2 * (p21 + p22) + g1 * (p11 + p21) + g2 * (p12 + p22) \u2264 p11 * c11 + p12 * c12 + p21 * c21 + p22 * c22",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "design_24cell_r4_exact_2design_isotropy",
+      "expected_true": true,
+      "verified": true,
+      "tactic": "",
+      "elapsed_s": 11.72,
+      "header": "theorem design_24cell_r4_exact_2design_isotropy (a b c d : \u211d) : a^2 + b^2 + c^2 + d^2 + ((a + b + c + d)/2)^2 + ((a + b + c - d)/2)^2 + ((a + b - c + d)/2)^2 + ((a + b - c - d)/2)^2 + ((a - b + c + d)/2)^2 + ((a - b + c - d)/2)^2 + ((a - b - c + d)/2)^2 + ((a - b - c - d)/2)^2 = 3 * (a^2 + b^2 + c^2 + d^2)",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "design_24cell_r4_exact_4design_kurtosis",
+      "expected_true": true,
+      "verified": true,
+      "tactic": "",
+      "elapsed_s": 17.24,
+      "header": "theorem design_24cell_r4_exact_4design_kurtosis (a b c d : \u211d) : a^4 + b^4 + c^4 + d^4 + ((a + b + c + d)/2)^4 + ((a + b + c - d)/2)^4 + ((a + b - c + d)/2)^4 + ((a + b - c - d)/2)^4 + ((a - b + c + d)/2)^4 + ((a - b + c - d)/2)^4 + ((a - b - c + d)/2)^4 + ((a - b - c - d)/2)^4 = (3 / 2 : \u211d) * (a^2 + b^2 + c^2 + d^2)^2",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "icosahedron_r3_exact_2design_isotropy",
+      "expected_true": true,
+      "verified": true,
+      "tactic": "",
+      "elapsed_s": 9.17,
+      "header": "theorem icosahedron_r3_exact_2design_isotropy (phi a b c : \u211d) (hphi : phi^2 = phi + 1) : (a + phi * b)^2 + (a - phi * b)^2 + (b + phi * c)^2 + (b - phi * c)^2 + (c + phi * a)^2 + (c - phi * a)^2 = 2 * (1 + phi^2) * (a^2 + b^2 + c^2)",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "icosahedron_r3_exact_4design_kurtosis",
+      "expected_true": true,
+      "verified": true,
+      "tactic": "",
+      "elapsed_s": 200.16,
+      "header": "theorem icosahedron_r3_exact_4design_kurtosis (phi a b c : \u211d) (hphi : phi^2 = phi + 1) : (a + phi * b)^4 + (a - phi * b)^4 + (b + phi * c)^4 + (b - phi * c)^4 + (c + phi * a)^4 + (c - phi * a)^4 = (6 / 5 : \u211d) * (1 + phi^2)^2 * (a^2 + b^2 + c^2)^2",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "mtw_relativistic_huber_strict_positivity",
+      "expected_true": true,
+      "verified": false,
+      "tactic": "",
+      "elapsed_s": 67.35,
+      "header": "theorem mtw_relativistic_huber_strict_positivity (g r a b s : \u211d) (hg : 0 < g) (hs : 0 < s) (hbessel : a^2 + b^2 \u2264 r^2) : g^2 / s^3 \u2264 g^2 * (1 + g^2 * (r^2 - a^2 - b^2)) / s^3 \u2227 0 < g^2 / s^3",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "mtw_relativistic_huber_exact_eigenvalues",
+      "expected_true": true,
+      "verified": true,
+      "tactic": "",
+      "elapsed_s": 13.46,
+      "header": "theorem mtw_relativistic_huber_exact_eigenvalues (g r s : \u211d) (hs : s \u2260 0) (hs2 : s^2 = 1 + g^2 * r^2) : (r^2 * (-g^2 / s^3)^2) / (1 / s^3) - (-g^2 / s^3) = g^2 / s \u2227 ((3 * r * (-g^2 / s^3) + r^3 * (3 * g^4 / s^5)) * (r * (-g^2 / s^3))) / (1 / s^3) - ((-g^2 / s^3) + r^2 * (3 * g^4 / s^5)) = g^2 / s^3",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "mtw_power_law_loeper_obstruction",
+      "expected_true": true,
+      "verified": false,
+      "tactic": "",
+      "elapsed_s": 15.6,
+      "header": "theorem mtw_power_law_loeper_obstruction (p : \u211d) (hp1 : 1 < p) (hp2 : p \u2260 2) : (-(p - 2) / (p - 1)) * ((p - 2) * (2 * p - 1) / (p - 1)) < 0",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "mtw_log_cauchy_legendre_cusp_obstruction",
+      "expected_true": true,
+      "verified": false,
+      "tactic": "",
+      "elapsed_s": 49.69,
+      "header": "theorem mtw_log_cauchy_legendre_cusp_obstruction (g r : \u211d) (hgr : 1 < g * r) : (1 - g^2 * r^2) / (1 + g^2 * r^2)^2 < 0",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "monge_ampere_2d_det_am_gm_and_minkowski",
+      "expected_true": true,
+      "verified": false,
+      "tactic": "",
+      "elapsed_s": 71.93,
+      "header": "theorem monge_ampere_2d_det_am_gm_and_minkowski (a1 b1 c1 a2 b2 c2 : \u211d) (ha1 : 0 < a1) (ha2 : 0 < a2) (hd1 : 0 < a1 * c1 - b1^2) (hd2 : 0 < a2 * c2 - b2^2) : 4 * (a1 * c1 - b1^2) \u2264 (a1 + c1)^2 \u2227 (a1 * c2 + c1 * a2 - 2 * b1 * b2)^2 \u2265 4 * (a1 * c1 - b1^2) * (a2 * c2 - b2^2)",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "warped_radon_pullback_metric_hasDerivAt",
+      "expected_true": true,
+      "verified": false,
+      "tactic": "",
+      "elapsed_s": 54.23,
+      "header": "theorem warped_radon_pullback_metric_hasDerivAt (g q : \u211d) : HasDerivAt (fun x : \u211d => (1 + g^2 * x^2)\u207b\u00b9) (-(2 * g^2 * q) / (1 + g^2 * q^2)^2) q",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "radon_ot_iterative_step_contraction",
+      "expected_true": true,
+      "verified": true,
+      "tactic": "",
+      "elapsed_s": 18.66,
+      "header": "theorem radon_ot_iterative_step_contraction (eta x y : \u211d) (h0 : 0 < eta) (h1 : eta < 1) : ((1 - eta) * x + eta * y - y)^2 \u2264 (1 - eta)^2 * (x - y)^2 \u2227 (1 - eta)^2 < 1",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "sliced_ot_inner_product_projection_bound",
+      "expected_true": true,
+      "verified": false,
+      "tactic": "",
+      "elapsed_s": 12.29,
+      "header": "theorem sliced_ot_inner_product_projection_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace \u211d E] (u v : E) (hu : \u2016u\u2016 = 1) : |@inner \u211d E _ u v| \u2264 \u2016v\u2016",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    },
+    {
+      "name": "false_log_cauchy_globally_convex",
+      "expected_true": false,
+      "verified": false,
+      "tactic": "",
+      "elapsed_s": 22.78,
+      "header": "theorem false_log_cauchy_globally_convex (g r : \u211d) : 0 \u2264 (1 - g^2 * r^2) / (1 + g^2 * r^2)^2",
+      "raw_keys": [
+        "ok",
+        "mode",
+        "verified",
+        "repair_rounds",
+        "v13_atlas_consolidations",
+        "ast_bridge_mode",
+        "ast_bridge_psd",
+        "ast_bridge_sos_terms",
+        "ast_bridge_lean_code",
+        "verifier_note",
+        "lean_code",
+        "core_steps_trained",
+        "tokens_seen_by_core"
+      ],
+      "error": null
+    }
+  ],
+  "total_elapsed_s": 630.52,
+  "ood_predict_positive_polarity": {
+    "n_ctx": 32,
+    "n_qry": 45,
+    "ood_auc": 0.9933333333333333,
+    "ood_best_acc": 0.9777777777777777,
+    "y_true": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "predictions": [
+      0.239172,
+      0.329316,
+      0.415426,
+      0.242025,
+      0.344784,
+      0.443129,
+      0.269417,
+      0.453732,
+      0.517507,
+      0.411998,
+      0.482346,
+      0.493366,
+      0.538145,
+      0.535199,
+      0.521123,
+      0.294329,
+      0.38461,
+      0.471222,
+      0.306309,
+      0.40943,
+      0.499224,
+      0.379221,
+      0.49902,
+      0.554877,
+      0.459568,
+      0.491195,
+      0.497621,
+      0.537004,
+      0.526077,
+      0.511415,
+      0.328481,
+      0.443975,
+      0.501041,
+      0.343705,
+      0.472381,
+      0.528327,
+      0.452303,
+      0.535173,
+      0.58282,
+      0.481963,
+      0.495273,
+      0.50157,
+      0.535345,
+      0.516373,
+      0.505532
+    ]
+  },
+  "mode2_theorems_boost": [
+    {
+      "name": "mtw_relativistic_huber_strict_positivity_poly",
+      "expected_true": true,
+      "verified": false,
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 211 Gojo zero-LLM full-library candidates (ygg_evals=7, gojo_dec=5))",
+      "elapsed_s": 58.54,
+      "header": "theorem mtw_relativistic_huber_strict_positivity_poly (g r a b : \u211d) (hg : 0 < g) (hbessel : a^2 + b^2 \u2264 r^2) : 0 < g^2 \u2227 g^2 \u2264 g^2 * (1 + g^2 * (r^2 - a^2 - b^2))",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 211,
+        "v13_atlas_consolidations": 12,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 211 Gojo zero-LLM full-library candidates (ygg_evals=7, gojo_dec=5))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "mtw_power_law_loeper_obstruction_poly",
+      "expected_true": true,
+      "verified": false,
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 88 Gojo zero-LLM full-library candidates (ygg_evals=4, gojo_dec=4))",
+      "elapsed_s": 60.34,
+      "header": "theorem mtw_power_law_loeper_obstruction_poly (p : \u211d) (hp1 : 1 < p) (hp2 : p \u2260 2) : (-(p - 2)) * ((p - 2) * (2 * p - 1)) < 0",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 88,
+        "v13_atlas_consolidations": 12,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 88 Gojo zero-LLM full-library candidates (ygg_evals=4, gojo_dec=4))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "mtw_log_cauchy_legendre_cusp_poly",
+      "expected_true": true,
+      "verified": true,
+      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "elapsed_s": 16.89,
+      "header": "theorem mtw_log_cauchy_legendre_cusp_poly (g r : \u211d) (hgr : 1 < g * r) : 1 - g^2 * r^2 < 0 \u2227 0 < (1 + g^2 * r^2)^2",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 2,
+        "v13_atlas_consolidations": 13,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "monge_ampere_2d_det_am_gm_bound",
+      "expected_true": true,
+      "verified": true,
+      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "elapsed_s": 8.08,
+      "header": "theorem monge_ampere_2d_det_am_gm_bound (a b c : \u211d) (hdet : 0 \u2264 a * c - b^2) : 4 * (a * c - b^2) \u2264 (a + c)^2",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 14,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "monge_ampere_2d_cholesky_minkowski_superadditivity",
+      "expected_true": true,
+      "verified": false,
+      "verifier_note": "lean4_zero_llm_unverified (exhausted 141 Gojo zero-LLM full-library candidates (ygg_evals=3, gojo_dec=3))",
+      "elapsed_s": 54.08,
+      "header": "theorem monge_ampere_2d_cholesky_minkowski_superadditivity (p1 q1 r1 p2 q2 r2 : \u211d) : 4 * (p1^2 * r1^2) * (p2^2 * r2^2) \u2264 (p1^2 * (q2^2 + r2^2) + (q1^2 + r1^2) * p2^2 - 2 * (p1 * q1) * (p2 * q2))^2",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 141,
+        "v13_atlas_consolidations": 14,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 141 Gojo zero-LLM full-library candidates (ygg_evals=3, gojo_dec=3))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "warped_radon_sinh_inverse_hasDerivAt",
+      "expected_true": true,
+      "verified": true,
+      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 4 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "elapsed_s": 9.07,
+      "header": "theorem warped_radon_sinh_inverse_hasDerivAt (g u : \u211d) : HasDerivAt (fun x : \u211d => (Real.exp (g * x) - Real.exp (-(g * x))) / 2) ((g * Real.exp (g * u) + g * Real.exp (-(g * u))) / 2) u",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 15,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 4 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "warped_radon_metric_denom_hasDerivAt",
+      "expected_true": true,
+      "verified": true,
+      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "elapsed_s": 8.91,
+      "header": "theorem warped_radon_metric_denom_hasDerivAt (g q : \u211d) : HasDerivAt (fun x : \u211d => 1 + g^2 * x^2) (2 * g^2 * q) q",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 16,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 1 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "sliced_ot_2d_unit_projection_cauchy_schwarz",
+      "expected_true": true,
+      "verified": true,
+      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "elapsed_s": 21.28,
+      "header": "theorem sliced_ot_2d_unit_projection_cauchy_schwarz (u1 u2 v1 v2 : \u211d) (hu : u1^2 + u2^2 = 1) : (u1 * v1 + u2 * v2)^2 \u2264 v1^2 + v2^2",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 17,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "matrix_trace_add_radon_cov_invariant",
+      "expected_true": true,
+      "verified": true,
+      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "elapsed_s": 7.05,
+      "header": "theorem matrix_trace_add_radon_cov_invariant (A B : Matrix (Fin 4) (Fin 4) \u211d) : Matrix.trace (A + B) = Matrix.trace A + Matrix.trace B",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 18,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "tdesign_4d_slice_variance_nonneg",
+      "expected_true": true,
+      "verified": true,
+      "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "elapsed_s": 7.29,
+      "header": "theorem tdesign_4d_slice_variance_nonneg (e1 e2 e3 e4 m : \u211d) : 0 \u2264 (e1 - m)^2 + (e2 - m)^2 + (e3 - m)^2 + (e4 - m)^2",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 19,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "false_log_cauchy_hessian_globally_nonneg",
+      "expected_true": false,
+      "verified": true,
+      "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+      "elapsed_s": 4.97,
+      "header": "theorem false_log_cauchy_hessian_globally_nonneg (g r : \u211d) : 0 \u2264 1 - g^2 * r^2",
+      "raw_response_meta": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 20,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    }
+  ]
+}
