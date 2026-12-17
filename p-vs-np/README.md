@@ -6,9 +6,9 @@ Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Depen
 2. **Front #2 (`NEXP ⊄ TC⁰` — Constant-Depth Threshold Circuits & Williams `CAPP`):** Balanced vs. exponential threshold weight dichotomy, regular `MAJ ∘ MAJ` `#SAT` pruning and communication-rank walls, Newman rational sign approximations, rank-1 exponential-sum and Laplace–Newman factorizations, Servedio critical-index branching, monotone Chebyshev (`C₅`, `C₇`) depth-`2..5` compression, and Layer-2 Goldmann–Håstad–Razborov (GHR) resolvent analysis.
 3. **Front #3 (Superlinear Boolean Circuit Lower Bounds — Beyond `3.1n` and `MC(f) > n`):** Non-additive DAG potentials, multiplicative complexity and algebraic immunity, exact `𝔽₂` idempotence exponential capacity law, exact `4m`-gauge circuit-manifold tangent dimension, constructive cubic vanishing-ideal witnesses, `𝔽₂` Hankel power-of-2 bounds, disjoint-support quadratic-substitution elimination, fan-in-2 `B₂` Paar-CSE minimax bounds, and two-step coupled gate elimination with global charging.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 40 Lean 4 modules (**671 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 41 Lean 4 modules (**687 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 40 exact Pure-Rust (`-O`) numerical and algebraic verifiers.
+- **Zero external Rust crates** across all 41 exact Pure-Rust (`-O`) numerical and algebraic verifiers.
 
 > **Status:** Active, continuously updated mathematical archive. **P vs NP remains open**; every verified theorem, empirical law, and remaining structural boundary is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -23,7 +23,7 @@ p-vs-np/
 ├── lakefile.toml                                   # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                       # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── PvsNP.lean                                  # Root barrel module importing all 40 formal suites
+│   ├── PvsNP.lean                                  # Root barrel module importing all 41 formal suites
 │   └── PvsNP/
 │       ├── Foundation/                             # 7 foundational suites (162 theorems)
 │       │   ├── PnPSubproblems.lean
@@ -46,7 +46,7 @@ p-vs-np/
 │       │   ├── Round10_AtkinsonLloydDepadded.lean  # 3/4 Atkinson-Lloyd (2,5) refutations & de-padded syzygy invariance
 │       │   ├── Round11_Stratum2BClosure.lean       # Complete 4/4 closure of split (2,5) via P^1 x Gr(3,5) & homog Det_m jets
 │       │   └── Round12_Split52AndUPerpW.lean       # 4/4 right-factor (5,2) closure, U^perp x W (10/10 strata) & n^2+2n-8
-│       ├── Front2_NEXPvsTC0/                       # 8 rounds (122 theorems)
+│       ├── Front2_NEXPvsTC0/                       # 9 rounds (138 theorems)
 │       │   ├── Round1_WeightDichotomy.lean         # Balanced vs exponential weight dichotomy in #SAT pruning
 │       │   ├── Round2_RegularMaj2Barrier.lean      # Regular MAJ o MAJ communication-rank walls vs deg-3 PTF
 │       │   ├── Round3_WilliamsCappNewman.lean      # Newman deg-4 rational CAPP < 1/6 on 72/72 rows
@@ -54,7 +54,8 @@ p-vs-np/
 │       │   ├── Round5_LaplaceNewmanUnified.lean    # Unified multi-scale Laplace-Newman rank-1 CAPP
 │       │   ├── Round6_ServedioDepth3.lean          # Servedio+LN 2^n carry closure & Depth-3 poly-middle law
 │       │   ├── Round7_DepthDGhrFrontier.lean       # Depth 2..5 monotone C_5 compression & Layer-2 GHR isolation
-│       │   └── Round8_Layer2GhrResolvent.lean      # Calibrated C_7 Depth 2..5 closure & Layer-2 GHR resolvents
+│       │   ├── Round8_Layer2GhrResolvent.lean      # Calibrated C_7 Depth 2..5 closure & Layer-2 GHR resolvents
+│       │   └── Round9_BilinearCappGhr3.lean        # Sub-2^n bilinear pre-activation CAPP (<1/6 on 32/32 rows) & parity coset
 │       └── Front3_CircuitBarrier/                  # 13 rounds (195 theorems)
 │           ├── Round1_NonAdditiveDAG.lean          # Non-additive DAG potentials & bottleneck cut energy
 │           ├── Round2_AdversarialMCAI.lean         # Multiplicative complexity, algebraic immunity & telescoping
@@ -73,21 +74,21 @@ p-vs-np/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`p_vs_np_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                    # 40 Pure-Rust (-O) exact F_101 / F_2 / FWHT / Jacobi-SVD verifiers
-│   └── results/                                    # Reproducible JSON & CSV numerical audit logs (45 files)
+│   │   └── bin/                                    # 41 Pure-Rust (-O) exact F_101 / F_2 / FWHT / Jacobi-SVD verifiers
+│   └── results/                                    # Reproducible JSON & CSV numerical audit logs (47 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                         # Complete mathematical dossier, round-by-round results & open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (671 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (687 Kernel-Verified Theorems, `0 sorry`)
 
 | Suite / Front | Modules | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :---: | :--- |
 | **Foundation** (`PvsNP.Foundation.*`) | 7 | **162** | Cook–Levin, Karp–Lipton, relativization, Razborov–Rudich natural proofs, algebrization, Williams `#SAT`, and GCT barrier ladder; exact `Θ(n⁵)` `SPD_{n-2,1}` rank gap; Grenet `7×7` cubic Koszul `p = 2` surpassing Mignon–Ressayre (`85 > 72`); exact `SL₂ × SL₂ × GL_r` Corank-2 orbit dimension law `4Nr - r² - 6`; 12-variable Cauchy–Binet identity; quantified LSC and USC `VP ≠ VNP` separation templates; `14×` `6×6` integer SOS positivity certificates. |
 | **Front #1: `VP vs VNP`** (`PvsNP.Front1_VPvsVNP.*`) | 12 | **192** | Complete 3-stratum Corank-3 stabilizer classification; `C3-ZeroRow` exact `d = 9` threshold; degree-6 `Sym³(Sym²)` plethysm; Log-Hessian padding decoupling and `cnull = n` commutant kernel; **exact Grenet optimality `m*(3) = 7` and `m*(4) = 15 = 2⁴ - 1`** over all layered Killing-orthogonal ABPs; universal `(n - 2)` left-kernel bound `2n² - 7n + 10`; **unconditional `m*(5) ≥ 25 = 2×` Mignon–Ressayre across all splits**; **complete `4/4` closure of both `(2, 5)` and right-factor Atkinson–Lloyd `(5, 2)` at `w₂ = 7`** (odd degree-5 parity & `Q_{0,1}` codimension rigidity); **universal `U^⊥ × W` annihilation across all `10/10` compressed rank-2/3/4 strata (`w₂ ≥ 9..13`)** lifting the `a ≥ 3` bound to `n² + 2n - 8`; and exact padded-to-depadded syzygy invariance `C(n + 1, 2)²`. |
-| **Front #2: `NEXP ⊄ TC⁰`** (`PvsNP.Front2_NEXPvsTC0.*`) | 8 | **122** | Quantified 2-argument `¬ ∃ k c` Williams `#SAT`, `< 1/6` `CAPP`, arbitrary-weight `THR ∘ THR`, and Depth-`d` `TC⁰_d` non-containment bridges; Parseval/Markov concentration; Hadamard `IP₂` Lindsey isometry; Newman 2/3-pole partial fractions; common-denominator `D(k) = k·d` barrier vs. linear-in-`k` rank-1 ExpSum `2kL`; Eckart–Young SVD truncation and Pareto bounds; Servedio tail-energy decay; monotone degree-5 `C₅(u)` and degree-7 `C₇(u)` Chebyshev derivative positivity and root factorizations; variance-preserving rescaling closing Depth `2..5` pointwise PTF drift (`< 1/6` on `16/16` rows); and Newman/Zolotarev resolvent pole bounds for Layer-2 GHR parity ladders. |
+| **Front #2: `NEXP ⊄ TC⁰`** (`PvsNP.Front2_NEXPvsTC0.*`) | 9 | **138** | Quantified 2-argument `¬ ∃ k c` Williams `#SAT`, `< 1/6` `CAPP`, arbitrary-weight `THR ∘ THR`, and Depth-`d` `TC⁰_d` non-containment bridges; Parseval/Markov concentration; Hadamard `IP₂` Lindsey isometry; Newman partial fractions; linear-in-`k` rank-1 ExpSum `2kL`; Eckart–Young SVD truncation and Pareto bounds; Servedio tail-energy decay; monotone `C₅` and `C₇` Chebyshev depth-`2..5` closure (`< 1/6` on `16/16` rows); and **deterministic sub-`2^n` bilinear pre-activation `CAPP` (`Tr(G_L G_R)` trace moments & KD-tree FMM achieving `< 1/6` on `32/32` rows including biased `ghr3` up to `k₁ = 3n = 42` without materializing `Φ(Z)`) + Boolean parity-coset invariance**. |
 | **Front #3: Circuit Barrier** (`PvsNP.Front3_CircuitBarrier.*`) | 13 | **195** | Gate-elimination induction engines and `Finset.range` sums; exact `𝔽₂` idempotence capacity law (`45 < 56` at `m = 5`); exact `4m` gauge-shift absorption and tangent dimension `2mn + m² - 2m + n + 1`; 12-variable bipartite `3×3` determinant witness in `I₃(M_{n,1})`; Hilbert vanishing-ideal `¬ ∃` superlinear `MC` refutation; hybrid `MC > n` thresholds; fan-in-2 `B₂` Paar-CSE minimax bounds; streaming Hankel ceilings; disjoint-support non-chaining `deg ≤ 2` quadratic elimination (`R_disj = 0.500n–0.583n`); three-step resolution of all `10/10` expanded `D1/D2` topologies (`4.0–8.0/step`); and **exact shared-XOR wire conservation (`m_out ≥ 2n_{D3}`), `7/7` `AND`-in-`D3` topological disjointness, skip-wired floor `α_xor ≥ 3.50`, and closed-form fixed-point threshold `c*(α, μ) = (7α + μ)/(2α + 1)` (`3.125–3.178 > 3.10`)**. |
 
 ---
@@ -123,7 +124,7 @@ $$
 2. **Front #2 — `NEXP ⊄ TC⁰` Exact FWHT and Cyclic Jacobi-SVD Verifiers (`tc0_*_oracle.rs`):**
    - **Weight Dichotomy (`n = 14, k = 16`):** Exponential weights increase `#SAT` pruning (`23.2% → 76.1%`) and `W_{≤3}` (`0.559 → 0.838–0.912`), isolating regular balanced `MAJ ∘ MAJ` as the hard core.
    - **Unified Multi-Scale Laplace–Newman and Servedio Preprocessing:** Reduces GHR error from `0.499` (uniform Fourier) to `0.0189 ≪ 1/6` at `L = 3` (`32×` 99%-energy SVD compression), and achieves `CAPP = 0.0173–0.0510 ≪ 1/6` on `16/16` worst-case `2^n` carry-chain hybrids.
-   - **Depth `2..5` Calibrated `C₇` Closure and Layer-2 GHR Resolvents:** Variance-calibrated monotone degree-7 Chebyshev `C7Norm` (strictly circuit-derived calibration) achieves pointwise `PTFErr < 1/6` across all `16/16` regular rows through Depth 5 (`0.0760` at `d = 4`, `0.1422` at `d = 5`, `3.15×` SVD compression vs. `72%–94%` for all-sine) and `6.3×` compression on arbitrary-weight Depth-3 `arb3`. On adversarial Layer-2 GHR parity ladders (`ghr3`), pole-clustered rational resolvents achieve `W1RatPTF = 0.00342` (`48×` below `1/6`), while exact SVD analysis establishes the Eckart–Young output-rank floor (`TrueSVD99 = 77.9%`) alongside exponential Layer-1 pre-activation compression (`ZL1SVD99: 60.4% → 40.6% → 24.0% → 19.8%`, `5.05×` at `n = 14`).
+   - **Depth `2..5` Calibrated `C₇` Closure & Sub-`2^n` Bilinear Pre-Activation `CAPP` on Layer-2 GHR:** Variance-calibrated monotone `C7Norm` achieves pointwise `PTFErr < 1/6` across all `16/16` regular rows through Depth 5 (`0.076` at `d = 4`, `0.142` at `d = 5`, `3.15×` SVD compression). On adversarial Layer-2 GHR (`ghr3`, where true output rank is `75.4%`), deterministic KD-tree FMM and exact bilinear trace-moment (`Tr(G_L G_R)`) evaluation directly on the compressed Layer-1 pre-activation `Z = U_L V_Rᵀ` (`ZL1SVD99 = 17.2%–21.5%`) achieves **`CAPP < 1/6` on all `32/32` rows** (`0.00192` at `k₁ = 3n = 42`, `85×` below `1/6`, `3.55×` faster than brute force), with circuit-derived Boolean parity-coset invariance (`spacing 2`) cutting `arb3` error `19.7×` (`0.167 → 0.0085`).
 3. **Front #3 — Superlinear Boolean Circuit Barrier Exact `𝔽₂` and `𝔽₁₀₁` Verifiers (`circuit_*_oracle.rs`):**
    - **Exact `𝔽₂` Idempotence Capacity Law:** `Q_max(n, m) = min(C(n, 2), 2^(m+1) - m - 3)` (`m = 5 → 56 > 45`), explaining `O(log n)` saturation of single-function degree-2 flattenings.
    - **Exact Circuit-Manifold Tangent and Gauge Law (`22/22` exact over `𝔽₁₀₁`):** `dim g_circuit = 4m`, `dim T_C M_{n,m} = min(2^n, 2mn + m² - 2m + n + 1)` (`249 < 256` even at `m = 10 > n = 8`, `219/1024` at `n = 10, m = 8`).

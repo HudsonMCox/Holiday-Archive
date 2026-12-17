@@ -1,0 +1,1012 @@
+{
+  "timestamp": "2026-12-17T12:11:27",
+  "health": {
+    "ok": true,
+    "ultron_vault_loaded": false,
+    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
+    "sentinel_constitution_intact": true,
+    "sentinel_ledger_valid": true,
+    "vault_skills": 0,
+    "vault_signatures": 55,
+    "multiturn_turns": 0,
+    "multiturn_ram_kb": 5.32
+  },
+  "stage2_seed_points": [
+    {
+      "n": 8,
+      "k1_mult": 1,
+      "mode": "ghr3_bias",
+      "mu_true": 0.201172,
+      "true_svd99": 0.6875,
+      "zl1_svd99": 0.5625,
+      "r_eff": 9.0,
+      "m1_capp_err": 0.02884,
+      "m1_ops_vs_2n": 11.0,
+      "m1_ops_vs_brute": 1.375,
+      "m2_capp_err": 0.060364,
+      "m2_ops_vs_2n": 26.25,
+      "m2_ops_vs_brute": 3.28125,
+      "mom2_max_diff": 1.066e-14
+    },
+    {
+      "n": 8,
+      "k1_mult": 2,
+      "mode": "ghr3_bias",
+      "mu_true": 0.384766,
+      "true_svd99": 0.75,
+      "zl1_svd99": 0.59375,
+      "r_eff": 9.5,
+      "m1_capp_err": 0.01833,
+      "m1_ops_vs_2n": 13.5,
+      "m1_ops_vs_brute": 0.84375,
+      "m2_capp_err": 0.013174,
+      "m2_ops_vs_2n": 30.3125,
+      "m2_ops_vs_brute": 1.894531,
+      "mom2_max_diff": 7.105e-15
+    },
+    {
+      "n": 8,
+      "k1_mult": 3,
+      "mode": "ghr3_bias",
+      "mu_true": 0.347656,
+      "true_svd99": 0.75,
+      "zl1_svd99": 0.5625,
+      "r_eff": 9.0,
+      "m1_capp_err": 0.056197,
+      "m1_ops_vs_2n": 15.0,
+      "m1_ops_vs_brute": 0.625,
+      "m2_capp_err": 0.050964,
+      "m2_ops_vs_2n": 26.25,
+      "m2_ops_vs_brute": 1.09375,
+      "mom2_max_diff": 1.776e-14
+    },
+    {
+      "n": 10,
+      "k1_mult": 1,
+      "mode": "ghr3_bias",
+      "mu_true": 0.377441,
+      "true_svd99": 0.75,
+      "zl1_svd99": 0.375,
+      "r_eff": 12.0,
+      "m1_capp_err": 0.013348,
+      "m1_ops_vs_2n": 10.875,
+      "m1_ops_vs_brute": 1.0875,
+      "m2_capp_err": 0.01891,
+      "m2_ops_vs_2n": 23.25,
+      "m2_ops_vs_brute": 2.325,
+      "mom2_max_diff": 7.105e-15
+    },
+    {
+      "n": 10,
+      "k1_mult": 3,
+      "mode": "ghr3_bias",
+      "mu_true": 0.383789,
+      "true_svd99": 0.75,
+      "zl1_svd99": 0.484375,
+      "r_eff": 15.5,
+      "m1_capp_err": 0.012306,
+      "m1_ops_vs_2n": 17.25,
+      "m1_ops_vs_brute": 0.575,
+      "m2_capp_err": 0.010848,
+      "m2_ops_vs_2n": 30.75,
+      "m2_ops_vs_brute": 1.025,
+      "mom2_max_diff": 5.684e-14
+    },
+    {
+      "n": 12,
+      "k1_mult": 1,
+      "mode": "ghr3_bias",
+      "mu_true": 0.408081,
+      "true_svd99": 0.726562,
+      "zl1_svd99": 0.234375,
+      "r_eff": 15.0,
+      "m1_capp_err": 0.020332,
+      "m1_ops_vs_2n": 9.0,
+      "m1_ops_vs_brute": 0.75,
+      "m2_capp_err": 0.022332,
+      "m2_ops_vs_2n": 15.140625,
+      "m2_ops_vs_brute": 1.261719,
+      "mom2_max_diff": 1.421e-14
+    },
+    {
+      "n": 12,
+      "k1_mult": 2,
+      "mode": "ghr3_bias",
+      "mu_true": 0.395752,
+      "true_svd99": 0.734375,
+      "zl1_svd99": 0.367188,
+      "r_eff": 23.5,
+      "m1_capp_err": 0.003878,
+      "m1_ops_vs_2n": 14.75,
+      "m1_ops_vs_brute": 0.614583,
+      "m2_capp_err": 0.003033,
+      "m2_ops_vs_2n": 20.40625,
+      "m2_ops_vs_brute": 0.85026,
+      "mom2_max_diff": 4.263e-14
+    },
+    {
+      "n": 12,
+      "k1_mult": 3,
+      "mode": "ghr3_bias",
+      "mu_true": 0.397583,
+      "true_svd99": 0.734375,
+      "zl1_svd99": 0.34375,
+      "r_eff": 22.0,
+      "m1_capp_err": 0.012309,
+      "m1_ops_vs_2n": 15.5,
+      "m1_ops_vs_brute": 0.430556,
+      "m2_capp_err": 0.010324,
+      "m2_ops_vs_2n": 19.28125,
+      "m2_ops_vs_brute": 0.53559,
+      "mom2_max_diff": 8.527e-14
+    },
+    {
+      "n": 14,
+      "k1_mult": 1,
+      "mode": "ghr3_bias",
+      "mu_true": 0.198242,
+      "true_svd99": 0.722656,
+      "zl1_svd99": 0.171875,
+      "r_eff": 22.0,
+      "m1_capp_err": 0.013487,
+      "m1_ops_vs_2n": 7.96875,
+      "m1_ops_vs_brute": 0.569196,
+      "m2_capp_err": 0.010075,
+      "m2_ops_vs_2n": 9.671875,
+      "m2_ops_vs_brute": 0.690848,
+      "mom2_max_diff": 6.04e-14
+    },
+    {
+      "n": 14,
+      "k1_mult": 3,
+      "mode": "ghr3_bias",
+      "mu_true": 0.199524,
+      "true_svd99": 0.753906,
+      "zl1_svd99": 0.214844,
+      "r_eff": 27.5,
+      "m1_capp_err": 0.001175,
+      "m1_ops_vs_2n": 11.875,
+      "m1_ops_vs_brute": 0.282738,
+      "m2_capp_err": 0.001917,
+      "m2_ops_vs_2n": 11.828125,
+      "m2_ops_vs_brute": 0.281622,
+      "mom2_max_diff": 9.948e-14
+    }
+  ],
+  "stage2_epistemic_loop": [
+    {
+      "round": 1,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 21,
+        "winning_family": "RationalConservation",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 4,
+        "observed_train_mse": 1.65222708e-05,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.306902445,
+        "lean_verified": false,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            14.0,
+            3.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 14,
+        "k1_mult": 3,
+        "mode": "ghr3_bias",
+        "mu_true": 0.198242,
+        "true_svd99": 0.757812,
+        "zl1_svd99": 0.21875,
+        "r_eff": 28.0,
+        "m1_capp_err": 0.003132,
+        "m1_ops_vs_2n": 12.03125,
+        "m1_ops_vs_brute": 0.286458,
+        "m2_capp_err": 0.002752,
+        "m2_ops_vs_2n": 12.0625,
+        "m2_ops_vs_brute": 0.287202,
+        "mom2_max_diff": 6.963e-13
+      }
+    },
+    {
+      "round": 2,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 22,
+        "winning_family": "SmoothMolt",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 1,
+        "observed_train_mse": 4.49463409e-08,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.13480138,
+        "lean_verified": false,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            14.0,
+            3.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 14,
+        "k1_mult": 3,
+        "mode": "ghr3_bias",
+        "mu_true": 0.201447,
+        "true_svd99": 0.753906,
+        "zl1_svd99": 0.210938,
+        "r_eff": 27.0,
+        "m1_capp_err": 0.000748,
+        "m1_ops_vs_2n": 11.71875,
+        "m1_ops_vs_brute": 0.279018,
+        "m2_capp_err": 0.001212,
+        "m2_ops_vs_2n": 11.601562,
+        "m2_ops_vs_brute": 0.276228,
+        "mom2_max_diff": 3.553e-13
+      }
+    },
+    {
+      "round": 3,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 23,
+        "winning_family": "RationalConservation",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 3,
+        "observed_train_mse": 2.64484649e-13,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.112924413,
+        "lean_verified": false,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            10.0,
+            3.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 10,
+        "k1_mult": 3,
+        "mode": "ghr3_bias",
+        "mu_true": 0.38916,
+        "true_svd99": 0.734375,
+        "zl1_svd99": 0.515625,
+        "r_eff": 16.5,
+        "m1_capp_err": 0.008126,
+        "m1_ops_vs_2n": 18.0,
+        "m1_ops_vs_brute": 0.6,
+        "m2_capp_err": 0.002952,
+        "m2_ops_vs_2n": 31.78125,
+        "m2_ops_vs_brute": 1.059375,
+        "mom2_max_diff": 4.263e-14
+      }
+    },
+    {
+      "round": 4,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 24,
+        "winning_family": "RationalConservation",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 3,
+        "observed_train_mse": 7.342897e-14,
+        "peak_uv_t00": 31.6378269,
+        "peak_zamolodchikov_vol": 0.150741582,
+        "lean_verified": false,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            14.0,
+            3.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 14,
+        "k1_mult": 3,
+        "mode": "ghr3_bias",
+        "mu_true": 0.198669,
+        "true_svd99": 0.753906,
+        "zl1_svd99": 0.242188,
+        "r_eff": 31.0,
+        "m1_capp_err": 0.003619,
+        "m1_ops_vs_2n": 12.96875,
+        "m1_ops_vs_brute": 0.30878,
+        "m2_capp_err": 0.012849,
+        "m2_ops_vs_2n": 13.4375,
+        "m2_ops_vs_brute": 0.31994,
+        "mom2_max_diff": 1.563e-13
+      }
+    },
+    {
+      "round": 5,
+      "gojo_response": {
+        "ok": true,
+        "mode": "user_data_2d",
+        "epoch_id": 25,
+        "winning_family": "SmoothMolt",
+        "total_queries": 16,
+        "autonomous_queries": 12,
+        "refutations_triggered": 2,
+        "observed_train_mse": 1.39574946e-07,
+        "peak_uv_t00": 120.0,
+        "peak_zamolodchikov_vol": 0.302465069,
+        "lean_verified": false,
+        "wick_locked_rank": 12,
+        "wick_protected_drift": 0.0,
+        "boundary_readout": {
+          "rg_c_function": [],
+          "maslov_hbar_ir": 1.0,
+          "gauge_curvature_f": 0.0,
+          "zamolodchikov_anisotropy": 1.0,
+          "proved_diamond_rank": 8,
+          "ghost_free_cert": true,
+          "sheaf_h1_brains": 0.0,
+          "ontology_class_code": 0,
+          "active_next_query": [
+            14.0,
+            3.0
+          ],
+          "society_mode": false
+        }
+      },
+      "oracle_eval": {
+        "n": 14,
+        "k1_mult": 3,
+        "mode": "ghr3_bias",
+        "mu_true": 0.200165,
+        "true_svd99": 0.753906,
+        "zl1_svd99": 0.234375,
+        "r_eff": 30.0,
+        "m1_capp_err": 0.002852,
+        "m1_ops_vs_2n": 12.65625,
+        "m1_ops_vs_brute": 0.301339,
+        "m2_capp_err": 0.002028,
+        "m2_ops_vs_2n": 12.960938,
+        "m2_ops_vs_brute": 0.308594,
+        "mom2_max_diff": 3.979e-13
+      }
+    }
+  ],
+  "stage3_research": {
+    "zl1_pts": [
+      [
+        0.0,
+        0.52083
+      ],
+      [
+        0.25,
+        0.41667
+      ],
+      [
+        0.5,
+        0.25
+      ],
+      [
+        0.75,
+        0.17188
+      ],
+      [
+        1.0,
+        0.54167
+      ],
+      [
+        1.25,
+        0.45833
+      ],
+      [
+        1.5,
+        0.33333
+      ],
+      [
+        1.75,
+        0.21875
+      ],
+      [
+        2.0,
+        0.54167
+      ],
+      [
+        2.25,
+        0.48958
+      ],
+      [
+        2.5,
+        0.375
+      ],
+      [
+        2.75,
+        0.21484
+      ]
+    ],
+    "zl1_compression": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.2148,
+        "eigenvalues": [
+          0.0,
+          0.2148,
+          0.2148,
+          4.866804
+        ],
+        "e0_error": 3.448213e-16,
+        "gap_error": 1.804112e-15,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 12.76194,
+        "max_energy_drift": 18.7342,
+        "smallest_singular_value": 0.390934,
+        "symbolic_lagrangian": "L(q, q_dot) = -23.16413064*q +7.08288021*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = +23.16413064*q -7.08288021*q^2 +0.50000000*q_dot^2"
+      }
+    },
+    "ops_pts": [
+      [
+        0.0,
+        2.71875
+      ],
+      [
+        0.25,
+        2.87292
+      ],
+      [
+        0.5,
+        1.30469
+      ],
+      [
+        0.75,
+        0.69364
+      ],
+      [
+        1.0,
+        1.5
+      ],
+      [
+        1.25,
+        1.49896
+      ],
+      [
+        1.5,
+        0.78863
+      ],
+      [
+        1.75,
+        0.4322
+      ],
+      [
+        2.0,
+        1.0
+      ],
+      [
+        2.25,
+        1.03056
+      ],
+      [
+        2.5,
+        0.57668
+      ],
+      [
+        2.75,
+        0.28125
+      ]
+    ],
+    "m2_speedup": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.2813,
+        "eigenvalues": [
+          0.0,
+          0.2813,
+          0.2813,
+          4.866804
+        ],
+        "e0_error": 6.893191e-18,
+        "gap_error": 3.219647e-15,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 5.615656,
+        "max_energy_drift": 6.193804,
+        "smallest_singular_value": 0.3765877,
+        "symbolic_lagrangian": "L(q, q_dot) = -10.87289164*q +3.08904471*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = +10.87289164*q -3.08904471*q^2 +0.50000000*q_dot^2"
+      }
+    }
+  },
+  "stage4_proving": {
+    "gram_bilinear_capp_6x6": [
+      [
+        2.3419,
+        0.091,
+        0.0967,
+        5.7511,
+        12.0134,
+        1.2551
+      ],
+      [
+        0.091,
+        0.2555,
+        0.0063,
+        0.2447,
+        0.5276,
+        0.0554
+      ],
+      [
+        0.0967,
+        0.0063,
+        0.2573,
+        0.2596,
+        0.561,
+        0.0591
+      ],
+      [
+        5.7511,
+        0.2447,
+        0.2596,
+        16.2202,
+        32.7829,
+        3.5636
+      ],
+      [
+        12.0134,
+        0.5276,
+        0.561,
+        32.7829,
+        70.3184,
+        6.9641
+      ],
+      [
+        1.2551,
+        0.0554,
+        0.0591,
+        3.5636,
+        6.9641,
+        1.132
+      ]
+    ],
+    "gram_scaling_k1_3n_6x6": [
+      [
+        2.1692,
+        0.0893,
+        0.0875,
+        3.3526,
+        6.2383,
+        1.56
+      ],
+      [
+        0.0893,
+        0.2556,
+        0.0053,
+        0.1659,
+        0.3069,
+        0.0682
+      ],
+      [
+        0.0875,
+        0.0053,
+        0.2553,
+        0.1677,
+        0.317,
+        0.0644
+      ],
+      [
+        3.3526,
+        0.1659,
+        0.1677,
+        6.9257,
+        12.8137,
+        2.7293
+      ],
+      [
+        6.2383,
+        0.3069,
+        0.317,
+        12.8137,
+        25.858,
+        4.9134
+      ],
+      [
+        1.56,
+        0.0682,
+        0.0644,
+        2.7293,
+        4.9134,
+        1.6792
+      ]
+    ],
+    "sos_bilinear_capp": {
+      "ok": true,
+      "mode": "direct_ast_bridge_v17_sos",
+      "verified": true,
+      "is_psd": true,
+      "dim": 6,
+      "scale_m": 9298254804128879883876374286648,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0,
+      "verifier_note": "lean4_kernel_and_axioms_verified",
+      "v13_atlas_consolidations": 57
+    },
+    "sos_scaling_k1_3n": {
+      "ok": true,
+      "mode": "direct_ast_bridge_v17_sos",
+      "verified": true,
+      "is_psd": true,
+      "dim": 6,
+      "scale_m": 35794038963325936471688400,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0,
+      "verifier_note": "lean4_kernel_and_axioms_verified",
+      "v13_atlas_consolidations": 58
+    },
+    "theorems": {
+      "r9_01_bilinear_trace_moment_2x2_identity": {
+        "conjecture": "theorem r9_bilinear_trace_moment_2x2_identity (u11 u12 u21 u22 v11 v12 v21 v22 : \u211d) : (u11 * v11 + u12 * v12) ^ 2 + (u11 * v21 + u12 * v22) ^ 2 + (u21 * v11 + u22 * v12) ^ 2 + (u21 * v21 + u22 * v22) ^ 2 = (u11 ^ 2 + u21 ^ 2) * (v11 ^ 2 + v21 ^ 2) + 2 * (u11 * u12 + u21 * u22) * (v11 * v12 + v21 * v22) + (u12 ^ 2 + u22 ^ 2) * (v12 ^ 2 + v22 ^ 2)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 47,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_02_bilinear_mean_factorization_identity": {
+        "conjecture": "theorem r9_bilinear_mean_factorization_identity (u1 u2 v1 v2 : \u211d) : u1 * v1 + u1 * v2 + u2 * v1 + u2 * v2 = (u1 + u2) * (v1 + v2)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 48,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_03_subexponential_fmm_work_superiority": {
+        "conjecture": "theorem r9_subexponential_fmm_work_superiority (M r N : \u2115) (hN : 0 < N) (hsub : M * r < N) : M * r * N < N * N",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 31,
+          "v13_atlas_consolidations": 49,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_04_bilinear_moment_ops_subexponential": {
+        "conjecture": "theorem r9_bilinear_moment_ops_subexponential (r N : \u2115) (hN : 0 < N) (hsub : 2 * r * r < N) : 2 * r * r * N < N * N",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 50,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_05_fourier_integral_capp_error_decomposition": {
+        "conjecture": "theorem r9_fourier_integral_capp_error_decomposition (capp_err err_ln err_fmm err_trunc b1 b2 b3 : \u211d) (htri : capp_err \u2264 err_ln + err_fmm + err_trunc) (h1 : err_ln \u2264 b1) (h2 : err_fmm \u2264 b2) (h3 : err_trunc \u2264 b3) (hw : 6 * b1 + 6 * b2 + 6 * b3 < 1) : 6 * capp_err < 1",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 48,
+          "v13_atlas_consolidations": 51,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_06_boolean_parity_coset_invariance": {
+        "conjecture": "theorem r9_boolean_parity_coset_invariance (c1 c2 c3 b1 b2 b3 : \u2124) : (c1 * (2 * b1 - 1) + c2 * (2 * b2 - 1) + c3 * (2 * b3 - 1)) - (c1 + c2 + c3) = 2 * (c1 * b1 + c2 * b2 + c3 * b3 - c1 - c2 - c3)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 52,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_07_biased_threshold_capp_soundness": {
+        "conjecture": "theorem r9_biased_threshold_capp_soundness (mu_true mu_hat : \u211d) (hbias : 6 * mu_true < 2) (herr : 6 * (mu_hat - mu_true) < 1) : 2 * mu_hat < 1",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 31,
+          "v13_atlas_consolidations": 53,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 5 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_08_williams_nexp_not_in_tc0_3_bilinear_bridge": {
+        "conjecture": "theorem r9_williams_nexp_not_in_tc0_3_bilinear_bridge (tc0_3_size bilin_time : \u2115 \u2192 \u2115) (hdiag : \u2200 n : \u2115, 2 ^ n \u2264 bilin_time n * tc0_3_size n) (hsave : \u2200 k c : \u2115, \u2203 n : \u2115, bilin_time n * (c * (n ^ k + 1)) < 2 ^ n) : \u00ac \u2203 k c : \u2115, \u2200 n : \u2115, tc0_3_size n \u2264 c * (n ^ k + 1)",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 54,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_09_finset_bilinear_rank_budget_induction": {
+        "conjecture": "theorem r9_finset_bilinear_rank_budget_induction (k L : \u2115) : (\u2211 _j \u2208 Finset.range k, 2 * L) = 2 * k * L",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 55,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      },
+      "r9_10_false_bilinear_rank_quad_collapse_refutation": {
+        "conjecture": "theorem r9_false_bilinear_rank_quad_collapse_refutation (r k : \u211d) : r ^ 2 + k ^ 2 \u2264 r + k",
+        "response": {
+          "ok": true,
+          "mode": "ultron_zero_llm_prover",
+          "verified": true,
+          "repair_rounds": 1,
+          "v13_atlas_consolidations": 56,
+          "ast_bridge_mode": "not_requested_no_gram_supplied",
+          "ast_bridge_psd": false,
+          "ast_bridge_sos_terms": 0,
+          "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+          "core_steps_trained": 1294152
+        }
+      }
+    },
+    "verified_count": 10,
+    "total_count": 10,
+    "gram_bilinear_capp_6x6_flat": [
+      259,
+      9,
+      10,
+      575,
+      1201,
+      126,
+      9,
+      51,
+      1,
+      24,
+      53,
+      6,
+      10,
+      1,
+      51,
+      26,
+      56,
+      6,
+      575,
+      24,
+      26,
+      1647,
+      3278,
+      356,
+      1201,
+      53,
+      56,
+      3278,
+      7057,
+      696,
+      126,
+      6,
+      6,
+      356,
+      696,
+      138
+    ],
+    "gram_scaling_k1_3n_6x6_flat": [
+      242,
+      9,
+      9,
+      335,
+      624,
+      156,
+      9,
+      51,
+      1,
+      17,
+      31,
+      7,
+      9,
+      1,
+      51,
+      17,
+      32,
+      6,
+      335,
+      17,
+      17,
+      718,
+      1281,
+      273,
+      624,
+      31,
+      32,
+      1281,
+      2611,
+      491,
+      156,
+      7,
+      6,
+      273,
+      491,
+      193
+    ]
+  },
+  "elapsed_sec": 161.17
+}
