@@ -1,0 +1,19 @@
+name = "microlocal_tomography_and_geometric_pdes"
+version = "1.0.0"
+keywords = ["math", "microlocal-analysis", "tomography", "symplectic", "lean4"]
+defaultTargets = ["MicrolocalGeometricPDEs"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MicrolocalGeometricPDEs"
+srcDir = "lean"

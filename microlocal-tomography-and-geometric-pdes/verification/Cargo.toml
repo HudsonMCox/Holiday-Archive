@@ -1,0 +1,6 @@
+[package]
+name = "microlocal_geometric_pdes_verifiers"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
