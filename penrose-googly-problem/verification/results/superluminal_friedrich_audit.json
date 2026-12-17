@@ -1,0 +1,9 @@
+{
+  "round": 7, "iteration": 4,
+  "method": "richardson5_dual_f5_degw12_superluminal_cone_friedrich",
+  "ncheb": 17, "l0": 1.15, "v_shrink": 1.07, "deg_w": 12, "ntau": 49,
+  "campaigns": [
+    {"label": "r7_iter4_rich5_amp_2e-4", "amp": 2.000e-4, "mom": 0.000e0, "ham": 2.830e-15, "eik": 7.105e-15, "w_scri": 8.266e-11, "max_all_ric_phys": 6.100e-15, "max_near_ric": 6.100e-15, "max_tl_ric": 3.828e-16, "max_null_ric": 3.974e-15, "max_rand_ric": 5.584e-15, "d_null_min": 7.684e-4, "d_null_max": 8.027e-4, "smin": 1.119e-11, "all4": true, "d_psi": 9.910e-11, "pont": 9.218e-11, "pet": 5.068e-1, "all_lor": true},
+    {"label": "r7_iter4_rich5_amp_4e-4", "amp": 4.000e-4, "mom": 0.000e0, "ham": 4.529e-14, "eik": 7.105e-15, "w_scri": 3.307e-10, "max_all_ric_phys": 2.006e-14, "max_near_ric": 2.006e-14, "max_tl_ric": 1.148e-15, "max_null_ric": 5.984e-15, "max_rand_ric": 8.134e-15, "d_null_min": 1.537e-3, "d_null_max": 1.605e-3, "smin": 4.478e-11, "all4": true, "d_psi": 3.964e-10, "pont": 3.687e-10, "pet": 5.068e-1, "all_lor": true}
+  ]
+}

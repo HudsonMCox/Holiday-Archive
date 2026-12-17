@@ -1,0 +1,7 @@
+[package]
+name = "penrose_googly_verifiers"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency Pure-Rust 3rd-order Jet AD verifiers for Penrose's Googly Problem"
+
+[dependencies]

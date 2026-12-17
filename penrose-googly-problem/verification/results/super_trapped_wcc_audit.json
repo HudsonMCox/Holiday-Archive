@@ -1,0 +1,30 @@
+{
+  "giant_leap": 2,
+  "jet3_self_test": "PASSED",
+  "part_a_raychaudhuri_trapped": [
+    {"label": "sub_trapped_adaptive_q2", "delta": 0.350, "amp": 3.000, "shear_energy": 1.181250, "weyl_peak": 26.928, "trapped": false, "u_trap": -1.000000, "theta_at_delta": 0.514957, "u_blowup_bound": -1.000000},
+    {"label": "super_trapped_adaptive_q3", "delta": 0.350, "amp": 5.500, "shear_energy": 3.970312, "weyl_peak": 49.368, "trapped": true, "u_trap": 0.168618, "theta_at_delta": -2.511831, "u_blowup_bound": 1.146232},
+    {"label": "super_trapped_adaptive_q1", "delta": 0.350, "amp": 9.000, "shear_energy": 10.631250, "weyl_peak": 80.784, "trapped": true, "u_trap": 0.126386, "theta_at_delta": -22.916499, "u_blowup_bound": 0.437273},
+    {"label": "super_trapped_sharp", "delta": 0.150, "amp": 9.000, "shear_energy": 4.556250, "weyl_peak": 188.496, "trapped": true, "u_trap": 0.070394, "theta_at_delta": -2.849325, "u_blowup_bound": 0.851921},
+    {"label": "super_trapped_extreme", "delta": 0.050, "amp": 12.000, "shear_energy": 2.700000, "weyl_peak": 753.982, "trapped": true, "u_trap": 0.029485, "theta_at_delta": -0.741015, "u_blowup_bound": 2.748999}
+  ],
+  "part_b_kerr_schild_wcc": {
+    "mass": 1.2, "spin_a": 0.65, "r_plus": 2.20871205, "r_minus": 0.19128795,
+    "max_ric_all": 2.043e-14, "max_ric_ext": 5.412e-16, "max_bianchi_all": 2.132e-13,
+    "horizon_theta_plus": -2.313e-16, "interior_all_trapped": true, "excision_purely_ingoing": true,
+    "exterior_all_untrapped": true, "all_lor": true,
+    "probes": [
+    {"zone": "interior_trapped", "r": 0.700000, "ricci_inf": 2.043e-14, "bianchi_inf": 2.132e-13, "theta_plus": -2.004674e0, "theta_minus": -2.383407e0, "c_out": -0.282140, "c_in": -1.199737, "kretschmann_abs": 2.765e2, "psi_sd": 3.893e1, "psi_asd": 3.893e1, "lorentzian": true},
+    {"zone": "interior_trapped", "r": 1.200000, "ricci_inf": 8.660e-15, "bianchi_inf": 1.910e-14, "theta_plus": -8.528332e-1, "theta_minus": -1.561083e0, "c_out": -0.210694, "c_in": -1.093242, "kretschmann_abs": 8.407e-1, "psi_sd": 5.938e0, "psi_asd": 5.938e0, "lorentzian": true},
+    {"zone": "interior_trapped", "r": 1.800000, "ricci_inf": 2.359e-15, "bianchi_inf": 3.081e-15, "theta_plus": -1.936480e-1, "theta_minus": -1.078686e0, "c_out": -0.082069, "c_in": -1.046252, "kretschmann_abs": 9.572e-1, "psi_sd": 1.430e0, "psi_asd": 1.430e0, "lorentzian": true},
+    {"zone": "excision_surface", "r": 2.000000, "ricci_inf": 1.332e-15, "bianchi_inf": 1.499e-15, "theta_plus": -8.332999e-2, "theta_minus": -9.762302e-1, "c_out": -0.040871, "c_in": -1.038096, "kretschmann_abs": 6.017e-1, "psi_sd": 9.952e-1, "psi_asd": 9.952e-1, "lorentzian": true},
+    {"zone": "event_horizon_r+", "r": 2.208712, "ricci_inf": 1.166e-15, "bianchi_inf": 3.886e-15, "theta_plus": -2.312965e-16, "theta_minus": -8.877811e-1, "c_out": -0.000000, "c_in": -1.031635, "kretschmann_abs": 3.736e-1, "psi_sd": 7.098e-1, "psi_asd": 7.098e-1, "lorentzian": true},
+    {"zone": "exterior_DOC", "r": 2.500000, "ricci_inf": 5.412e-16, "bianchi_inf": 1.082e-15, "theta_plus": 7.939227e-2, "theta_minus": -7.877248e-1, "c_out": 0.053136, "c_in": -1.025001, "kretschmann_abs": 1.987e-1, "psi_sd": 4.680e-1, "psi_asd": 4.680e-1, "lorentzian": true},
+    {"zone": "exterior_DOC", "r": 5.000000, "ricci_inf": 1.249e-16, "bianchi_inf": 9.888e-17, "theta_plus": 2.103713e-1, "theta_minus": -3.984477e-1, "c_out": 0.359500, "c_in": -1.006446, "kretschmann_abs": 4.070e-3, "psi_sd": 5.025e-2, "psi_asd": 5.025e-2, "lorentzian": true},
+    {"zone": "exterior_DOC", "r": 20.000000, "ricci_inf": 5.150e-19, "bianchi_inf": 2.812e-19, "theta_plus": 8.799124e-2, "theta_minus": -9.997566e-2, "c_out": 0.786167, "c_in": -1.000406, "kretschmann_abs": 1.074e-6, "psi_sd": 7.381e-4, "psi_asd": 7.381e-4, "lorentzian": true},
+    {"zone": "exterior_DOC", "r": 100.000000, "ricci_inf": 2.409e-21, "bianchi_inf": 2.118e-22, "theta_plus": 1.951983e-2, "theta_minus": -1.999981e-2, "c_out": 0.953142, "c_in": -1.000016, "kretschmann_abs": 6.911e-11, "psi_sd": 5.880e-6, "psi_asd": 5.880e-6, "lorentzian": true},
+    {"zone": "exterior_DOC", "r": 1000.000000, "ricci_inf": 5.790e-24, "bianchi_inf": 1.454e-26, "theta_plus": 1.995200e-3, "theta_minus": -2.000000e-3, "c_out": 0.995212, "c_in": -1.000000, "kretschmann_abs": 6.912e-17, "psi_sd": 5.879e-9, "psi_asd": 5.879e-9, "lorentzian": true},
+    {"zone": "exterior_Scri+", "r": 10000.000000, "ricci_inf": 1.818e-27, "bianchi_inf": 7.889e-31, "theta_plus": 1.999520e-4, "theta_minus": -2.000000e-4, "c_out": 0.999520, "c_in": -1.000000, "kretschmann_abs": 6.912e-23, "psi_sd": 5.879e-12, "psi_asd": 5.879e-12, "lorentzian": true}
+    ]
+  }
+}

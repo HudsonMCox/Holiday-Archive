@@ -1,0 +1,55 @@
+{
+"agent": "BM",
+"runtime_ms": 15.383,
+"giant_leap_1_classical_nogo": {
+"eguchi_hanson_heavenly_residual": 1.030349811275e-15,
+"ricci_norm": 1.691852603390e-15,
+"grad_ricci_norm": 7.137133672253e-15,
+"curved_sd_weyl_norm": 1.225810092745e0,
+"forced_zero_asd_weyl_norm": 2.793594996642e-16
+},
+"giant_leap_2_penrose_1976_reduction": {
+"ricci_norm": 6.938893903907e-18,
+"grad_ricci_norm": 2.288783399261e-16,
+"div_weyl_norm": 1.688305753616e-16,
+"psi_sd_norm": 1.152996097131e0,
+"psi_asd_norm": 2.453610174905e-17
+},
+"giant_leap_2_real_lorentzian_single_pt": {
+"hbar": 0.25,
+"assoc_defect_preadaptive_h2": 3.487556156267e-2,
+"assoc_defect_adaptive_exact": 1.548125672385e-16,
+"heisenberg_bracket_err": 0.000000000000e0,
+"moyal_plebanski_residual": 0.000000000000e0,
+"weyl_extract_err_preadaptive": 9.758459871440e-1,
+"weyl_extract_err_adaptive": 3.662120755358e-14,
+"ricci_norm": 2.775557561563e-17,
+"grad_ricci_norm": 2.223154016863e-16,
+"div_weyl_norm": 2.498062038134e-16,
+"im_metric_norm": 1.110223024625e-16,
+"psi_sd_norm": 1.152996097131e0,
+"psi_asd_norm": 1.152996097131e0,
+"petrov_sd_disc": 5.861460473812e0,
+"petrov_asd_disc": 5.861460473812e0,
+"killing_smin": 1.267710324805e-1,
+"killing_smax": 1.268343386492e1
+},
+"giant_leap_2_hbar_sweep": [{"hbar":0.0500,"assoc_preadaptive":2.779166196199e-4,"assoc_adaptive":1.161487253542e-16,"weyl_preadaptive":9.750013541657e-1,"weyl_adaptive":8.881784543946e-13,"moyal_plebanski_res":0.000000000000e0,"ricci_norm":1.387778780781e-17},{"hbar":0.1500,"assoc_preadaptive":7.516356440434e-3,"assoc_adaptive":2.291513551703e-16,"weyl_preadaptive":9.751096813308e-1,"weyl_adaptive":4.934374513673e-14,"moyal_plebanski_res":0.000000000000e0,"ricci_norm":2.775557561563e-17},{"hbar":0.2500,"assoc_preadaptive":3.487556156267e-2,"assoc_adaptive":1.548125672385e-16,"weyl_preadaptive":9.758459871440e-1,"weyl_adaptive":3.662120755358e-14,"moyal_plebanski_res":0.000000000000e0,"ricci_norm":2.775557561563e-17},{"hbar":0.4500,"assoc_preadaptive":2.046331421076e-1,"assoc_adaptive":2.403765953606e-16,"weyl_preadaptive":9.838445713755e-1,"weyl_adaptive":1.096572771131e-14,"moyal_plebanski_res":0.000000000000e0,"ricci_norm":1.387778780781e-17},{"hbar":0.6000,"assoc_preadaptive":4.879410268834e-1,"assoc_adaptive":3.604388989693e-16,"weyl_preadaptive":1.002686890310e0,"weyl_adaptive":3.091936119011e-15,"moyal_plebanski_res":0.000000000000e0,"ricci_norm":2.775557561563e-17}],
+"giant_leap_3_derived_ainfinity": {
+"dga_assoc_1000_triples_err": 0.000000000000e0,
+"stasheff_n1_dsq_err": 0.000000000000e0,
+"stasheff_n2_leibniz_err": 0.000000000000e0,
+"nontrivial_m3_massey_norm": 1.885618083164e0,
+"stasheff_n3_homotopy_assoc_err": 0.000000000000e0,
+"stasheff_n4_pentagon_err": 0.000000000000e0,
+"kodaira_m3_classical_obs": 1.000000000000e0,
+"kodaira_m4_classical_obs": 1.414213562373e0,
+"kodaira_m3_preadaptive_blowup": 1.000000000000e12,
+"kodaira_m3_adaptive_ainf_res": 1.110223024625e-16,
+"kodaira_m4_adaptive_ainf_res": 1.570092458684e-16,
+"phase_grid_converged": 289,
+"phase_grid_total": 289,
+"phase_grid_max_res": 4.440892098501e-15,
+"code12_6_3_witness_0x84c5090616da6070_min_dist": 3
+}
+}

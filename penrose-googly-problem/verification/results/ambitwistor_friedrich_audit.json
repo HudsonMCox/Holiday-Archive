@@ -1,0 +1,8 @@
+{
+  "round": 8, "method": "end_to_end_ambitwistor_penrose_contour_superluminal_friedrich_sparling_ward_inverse",
+  "amp": 1.600e-4, "ncheb": 17, "deg_w": 12, "ntau": 49,
+  "init_constraints": {"mom": 6.099e-20, "ham": 1.463e-14, "eik": 7.105e-15, "im_glued": 0.000e0, "w_bondi": 1.764e-10},
+  "final_4d_constraints": {"h_fr": 1.066e-14, "e_fr": 1.110e-16, "h_harm": 1.157e-16},
+  "jet3_audit_20pt": {"max_all_ric_phys": 9.549e-15, "max_near_ric": 9.549e-15, "max_tl_ric": 3.396e-16, "max_null_ric": 3.400e-15, "max_rand_ric": 6.700e-15, "d_null_min": 2.385e-3, "d_null_max": 2.458e-3, "smin": 2.155e-11, "all4": true, "d_psi": 2.155e-10, "pont": 1.287e-10, "pet": 2.862e-2, "all_lor": true},
+  "twistor_roundtrip": {"init_rt_err_sd": 1.247e-18, "init_rt_err_asd": 1.247e-18, "init_su22_reality_err": 0.000e0, "scri_weyl_norm": 2.543e-3, "scri_f_sd_norm": 1.478e-3, "scri_fit_res_sd": 2.379e-4, "scri_fit_res_asd": 2.379e-4, "scri_su22_reality_err": 0.000e0, "nl_bondi_ratio_amp_vs_half": 4.000000}
+}
