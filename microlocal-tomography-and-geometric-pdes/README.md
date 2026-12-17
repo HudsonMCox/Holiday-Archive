@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 58 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 60 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 29 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 30 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -77,6 +77,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── FrenetSerretCurvatureStandalone.lean
 │   │   ├── HodgeStarDeRhamPoincareMathlib.lean
 │   │   ├── HodgeStarDeRhamPoincareStandalone.lean
+│   │   ├── GaussCodazziTheoremaEgregiumMathlib.lean
+│   │   ├── GaussCodazziTheoremaEgregiumStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -111,6 +113,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── sturm_liouville_eigen_verifier.rs
 │   │       ├── frenet_serret_curvature_verifier.rs
 │   │       ├── hodge_star_derham_poincare_verifier.rs
+│   │       ├── gauss_codazzi_egregium_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -141,6 +144,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── sturm_liouville_eigen_audit.json
 │   │       ├── frenet_serret_curvature_audit.json
 │   │       ├── hodge_star_derham_poincare_audit.json
+│   │       ├── gauss_codazzi_egregium_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -171,11 +175,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── STURM_LIOUVILLE_EIGEN_SPEC.md
 │   ├── FRENET_SERRET_CURVATURE_SPEC.md
 │   ├── HODGE_STAR_DERHAM_POINCARE_SPEC.md
+│   ├── GAUSS_CODAZZI_EGREGIUM_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (472 Mathlib4 + 641 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (487 Mathlib4 + 662 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -208,6 +213,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`SturmLiouvilleEigenMathlib.lean`](lean/MicrolocalGeometricPDEs/SturmLiouvilleEigenMathlib.lean) + [`SturmLiouvilleEigenStandalone.lean`](lean/MicrolocalGeometricPDEs/SturmLiouvilleEigenStandalone.lean) | 16 Mathlib4 / 21 Standalone | Sturm–Liouville self-adjoint $L^2$ orthogonality (`4.885e-15`), potential monotonicity (`0/24` viol, `min_shift = 5.2279`) & Sturm oscillation theorem (`0/8` viol, exact $k-1$ zeros), honest non-self-adjoint convection $-u'' + 8 u'$ wall (eigenfunction overlap cosine `0.8597`, `>1.7e14x` above orth err), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FrenetSerretCurvatureMathlib.lean`](lean/MicrolocalGeometricPDEs/FrenetSerretCurvatureMathlib.lean) + [`FrenetSerretCurvatureStandalone.lean`](lean/MicrolocalGeometricPDEs/FrenetSerretCurvatureStandalone.lean) | 13 Mathlib4 / 21 Standalone | 3D Frenet–Serret moving frame $(T, N, B)$ on 3-4-5 helix ($\kappa = 0.12, \tau = 0.16$, `frame_err = 1.11e-16`, `det_err = 2.22e-16`, `fs_err = 2.78e-17`), honest semicubical cusp singularity wall ($\gamma'(0) = 0$, curvature explodes `1,033.94x` to `7,500.00`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HodgeStarDeRhamPoincareMathlib.lean`](lean/MicrolocalGeometricPDEs/HodgeStarDeRhamPoincareMathlib.lean) + [`HodgeStarDeRhamPoincareStandalone.lean`](lean/MicrolocalGeometricPDEs/HodgeStarDeRhamPoincareStandalone.lean) | 15 Mathlib4 / 21 Standalone | Hodge star sign involution $\star^2 = (-1)^{k(n-k)}$ & exact `i64` simplicial homology on $S^3 = \partial \Delta^4$ (exact $\partial_k \partial_{k+1} = 0$, Betti `[1, 0, 0, 1]`, Poincaré duality & $\chi = 0$), honest non-closed 3-ball $B^3 = \Delta^3$ boundary wall (Betti `[1, 0, 0, 0]`, $\beta_0 - \beta_3 = 1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GaussCodazziTheoremaEgregiumMathlib.lean`](lean/MicrolocalGeometricPDEs/GaussCodazziTheoremaEgregiumMathlib.lean) + [`GaussCodazziTheoremaEgregiumStandalone.lean`](lean/MicrolocalGeometricPDEs/GaussCodazziTheoremaEgregiumStandalone.lean) | 15 Mathlib4 / 21 Standalone | Gauss Theorema Egregium on Catenoid–Helicoid isometric bending (First Fundamental Form err `8.882e-16`, intrinsic $K = -1/\cosh^4 u$ err `1.110e-16`, minimal $H = 0$ err `5.622e-17` despite $\sqrt{3}$ extrinsic SFF difference), honest $S^2$ vs $\mathbb{R}^2$ cartographic no-isometry (`gap = 1.0`) & Mercator $60^\circ$ (`4.0x` area) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -250,6 +256,7 @@ lean lean/MicrolocalGeometricPDEs/BesselZerosDrumsStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SturmLiouvilleEigenStandalone.lean
 lean lean/MicrolocalGeometricPDEs/FrenetSerretCurvatureStandalone.lean
 lean lean/MicrolocalGeometricPDEs/HodgeStarDeRhamPoincareStandalone.lean
+lean lean/MicrolocalGeometricPDEs/GaussCodazziTheoremaEgregiumStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
