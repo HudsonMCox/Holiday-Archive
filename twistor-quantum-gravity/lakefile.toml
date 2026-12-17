@@ -1,0 +1,12 @@
+name = "twistor_quantum_gravity"
+version = "1.0.0"
+keywords = ["math", "quantum-gravity", "twistor-theory", "asymptotic-safety"]
+defaultTargets = ["TwistorQuantumGravity"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "TwistorQuantumGravity"
+srcDir = "lean"

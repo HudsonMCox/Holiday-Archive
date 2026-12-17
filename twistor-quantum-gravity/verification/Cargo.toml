@@ -1,0 +1,7 @@
+[package]
+name = "twistor_quantum_gravity_verifiers"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency Pure-Rust verifiers for Twistor Quantum Gravity Pillars 1-4"
+
+[dependencies]

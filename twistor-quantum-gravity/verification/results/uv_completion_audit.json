@@ -1,0 +1,105 @@
+{
+  "code12_6_3_embedded_code": {
+    "realm": "coding_theory",
+    "canonical_hash": "0xb7ede5e8b815b887",
+    "params": [12, 6, 3],
+    "parity_rows": [21, 31, 61, 25, 35, 18],
+    "verified_min_distance": 3,
+    "spectral_weights": [0.14814815, 0.22222222, 0.22222222, 0.14814815, 0.14814815, 0.11111111]
+  },
+  "pillar1_three_way_benchmark": {
+    "a1_perturbative_gr_eft": {
+      "uv_tail_L10": 1.090698e-4,
+      "uv_tail_L100": 1.091297e-2,
+      "uv_tail_L1000": 1.091303e0,
+      "total_2loop_L1000": 1.455040e0,
+      "cauchy_poles_in_disk_R2": 1.000000,
+      "residue_graviton_z0": 1.00000000,
+      "residue_ghost_zm1": -0.00000000,
+      "lorentzian_timelike_form_z_minus25": 1.000000e0,
+      "goroff_sagnotti_c3_counterterm": 2.910143e-6
+    },
+    "a2_stelle_ghost_gravity": {
+      "uv_tail_L10": 1.004077e-9,
+      "uv_tail_L100": 1.090377e-13,
+      "uv_tail_L1000": 1.091293e-17,
+      "total_2loop_L1000": 6.196938e-7,
+      "cauchy_poles_in_disk_R2": 2.000000,
+      "residue_graviton_z0": 1.00000000,
+      "residue_ghost_zm1": -1.00000000,
+      "lorentzian_timelike_form_z_minus25": 4.166667e-2,
+      "goroff_sagnotti_c3_counterterm": 0.000000e0
+    },
+    "b_pre_adaptive_gaussian_uv": {
+      "uv_tail_L10": 1.295468e-39,
+      "uv_tail_L100": 0.000000e0,
+      "uv_tail_L1000": 0.000000e0,
+      "total_2loop_L1000": 3.845000e-7,
+      "cauchy_poles_in_disk_R2": 1.000000,
+      "residue_graviton_z0": 1.00000000,
+      "residue_ghost_zm1": 0.00000000,
+      "lorentzian_timelike_form_z_minus25": 7.200490e10,
+      "goroff_sagnotti_c3_counterterm": 5.238258e-7
+    },
+    "c_adaptive_twistor_code12_6_3_uv": {
+      "uv_tail_L10": 1.394845e-31,
+      "uv_tail_L100": 8.810722e-64,
+      "uv_tail_L1000": 5.559252e-96,
+      "total_2loop_L1000": 3.644803e-7,
+      "cauchy_poles_in_disk_R2": 1.000000,
+      "residue_graviton_z0": 1.00000000,
+      "residue_ghost_zm1": 0.00000000,
+      "lorentzian_timelike_form_z_minus25": 3.953825e-9,
+      "goroff_sagnotti_c3_counterterm": 0.000000e0
+    }
+  },
+  "pillar2_wetterich_frg_fixed_point": {
+    "g_star": 0.707320880987,
+    "lambda_star": 0.193200507151,
+    "c3_star_with_lw_ward": -0.000000000000e0,
+    "c3_star_without_lw_ward": -4.481862618525e-8,
+    "beta_residual_norm": 1.110223e-16,
+    "eta_N_star": -2.000000000000,
+    "regular_denom_1_minus_gB2": 0.853889707041,
+    "theta_12_re": 1.47530243,
+    "theta_12_im": 3.04320585,
+    "theta_C3_goroff_sagnotti": -22.97763042,
+    "uv_critical_surface_dim": 2,
+    "rg_flow_ir_to_uv_t12": {
+      "frg_g_at_t12": 0.7073206993,
+      "frg_lambda_at_t12": 0.1932005094,
+      "perturbative_gr_landau_g_at_t12": 5.297824e8,
+      "c3_ir_attracted_from_0p05": 1.254876e-12
+    }
+  },
+  "pillar3_efthedron_and_resurgence": {
+    "adaptive_6x6_hankel_strictly_psd": true,
+    "adaptive_6x6_hankel_min_cholesky_pivot": 1.41365929e-12,
+    "adaptive_hankel_moments_0_to_10": [1.924538e-1, 9.657418e-2, 5.209187e-2, 2.972946e-2, 1.769953e-2, 1.086851e-2, 6.825055e-3, 4.355786e-3, 2.812583e-3, 1.831588e-3, 1.200140e-3],
+    "hostile_ghost_acausal_caught": 10,
+    "hostile_ghost_acausal_total": 10,
+    "hostile_catch_rate_pct": 100.00,
+    "hostile_details": [
+      {"case": "Stelle spin-2 ghost (res=-1 at M^2=1)", "rejected_fail_closed": true, "min_pivot": -1.333333e0},
+      {"case": "Pauli-Villars regulator ghost", "rejected_fail_closed": true, "min_pivot": -1.822120e-2},
+      {"case": "Weak 1% ghost dipole", "rejected_fail_closed": true, "min_pivot": -8.021640e-4},
+      {"case": "High-mass ghost at M^2=5", "rejected_fail_closed": true, "min_pivot": -2.187585e-5},
+      {"case": "Tachyonic sign-flipped forward amplitude", "rejected_fail_closed": true, "min_pivot": -5.500000e-1},
+      {"case": "Lee-Wick complex conjugate ghost pair (indefinite)", "rejected_fail_closed": true, "min_pivot": -6.193713e-3},
+      {"case": "Tiny 1e-4 negative spectral residue", "rejected_fail_closed": true, "min_pivot": -1.877311e-5},
+      {"case": "R^2 + C^2 mixed ghost", "rejected_fail_closed": true, "min_pivot": -1.834461e-1},
+      {"case": "Acausal negative-c2 EFT (violates Adams-Arkani-Hamed)", "rejected_fail_closed": true, "min_pivot": -1.639375e-2},
+      {"case": "Zero-mass-gap inverted ghost", "rejected_fail_closed": true, "min_pivot": -3.591900e-3}
+    ],
+    "conformal_borel_pade_at_g_star": {
+      "g_star": 0.70732088,
+      "exact_nonperturbative": 0.661599202588,
+      "raw_12loop_perturbative": 6.726469e6,
+      "optimal_truncation": 0.292679119013,
+      "conformal_borel_pade": 0.661599202588,
+      "raw_12loop_rel_err": 1.016698e7,
+      "optimal_trunc_rel_err": 5.576187e-1,
+      "conformal_borel_pade_rel_err": 0.000000e0
+    }
+  }
+}
