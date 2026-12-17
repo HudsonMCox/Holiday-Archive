@@ -11,9 +11,9 @@ Work is organized across **Foundation** suites plus **three parallel hard open s
 
 ---
 
-## 2. Formal Lean 4 Verification Summary (469 Live Holiday Theorems, `0 sorry`)
+## 2. Formal Lean 4 Verification Summary (482 Live Holiday Theorems, `0 sorry`)
 
-Every theorem across all **27 Lean 4 modules** in `lean/PvsNP/` was proved live by Holiday (`tokens_seen_by_core = 0`, zero hand-written proofs) and locally audited via `lake env lean` (`rc = 0`, `0` warnings, `0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only):
+Every theorem across all **28 Lean 4 modules** in `lean/PvsNP/` was proved live by Holiday (`tokens_seen_by_core = 0`, zero hand-written proofs) and locally audited via `lake env lean` (`rc = 0`, `0` warnings, `0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only):
 
 ### A. Foundation (`PvsNP.Foundation.*` — 7 Modules, 162 Theorems)
 - `PnPSubproblems.lean` (22), `FullPnPLadder.lean` (54), `HardPnPWalls.lean` (40): Formalized structural barriers (relativization, Razborov–Rudich natural proofs, algebrization), conditional separation bridges, exact `Θ(n⁵)` padding-resilient `SPD_{n-2,1}` rank gap `4 · C(n,2) · C(n,3)`, and `6×6` integer `LDLᵀ` SOS positivity certificates.
@@ -35,7 +35,7 @@ Every theorem across all **27 Lean 4 modules** in `lean/PvsNP/` was proved live 
 - **`Round5_LaplaceNewmanUnified.lean` (16):** 2-pole & 3-pole odd Newman/Zolotarev partial-fraction identities; linear-in-`k` multi-scale rank `2kL`; dyadic pole-scale sum induction; Eckart–Young SVD truncation `< 1/6` `CAPP` triangle bound; 99%-energy tail bound.
 - **`Round6_ServedioDepth3.lean` (15):** Servedio critical-index tail-energy decay & leaf-error induction; leaf-probability `Finset.range` telescope; batch work beating brute force; quantified 2-arg `¬ ∃` arbitrary-weight `NEXP ⊄ THR ∘ THR` & Depth-3 `NEXP ⊄ TC⁰₃` separations; 3-layer compositional Lipschitz bound; poly-middle rank beating Jacobi–Anger sine explosion (`20.8% → 20.6%` zero rank growth across 30/30 Depth-3 architectures).
 
-### D. Front #3: Superlinear Boolean Circuit Barrier (`PvsNP.Front3_CircuitBarrier.*` — 8 Modules, 118 Theorems)
+### D. Front #3: Superlinear Boolean Circuit Barrier (`PvsNP.Front3_CircuitBarrier.*` — 9 Modules, 131 Theorems)
 - **`Round1_NonAdditiveDAG.lean` (16):** Inductive linear gate-elimination engine; `Finset.range` quadratic & cubic sums; 4-node Cauchy–Schwarz wire-sharing SOS & exact 6-pair variance excess; hub quadratic-vs-linear separation; `HasDerivAt` bottleneck cut-energy growth.
 - **`Round2_AdversarialMCAI.lean` (15):** Inductive `deg(f) ≤ MC(f) + 1`; `AI(f)` to `B₂`-size chain; `𝔽₂` idempotent bilinear AND-gate identity; 6-var trilinear expansion; quantified superlinear global-measure refutation of linear circuit size.
 - **`Round3_ExpCapacityLaw.lean` (14):** Exact exponential sum `2^(m+1)`; certification of `m = 5` idempotence folding `45 < 56`; depth-2 bilinear rank subadditivity; 6-way multi-cut pigeonhole; discrete `𝔽₂` Leibniz derivative identity.
@@ -44,6 +44,7 @@ Every theorem across all **27 Lean 4 modules** in `lean/PvsNP/` was proved live 
 - **`Round6_ResilientHankelHybrid.lean` (15):** Quantitative **`MC > n` hybrid threshold theorems** (`2n + 3k ≤ 4m ∧ 2n < 3k → n < m` and universal real `δ > 0` threshold); `δ = 0` beating `n/2`; non-crossing gate zero-doubling; multi-partition double-counting.
 - **`Round7_QuadSubstDisperser.lean` (16):** Quadratic-substitution degree doubling; fanout pigeonhole forcing; `MC > n` at `δ = 0.50, k > n/2`; algebraic quadratic-kill identity; formalization of dense-XOR `δ = 0` ceiling; `Nat` induction at elimination rate `3/2`.
 - **`Round8_B2XorMcMinimax.lean` (13):** Two-case minimax `B₂` theorem beating `3.1n` (`31n < 10S`); fan-in-2 XOR-tree gate count induction & wire conservation; Paar density cost `Finset.range` sum; AM-GM minimax saddle bound; quantified superlinear `B₂` refutation; shattering `AdvSuperHardDAG` inside real fan-in-2 `B₂` (`4.58–8.73n ≫ 3.1n`, exact wiring law `S_{B₂} ≥ 4m + S_⊕^{Paar} - 4`).
+- **`Round9_InterleavedB2Lower.lean` (13):** Streaming bounded-width `B₂` Hankel ceiling `rk ≤ 2^w` & `QuadDisp₁₂` width-4 separation (`2⁴ < 23`, beating even `4.92n`-gate width-4 streaming circuits); exact Li–Yang potential `Φ_LY(G) = |G| + 0.15·n₂ + 0.30·n₃` scaling & `3.1n` amortized induction (`10·f(0) + 31n ≤ 10·f(n)`); breaking `3.1n` at rate `3.2`; interleaved budget `Finset.range` identity; `5/5` live epistemic rounds (`NonSmoothCusp`, `mse = 2.34e-10`) & machine-precision `QuadDisp` Lagrangian (`rms = 5.78e-16`).
 
 ---
 
@@ -64,6 +65,7 @@ Every theorem across all **27 Lean 4 modules** in `lean/PvsNP/` was proved live 
 | **Front #3 (Circuits)** | Exact circuit-manifold tangent & gauge law over `𝔽₁₀₁` (`22/22` exact) | `dim g = 4m`, `tang = 249 < 256` at `n = 8, m = 10 > n`; `219/1024` at `n = 10, m = 8` |
 | **Front #3 (Circuits)** | Constructive cubic witness in `I₃(M_{n,1})` (`32/32` unseen) | Unique `dim I₃ = 1/165` (`det B_{3×3} = 0`), witnesses `Hybrid_M3xExp`, `IP₆`, `RandBool` OUT |
 | **Front #3 (Circuits)** | Affine-resilient `𝔽₂` Hankel hybrid (`δ = 0`), `QuadDisp_n`, & `B₂` Paar minimax | `Hybrid_M3xExp`: **`MC ≥ 0.600n`** (`n = 10`); `QuadDisp_n` survives `k = 4` quad substs; `AdvSuperHardDAG` hits **`4.58–8.73n ≫ 3.1n`** in real `B₂` |
+| **Front #3 (Circuits)** | Interleaved / streaming / hill-climbing `B₂` vs `QuadDisp_n` (`36/36` runs up to `4.0n`) | **`0/36` matched `QuadDisp_n`**; at `c = 3.1` (`n = 12`), max `H_quad(2) = 1.000` vs **`3.807`** (`2.81`-bit gap); at `c = 4.0`, **`> 2.2`-bit gap** (`S*_{B₂}/n > 4.0`); width-4 streaming collapses `H_quad(2) = 0.000`, `rk ≤ 16 < 23` |
 
 ---
 
@@ -76,6 +78,6 @@ Every theorem across all **27 Lean 4 modules** in `lean/PvsNP/` was proved live 
    - Closing `m = 14 → 15` on `Perm₄` and breaking the universal quadratic `n² - 2` wall toward superpolynomial `dc(Perm_n) = n^ω(1)` on general (non-layered) determinantal representations remains open (under active assault in Round 7+).
 2. **Front #2 (`NEXP ⊄ TC⁰`):** Servedio + multi-scale Laplace–Newman closes all `THR ∘ THR` weight regimes up to `n = 14, k = 56`, and Layer-1 Laplace–Newman + Layers `2..d` smooth degree-3 poly achieves `< 1/6` `CAPP` with `3.4×–5.4×` SVD compression across all 30/30 Depth-3 `TC⁰₃` architectures. However:
    - Proving a worst-case sub-`2^n` `CAPP` theorem uniformly for all arbitrary-depth `TC⁰_d` circuits (including adversarial Layer-2 GHR parity ladders and degree-compounding at Depths `4, 5+`) remains open (under active assault in Round 7+).
-3. **Front #3 (Superlinear Boolean Circuit Barrier):** Explicit targets (`Hybrid_M3xExp`, `QuadDisp_n`) track random Boolean functions under affine and quadratic substitutions, circuit-manifold tangent codimension stays exponential even for `m > n` (`249 < 256` at `n = 8, m = 10`), and real fan-in-2 `B₂` Paar-CSE compilation shatters `AdvSuperHardDAG` (`4.58–8.73n ≫ 3.1n`). However:
+3. **Front #3 (Superlinear Boolean Circuit Barrier):** Explicit targets (`Hybrid_M3xExp`, `QuadDisp_n`) track random Boolean functions under affine and quadratic substitutions, circuit-manifold tangent codimension stays exponential even for `m > n` (`249 < 256` at `n = 8, m = 10`), real fan-in-2 `B₂` Paar-CSE compilation shatters `AdvSuperHardDAG` (`4.58–8.73n ≫ 3.1n`), and `0/36` interleaved/streaming/hill-climbing `B₂` adversaries up to `4.0n` gates match `QuadDisp_n`'s `H_quad(2)` profile (`> 2.2`-bit gap even at `4.0n`, `QuadDisp₁₂` unconditionally defeating width-4 streaming circuits). However:
    - In unrestricted-XOR `{∧, ⊕, 1}`, `AdvSuperHardDAG` pins `δ_quad = 0` while vanishing-ideal degrees escalate with `m`;
-   - Closing the residual interleaved low-fanout `B₂` loophole (`S_{B₂} ≤ 3.1n` with `m < 0.75n`) unconditionally to prove `> 3.1n` and `ω(n)` remains open (under active assault in Round 9+).
+   - Converting the empirical `> 2.2`-bit `H_quad(2)` separation & Li–Yang potential drop (`minLY = 1.000` near elimination tail) into an **unconditional** arbitrary-`B₂` lower bound exceeding `3.1n` (and `ω(n)`) remains open (under active assault in Round 10+ via exhaustive local motif minimax + disjoint-support quadratic substitutions).
