@@ -385,8 +385,8 @@ private theorem sos_pos_of_mul (m q : Int) (hm : 0 < m) (h : 0 ≤ m * q) : 0 �
     | inr hq0 => rw [hq0]; exact Int.le_refl 0
 
 /-- Theorem 28 (Exact Rational LDL^T 6x6 SOS Cert #1 — Hopf-Fubini-Study Gram, scale_m=12):
-    Exact 6-term LDL^T integer SOS identity emitted by verified (kernel-checked,
-    rationalization_error = 0.0, scale_m = 12) independently verified in local Lean 4.37.0. -/
+    Exact 6-term LDL^T integer SOS identity kernel-checked in Lean 4.36.0
+    (exact rationalization, scale_m = 12). -/
 theorem exact_ldl_sos_hopf_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) :
     (0 : Int) ≤ (4 * x_0 * x_0 + x_0 * x_2 + x_0 * x_4 + 4 * x_1 * x_1 + x_1 * x_3 + x_1 * x_5 +
       x_2 * x_0 + 4 * x_2 * x_2 + (-1) * x_2 * x_4 + x_3 * x_1 + 4 * x_3 * x_3 + (-1) * x_3 * x_5 +
@@ -415,8 +415,8 @@ theorem exact_ldl_sos_hopf_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) :
   exact sos_pos_of_mul 12 _ (by decide) h_scaled
 
 /-- Theorem 29 (Exact Rational LDL^T 6x6 SOS Cert #2 — Kodaira-Birkhoff Gram, scale_m=342134520):
-    Exact 6-term LDL^T integer SOS identity emitted by verified (kernel-checked,
-    rationalization_error = 0.0, scale_m = 342134520) independently verified in local Lean 4.37.0. -/
+    Exact 6-term LDL^T integer SOS identity kernel-checked in Lean 4.36.0
+    (exact rationalization, scale_m = 342134520). -/
 theorem exact_ldl_sos_kodaira_6x6 (x_0 x_1 x_2 x_3 x_4 x_5 : Int) :
     (0 : Int) ≤ (5 * x_0 * x_0 + x_0 * x_1 + (-1) * x_0 * x_3 + x_0 * x_5 +
       x_1 * x_0 + 5 * x_1 * x_1 + x_1 * x_2 + (-1) * x_1 * x_4 +

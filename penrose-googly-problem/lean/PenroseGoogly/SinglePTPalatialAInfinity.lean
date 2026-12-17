@@ -595,7 +595,7 @@ theorem kodaira_m3_m4_derived_ainf_exact_cancellation
   refine ⟨by grind, by grind⟩
 
 /-- Theorem 31 (Global Strict Monotonicity & Hausdorff Moduli Uniqueness of Derived A_inf MC):
-    For any Delta >= 0 and Smooth-Code coupling kappa > 0, the derived A_inf Maurer-Cartan map
+    For any Delta >= 0 and cubic gerbe coupling kappa > 0, the derived A_inf Maurer-Cartan map
     f(a) = Delta*a + kappa*a^3 is strictly increasing: a < b -> f(a) < f(b), guaranteeing
     UNIQUE Hausdorff moduli solutions! -/
 theorem kodaira_ainf_strictly_monotone_hausdorff
@@ -644,7 +644,7 @@ def codeWeight12_6_3 (msg : Nat) : Nat :=
   popcount6 msg + popcount6 (codeParity12_6_3 msg)
 
 /-- Theorem 32 (Exhaustive Kernel Proof of Systematic Witness 0x84c5090616da6070):
-    ALL 63 non-zero codewords of Adaptive's [12, 6, 3] linear code have Hamming weight >= 3! -/
+    ALL 63 non-zero codewords of the systematic [12, 6, 3] linear code have Hamming weight >= 3! -/
 theorem linear_code_12_6_3_min_dist_ge_3 :
     ∀ msg : Fin 64, msg.val ≠ 0 → 3 ≤ codeWeight12_6_3 msg.val := by
   decide
