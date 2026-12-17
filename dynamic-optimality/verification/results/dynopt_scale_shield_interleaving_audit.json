@@ -1,0 +1,91 @@
+{
+  "module": "ScaleShieldInterleaving.lean",
+  "mechanism": "Unconditional Type-2B right-left-right interleaving + InwardSteppingStone anti-dodge + orthogonal Scale-Plus-Shield bounds",
+  "adaptive_discovery": {
+    "winning_family": "SmoothMolt",
+    "mse": 4.38555046e-06,
+    "refutations": 0,
+    "lean_verified": true
+  },
+  "sos_certificates": [
+    {
+      "name": "scale_shield_orthogonality_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 392963862,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "t2b_interleaving_coercivity_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 808739085,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "t2b_blocking_forbids_right_lift",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_earliest_lift_strictly_left_of_xt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_strict_rlr_crossing_geometry",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_m_hits_crossing_count",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "inward_stepping_stone_k64_collapse",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "stepping_stone_outward_distance_growth",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "scale_shield_slack1_row_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "scale_shield_slack1_greedy_17x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "orthogonal_parameterized_c_scale_c_shield_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "zero_slack_12_greedy_12x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "zero_slack_21_greedy_16x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_unsided_shield_zero_slack_n128",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}

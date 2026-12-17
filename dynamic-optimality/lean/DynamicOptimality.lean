@@ -15,3 +15,4 @@ import DynamicOptimality.RadonCutInjection
 import DynamicOptimality.NestedScaleDecomposition
 import DynamicOptimality.DirectionalRadonDescent
 import DynamicOptimality.DualChannelNecessityAndShielding
+import DynamicOptimality.ScaleShieldInterleaving
