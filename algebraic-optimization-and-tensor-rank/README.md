@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 64 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 66 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 32 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 33 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -83,6 +83,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── HadamardFischerDetBoundStandalone.lean
 │   │   ├── MarchenkoPasturRandomMatrixMathlib.lean
 │   │   ├── MarchenkoPasturRandomMatrixStandalone.lean
+│   │   ├── GershgorinBauerFikeSpecMathlib.lean
+│   │   ├── GershgorinBauerFikeSpecStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -120,6 +122,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── krein_milman_extreme_points_verifier.rs
 │   │       ├── hadamard_fischer_det_verifier.rs
 │   │       ├── marchenko_pastur_rmt_verifier.rs
+│   │       ├── bauer_fike_nonnormal_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -153,6 +156,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── krein_milman_extreme_points_audit.json
 │   │       ├── hadamard_fischer_det_audit.json
 │   │       ├── marchenko_pastur_rmt_audit.json
+│   │       ├── bauer_fike_nonnormal_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -186,11 +190,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── KREIN_MILMAN_EXTREME_POINTS_SPEC.md
 │   ├── HADAMARD_FISCHER_DET_BOUND_SPEC.md
 │   ├── MARCHENKO_PASTUR_RANDOM_MATRIX_SPEC.md
+│   ├── GERSHGORIN_BAUER_FIKE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (528 Mathlib4 + 694 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (544 Mathlib4 + 714 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -226,6 +231,7 @@ algebraic-optimization-and-tensor-rank/
 | [`KreinMilmanExtremePointsMathlib.lean`](lean/AlgebraicOptTensorRank/KreinMilmanExtremePointsMathlib.lean) + [`KreinMilmanExtremePointsStandalone.lean`](lean/AlgebraicOptTensorRank/KreinMilmanExtremePointsStandalone.lean) | 16 Mathlib4 / 21 Standalone | Krein–Milman hull recovery (`2.776e-17`) & Bauer Maximum Principle on 3D octahedron (`0/1,561` viol, exact vertex max `8.59`, strict interior gap `1.25`), honest non-compact $(0, 1)$ empty-extreme-set & disk interior convex-minimum (`0` vs `1`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HadamardFischerDetBoundMathlib.lean`](lean/AlgebraicOptTensorRank/HadamardFischerDetBoundMathlib.lean) + [`HadamardFischerDetBoundStandalone.lean`](lean/AlgebraicOptTensorRank/HadamardFischerDetBoundStandalone.lean) | 16 Mathlib4 / 21 Standalone | Hadamard determinant inequality saturated by Sylvester $H_4$ (`det = 16`, $16^2 = 4^4 = 256$, slack `0`) & Fischer SPD block inequality (`det A = 209 < 15 * 15 = 225`, strict gap `16`), honest symmetric indefinite violation wall (`det M = 25 > (-1)*(-1) = 1`, exceeding Fischer block product by `+24` while saturating Hadamard $25^2 = 5^4$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MarchenkoPasturRandomMatrixMathlib.lean`](lean/AlgebraicOptTensorRank/MarchenkoPasturRandomMatrixMathlib.lean) + [`MarchenkoPasturRandomMatrixStandalone.lean`](lean/AlgebraicOptTensorRank/MarchenkoPasturRandomMatrixStandalone.lean) | 16 Mathlib4 / 20 Standalone | Marchenko–Pastur free-probability bulk spectral law ($\gamma=1/4$, edges `[0.25, 2.25]`, Narayana moments $m_1..m_4$ err `1.78e-15`, BBP critical attachment err `0.000e0`), honest rank-1 BBP spike escape wall ($\theta=3.0 > 0.5 \implies \lambda_{\mathrm{BBP}} = 13/3$ err `0.000e0`, escape gap `25/12`, overlap$^2 = 35/39$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GershgorinBauerFikeSpecMathlib.lean`](lean/AlgebraicOptTensorRank/GershgorinBauerFikeSpecMathlib.lean) + [`GershgorinBauerFikeSpecStandalone.lean`](lean/AlgebraicOptTensorRank/GershgorinBauerFikeSpecStandalone.lean) | 16 Mathlib4 / 20 Standalone | Bauer–Fike eigenvalue perturbation theorem (normal $\kappa=1$ shift `2.0e-9 <= 1e-4`; non-normal shear $\kappa=10.91$ shift `3.0e-4 <= 1.09e-3`), honest defective $6\times 6$ Jordan block $J_6$ wall ($\varepsilon = 10^{-6} \implies \lvert \lambda_k\rvert = 0.1$, `char_err = 1.30e-21`, `100,000x` amplification), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -271,6 +277,7 @@ lean lean/AlgebraicOptTensorRank/LegendreFenchelMoreauEnvelopeStandalone.lean
 lean lean/AlgebraicOptTensorRank/KreinMilmanExtremePointsStandalone.lean
 lean lean/AlgebraicOptTensorRank/HadamardFischerDetBoundStandalone.lean
 lean lean/AlgebraicOptTensorRank/MarchenkoPasturRandomMatrixStandalone.lean
+lean lean/AlgebraicOptTensorRank/GershgorinBauerFikeSpecStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

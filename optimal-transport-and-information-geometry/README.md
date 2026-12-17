@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 58 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 60 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 29 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 30 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -77,6 +77,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── SinkhornEntropicRegularizedOtStandalone.lean
 │   │   ├── RenyisAlphaDivergenceMathlib.lean
 │   │   ├── RenyisAlphaDivergenceStandalone.lean
+│   │   ├── McdiarmidBoundedDiffsMathlib.lean
+│   │   ├── McdiarmidBoundedDiffsStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -111,6 +113,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── kantorovich_rubinstein_w1_verifier.rs
 │   │       ├── sinkhorn_knopp_ot_verifier.rs
 │   │       ├── renyi_alpha_divergence_verifier.rs
+│   │       ├── mcdiarmid_bounded_diff_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -141,6 +144,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── kantorovich_rubinstein_w1_audit.json
 │   │       ├── sinkhorn_knopp_ot_audit.json
 │   │       ├── renyi_alpha_divergence_audit.json
+│   │       ├── mcdiarmid_bounded_diff_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -171,11 +175,12 @@ optimal-transport-and-information-geometry/
 │   ├── WASSERSTEIN1_KANTOROVICH_DUAL_SPEC.md
 │   ├── SINKHORN_ENTROPIC_REGULARIZED_OT_SPEC.md
 │   ├── RENYI_ALPHA_DIVERGENCE_SPEC.md
+│   ├── MCDIARMID_BOUNDED_DIFFS_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (448 Mathlib4 + 615 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (464 Mathlib4 + 635 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -208,6 +213,7 @@ optimal-transport-and-information-geometry/
 | [`Wasserstein1KantorovichDualMathlib.lean`](lean/OptimalTransportInfoGeom/Wasserstein1KantorovichDualMathlib.lean) + [`Wasserstein1KantorovichDualStandalone.lean`](lean/OptimalTransportInfoGeom/Wasserstein1KantorovichDualStandalone.lean) | 16 Mathlib4 / 21 Standalone | 1D Wasserstein-1 Kantorovich–Rubinstein primal–dual–CDF exact triple equality ($W_1 = 3/2$, gap `2.22e-16`, `0/81` Lip viols), honest non-1-Lipschitz (`Lip=3`, excess `3.0`) & Total-Variation blindness ($\mathrm{TV}=1$ vs $W_1=100$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SinkhornEntropicRegularizedOtMathlib.lean`](lean/OptimalTransportInfoGeom/SinkhornEntropicRegularizedOtMathlib.lean) + [`SinkhornEntropicRegularizedOtStandalone.lean`](lean/OptimalTransportInfoGeom/SinkhornEntropicRegularizedOtStandalone.lean) | 16 Mathlib4 / 20 Standalone | Sinkhorn–Knopp entropic OT convergence to exact $W_1 = 1.0$ (`gap = 2.22e-16`, `marg_err = 5.55e-17` at $\varepsilon = 0.05$, vs independent product `1.42`), honest large-$\varepsilon$ entropic blur (`+0.3952` excess at $\varepsilon = 20$) & unstabilized exp-domain IEEE-754 underflow (`marg_err = 0.30` / instant `NaN` at $\varepsilon = 10^{-4}$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RenyisAlphaDivergenceMathlib.lean`](lean/OptimalTransportInfoGeom/RenyisAlphaDivergenceMathlib.lean) + [`RenyisAlphaDivergenceStandalone.lean`](lean/OptimalTransportInfoGeom/RenyisAlphaDivergenceStandalone.lean) | 16 Mathlib4 / 20 Standalone | Rényi $\alpha$-divergence strict monotone ladder ($0.25 \to 0.5 \to 1 \to 2 \to 4 \to \infty$), exact Bhattacharyya (`err = 0.000e0`), $\chi^2$ (`1 + chi^2 = 1.42`, err `1.67e-16`), KL limit (`1.52e-8`) & $D_\infty = \ln 2$, honest $D_2$ asymmetry (`gap = 0.3107`) & $\alpha=\infty$ tail-blowup (`D_inf = ln 500 = 6.215`, `126.83x` over $D_{0.5}$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`McdiarmidBoundedDiffsMathlib.lean`](lean/OptimalTransportInfoGeom/McdiarmidBoundedDiffsMathlib.lean) + [`McdiarmidBoundedDiffsStandalone.lean`](lean/OptimalTransportInfoGeom/McdiarmidBoundedDiffsStandalone.lean) | 16 Mathlib4 / 20 Standalone | McDiarmid bounded-differences concentration (`0/6` tail viols, `3.60x` margin at $t=1/3$) & Efron–Stein variance exact saturation on $\lbrace 0,1 \rbrace^{12}$ (`Var = 1/48` err `1.04e-15`), honest high-sensitivity XOR parity wall (`144x` sensitivity blowup, `12x` variance inflation, vacuous McDiarmid `0.959`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -250,6 +256,7 @@ lean lean/OptimalTransportInfoGeom/FisherRaoHellingerGeodesicStandalone.lean
 lean lean/OptimalTransportInfoGeom/Wasserstein1KantorovichDualStandalone.lean
 lean lean/OptimalTransportInfoGeom/SinkhornEntropicRegularizedOtStandalone.lean
 lean lean/OptimalTransportInfoGeom/RenyisAlphaDivergenceStandalone.lean
+lean lean/OptimalTransportInfoGeom/McdiarmidBoundedDiffsStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

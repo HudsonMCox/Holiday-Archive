@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 60 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 62 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 30 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 31 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -79,6 +79,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── MorseInequalitiesHandlebodyStandalone.lean
 │   │   ├── BorsukUlamSpernerParityMathlib.lean
 │   │   ├── BorsukUlamSpernerParityStandalone.lean
+│   │   ├── ErdosKoRadoIntersectingMathlib.lean
+│   │   ├── ErdosKoRadoIntersectingStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -114,6 +116,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── simplicial_cup_product_verifier.rs
 │   │       ├── morse_inequalities_torus_verifier.rs
 │   │       ├── sperner_borsuk_ulam_verifier.rs
+│   │       ├── erdos_ko_rado_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -145,6 +148,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── simplicial_cup_product_audit.json
 │   │       ├── morse_inequalities_torus_audit.json
 │   │       ├── sperner_borsuk_ulam_audit.json
+│   │       ├── erdos_ko_rado_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -176,11 +180,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── SIMPLICIAL_CUP_PRODUCT_COHOMOLOGY_SPEC.md
 │   ├── MORSE_INEQUALITIES_HANDLEBODY_SPEC.md
 │   ├── BORSUK_ULAM_SPERNER_PARITY_SPEC.md
+│   ├── ERDOS_KO_RADO_INTERSECTING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (499 Mathlib4 + 657 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (515 Mathlib4 + 677 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -214,6 +219,7 @@ sheaf-cohomology-and-homological-coding/
 | [`SimplicialCupProductCohomologyMathlib.lean`](lean/SheafHomologicalCoding/SimplicialCupProductCohomologyMathlib.lean) + [`SimplicialCupProductCohomologyStandalone.lean`](lean/SheafHomologicalCoding/SimplicialCupProductCohomologyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact integer Alexander–Whitney simplicial cup product on triangulated $T^2$ ($\partial_2[T^2]=0, \delta\alpha=\delta\beta=0$, graded-commutative $\langle \alpha \smile \beta, [T^2] \rangle = +1 = -\langle \beta \smile \alpha, [T^2] \rangle$, $\det = +1$), honest Betti-degenerate wedge $S^2 \vee S^1 \vee S^1$ wall (same `(1,2,1)` Betti yet $\det = 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MorseInequalitiesHandlebodyMathlib.lean`](lean/SheafHomologicalCoding/MorseInequalitiesHandlebodyMathlib.lean) + [`MorseInequalitiesHandlebodyStandalone.lean`](lean/SheafHomologicalCoding/MorseInequalitiesHandlebodyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Morse theory on standing 2-torus $T^2$ (`4` non-degenerate critical points `c = (1, 2, 1)`, Euler `1 - 2 + 1 = 0`, grad err `4.90e-16`, exact Hessian determinants `+4, -2, +4`) & strong Morse polynomial $(2+2t)-(1+t) = 1(1+t)$ on $S^1$, honest degenerate monkey-saddle $x^3 - 3xy^2$ wall ($\det H = 0$, `6` alternating valleys vs `4`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BorsukUlamSpernerParityMathlib.lean`](lean/SheafHomologicalCoding/BorsukUlamSpernerParityMathlib.lean) + [`BorsukUlamSpernerParityStandalone.lean`](lean/SheafHomologicalCoding/BorsukUlamSpernerParityStandalone.lean) | 16 Mathlib4 / 20 Standalone | 2D Sperner's lemma exact door-counting parity (`N=6->11, 12->39, 24->143` ALL ODD) & 1D Borsuk–Ulam antipodal crossing (`crossings = 1` odd, odd-symm err `2.67e-15`), honest illegal-boundary (`0` rainbow triangles) & strictly positive even-function (`min = 1.0, 0` roots) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ErdosKoRadoIntersectingMathlib.lean`](lean/SheafHomologicalCoding/ErdosKoRadoIntersectingMathlib.lean) + [`ErdosKoRadoIntersectingStandalone.lean`](lean/SheafHomologicalCoding/ErdosKoRadoIntersectingStandalone.lean) | 16 Mathlib4 / 20 Standalone | Erdős–Ko–Rado intersecting family ceiling at $n=8, k=3$ (star $\lvert S_0\rvert = 21$, `0/210` disjoint pairs, Katona cyclic slice `3 = k`) & Hilton–Milner non-trivial family (`|HM| = 16 < 21`, gap `5`), honest sub-critical $n=5 < 2k=6$ pigeonhole wall (`C(5,3) = 10 > C(4,2) = 6`, excess `+4`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -257,6 +263,7 @@ lean lean/SheafHomologicalCoding/KunnethProductCohomologyStandalone.lean
 lean lean/SheafHomologicalCoding/SimplicialCupProductCohomologyStandalone.lean
 lean lean/SheafHomologicalCoding/MorseInequalitiesHandlebodyStandalone.lean
 lean lean/SheafHomologicalCoding/BorsukUlamSpernerParityStandalone.lean
+lean lean/SheafHomologicalCoding/ErdosKoRadoIntersectingStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

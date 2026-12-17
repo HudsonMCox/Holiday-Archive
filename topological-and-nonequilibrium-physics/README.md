@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 58 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 62 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 29 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 31 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -77,6 +77,10 @@ topological-and-nonequilibrium-physics/
 │   │   ├── TrotterSuzukiLieSplittingStandalone.lean
 │   │   ├── LindbladGkslOpenQuantumMathlib.lean
 │   │   ├── LindbladGkslOpenQuantumStandalone.lean
+│   │   ├── TsirelsonChshBellBoundMathlib.lean
+│   │   ├── TsirelsonChshBellBoundStandalone.lean
+│   │   ├── GinzburgLandauSymmetryBreakMathlib.lean
+│   │   ├── GinzburgLandauSymmetryBreakStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -111,6 +115,8 @@ topological-and-nonequilibrium-physics/
 │   │       ├── landauer_erasure_thermo_verifier.rs
 │   │       ├── trotter_suzuki_splitting_verifier.rs
 │   │       ├── lindblad_gksl_open_quantum_verifier.rs
+│   │       ├── tsirelson_chsh_bell_verifier.rs
+│   │       ├── ginzburg_landau_symmetry_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -141,6 +147,8 @@ topological-and-nonequilibrium-physics/
 │   │       ├── landauer_erasure_thermo_audit.json
 │   │       ├── trotter_suzuki_splitting_audit.json
 │   │       ├── lindblad_gksl_open_quantum_audit.json
+│   │       ├── tsirelson_chsh_bell_audit.json
+│   │       ├── ginzburg_landau_symmetry_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -171,11 +179,13 @@ topological-and-nonequilibrium-physics/
 │   ├── LANDAUER_SZILARD_ERASURE_BOUND_SPEC.md
 │   ├── TROTTER_SUZUKI_LIE_SPLITTING_SPEC.md
 │   ├── LINDBLAD_GKSL_OPEN_QUANTUM_SPEC.md
+│   ├── TSIRELSON_CHSH_BELL_BOUND_SPEC.md
+│   ├── GINZBURG_LANDAU_SYMMETRY_BREAK_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (468 Mathlib4 + 631 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (500 Mathlib4 + 671 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -208,6 +218,8 @@ topological-and-nonequilibrium-physics/
 | [`LandauerSzilardErasureBoundMathlib.lean`](lean/TopologicalNoneqPhysics/LandauerSzilardErasureBoundMathlib.lean) + [`LandauerSzilardErasureBoundStandalone.lean`](lean/TopologicalNoneqPhysics/LandauerSzilardErasureBoundStandalone.lean) | 14 Mathlib4 / 21 Standalone | Landauer–Szilárd 1-bit erasure work bound ($W_{\mathrm{qs}} = \ln 2$ err `4.44e-16`, biased $H_2(1/4)$ err `2.22e-16`) & Jarzynski equality (`err = 0.000e0`), honest irreversible sudden-quench wall ($W_{\mathrm{diss}} = 1.325\,T$, `2.885x` Landauer limit), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TrotterSuzukiLieSplittingMathlib.lean`](lean/TopologicalNoneqPhysics/TrotterSuzukiLieSplittingMathlib.lean) + [`TrotterSuzukiLieSplittingStandalone.lean`](lean/TopologicalNoneqPhysics/TrotterSuzukiLieSplittingStandalone.lean) | 16 Mathlib4 / 20 Standalone | Lie–Trotter 1st-order (`2.004x` halving) vs Strang–Suzuki 2nd-order (`4.008x` halving, `163.37x` sharper at $N=64$) product splitting on $SU(2)$ ($H=X+Z$, unitarity err `3.55e-14`, commuting control `2.22e-16`), honest $N=1$ non-commuting $[X,Z] \ne 0$ wall (`err = 1.1303`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LindbladGkslOpenQuantumMathlib.lean`](lean/TopologicalNoneqPhysics/LindbladGkslOpenQuantumMathlib.lean) + [`LindbladGkslOpenQuantumStandalone.lean`](lean/TopologicalNoneqPhysics/LindbladGkslOpenQuantumStandalone.lean) | 16 Mathlib4 / 20 Standalone | GKSL / Lindblad Markovian qubit master equation ($T_1=T_2=2.0 \le 2T_1$, trace err `1.55e-15`, RK4 err `8.95e-14`, $\lambda_{\min} = 0.00187 \ge 0$, purity `0.651 <= 1`), honest non-CPTP negative-dephasing ($\gamma_\phi = -0.5$) violation wall (purity `2.059 > 1`, unphysical $\lambda_{\min} = -0.383 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`TsirelsonChshBellBoundMathlib.lean`](lean/TopologicalNoneqPhysics/TsirelsonChshBellBoundMathlib.lean) + [`TsirelsonChshBellBoundStandalone.lean`](lean/TopologicalNoneqPhysics/TsirelsonChshBellBoundStandalone.lean) | 16 Mathlib4 / 20 Standalone | Bell–CHSH LHV bound (`0/16` viols, $\max \lvert S\rvert = 2$) & quantum Tsirelson ceiling ($\lvert S_Q\rvert = 2\sqrt{2}$ err `0.000e0`, Bell operator $\operatorname{Tr}(\mathcal{B}^2) = 16$ err `3.55e-15`), honest super-quantum Popescu–Rohrlich no-signaling box wall ($S_{\mathrm{PR}} = 4$, `+41.421%` above Tsirelson), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GinzburgLandauSymmetryBreakMathlib.lean`](lean/TopologicalNoneqPhysics/GinzburgLandauSymmetryBreakMathlib.lean) + [`GinzburgLandauSymmetryBreakStandalone.lean`](lean/TopologicalNoneqPhysics/GinzburgLandauSymmetryBreakStandalone.lean) | 16 Mathlib4 / 20 Standalone | Ginzburg–Landau $\phi^4$ spontaneous $\mathbb{Z}_2$ symmetry breaking (universal Landau factor-of-2 susceptibility ratio err `8.88e-16`, condensation energy err `2.22e-16`, $\mathbb{Z}_2$ vacua err `0.000e0`), honest inverted-quartic $b=-1$ thermodynamic vacuum collapse wall (`F(10) = -2450, F(100) = -24,995,000`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -250,6 +262,8 @@ lean lean/TopologicalNoneqPhysics/FermiDiracSommerfeldGasStandalone.lean
 lean lean/TopologicalNoneqPhysics/LandauerSzilardErasureBoundStandalone.lean
 lean lean/TopologicalNoneqPhysics/TrotterSuzukiLieSplittingStandalone.lean
 lean lean/TopologicalNoneqPhysics/LindbladGkslOpenQuantumStandalone.lean
+lean lean/TopologicalNoneqPhysics/TsirelsonChshBellBoundStandalone.lean
+lean lean/TopologicalNoneqPhysics/GinzburgLandauSymmetryBreakStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
