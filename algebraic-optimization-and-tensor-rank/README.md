@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 18 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 9 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -37,6 +37,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── SubmodularLovaszStandalone.lean
 │   │   ├── StiefelGrassmannMathlib.lean
 │   │   ├── StiefelGrassmannStandalone.lean
+│   │   ├── OptimisticMirrorGameMathlib.lean
+│   │   ├── OptimisticMirrorGameStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -51,6 +53,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── mera_scale_net_verifier.rs
 │   │       ├── submodular_lovasz_verifier.rs
 │   │       ├── stiefel_grassmann_verifier.rs
+│   │       ├── optimistic_mirror_game_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -61,6 +64,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── mera_scale_net_audit.json
 │   │       ├── submodular_lovasz_audit.json
 │   │       ├── stiefel_grassmann_audit.json
+│   │       ├── optimistic_mirror_game_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -71,11 +75,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── MERA_SCALE_NET_SPEC.md
 │   ├── SUBMODULAR_LOVASZ_SFM_SPEC.md
 │   ├── STIEFEL_GRASSMANN_OPT_SPEC.md
+│   ├── OPTIMISTIC_MIRROR_GAME_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (188 Mathlib4 + 204 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (201 Mathlib4 + 227 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -88,6 +93,7 @@ algebraic-optimization-and-tensor-rank/
 | [`MeraScaleNetMathlib.lean`](lean/AlgebraicOptTensorRank/MeraScaleNetMathlib.lean) + [`MeraScaleNetStandalone.lean`](lean/AlgebraicOptTensorRank/MeraScaleNetStandalone.lean) | 20 Mathlib4 / 25 Standalone | Binary Multiscale Entanglement Renormalization Ansatz (`MERA`) exact $O(\log N)$ causal-cone contraction (`2.25e-15` parity vs `2^16 = 65,536` full statevector at `166.0x` speedup, `3.89e-16` at `N=8`, `1.18e-16` unitarity), disentangled critical power-law (`Delta=1/8`) cutting detail energy `4.25x` vs plain TTN (`0.00e0` norm err), `10x10` + `8x8` + two `6x6` SOS certs. |
 | [`SubmodularLovaszMathlib.lean`](lean/AlgebraicOptTensorRank/SubmodularLovaszMathlib.lean) + [`SubmodularLovaszStandalone.lean`](lean/AlgebraicOptTensorRank/SubmodularLovaszStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Submodular Function Minimization (`SFM`) via Lovász Choquet extension (`0/100` convexity violations, `4.44e-16` corner parity) & Fujishige–Wolfe Min-Norm-Point (`0.000e0–5.68e-14` duality gap across `n=16, 32, 64` vs Greedy trapped at `0.0`), `OOD ROC-AUC = 0.9678`, `14/14` live proofs, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`StiefelGrassmannMathlib.lean`](lean/AlgebraicOptTensorRank/StiefelGrassmannMathlib.lean) + [`StiefelGrassmannStandalone.lean`](lean/AlgebraicOptTensorRank/StiefelGrassmannStandalone.lean) | 16 Mathlib4 / 21 Standalone | Zero-QR Wen–Yin `2p x 2p` Cayley retraction on `St(128, 8)` (`4.05e-14` orthogonality drift = `4.24e12x` tighter than Periodic-QR, `9.5x` smaller Brockett gap vs `3.53e38` Euclidean blowup), Grassmannian Karcher mean on `Gr(64, 4)` (`8.0x` lower geodesic err, `5.68e-15` drift), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`OptimisticMirrorGameMathlib.lean`](lean/AlgebraicOptTensorRank/OptimisticMirrorGameMathlib.lean) + [`OptimisticMirrorGameStandalone.lean`](lean/AlgebraicOptTensorRank/OptimisticMirrorGameStandalone.lean) | 13 Mathlib4 / 23 Standalone | Algorithmic Game Theory: Optimistic Mirror Descent (`OMD`) / Extragradient exact $1 - \eta^2 + \eta^4$ Lyapunov contraction (`1.0579e-2` vs Vanilla GDA explosion `1.0173e2`, `0` violations), RPS simplex Optimistic MWU (`KL = 1.253e-4` = `5.1e4x` closer than Vanilla MWU `6.3618`), honest $\eta > 1$ divergence wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -110,6 +116,7 @@ lean lean/AlgebraicOptTensorRank/MinPlusNetCalcStandalone.lean
 lean lean/AlgebraicOptTensorRank/MeraScaleNetStandalone.lean
 lean lean/AlgebraicOptTensorRank/SubmodularLovaszStandalone.lean
 lean lean/AlgebraicOptTensorRank/StiefelGrassmannStandalone.lean
+lean lean/AlgebraicOptTensorRank/OptimisticMirrorGameStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

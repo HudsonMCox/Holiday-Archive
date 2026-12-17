@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 22 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 11 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -39,6 +39,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── FinslerRandersStandalone.lean
 │   │   ├── SymplecticNonSqueezingMathlib.lean
 │   │   ├── SymplecticNonSqueezingStandalone.lean
+│   │   ├── ReggeIntrinsicDelaunayMathlib.lean
+│   │   ├── ReggeIntrinsicDelaunayStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -54,6 +56,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── hopf_lax_hjb_verifier.rs
 │   │       ├── finsler_randers_verifier.rs
 │   │       ├── symplectic_nonsqueezing_verifier.rs
+│   │       ├── regge_intrinsic_delaunay_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -65,6 +68,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── hopf_lax_hjb_audit.json
 │   │       ├── finsler_randers_audit.json
 │   │       ├── symplectic_nonsqueezing_audit.json
+│   │       ├── regge_intrinsic_delaunay_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -76,11 +80,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── HOPF_LAX_HJB_CONTROL_SPEC.md
 │   ├── FINSLER_RANDERS_ZERMELO_SPEC.md
 │   ├── SYMPLECTIC_NONSQUEEZING_SPEC.md
+│   ├── REGGE_INTRINSIC_DELAUNAY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (185 Mathlib4 + 232 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (202 Mathlib4 + 255 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -94,6 +99,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`HopfLaxHjbMathlib.lean`](lean/MicrolocalGeometricPDEs/HopfLaxHjbMathlib.lean) + [`HopfLaxHjbStandalone.lean`](lean/MicrolocalGeometricPDEs/HopfLaxHjbStandalone.lean) | 20 Mathlib4 / 27 Standalone | Grid-free $O(d)$ Hopf–Lax HJB primal-dual solver breaking the $65^{32} \approx 10^{58}$ grid curse (`9.33 us` at `d=32`, `3.33e-16` sharp $L_1$ kink err = `1.32e14x` sharper than Lax–Friedrichs), minimum-Joule cubic-CMOS thermal/DVFS control (`-27.0%` Joules vs threshold, `-18.2%` vs PID, `0` throttles & `0/8` missed frames vs `53` / `8/8`), `OOD AUC = 0.9375`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FinslerRandersMathlib.lean`](lean/MicrolocalGeometricPDEs/FinslerRandersMathlib.lean) + [`FinslerRandersStandalone.lean`](lean/MicrolocalGeometricPDEs/FinslerRandersStandalone.lean) | 22 Mathlib4 / 22 Standalone | Asymmetric Finsler–Randers geometry & exact Zermelo wind-drift correspondence (`4.44e-16` indicatrix/homogeneity/asymmetry parity, `6.00x` faster jet navigation vs naive heading, `0.000e0` Cartan torsion & `1.0000x` tie at zero wind), `OOD AUC = 1.0000` (`100%` acc), `14/14` live proofs, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SymplecticNonSqueezingMathlib.lean`](lean/MicrolocalGeometricPDEs/SymplecticNonSqueezingMathlib.lean) + [`SymplecticNonSqueezingStandalone.lean`](lean/MicrolocalGeometricPDEs/SymplecticNonSqueezingStandalone.lean) | 18 Mathlib4 / 23 Standalone | Gromov symplectic non-squeezing & Williamson normal-form capacity (`0/256` violations across random $Sp(4,\mathbb{R})$, `max_sp_err = 7.03e-16`, Williamson `cap_err = 2.22e-16`) vs volume-preserving $SL(4)\setminus Sp(4)$ camel (`4.0x` radius / `16.0x` area violation), `12` live proofs/disproofs, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ReggeIntrinsicDelaunayMathlib.lean`](lean/MicrolocalGeometricPDEs/ReggeIntrinsicDelaunayMathlib.lean) + [`ReggeIntrinsicDelaunayStandalone.lean`](lean/MicrolocalGeometricPDEs/ReggeIntrinsicDelaunayStandalone.lean) | 17 Mathlib4 / 23 Standalone | Discrete Differential Geometry: exact Regge Gauss–Bonnet $\sum \kappa_v = 2\pi \chi(M)$ across deformed Tet/Oct (`0.000e0` err) & Torus $T^2$ (`8.882e-16` err), Intrinsic Delaunay edge flipping eliminating negative cotangent weights (`-0.40 -> +0.40`) & Discrete Maximum Principle violations (`u0 = -0.0833` naive -> `0` iDT violations), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -117,6 +123,7 @@ lean lean/MicrolocalGeometricPDEs/ContactHerglotzStandalone.lean
 lean lean/MicrolocalGeometricPDEs/HopfLaxHjbStandalone.lean
 lean lean/MicrolocalGeometricPDEs/FinslerRandersStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SymplecticNonSqueezingStandalone.lean
+lean lean/MicrolocalGeometricPDEs/ReggeIntrinsicDelaunayStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
