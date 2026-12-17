@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 54 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 56 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 27 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 28 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -73,6 +73,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── GaussLucasMardenZerosStandalone.lean
 │   │   ├── PaleyWienerSincSamplingMathlib.lean
 │   │   ├── PaleyWienerSincSamplingStandalone.lean
+│   │   ├── StationaryPhaseOscillatoryMathlib.lean
+│   │   ├── StationaryPhaseOscillatoryStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -105,6 +107,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── kramers_kronig_hilbert_verifier.rs
 │   │       ├── gauss_lucas_marden_zeros_verifier.rs
 │   │       ├── paley_wiener_sinc_sampling_verifier.rs
+│   │       ├── stationary_phase_oscillatory_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -133,6 +136,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── kramers_kronig_hilbert_audit.json
 │   │       ├── gauss_lucas_marden_zeros_audit.json
 │   │       ├── paley_wiener_sinc_sampling_audit.json
+│   │       ├── stationary_phase_oscillatory_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -161,11 +165,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── KRAMERS_KRONIG_HILBERT_SPEC.md
 │   ├── GAUSS_LUCAS_MARDEN_ZEROS_SPEC.md
 │   ├── PALEY_WIENER_SINC_SAMPLING_SPEC.md
+│   ├── STATIONARY_PHASE_OSCILLATORY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (454 Mathlib4 + 588 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (467 Mathlib4 + 609 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -196,6 +201,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`KramersKronigHilbertMathlib.lean`](lean/HarmonicFramesPhaseless/KramersKronigHilbertMathlib.lean) + [`KramersKronigHilbertStandalone.lean`](lean/HarmonicFramesPhaseless/KramersKronigHilbertStandalone.lean) | 15 Mathlib4 / 21 Standalone | Causal Kramers–Kronig Hilbert dispersion relations on Lorentzian/Drude susceptibilities, exact Hilbert transform anti-involution $\mathcal{H}^2 = -I$ & Paley–Wiener causality, honest acausal Gaussian dispersion violation wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GaussLucasMardenZerosMathlib.lean`](lean/HarmonicFramesPhaseless/GaussLucasMardenZerosMathlib.lean) + [`GaussLucasMardenZerosStandalone.lean`](lean/HarmonicFramesPhaseless/GaussLucasMardenZerosStandalone.lean) | 16 Mathlib4 / 21 Standalone | Gauss–Lucas convex-hull theorem & Marden's Steiner inellipse theorem on cubic roots ($f_1 = 3+3i, f_2 = 3+i$, critical res `0.000e0`, focal axis $2a = 4.0$, spread `0.000e0`), honest complex Rolle failure wall ($e^{2\pi i z}$: $f(0) = f(1) = 1$, yet $\lvert f' \rvert = 2\pi$ everywhere), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PaleyWienerSincSamplingMathlib.lean`](lean/HarmonicFramesPhaseless/PaleyWienerSincSamplingMathlib.lean) + [`PaleyWienerSincSamplingStandalone.lean`](lean/HarmonicFramesPhaseless/PaleyWienerSincSamplingStandalone.lean) | 14 Mathlib4 / 21 Standalone | Whittaker–Shannon–Kotelnikov sinc cardinal orthogonality (`1.418e-16`), Nyquist Dirichlet reconstruction (`1.721e-15` across 200 pts) & exact discrete Parseval energy ($5/8$, err `0.000e0`), honest sub-Nyquist $f_s = 4 < 2B = 8$ aliasing wall (`0.0` sample diff vs `2.0` midpoint error), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`StationaryPhaseOscillatoryMathlib.lean`](lean/HarmonicFramesPhaseless/StationaryPhaseOscillatoryMathlib.lean) + [`StationaryPhaseOscillatoryStandalone.lean`](lean/HarmonicFramesPhaseless/StationaryPhaseOscillatoryStandalone.lean) | 13 Mathlib4 / 21 Standalone | Riemann–Lebesgue $O(\lambda^{-1})$ linear oscillatory decay & Kelvin $O(\lambda^{-1/2})$ quadratic stationary-phase asymptotics at $\lambda = 400$, honest degenerate cubic Airy caustic $O(\lambda^{-1/3})$ failure wall ($\phi''(0) = 0$, exceeding linear decay by $> 41\times$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -236,6 +242,7 @@ lean lean/HarmonicFramesPhaseless/GramSchmidtCgsMgsStandalone.lean
 lean lean/HarmonicFramesPhaseless/KramersKronigHilbertStandalone.lean
 lean lean/HarmonicFramesPhaseless/GaussLucasMardenZerosStandalone.lean
 lean lean/HarmonicFramesPhaseless/PaleyWienerSincSamplingStandalone.lean
+lean lean/HarmonicFramesPhaseless/StationaryPhaseOscillatoryStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

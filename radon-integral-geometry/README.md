@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 34 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 17 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -49,6 +49,8 @@ radon-integral-geometry/
 │   │   ├── DirichletPigeonholeRamseyStandalone.lean
 │   │   ├── BuffonBarbierCroftonMathlib.lean
 │   │   ├── BuffonBarbierCroftonStandalone.lean
+│   │   ├── CayleyMengerPtolemyEdmMathlib.lean
+│   │   ├── CayleyMengerPtolemyEdmStandalone.lean
 │   │   ├── CaratheodoryHellyRadonConvexMathlib.lean
 │   │   ├── CaratheodoryHellyRadonConvexStandalone.lean
 │   │   ├── IsoperimetricWirtingerSteinerMathlib.lean
@@ -73,6 +75,7 @@ radon-integral-geometry/
 │   │       ├── frobenius_coin_mcnugget_verifier.rs
 │   │       ├── dirichlet_pigeonhole_verifier.rs
 │   │       ├── buffon_barbier_crofton_verifier.rs
+│   │       ├── cayley_menger_ptolemy_edm_verifier.rs
 │   │       ├── caratheodory_helly_radon_convex_verifier.rs
 │   │       ├── isoperimetric_wirtinger_steiner_verifier.rs
 │   └── results/
@@ -91,6 +94,7 @@ radon-integral-geometry/
 │   │       ├── frobenius_coin_mcnugget_audit.json
 │   │       ├── dirichlet_pigeonhole_audit.json
 │   │       ├── buffon_barbier_crofton_audit.json
+│   │       ├── cayley_menger_ptolemy_edm_audit.json
 │   │       ├── caratheodory_helly_radon_convex_audit.json
 │   │       ├── isoperimetric_wirtinger_steiner_audit.json
 └── docs/
@@ -109,13 +113,14 @@ radon-integral-geometry/
 │   ├── FROBENIUS_COIN_MCNUGGET_SPEC.md
 │   ├── DIRICHLET_PIGEONHOLE_SPEC.md
 │   ├── BUFFON_BARBIER_CROFTON_SPEC.md
+│   ├── CAYLEY_MENGER_PTOLEMY_EDM_SPEC.md
 │   ├── CARATHEODORY_HELLY_RADON_CONVEX_SPEC.md
 │   ├── ISOPERIMETRIC_WIRTINGER_STEINER_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (283 Mathlib4 + 365 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (299 Mathlib4 + 386 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -134,6 +139,7 @@ radon-integral-geometry/
 | [`FrobeniusCoinChickenMcnuggetMathlib.lean`](lean/RadonIntegralGeometry/FrobeniusCoinChickenMcnuggetMathlib.lean) + [`FrobeniusCoinChickenMcnuggetStandalone.lean`](lean/RadonIntegralGeometry/FrobeniusCoinChickenMcnuggetStandalone.lean) | 16 Mathlib4 / 21 Standalone | Sylvester two-coin Frobenius number $g(a,b) = ab - a - b$, exact non-representable count $(a-1)(b-1)/2$, Chicken McNugget triple $g(6,9,20) = 43$ & exact DP reachability certification, honest non-coprime $\gcd(a,b) > 1$ infinite-gap wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DirichletPigeonholeRamseyMathlib.lean`](lean/RadonIntegralGeometry/DirichletPigeonholeRamseyMathlib.lean) + [`DirichletPigeonholeRamseyStandalone.lean`](lean/RadonIntegralGeometry/DirichletPigeonholeRamseyStandalone.lean) | 14 Mathlib4 / 21 Standalone | Dirichlet pigeonhole Diophantine approximation (`0/12` viol, `max_ratio = 0.939946`), Zu Chongzhi $355/113$ (`2.668e-7`) & Fibonacci Cassini $610/377$ locking onto Hurwitz $1/\sqrt{5}$, honest golden-ratio badly approximable wall (`min_phi_all = 0.381966`, `3.820e11x` stronger than Liouville), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BuffonBarbierCroftonMathlib.lean`](lean/RadonIntegralGeometry/BuffonBarbierCroftonMathlib.lean) + [`BuffonBarbierCroftonStandalone.lean`](lean/RadonIntegralGeometry/BuffonBarbierCroftonStandalone.lean) | 14 Mathlib4 / 21 Standalone | Cauchy–Crofton support-width perimeter integration, Barbier constant-width theorem on Reuleaux triangle ($w = 1$, width dev `1.523e-8`, Barbier err `3.589e-8`) & Blaschke–Lebesgue area minimization (gap `0.080627` below disk), honest non-convex Greek-cross hull wall (`deficit = 2.343146`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`CayleyMengerPtolemyEdmMathlib.lean`](lean/RadonIntegralGeometry/CayleyMengerPtolemyEdmMathlib.lean) + [`CayleyMengerPtolemyEdmStandalone.lean`](lean/RadonIntegralGeometry/CayleyMengerPtolemyEdmStandalone.lean) | 16 Mathlib4 / 21 Standalone | Cayley–Menger Euclidean distance matrix determinant (3-4-5 right triangle $\det = -576$, exact Heron area $6$, equilateral tetrahedron volume), Ptolemy cyclic quadrilateral equality on $3 \times 4$ rectangle vs strict non-cyclic kite gap (`36`), honest non-Euclidean $(1,1,3)$ triangle-violation wall ($\det = +45 > 0$, negative area$^2$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CaratheodoryHellyRadonConvexMathlib.lean`](lean/RadonIntegralGeometry/CaratheodoryHellyRadonConvexMathlib.lean) + [`CaratheodoryHellyRadonConvexStandalone.lean`](lean/RadonIntegralGeometry/CaratheodoryHellyRadonConvexStandalone.lean) | 15 Mathlib4 / 21 Standalone | Combinatorial convexity trio in $\mathbb{R}^2$: Radon 4-point partition (`err = 0.000e0`), Carathéodory 3-vertex 12-gon recovery (`err = 0.000e0`) & Helly 4-halfplane intersection, honest Helly pairwise-only sharpness wall ($3/3$ pairs intersect yet global $\min \sum d_i^2 = 1.0 > 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`IsoperimetricWirtingerSteinerMathlib.lean`](lean/RadonIntegralGeometry/IsoperimetricWirtingerSteinerMathlib.lean) + [`IsoperimetricWirtingerSteinerStandalone.lean`](lean/RadonIntegralGeometry/IsoperimetricWirtingerSteinerStandalone.lean) | 14 Mathlib4 / 21 Standalone | Planar isoperimetric inequality $L^2 - 4\pi A \ge 0$, Bonnesen annular strengthening (square margin `3.010290`), regular $n$-gon monotonicity $Q_3 \uparrow Q_{1024} = 0.999997$ & Steiner symmetrization perimeter drop (`2.485281`), honest $100 \times 1$ needle (`Q = 0.0308`, deficit `39,547.36`) & figure-8 signed-area (`err = 2.0`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
@@ -164,6 +170,7 @@ lean lean/RadonIntegralGeometry/VandermondeLagrangeInterpStandalone.lean
 lean lean/RadonIntegralGeometry/FrobeniusCoinChickenMcnuggetStandalone.lean
 lean lean/RadonIntegralGeometry/DirichletPigeonholeRamseyStandalone.lean
 lean lean/RadonIntegralGeometry/BuffonBarbierCroftonStandalone.lean
+lean lean/RadonIntegralGeometry/CayleyMengerPtolemyEdmStandalone.lean
 lean lean/RadonIntegralGeometry/CaratheodoryHellyRadonConvexStandalone.lean
 lean lean/RadonIntegralGeometry/IsoperimetricWirtingerSteinerStandalone.lean
 ```
