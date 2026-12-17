@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 22 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 24 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 11 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 12 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -41,6 +41,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── BirkhoffErgodicMixingStandalone.lean
 │   │   ├── FrobeniusPerronTransferMathlib.lean
 │   │   ├── FrobeniusPerronTransferStandalone.lean
+│   │   ├── KdvSolitonInverseScatteringMathlib.lean
+│   │   ├── KdvSolitonInverseScatteringStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -57,6 +59,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── laplace_resonance_damping_verifier.rs
 │   │       ├── birkhoff_ergodic_mixing_verifier.rs
 │   │       ├── frobenius_perron_transfer_verifier.rs
+│   │       ├── kdv_soliton_inverse_scattering_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -69,6 +72,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── laplace_resonance_damping_audit.json
 │   │       ├── birkhoff_ergodic_mixing_audit.json
 │   │       ├── frobenius_perron_transfer_audit.json
+│   │       ├── kdv_soliton_inverse_scattering_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -81,11 +85,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── LAPLACE_RESONANCE_DAMPING_SPEC.md
 │   ├── BIRKHOFF_ERGODIC_MIXING_SPEC.md
 │   ├── FROBENIUS_PERRON_TRANSFER_SPEC.md
+│   ├── KDV_SOLITON_INVERSE_SCATTERING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (189 Mathlib4 + 247 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (205 Mathlib4 + 268 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -100,6 +105,7 @@ koopman-chaos-and-renormalization-physics/
 | [`LaplaceResonanceDampingMathlib.lean`](lean/KoopmanChaosRG/LaplaceResonanceDampingMathlib.lean) + [`LaplaceResonanceDampingStandalone.lean`](lean/KoopmanChaosRG/LaplaceResonanceDampingStandalone.lean) | 14 Mathlib4 / 21 Standalone | Driven damped oscillator Laplace transfer resonance ($\zeta = 0.1$: $\lvert H(i) \rvert = 5.0$, RK4 steady err `2.739e-5`, peak `5.025189` err `0.000e0`; critical damping `736.6x` tighter at `t = 10` with zero overshoot), honest undamped $\zeta = 0$ secular blowup wall (`62.0484` = `12.41x` damped), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BirkhoffErgodicMixingMathlib.lean`](lean/KoopmanChaosRG/BirkhoffErgodicMixingMathlib.lean) + [`BirkhoffErgodicMixingStandalone.lean`](lean/KoopmanChaosRG/BirkhoffErgodicMixingStandalone.lean) | 16 Mathlib4 / 21 Standalone | Birkhoff ergodic theorem & Weyl golden-ratio equidistribution (`N = 50,000`: `birkhoff_err = 6.096e-6`, `weyl_k1 = 1.738e-5`, `max_bin_err = 2.000e-5`), honest rational $\alpha = 1/5$ periodic non-ergodic wall (`time_avg = 1.000` vs `space_avg = 0`, gap `1.000` = `>160,000x` worse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FrobeniusPerronTransferMathlib.lean`](lean/KoopmanChaosRG/FrobeniusPerronTransferMathlib.lean) + [`FrobeniusPerronTransferStandalone.lean`](lean/KoopmanChaosRG/FrobeniusPerronTransferStandalone.lean) | 16 Mathlib4 / 21 Standalone | Logistic map $r = 4$ Ulam–von Neumann conjugacy (`max_conj_err = 7.216e-16`), exact Frobenius–Perron arcsine invariant density ($E[x] = 0.5004$, $E[x^2] = 0.3753$, Lyapunov $\ln 2$ err `8.271e-6`), honest period-3 window collapse wall ($r = 3.835$: $\lambda = -0.3096 < 0$, return err `0.000e0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KdvSolitonInverseScatteringMathlib.lean`](lean/KoopmanChaosRG/KdvSolitonInverseScatteringMathlib.lean) + [`KdvSolitonInverseScatteringStandalone.lean`](lean/KoopmanChaosRG/KdvSolitonInverseScatteringStandalone.lean) | 16 Mathlib4 / 21 Standalone | KdV inverse-scattering soliton amplitude-speed lock ($c = 4\kappa^2$, exact $\operatorname{sech}^2$ profile, mass/momentum/Hamiltonian Miura invariants to `1.51e-10`), honest dispersionless Burgers shock-steepening finite-time blowup wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -124,6 +130,7 @@ lean lean/KoopmanChaosRG/IsingOnsagerTransferStandalone.lean
 lean lean/KoopmanChaosRG/LaplaceResonanceDampingStandalone.lean
 lean lean/KoopmanChaosRG/BirkhoffErgodicMixingStandalone.lean
 lean lean/KoopmanChaosRG/FrobeniusPerronTransferStandalone.lean
+lean lean/KoopmanChaosRG/KdvSolitonInverseScatteringStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

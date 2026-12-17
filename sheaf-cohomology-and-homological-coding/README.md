@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 38 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 19 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -55,6 +55,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── EulerPolyhedraGenusStandalone.lean
 │   │   ├── GaloisFieldFftNttMathlib.lean
 │   │   ├── GaloisFieldFftNttStandalone.lean
+│   │   ├── BrouwerDegreeWindingMathlib.lean
+│   │   ├── BrouwerDegreeWindingStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -78,6 +80,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── kirchhoff_matrix_tree_verifier.rs
 │   │       ├── euler_polyhedra_genus_verifier.rs
 │   │       ├── galois_field_fft_ntt_verifier.rs
+│   │       ├── brouwer_degree_winding_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -97,6 +100,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── kirchhoff_matrix_tree_audit.json
 │   │       ├── euler_polyhedra_genus_audit.json
 │   │       ├── galois_field_fft_ntt_audit.json
+│   │       ├── brouwer_degree_winding_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -116,11 +120,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── KIRCHHOFF_MATRIX_TREE_SPEC.md
 │   ├── EULER_POLYHEDRA_GENUS_SPEC.md
 │   ├── GALOIS_FIELD_FFT_NTT_SPEC.md
+│   ├── BROUWER_DEGREE_WINDING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (312 Mathlib4 + 406 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (327 Mathlib4 + 427 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -142,6 +147,7 @@ sheaf-cohomology-and-homological-coding/
 | [`KirchhoffMatrixTreeMathlib.lean`](lean/SheafHomologicalCoding/KirchhoffMatrixTreeMathlib.lean) + [`KirchhoffMatrixTreeStandalone.lean`](lean/SheafHomologicalCoding/KirchhoffMatrixTreeStandalone.lean) | 16 Mathlib4 / 21 Standalone | Kirchhoff Matrix-Tree Theorem & Cayley $n^{n-2}$ ($K_3..K_8$ through `262,144`, `max_err = 2.33e-10`; exact brute-force parity on $W_5 = 45, K_{3,3} = 81$, plus $Q_3 = 384$ & Petersen `2,000`), honest disconnected $K_4 \sqcup K_4$ zero-cofactor wall (`det = 0.000e0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`EulerPolyhedraGenusMathlib.lean`](lean/SheafHomologicalCoding/EulerPolyhedraGenusMathlib.lean) + [`EulerPolyhedraGenusStandalone.lean`](lean/SheafHomologicalCoding/EulerPolyhedraGenusStandalone.lean) | 13 Mathlib4 / 21 Standalone | Euler–Poincaré polyhedral formula & Descartes total angular defect across all 5 Platonic solids + $C_{60}$ fullerene ($\chi = 2$, defect err `7.11e-15`, $C_{60}$ `1.78e-14`), $T^2$ ($\chi = 0$) & $g = 2$ double torus ($\chi = -2$), honest toroidal $K_7$ non-planarity wall (`E = 21 > 3V - 6 = 15`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GaloisFieldFftNttMathlib.lean`](lean/SheafHomologicalCoding/GaloisFieldFftNttMathlib.lean) + [`GaloisFieldFftNttStandalone.lean`](lean/SheafHomologicalCoding/GaloisFieldFftNttStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Number-Theoretic Transform (`NTT`) over Proth prime $\mathbb{F}_{998244353}$ ($119 \cdot 2^{23} + 1$: `0/256` schoolbook convolution mismatches, exact finite-field Parseval), honest non-NTT prime $10^9+7$ ($v_2 = 1$, no 4th root) & cyclic wrap-around aliasing (`247` vs `56,332,224`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BrouwerDegreeWindingMathlib.lean`](lean/SheafHomologicalCoding/BrouwerDegreeWindingMathlib.lean) + [`BrouwerDegreeWindingStandalone.lean`](lean/SheafHomologicalCoding/BrouwerDegreeWindingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Brouwer topological degree, Cauchy argument principle winding number & Rouché homotopy invariance across complex polynomial roots, honest boundary-zero singularity & non-analytic fold cancellation walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -173,6 +179,7 @@ lean lean/SheafHomologicalCoding/ReedSolomonMdsStandalone.lean
 lean lean/SheafHomologicalCoding/KirchhoffMatrixTreeStandalone.lean
 lean lean/SheafHomologicalCoding/EulerPolyhedraGenusStandalone.lean
 lean lean/SheafHomologicalCoding/GaloisFieldFftNttStandalone.lean
+lean lean/SheafHomologicalCoding/BrouwerDegreeWindingStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

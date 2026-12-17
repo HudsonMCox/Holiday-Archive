@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 48 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 24 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -67,6 +67,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── CourantFischerInterlacingStandalone.lean
 │   │   ├── SylvesterLyapunovStabilityMathlib.lean
 │   │   ├── SylvesterLyapunovStabilityStandalone.lean
+│   │   ├── CholeskyLdlInertiaMathlib.lean
+│   │   ├── CholeskyLdlInertiaStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -96,6 +98,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── schur_complement_inertia_verifier.rs
 │   │       ├── courant_fischer_interlacing_verifier.rs
 │   │       ├── sylvester_lyapunov_stability_verifier.rs
+│   │       ├── cholesky_ldl_inertia_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -121,6 +124,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── schur_complement_inertia_audit.json
 │   │       ├── courant_fischer_interlacing_audit.json
 │   │       ├── sylvester_lyapunov_stability_audit.json
+│   │       ├── cholesky_ldl_inertia_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -146,11 +150,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── SCHUR_COMPLEMENT_INERTIA_SPEC.md
 │   ├── COURANT_FISCHER_INTERLACING_SPEC.md
 │   ├── SYLVESTER_LYAPUNOV_STABILITY_SPEC.md
+│   ├── CHOLESKY_LDL_INERTIA_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (406 Mathlib4 + 527 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (422 Mathlib4 + 548 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -178,6 +183,7 @@ algebraic-optimization-and-tensor-rank/
 | [`SchurComplementInertiaMathlib.lean`](lean/AlgebraicOptTensorRank/SchurComplementInertiaMathlib.lean) + [`SchurComplementInertiaStandalone.lean`](lean/AlgebraicOptTensorRank/SchurComplementInertiaStandalone.lean) | 15 Mathlib4 / 21 Standalone | Schur complement determinant factorization & PSD equivalence across `50` random `6x6` SPD block matrices (`max_rel_det_err = 1.287e-15`, `0/50` SPD viol), honest indefinite block wall ($A = D = I_2, B = 2 I_2$: $\det M = +9 > 0$, yet $S = -3 I_2 \prec 0$ with witness $x^T M x = -2 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CourantFischerInterlacingMathlib.lean`](lean/AlgebraicOptTensorRank/CourantFischerInterlacingMathlib.lean) + [`CourantFischerInterlacingStandalone.lean`](lean/AlgebraicOptTensorRank/CourantFischerInterlacingStandalone.lean) | 14 Mathlib4 / 21 Standalone | Courant–Fischer min–max variational principle (`max_cf_err = 8.882e-16`), strict Cauchy interlacing across all 5 principal `4x4` submatrices (`min_margin = 0.00419`), Weyl rank-1 trace shift (`4.885e-15`), honest non-normal defective shear (`+6.0` FOV overshoot & `464.16x` Puiseux split) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SylvesterLyapunovStabilityMathlib.lean`](lean/AlgebraicOptTensorRank/SylvesterLyapunovStabilityMathlib.lean) + [`SylvesterLyapunovStabilityStandalone.lean`](lean/AlgebraicOptTensorRank/SylvesterLyapunovStabilityStandalone.lean) | 15 Mathlib4 / 21 Standalone | Continuous-time Lyapunov equation $A^T P + P A = -Q$ for Hurwitz system (`res = 0.000e0`, exact $P = \frac{1}{4}[[5,1],[1,1]]$, $\det P = 1/4$, `0/500` energy-decay viol, deriv err `8.882e-16`), honest unstable RHP pole wall ($\det P_u = -1/4 < 0$ indefinite, trajectory blows up to `300.68`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`CholeskyLdlInertiaMathlib.lean`](lean/AlgebraicOptTensorRank/CholeskyLdlInertiaMathlib.lean) + [`CholeskyLdlInertiaStandalone.lean`](lean/AlgebraicOptTensorRank/CholeskyLdlInertiaStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact Cholesky $A = L L^T$ & $L D L^T$ inertia factorization on SPD systems with Sylvester leading-minor positivity & determinant identity, honest indefinite negative-pivot Cholesky breakdown wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -215,6 +221,7 @@ lean lean/AlgebraicOptTensorRank/PerronCollatzWielandtStandalone.lean
 lean lean/AlgebraicOptTensorRank/SchurComplementInertiaStandalone.lean
 lean lean/AlgebraicOptTensorRank/CourantFischerInterlacingStandalone.lean
 lean lean/AlgebraicOptTensorRank/SylvesterLyapunovStabilityStandalone.lean
+lean lean/AlgebraicOptTensorRank/CholeskyLdlInertiaStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
