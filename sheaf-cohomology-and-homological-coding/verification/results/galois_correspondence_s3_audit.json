@@ -1,0 +1,32 @@
+{
+  "suite": "Galois Fundamental Theorem on Q(cbrt(2), omega)/Q and Non-Normal Subfield Boundary",
+  "module": "GaloisCorrespondenceS3",
+  "verifier": "galois_correspondence_s3_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_galois_lattice_s3_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_cubic_discriminant_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_non_normal_subfield_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "GALOIS_CORRESP_PASS subgroups=6 normal=3 non_normal_ord2=3 root_err=1.110e-16 disc_err=2.842e-14 real_aut=1"
+  ]
+}

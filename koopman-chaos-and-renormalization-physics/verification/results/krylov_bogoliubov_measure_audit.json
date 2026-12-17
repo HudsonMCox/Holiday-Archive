@@ -1,0 +1,32 @@
+{
+  "suite": "Krylov-Bogoliubov Invariant Measure Theorem on Compact S^1 and Non-Compact Escape Boundary",
+  "module": "KrylovBogoliubovMeasure",
+  "verifier": "krylov_bogoliubov_measure_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_krylov_cesaro_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_telescope_invariance_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_noncompact_escape_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "KRYLOV_BOGOLIUBOV_PASS inv_defect=2.410e-4 tele_err=3.253e-19 avg_f=1.057e-4 rat_err=1.586e-17 esc_mass=0.001100"
+  ]
+}

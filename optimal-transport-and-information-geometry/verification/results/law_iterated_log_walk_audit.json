@@ -1,0 +1,32 @@
+{
+  "suite": "Law of the Iterated Logarithm and Heavy-Tailed Cauchy Walk Boundary",
+  "module": "LawIteratedLogWalk",
+  "verifier": "law_iterated_log_walk_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_lil_subgaussian_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_chernoff_envelope_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_cauchy_heavy_tail_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "LAW_ITERATED_LOG_PASS mgf_err=2.842e-13 mgf_viols=0 lil_ratio=0.6781 cauchy_med_ratio=143.05 cauchy_max_ratio=118613.45"
+  ]
+}

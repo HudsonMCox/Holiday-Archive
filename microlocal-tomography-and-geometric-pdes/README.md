@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 82 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 41 numerical verifiers.
+- **Zero external Rust crates** in all 42 numerical verifiers.
 
 ---
 
@@ -101,6 +101,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── ArzelaAscoliCompactStandalone.lean
 │   │   ├── SobolevMorreyEmbedMathlib.lean
 │   │   ├── SobolevMorreyEmbedStandalone.lean
+│   │   ├── RellichKondrachovCompactMathlib.lean
+│   │   ├── RellichKondrachovCompactStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -147,6 +149,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── hopf_bifurcation_limit_verifier.rs
 │   │       ├── arzela_ascoli_compact_verifier.rs
 │   │       ├── sobolev_morrey_embed_verifier.rs
+│   │       ├── rellich_kondrachov_compact_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -189,6 +192,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── hopf_bifurcation_limit_audit.json
 │   │       ├── arzela_ascoli_compact_audit.json
 │   │       ├── sobolev_morrey_embed_audit.json
+│   │       ├── rellich_kondrachov_compact_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -231,11 +235,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── HOPF_BIFURCATION_LIMIT_SPEC.md
 │   ├── ARZELA_ASCOLI_COMPACT_SPEC.md
 │   ├── SOBOLEV_MORREY_EMBED_SPEC.md
+│   ├── RELLICH_KONDRACHOV_COMPACT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (497 Mathlib4 + 610 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (507 Mathlib4 + 619 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -280,6 +285,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`HopfBifurcationLimitMathlib.lean`](lean/MicrolocalGeometricPDEs/HopfBifurcationLimitMathlib.lean) + [`HopfBifurcationLimitStandalone.lean`](lean/MicrolocalGeometricPDEs/HopfBifurcationLimitStandalone.lean) | 9 Mathlib4 / 8 Standalone | Poincaré–Andronov–Hopf supercritical limit cycle ($\mu = 0.64 \implies r^{\ast} = \sqrt{\mu} = 0.8000$: inward `in_err = 3.42e-12` & outward `out_err = 5.13e-11`, subcritical sink `r_sub = 2.62e-5`), subcritical $+r^3$ finite-time blowup wall (`wall_r = 3.16e7`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ArzelaAscoliCompactMathlib.lean`](lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactMathlib.lean) + [`ArzelaAscoliCompactStandalone.lean`](lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactStandalone.lean) | 9 Mathlib4 / 8 Standalone | Arzelà–Ascoli equicontinuity compactness criterion on $C([0,1])$ (uniformly Lipschitz family $f_n(x) = \frac{n}{n+1}\sin(2x)$, `lip_viols = 0`, `unif_ratio = 91.00x`), non-equicontinuous $g_n(x) = x^n$ boundary counterexample ($\lVert g_{2n} - g_n \rVert_\infty = 1/4$, `err = 2.78e-17`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SobolevMorreyEmbedMathlib.lean`](lean/MicrolocalGeometricPDEs/SobolevMorreyEmbedMathlib.lean) + [`SobolevMorreyEmbedStandalone.lean`](lean/MicrolocalGeometricPDEs/SobolevMorreyEmbedStandalone.lean) | 10 Mathlib4 / 9 Standalone | 1D Sobolev–Morrey embedding $H^1([0,1]) \hookrightarrow C^{0,1/2}([0,1])$ (sharp tent saturation `tent_poinc_err = 0.000e0`, `tent_morrey_err = 0.000e0`), critical 2D radial $H^1$ boundary $u(r) = \ln(\ln(1/r))$ ($d2_energy = 3.1102 < \pi$, `d2_err = 1.57e-11`, unbounded at $r \to 0^+$), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RellichKondrachovCompactMathlib.lean`](lean/MicrolocalGeometricPDEs/RellichKondrachovCompactMathlib.lean) + [`RellichKondrachovCompactStandalone.lean`](lean/MicrolocalGeometricPDEs/RellichKondrachovCompactStandalone.lean) | 10 Mathlib4 / 9 Standalone | Rellich–Kondrachov compact embedding $H^1_0([0,\pi]) \hookrightarrow L^2([0,\pi])$ (Dirichlet sine expansion `l2_err = 3.20e-14`, `h1_err = 2.12e-10`, tail $N=50$ `3.25e-9 <= 3.97e-3`), non-compact $\mathbb{R}$ translating bump boundary (`bump_l2_err = 9.99e-16`, `escape_sep = 0.866025`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -334,6 +340,7 @@ lean lean/MicrolocalGeometricPDEs/PoincareHopfIndexStandalone.lean
 lean lean/MicrolocalGeometricPDEs/HopfBifurcationLimitStandalone.lean
 lean lean/MicrolocalGeometricPDEs/ArzelaAscoliCompactStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SobolevMorreyEmbedStandalone.lean
+lean lean/MicrolocalGeometricPDEs/RellichKondrachovCompactStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

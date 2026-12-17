@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 86 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 42 numerical verifiers.
+- **Zero external Rust crates** in all 43 numerical verifiers.
 
 ---
 
@@ -103,6 +103,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── KingmanSubadditiveStandalone.lean
 │   │   ├── BirkhoffSmaleHorseshoeMathlib.lean
 │   │   ├── BirkhoffSmaleHorseshoeStandalone.lean
+│   │   ├── KrylovBogoliubovMeasureMathlib.lean
+│   │   ├── KrylovBogoliubovMeasureStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -150,6 +152,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── kac_recurrence_return_verifier.rs
 │   │       ├── kingman_subadditive_verifier.rs
 │   │       ├── birkhoff_smale_horseshoe_verifier.rs
+│   │       ├── krylov_bogoliubov_measure_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -193,6 +196,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── kac_recurrence_return_audit.json
 │   │       ├── kingman_subadditive_audit.json
 │   │       ├── birkhoff_smale_horseshoe_audit.json
+│   │       ├── krylov_bogoliubov_measure_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -236,11 +240,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── KAC_RECURRENCE_RETURN_SPEC.md
 │   ├── KINGMAN_SUBADDITIVE_SPEC.md
 │   ├── BIRKHOFF_SMALE_HORSESHOE_SPEC.md
+│   ├── KRYLOV_BOGOLIUBOV_MEASURE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (390 Mathlib4 + 505 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (400 Mathlib4 + 515 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -286,6 +291,7 @@ koopman-chaos-and-renormalization-physics/
 | [`KacRecurrenceReturnMathlib.lean`](lean/KoopmanChaosRG/KacRecurrenceReturnMathlib.lean) + [`KacRecurrenceReturnStandalone.lean`](lean/KoopmanChaosRG/KacRecurrenceReturnStandalone.lean) | 12 Mathlib4 / 12 Standalone | Kac's Recurrence Lemma $\mathbb{E}_A[\tau_A] = 1/\mu(A)$ (irreducible 4-state Markov chain `max_kac_err = 1.78e-15`, `int_err = 0.000e0`; irrational rotation `rot_mean = 9.999960`), reducible two-component non-ergodic counterexample (`actual = 2.00` vs $1/\mu(A) = 6.6667$, `3.3333x` ratio), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KingmanSubadditiveMathlib.lean`](lean/KoopmanChaosRG/KingmanSubadditiveMathlib.lean) + [`KingmanSubadditiveStandalone.lean`](lean/KoopmanChaosRG/KingmanSubadditiveStandalone.lean) | 10 Mathlib4 / 10 Standalone | Kingman subadditive ergodic theorem and Fekete's lemma (non-normal $2\times 2$ matrix subadditivity `0` viols, $a_n/n \downarrow \ln 2$; Sturmian cocycle top Lyapunov `0.320652`), super-additive $b_n = n\ln n$ divergence boundary (`excess = 13.8629`, `4.00x` growth), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BirkhoffSmaleHorseshoeMathlib.lean`](lean/KoopmanChaosRG/BirkhoffSmaleHorseshoeMathlib.lean) + [`BirkhoffSmaleHorseshoeStandalone.lean`](lean/KoopmanChaosRG/BirkhoffSmaleHorseshoeStandalone.lean) | 10 Mathlib4 / 9 Standalone | Smale horseshoe symbolic dynamics and uniform hyperbolicity (`126/126` periodic orbits for $p=1\dots 6$, `max_orbit_err = 1.13e-13`, `det_err = 0.000e0`, $\dim_H = 1.261860$), sub-critical vertical stretch $\mu = 3/2 < 2$ boundary (`sub_branches = 1`, `sub_htop = 0`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KrylovBogoliubovMeasureMathlib.lean`](lean/KoopmanChaosRG/KrylovBogoliubovMeasureMathlib.lean) + [`KrylovBogoliubovMeasureStandalone.lean`](lean/KoopmanChaosRG/KrylovBogoliubovMeasureStandalone.lean) | 10 Mathlib4 / 10 Standalone | Krylov–Bogoliubov invariant measure theorem on compact $S^1$ (golden rotation Cesàro telescoping `tele_err = 3.25e-19`, `inv_defect = 2.41e-4`; period-7 rational rotation `rat_err = 1.59e-17`), non-compact $\mathbb{R}$ translation escape boundary (`esc_mass = 0.001100`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -341,6 +347,7 @@ lean lean/KoopmanChaosRG/ErgodicBirkhoffRotStandalone.lean
 lean lean/KoopmanChaosRG/KacRecurrenceReturnStandalone.lean
 lean lean/KoopmanChaosRG/KingmanSubadditiveStandalone.lean
 lean lean/KoopmanChaosRG/BirkhoffSmaleHorseshoeStandalone.lean
+lean lean/KoopmanChaosRG/KrylovBogoliubovMeasureStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

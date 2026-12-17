@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 86 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 42 numerical verifiers.
+- **Zero external Rust crates** in all 43 numerical verifiers.
 
 ---
 
@@ -103,6 +103,8 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── KadisonSingerPavingStandalone.lean
 │   │   ├── TomitaTakesakiModularMathlib.lean
 │   │   ├── TomitaTakesakiModularStandalone.lean
+│   │   ├── KaplanskyDensityVonNeumannMathlib.lean
+│   │   ├── KaplanskyDensityVonNeumannStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -150,6 +152,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── von_neumann_bicommutant_verifier.rs
 │   │       ├── kadison_singer_paving_verifier.rs
 │   │       ├── tomita_takesaki_modular_verifier.rs
+│   │       ├── kaplansky_density_von_neumann_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -193,6 +196,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── von_neumann_bicommutant_audit.json
 │   │       ├── kadison_singer_paving_audit.json
 │   │       ├── tomita_takesaki_modular_audit.json
+│   │       ├── kaplansky_density_von_neumann_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -236,11 +240,12 @@ noncommutative-and-nonlocal-analysis/
 │   ├── VON_NEUMANN_BICOMMUTANT_SPEC.md
 │   ├── KADISON_SINGER_PAVING_SPEC.md
 │   ├── TOMITA_TAKESAKI_MODULAR_SPEC.md
+│   ├── KAPLANSKY_DENSITY_VON_NEUMANN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (461 Mathlib4 + 540 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (471 Mathlib4 + 549 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -286,6 +291,7 @@ noncommutative-and-nonlocal-analysis/
 | [`VonNeumannBicommutantMathlib.lean`](lean/NoncommutativeNonlocal/VonNeumannBicommutantMathlib.lean) + [`VonNeumannBicommutantStandalone.lean`](lean/NoncommutativeNonlocal/VonNeumannBicommutantStandalone.lean) | 10 Mathlib4 / 10 Standalone | von Neumann Double Commutant Theorem $M'' = M$ in $M_4$ (block $\ast$-algebra $M_2 \oplus \mathbb{R}I_2$: `dim = 5`, `m_err = 3.14e-16`, `comm_err = 0.000e0`; maximal abelian $D_4$ `d4_err = 0.000e0`), non-self-adjoint upper-triangular $M_2$ counterexample (`dim A = 3`, `dim A' = 1`, `dim A'' = 4`, `escape = 1.0`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KadisonSingerPavingMathlib.lean`](lean/NoncommutativeNonlocal/KadisonSingerPavingMathlib.lean) + [`KadisonSingerPavingStandalone.lean`](lean/NoncommutativeNonlocal/KadisonSingerPavingStandalone.lean) | 9 Mathlib4 / 8 Standalone | Kadison–Singer / Anderson–MSS matrix paving theorem (hollow $(J_8 - I_8)/7$: 2-paving `3/7` err `5.55e-17`, 4-paving `1/7` `7.00x` compression; hollow Hadamard $H_0$ 4-paving `0.277350`), non-zero-diagonal identity $I_8$ boundary (`p4 = p8 = 1.0000`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TomitaTakesakiModularMathlib.lean`](lean/NoncommutativeNonlocal/TomitaTakesakiModularMathlib.lean) + [`TomitaTakesakiModularStandalone.lean`](lean/NoncommutativeNonlocal/TomitaTakesakiModularStandalone.lean) | 10 Mathlib4 / 9 Standalone | Tomita–Takesaki modular theory and KMS thermal state on $M_2(\mathbb{C})$ (polar decomposition $S = J\Delta^{1/2}$ `tomita_err = 2.78e-17`, KMS cyclic balance `kms_err = 4.44e-16`, `non_tracial_gap = 0.1805`), non-faithful pure-state boundary (`sep_annih = 0.000e0`, `pure_kms_gap = 1.0000`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KaplanskyDensityVonNeumannMathlib.lean`](lean/NoncommutativeNonlocal/KaplanskyDensityVonNeumannMathlib.lean) + [`KaplanskyDensityVonNeumannStandalone.lean`](lean/NoncommutativeNonlocal/KaplanskyDensityVonNeumannStandalone.lean) | 10 Mathlib4 / 9 Standalone | Kaplansky density theorem and unit-ball Cayley contraction $f(x) = 2x/(1+x^2)$ (`cayley_max = 1.000000`, `0` viols across `4,001` points; strong-operator $\tanh(nx)$ unit-ball approximation `sot_ratio = 3.163`), unclipped Fourier Gibbs overshoot boundary (`gibbs_norm = 1.17898`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -341,6 +347,7 @@ lean lean/NoncommutativeNonlocal/GnsConstructCstarStandalone.lean
 lean lean/NoncommutativeNonlocal/VonNeumannBicommutantStandalone.lean
 lean lean/NoncommutativeNonlocal/KadisonSingerPavingStandalone.lean
 lean lean/NoncommutativeNonlocal/TomitaTakesakiModularStandalone.lean
+lean lean/NoncommutativeNonlocal/KaplanskyDensityVonNeumannStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -1,0 +1,32 @@
+{
+  "suite": "Peter-Weyl Theorem, SU(2) Weyl Integration Orthogonality, and Flat-Measure Boundary",
+  "module": "PeterWeylCompactGroup",
+  "verifier": "peter_weyl_compact_group_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_peter_weyl_su2_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_weyl_haar_weight_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_flat_measure_defect_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "PETER_WEYL_SU2_PASS pairs=36 orth_err=4.663e-15 cg_err=3.393e-13 flat_01=1.000000 flat_11=3.000000"
+  ]
+}

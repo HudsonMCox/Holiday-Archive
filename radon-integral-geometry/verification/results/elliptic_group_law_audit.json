@@ -1,0 +1,32 @@
+{
+  "suite": "Elliptic Curve Group Law on E(F_11) and Singular Nodal Cubic Boundary",
+  "module": "EllipticGroupLaw",
+  "verifier": "elliptic_group_law_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_elliptic_chord_tangent_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_weierstrass_disc_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_nodal_singularity_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "ELLIPTIC_GROUP_LAW_PASS p=11 order=10 ap=2 disc_core=23 triples=1000 comm_viols=0 assoc_viols=0 sing_grad=(0,0)"
+  ]
+}

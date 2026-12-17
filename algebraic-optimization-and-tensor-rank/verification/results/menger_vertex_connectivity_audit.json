@@ -1,0 +1,32 @@
+{
+  "suite": "Menger Graph Connectivity Theorem and Edge-vs-Vertex Cut Separation Boundary",
+  "module": "MengerVertexConnectivity",
+  "verifier": "menger_vertex_connectivity_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_menger_vertex_cut_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_petersen_3conn_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_bowtie_whitney_gap_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "MENGER_CONNECTIVITY_PASS oct_kappa=4 oct_cut=4 pet_pairs=30 pet_viols=0 bowtie_kappa=1 bowtie_lambda=2"
+  ]
+}

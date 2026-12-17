@@ -1,0 +1,32 @@
+{
+  "suite": "Rellich-Kondrachov Compact Embedding H^1_0 -> L^2 and Non-Compact Domain Boundary",
+  "module": "RellichKondrachovCompact",
+  "verifier": "rellich_kondrachov_compact_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_rellich_fourier_tail_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_poincare_dirichlet_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_noncompact_bump_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "RELLICH_KONDRACHOV_PASS l2_err=3.197e-14 h1_err=2.122e-10 tail50=3.253e-9 bound50=3.974e-3 bump_l2_err=9.992e-16 escape_sep=0.866025"
+  ]
+}

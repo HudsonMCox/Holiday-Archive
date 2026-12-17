@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 82 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 41 numerical verifiers.
+- **Zero external Rust crates** in all 42 numerical verifiers.
 
 ---
 
@@ -101,6 +101,8 @@ radon-integral-geometry/
 │   │   ├── RiemannRochGraphStandalone.lean
 │   │   ├── EisensteinModularFormMathlib.lean
 │   │   ├── EisensteinModularFormStandalone.lean
+│   │   ├── EllipticGroupLawMathlib.lean
+│   │   ├── EllipticGroupLawStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -147,6 +149,7 @@ radon-integral-geometry/
 │   │       ├── ramanujan_tau_cong_verifier.rs
 │   │       ├── riemann_roch_graph_verifier.rs
 │   │       ├── eisenstein_modular_form_verifier.rs
+│   │       ├── elliptic_group_law_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -189,6 +192,7 @@ radon-integral-geometry/
 │   │       ├── ramanujan_tau_cong_audit.json
 │   │       ├── riemann_roch_graph_audit.json
 │   │       ├── eisenstein_modular_form_audit.json
+│   │       ├── elliptic_group_law_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -231,11 +235,12 @@ radon-integral-geometry/
 │   ├── RAMANUJAN_TAU_CONG_SPEC.md
 │   ├── RIEMANN_ROCH_GRAPH_SPEC.md
 │   ├── EISENSTEIN_MODULAR_FORM_SPEC.md
+│   ├── ELLIPTIC_GROUP_LAW_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (449 Mathlib4 + 554 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (459 Mathlib4 + 564 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -280,6 +285,7 @@ radon-integral-geometry/
 | [`RamanujanTauCongMathlib.lean`](lean/RadonIntegralGeometry/RamanujanTauCongMathlib.lean) + [`RamanujanTauCongStandalone.lean`](lean/RadonIntegralGeometry/RamanujanTauCongStandalone.lean) | 13 Mathlib4 / 12 Standalone | Ramanujan discriminant cusp form $\Delta(q) = \sum \tau(n) q^n$ (`109` coprime multiplicativity checks, `7` Hecke prime-power recurrences, `36/36` mod-$691$ congruences, `11/11` Deligne bounds `max_ratio = 0.5898`), non-cusp $\Delta(q) + q^2$ boundary counterexample (`mult_err = 252`, `cong_err = 1`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RiemannRochGraphMathlib.lean`](lean/RadonIntegralGeometry/RiemannRochGraphMathlib.lean) + [`RiemannRochGraphStandalone.lean`](lean/RadonIntegralGeometry/RiemannRochGraphStandalone.lean) | 11 Mathlib4 / 11 Standalone | Baker–Norine discrete Riemann–Roch theorem on finite graphs ($K_4$ genus $g=3$, `18` divisors with `0` duality violations, $r(K)=2$; $C_5$ genus $g=1$, `8` divisors with `0` violations), sharp sub-genus $\deg(D) = g - 1$ unwinning divisor boundary (`r(D) = r(K-D) = -1`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`EisensteinModularFormMathlib.lean`](lean/RadonIntegralGeometry/EisensteinModularFormMathlib.lean) + [`EisensteinModularFormStandalone.lean`](lean/RadonIntegralGeometry/EisensteinModularFormStandalone.lean) | 11 Mathlib4 / 10 Standalone | Eisenstein modular forms $E_4, E_6$, weight-$12$ discriminant identity $E_4^3 - E_6^2 = 1728\Delta$ (`0` violations through $q^{16}$, $j$-constant `744`, $S$-inversion `e4_err = 6.88e-16`, `e6_err = 8.13e-16`, `e6(i) = 3.36e-16`), quasi-modular $E_2$ anomaly boundary (`anom_err = 8.88e-16`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`EllipticGroupLawMathlib.lean`](lean/RadonIntegralGeometry/EllipticGroupLawMathlib.lean) + [`EllipticGroupLawStandalone.lean`](lean/RadonIntegralGeometry/EllipticGroupLawStandalone.lean) | 10 Mathlib4 / 10 Standalone | Elliptic curve chord-and-tangent group law on $E(\mathbb{F}_{11}) : y^2 = x^3 - x + 1$ (`order = 10`, Frobenius trace $a_{11} = 2$, discriminant core `23`, exhaustive abelian group axioms across all `1,000` triples with `0` comm/assoc violations), singular nodal cubic boundary (`grad = (0, 0)`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -334,6 +340,7 @@ lean lean/RadonIntegralGeometry/DedekindEtaModularStandalone.lean
 lean lean/RadonIntegralGeometry/RamanujanTauCongStandalone.lean
 lean lean/RadonIntegralGeometry/RiemannRochGraphStandalone.lean
 lean lean/RadonIntegralGeometry/EisensteinModularFormStandalone.lean
+lean lean/RadonIntegralGeometry/EllipticGroupLawStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

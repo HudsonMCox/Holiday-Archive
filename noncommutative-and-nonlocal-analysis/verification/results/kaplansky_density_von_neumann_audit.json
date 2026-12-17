@@ -1,0 +1,32 @@
+{
+  "suite": "Kaplansky Density Theorem, Unit-Ball Cayley Contraction, and Gibbs Overshoot Boundary",
+  "module": "KaplanskyDensityVonNeumann",
+  "verifier": "kaplansky_density_von_neumann_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_kaplansky_cayley_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_sot_unit_ball_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_gibbs_overshoot_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "KAPLANSKY_DENSITY_PASS cayley_max=1.000000 viols=0 sup_n200=1.000000 sot_err200=0.06215 sot_ratio=3.163 gibbs_norm=1.17898"
+  ]
+}
