@@ -39,3 +39,4 @@ import PvsNP.Front3_CircuitBarrier.Round10_B2MotifQuadElim
 import PvsNP.Front3_CircuitBarrier.Round11_TwoStepCounterMotifs
 import PvsNP.Front3_CircuitBarrier.Round12_GlobalChargingD1D2
 import PvsNP.Front3_CircuitBarrier.Round13_D3XorReuseEntanglement
+import PvsNP.Front3_CircuitBarrier.Round14_IrregularFo1GLn

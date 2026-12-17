@@ -1,0 +1,489 @@
+{
+  "base": "local",
+  "health": {
+    "ok": true,
+    "ultron_vault_loaded": false,
+    "sentinel_constitution_digest_hex": "4da26bdb01463acb0a3178601826ea305b86f4d47d4d7528adb2316a1178eb17",
+    "sentinel_constitution_intact": true,
+    "sentinel_ledger_valid": true,
+    "vault_skills": 0,
+    "vault_signatures": 125,
+    "multiturn_turns": 0,
+    "multiturn_ram_kb": 5.32
+  },
+  "stage2_epistemic": {
+    "rounds": [
+      {
+        "round": 1,
+        "n_obs": 12,
+        "family": "SmoothMolt",
+        "mse": 0.000167907476,
+        "refutations": 1,
+        "lean_verified": true,
+        "active_next_query": [
+          0.5,
+          0.5
+        ],
+        "oracle_eval": {
+          "fo1_frac": 0.5,
+          "rank_ratio": 0.5,
+          "alpha_rank_floor": 2.0,
+          "c_star_raw": 2.86364,
+          "c_star_gln_eff": 3.11364,
+          "free_elim_frac": 0.5
+        }
+      },
+      {
+        "round": 2,
+        "n_obs": 13,
+        "family": "RationalConservation",
+        "mse": 4.69606986e-06,
+        "refutations": 2,
+        "lean_verified": true,
+        "active_next_query": [
+          0.5,
+          1.0
+        ],
+        "oracle_eval": {
+          "fo1_frac": 0.5,
+          "rank_ratio": 1.0,
+          "alpha_rank_floor": 3.5,
+          "c_star_raw": 3.17647,
+          "c_star_gln_eff": 3.17647,
+          "free_elim_frac": 0.0
+        }
+      },
+      {
+        "round": 3,
+        "n_obs": 14,
+        "family": "NonSmoothCusp",
+        "mse": 1.66249662e-06,
+        "refutations": 2,
+        "lean_verified": true,
+        "active_next_query": [
+          0.5,
+          0.5
+        ],
+        "oracle_eval": {
+          "fo1_frac": 0.5,
+          "rank_ratio": 0.5,
+          "alpha_rank_floor": 2.0,
+          "c_star_raw": 2.86364,
+          "c_star_gln_eff": 3.11364,
+          "free_elim_frac": 0.5
+        }
+      },
+      {
+        "round": 4,
+        "n_obs": 15,
+        "family": "SmoothMolt",
+        "mse": 0.000131023574,
+        "refutations": 0,
+        "lean_verified": true,
+        "active_next_query": [
+          0.0,
+          0.5
+        ],
+        "oracle_eval": {
+          "fo1_frac": 0.0,
+          "rank_ratio": 0.5,
+          "alpha_rank_floor": 2.0,
+          "c_star_raw": 2.9,
+          "c_star_gln_eff": 3.15,
+          "free_elim_frac": 0.5
+        }
+      },
+      {
+        "round": 5,
+        "n_obs": 16,
+        "family": "SmoothMolt",
+        "mse": 0.00025421351,
+        "refutations": 1,
+        "lean_verified": false,
+        "active_next_query": [
+          0.5,
+          0.5
+        ],
+        "oracle_eval": {
+          "fo1_frac": 0.5,
+          "rank_ratio": 0.5,
+          "alpha_rank_floor": 2.0,
+          "c_star_raw": 2.86364,
+          "c_star_gln_eff": 3.11364,
+          "free_elim_frac": 0.5
+        }
+      }
+    ],
+    "final_x_obs": [
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.0,
+        0.65
+      ],
+      [
+        0.0,
+        0.8
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.25,
+        0.55
+      ],
+      [
+        0.25,
+        0.75
+      ],
+      [
+        0.25,
+        0.9
+      ],
+      [
+        0.25,
+        1.0
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.7
+      ],
+      [
+        0.5,
+        0.85
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "final_y_obs": [
+      3.15,
+      3.16653,
+      3.15882,
+      3.125,
+      3.14617,
+      3.1713,
+      3.16438,
+      3.15152,
+      3.11364,
+      3.17239,
+      3.18355,
+      3.17647,
+      3.11364,
+      3.17647,
+      3.11364,
+      3.15,
+      3.11364
+    ]
+  },
+  "stage3_research": {
+    "gln_rank_collapse_arch": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.4,
+        "eigenvalues": [
+          0.0,
+          0.4,
+          0.4,
+          4.866804
+        ],
+        "e0_error": 3.906405e-16,
+        "gap_error": 7.71605e-15,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.02512865,
+        "max_energy_drift": 0.08594171,
+        "smallest_singular_value": 0.05852346,
+        "symbolic_lagrangian": "L(q, q_dot) = +0.28392252*q -0.47639108*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = -0.28392252*q +0.47639108*q^2 +0.50000000*q_dot^2"
+      }
+    },
+    "irregular_fo1_lifting_frontier": {
+      "ok": true,
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ]
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.55,
+        "eigenvalues": [
+          -0.0,
+          0.55,
+          0.55,
+          4.866804
+        ],
+        "e0_error": 5.29412e-16,
+        "gap_error": 1.088019e-14,
+        "commutant_dim": 10,
+        "iterations": 8
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.0002131818,
+        "max_energy_drift": 0.1106955,
+        "smallest_singular_value": 0.001420514,
+        "symbolic_lagrangian": "L(q, q_dot) = +0.10890536*q -0.01191936*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = -0.10890536*q +0.01191936*q^2 +0.50000000*q_dot^2"
+      }
+    }
+  },
+  "stage4_prove": {
+    "sos": {
+      "r14_sos_irregular_collapse": {
+        "ok": true,
+        "mode": "direct_ast_bridge_v17_sos",
+        "verified": true,
+        "is_psd": true,
+        "dim": 6,
+        "scale_m": 923405616210,
+        "n_sos_terms": 6,
+        "rationalization_error": 0.0,
+        "verifier_note": "lean4_kernel_and_axioms_verified",
+        "v13_atlas_consolidations": 101
+      },
+      "r14_sos_gln_rank_cut": {
+        "ok": true,
+        "mode": "direct_ast_bridge_v17_sos",
+        "verified": true,
+        "is_psd": true,
+        "dim": 6,
+        "scale_m": 239743660209346464637560,
+        "n_sos_terms": 6,
+        "rationalization_error": 0.0,
+        "verifier_note": "lean4_kernel_and_axioms_verified",
+        "v13_atlas_consolidations": 102
+      }
+    },
+    "mode2": {
+      "r14_01_mixed_fanout_wire_balance": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 31,
+        "v13_atlas_consolidations": 103,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 5 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_02_no_fo3_hub_exit_deficit": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 104,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_03_excess_fo1_forces_rank_deficiency": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 112,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_04_rank_cut_bottleneck_alpha_35": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 105,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_05_rank_deficiency_free_elim_split": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 31,
+        "v13_atlas_consolidations": 106,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 5 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_06_fo3_hub_l3_two_step_beats_31": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 107,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_07_gln_effective_bound_full_rank": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 108,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_08_gln_effective_bound_rank_half": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 109,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_09_finset_irregular_rank_cut_sum": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 110,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      },
+      "r14_10_false_irregular_fo1_evasion_shortcut": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 111,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152
+      }
+    }
+  }
+}
