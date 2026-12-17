@@ -1,0 +1,19 @@
+name = "sheaf_cohomology_and_homological_coding"
+version = "1.0.0"
+keywords = ["math", "sheaf-cohomology", "synchronization", "lean4"]
+defaultTargets = ["SheafHomologicalCoding"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SheafHomologicalCoding"
+srcDir = "lean"

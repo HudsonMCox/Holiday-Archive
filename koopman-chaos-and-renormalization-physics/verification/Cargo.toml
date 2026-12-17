@@ -1,0 +1,6 @@
+[package]
+name = "koopman_chaos_rg_verifiers"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]

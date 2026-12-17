@@ -1,0 +1,19 @@
+name = "koopman_chaos_and_renormalization_physics"
+version = "1.0.0"
+keywords = ["math", "koopman-operator", "dynamical-systems", "chaos", "lean4"]
+defaultTargets = ["KoopmanChaosRG"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "KoopmanChaosRG"
+srcDir = "lean"

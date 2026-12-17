@@ -1,0 +1,19 @@
+name = "algebraic_optimization_and_tensor_rank"
+version = "1.0.0"
+keywords = ["math", "sum-of-squares", "lasserre-hierarchy", "polynomial-optimization", "lean4"]
+defaultTargets = ["AlgebraicOptTensorRank"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "AlgebraicOptTensorRank"
+srcDir = "lean"

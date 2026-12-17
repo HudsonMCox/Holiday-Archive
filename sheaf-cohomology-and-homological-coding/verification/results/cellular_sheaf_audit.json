@@ -1,0 +1,1301 @@
+{
+  "server": "local Gojo engine",
+  "domain": "Cellular Sheaf Cohomology, Non-Linear SO(n)/O(n) Orthogonal Sheaf Synchronization & Hypergraph Frustration Obstruction Theory (Zero Twistor Theory)",
+  "stage2_epistemic_4d": [
+    {
+      "round": 1,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 4.91988625e-09,
+      "refutations_triggered": 7,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        1.6,
+        0.8,
+        0.25,
+        0.333333
+      ],
+      "oracle_y": 0.7074561367153297
+    },
+    {
+      "round": 2,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 2.84768041e-06,
+      "refutations_triggered": 9,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        -0.6,
+        0.8,
+        0.25,
+        0.333333
+      ],
+      "oracle_y": 0.3800885032035782
+    },
+    {
+      "round": 3,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 2.89636668e-09,
+      "refutations_triggered": 5,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        1.6,
+        0.8,
+        0.25,
+        0.333333
+      ],
+      "oracle_y": 0.7074561367153297
+    },
+    {
+      "round": 4,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 4.14452307e-07,
+      "refutations_triggered": 7,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        0.0,
+        0.8,
+        0.25,
+        0.333333
+      ],
+      "oracle_y": 0.18042186891075593
+    },
+    {
+      "round": 5,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 4.41106322e-13,
+      "refutations_triggered": 8,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query": [
+        2.8,
+        0.2,
+        0.0,
+        0.2
+      ],
+      "oracle_y": 0.5527112971282274
+    }
+  ],
+  "stage2_epistemic_3d": [
+    {
+      "round": 1,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 4.39179059e-05,
+      "refutations_triggered": 5,
+      "lean_verified": true,
+      "active_next_query": [
+        3.1416,
+        0.333333,
+        0.5
+      ],
+      "oracle_y": 1.024996896684329
+    },
+    {
+      "round": 2,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 6.77936202e-07,
+      "refutations_triggered": 8,
+      "lean_verified": false,
+      "active_next_query": [
+        3.1416,
+        0.333333,
+        0.5
+      ],
+      "oracle_y": 1.024996896684329
+    },
+    {
+      "round": 3,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 7.90823664e-06,
+      "refutations_triggered": 6,
+      "lean_verified": false,
+      "active_next_query": [
+        3.1416,
+        0.333333,
+        0.5
+      ],
+      "oracle_y": 1.024996896684329
+    },
+    {
+      "round": 4,
+      "winning_family": "RationalConservation",
+      "observed_train_mse": 1.56959332e-06,
+      "refutations_triggered": 7,
+      "lean_verified": false,
+      "active_next_query": [
+        3.1416,
+        0.333333,
+        0.5
+      ],
+      "oracle_y": 1.024996896684329
+    },
+    {
+      "round": 5,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 1.603771e-06,
+      "refutations_triggered": 6,
+      "lean_verified": false,
+      "active_next_query": [
+        3.1416,
+        0.2,
+        0.5
+      ],
+      "oracle_y": 0.6334834061639548
+    }
+  ],
+  "stage2_borges": {
+    "ok": true,
+    "realms_executed": 10,
+    "batch_size_per_realm": 64,
+    "top_k": 6,
+    "rounds": [
+      {
+        "realm": "math_pcf",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "discrete_soliton",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "quantum_css_codes",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "ramsey_colorings",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "tensor_matmul",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "physics_poisson_invariants",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "sorting_networks",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "coding_theory",
+        "promoted_count": 6,
+        "verified_hits": 1,
+        "near_misses": 3,
+        "falsified": 2,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "number_theory_bjorck",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "m_theory_geometry",
+        "promoted_count": 6,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 6,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      }
+    ],
+    "ledger": {
+      "tokens_seen_by_core": 0,
+      "elapsed_secs": 975.259373,
+      "tier1_used_gpu": false,
+      "tier1_candidates_scored": 1920,
+      "tier1_total_ms": 7.820876,
+      "tier1_kernel_total_ms": 1.334957,
+      "tier1_wall_total_ms": 7.820876,
+      "tier1_cands_per_ms": 245.496796,
+      "tier1_kernel_cands_per_ms": 1438.248573,
+      "tier1_wall_cands_per_ms": 245.496796,
+      "tier2_evaluations": 180,
+      "verified_total_hits": 5,
+      "verified_unique_discoveries": 5,
+      "near_miss_candidates": 8,
+      "falsified_candidates": 167,
+      "online_vjp_steps": 30,
+      "online_loss_first": 0.502124,
+      "online_loss_last": 0.166192,
+      "per_realm": [
+        {
+          "realm": "math_pcf",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 18,
+          "best_residual": 0.001906
+        },
+        {
+          "realm": "discrete_soliton",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 18,
+          "best_residual": 0.001532
+        },
+        {
+          "realm": "quantum_css_codes",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 18,
+          "best_residual": 1.0
+        },
+        {
+          "realm": "ramsey_colorings",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 1,
+          "verified_unique": 1,
+          "near_misses": 0,
+          "falsified": 17,
+          "best_residual": 0.0
+        },
+        {
+          "realm": "tensor_matmul",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 18,
+          "best_residual": 45.0
+        },
+        {
+          "realm": "physics_poisson_invariants",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 18,
+          "best_residual": 0.446136
+        },
+        {
+          "realm": "sorting_networks",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 18,
+          "best_residual": 297.0
+        },
+        {
+          "realm": "coding_theory",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 4,
+          "verified_unique": 4,
+          "near_misses": 8,
+          "falsified": 6,
+          "best_residual": 0.0
+        },
+        {
+          "realm": "number_theory_bjorck",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 18,
+          "best_residual": 0.367889
+        },
+        {
+          "realm": "m_theory_geometry",
+          "tier1_scored": 192,
+          "tier2_promoted": 18,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 18,
+          "best_residual": 12.0
+        }
+      ],
+      "top_discoveries": [
+        {
+          "realm": "coding_theory",
+          "canonical_hash": "0x1907da1d250bad15",
+          "seed_id": 17418742259747381452,
+          "tier1_score": 0.01728,
+          "tier2_neural_score": 0.459928,
+          "residual": 0.0,
+          "quality_metric": 3.0,
+          "discovered_at_secs": 533.326291,
+          "raw_params": [
+            12,
+            6,
+            14,
+            46,
+            18,
+            49,
+            42,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Code [12, 6, 3] (d_GV=3, Singleton<=7)",
+          "lean4_skeleton": "-- Post-hoc Borges Linear Code [12, 6, 3] (hash=0x1907da1d250bad15, gv_gap=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove systematic binary linear code attains minimum Hamming distance d >= d_GV(n, k).\ndef borges_code_witness_1907da1d250bad15 : List Int := [12, 6, 14, 46, 18, 49, 42, 12]"
+        },
+        {
+          "realm": "ramsey_colorings",
+          "canonical_hash": "0x8a05bea29fc6dccc",
+          "seed_id": 12036054880848365922,
+          "tier1_score": -0.185768,
+          "tier2_neural_score": 0.652093,
+          "residual": 0.0,
+          "quality_metric": 8.0,
+          "discovered_at_secs": 923.919294,
+          "raw_params": [
+            3,
+            4,
+            8,
+            1,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Ramsey R(3,4) on K_8: red_K3=0, blue_K4=0",
+          "lean4_skeleton": "-- Post-hoc Borges Ramsey R(3,4) > 8 witness (hash=0x8a05bea29fc6dccc, cliques=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove the encoded 2-coloring of K_8 has 0 red K_3 and 0 blue K_4 cliques.\ndef borges_ramsey_witness_8a05bea29fc6dccc : List Int := [3, 4, 8, 1, 12]"
+        },
+        {
+          "realm": "coding_theory",
+          "canonical_hash": "0xbe17d0c9cce395cf",
+          "seed_id": 2298681937012504958,
+          "tier1_score": -0.25637,
+          "tier2_neural_score": 1.090231,
+          "residual": 0.0,
+          "quality_metric": 3.0,
+          "discovered_at_secs": 923.919294,
+          "raw_params": [
+            12,
+            6,
+            38,
+            7,
+            39,
+            25,
+            13,
+            29,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Code [12, 6, 3] (d_GV=3, Singleton<=7)",
+          "lean4_skeleton": "-- Post-hoc Borges Linear Code [12, 6, 3] (hash=0xbe17d0c9cce395cf, gv_gap=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove systematic binary linear code attains minimum Hamming distance d >= d_GV(n, k).\ndef borges_code_witness_be17d0c9cce395cf : List Int := [12, 6, 38, 7, 39, 25, 13, 29]"
+        },
+        {
+          "realm": "coding_theory",
+          "canonical_hash": "0x6fd2a57847e4382c",
+          "seed_id": 2298681937012504970,
+          "tier1_score": -0.255664,
+          "tier2_neural_score": 1.078522,
+          "residual": 0.0,
+          "quality_metric": 3.0,
+          "discovered_at_secs": 923.919294,
+          "raw_params": [
+            12,
+            6,
+            41,
+            21,
+            33,
+            45,
+            31,
+            51,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Code [12, 6, 3] (d_GV=3, Singleton<=7)",
+          "lean4_skeleton": "-- Post-hoc Borges Linear Code [12, 6, 3] (hash=0x6fd2a57847e4382c, gv_gap=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove systematic binary linear code attains minimum Hamming distance d >= d_GV(n, k).\ndef borges_code_witness_6fd2a57847e4382c : List Int := [12, 6, 41, 21, 33, 45, 31, 51]"
+        },
+        {
+          "realm": "coding_theory",
+          "canonical_hash": "0x0d055c92100f6690",
+          "seed_id": 5625365687987180157,
+          "tier1_score": -0.321199,
+          "tier2_neural_score": 1.113026,
+          "residual": 0.0,
+          "quality_metric": 3.0,
+          "discovered_at_secs": 974.999088,
+          "raw_params": [
+            12,
+            6,
+            6,
+            24,
+            53,
+            60,
+            51,
+            44,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Code [12, 6, 3] (d_GV=3, Singleton<=7)",
+          "lean4_skeleton": "-- Post-hoc Borges Linear Code [12, 6, 3] (hash=0x0d055c92100f6690, gv_gap=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove systematic binary linear code attains minimum Hamming distance d >= d_GV(n, k).\ndef borges_code_witness_d055c92100f6690 : List Int := [12, 6, 6, 24, 53, 60, 51, 44]"
+        }
+      ]
+    },
+    "tokens_seen_by_core": 0
+  },
+  "stage3_research": {
+    "c3_frustrated_flow": {
+      "ok": true,
+      "engine": "ygg_ultron_unified_pure_rust",
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ],
+        "tokens_seen_by_core": 0
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null,
+        "tokens_seen_by_core": 0
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 1.0,
+        "eigenvalues": [
+          0.0,
+          1.0,
+          1.0,
+          4.866804
+        ],
+        "e0_error": 3.018002e-16,
+        "gap_error": 2.597922e-14,
+        "commutant_dim": 10,
+        "iterations": 8,
+        "tokens_seen_by_core": 0
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.06488393,
+        "max_energy_drift": 0.4070212,
+        "smallest_singular_value": 0.05930356,
+        "symbolic_lagrangian": "L(q, q_dot) = -0.84378025*q +0.19782655*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = +0.84378025*q -0.19782655*q^2 +0.50000000*q_dot^2",
+        "lean4_theorem": "-- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)\n-- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.\n\ndef k2 : Int := 500000\ndef c1 : Int := 843780\ndef c2 : Int := -197827\ndef c3 : Int := 0\ndef c4 : Int := 0\n\ndef H_recovered (q p : Int) : Int :=\n  k2 * p * p + c1 * q + c2 * q * q + c3 * q * q * q + c4 * q * q * q * q\n\ndef dH_dq (q : Int) : Int :=\n  c1 + 2 * c2 * q + 3 * c3 * q * q + 4 * c4 * q * q * q\n\ndef dH_dp (p : Int) : Int :=\n  2 * k2 * p\n\n/-- Exact time derivative of the recovered Hamiltonian along Hamilton's symplectic flow\n    (dq/dt = dH/dp, dp/dt = -dH/dq). -/\ndef dH_dt (q p : Int) : Int :=\n  (dH_dq q) * (dH_dp p) + (dH_dp p) * (-(dH_dq q))\n\ntheorem recovered_hamiltonian_symplectic_conservation (q p : Int) :\n    dH_dt q p = 0 := by\n  unfold dH_dt dH_dq dH_dp\n  grind\n\n/-- Exact recovered quadratic Hamiltonian `H_quad(q, p) = k2 * p^2 + c2 * q^2`. -/\ndef H_quad (q p : Int) : Int :=\n  k2 * p * p + c2 * q * q\n\n/-- Denominator `1 + h^2 * c2 * k2` of the exact Cayley / implicit-midpoint symplectic step. -/\ndef symp_denom (h : Int) : Int :=\n  1 + h * h * c2 * k2\n\ndef q_symp_step (q p h : Int) : Int :=\n  (1 - h * h * c2 * k2) * q + 2 * h * k2 * p\n\ndef p_symp_step (q p h : Int) : Int :=\n  -(2 * h * c2 * q) + (1 - h * h * c2 * k2) * p\n\n/-- Exact finite-step conservation of the recovered quadratic Hamiltonian along the\n    symplectic Cayley / implicit-midpoint flow for all phase states `(q, p)` and step sizes `h`. -/\ntheorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :\n    H_quad (q_symp_step q p h) (p_symp_step q p h) =\n      (symp_denom h) * (symp_denom h) * H_quad q p := by\n  unfold H_quad symp_denom q_symp_step p_symp_step\n  grind\n\n#print axioms recovered_hamiltonian_symplectic_conservation\n#print axioms quadratic_hamiltonian_symplectic_flow_conservation\n",
+        "tokens_seen_by_core": 0
+      },
+      "tokens_seen_by_core": 0
+    },
+    "c5_golden_sync": {
+      "ok": true,
+      "engine": "ygg_ultron_unified_pure_rust",
+      "ultron_diag": {
+        "spectral_field": [
+          0.0,
+          0.0,
+          0.399666,
+          0.622397,
+          1.03981,
+          0.0,
+          0.00531,
+          0.674239
+        ],
+        "dag_weights": [
+          0.3658,
+          0.3114,
+          0.3228
+        ],
+        "omni_gate": 0.0,
+        "active_stages": [
+          0,
+          2
+        ],
+        "causal_diamond_valid": true,
+        "bisim_invariants": [
+          -0.555955,
+          -0.243174,
+          0.038964,
+          0.441021,
+          0.817691,
+          0.399671
+        ],
+        "tokens_seen_by_core": 0
+      },
+      "universal_ingestor": {
+        "spectral_dim": 4,
+        "eigenvalues": [
+          1.0,
+          1.1,
+          1.225705,
+          1.821406
+        ],
+        "buckingham_pi": null,
+        "tokens_seen_by_core": 0
+      },
+      "inverse_world_designer": {
+        "target_e0": 0.0,
+        "target_gap": 0.381966,
+        "eigenvalues": [
+          -0.0,
+          0.381966,
+          0.381966,
+          4.866804
+        ],
+        "e0_error": 2.89397e-16,
+        "gap_error": 5.828671e-15,
+        "commutant_dim": 10,
+        "iterations": 8,
+        "tokens_seen_by_core": 0
+      },
+      "lagrangian_extractor": {
+        "euler_lagrange_rms": 0.01253001,
+        "max_energy_drift": 0.3300369,
+        "smallest_singular_value": 0.02339408,
+        "symbolic_lagrangian": "L(q, q_dot) = -0.39992653*q +0.01778830*q^2 +0.50000000*q_dot^2",
+        "symbolic_hamiltonian": "H(q, q_dot) = +0.39992653*q -0.01778830*q^2 +0.50000000*q_dot^2",
+        "lean4_theorem": "-- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)\n-- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.\n\ndef k2 : Int := 500000\ndef c1 : Int := 399927\ndef c2 : Int := -17788\ndef c3 : Int := 0\ndef c4 : Int := 0\n\ndef H_recovered (q p : Int) : Int :=\n  k2 * p * p + c1 * q + c2 * q * q + c3 * q * q * q + c4 * q * q * q * q\n\ndef dH_dq (q : Int) : Int :=\n  c1 + 2 * c2 * q + 3 * c3 * q * q + 4 * c4 * q * q * q\n\ndef dH_dp (p : Int) : Int :=\n  2 * k2 * p\n\n/-- Exact time derivative of the recovered Hamiltonian along Hamilton's symplectic flow\n    (dq/dt = dH/dp, dp/dt = -dH/dq). -/\ndef dH_dt (q p : Int) : Int :=\n  (dH_dq q) * (dH_dp p) + (dH_dp p) * (-(dH_dq q))\n\ntheorem recovered_hamiltonian_symplectic_conservation (q p : Int) :\n    dH_dt q p = 0 := by\n  unfold dH_dt dH_dq dH_dp\n  grind\n\n/-- Exact recovered quadratic Hamiltonian `H_quad(q, p) = k2 * p^2 + c2 * q^2`. -/\ndef H_quad (q p : Int) : Int :=\n  k2 * p * p + c2 * q * q\n\n/-- Denominator `1 + h^2 * c2 * k2` of the exact Cayley / implicit-midpoint symplectic step. -/\ndef symp_denom (h : Int) : Int :=\n  1 + h * h * c2 * k2\n\ndef q_symp_step (q p h : Int) : Int :=\n  (1 - h * h * c2 * k2) * q + 2 * h * k2 * p\n\ndef p_symp_step (q p h : Int) : Int :=\n  -(2 * h * c2 * q) + (1 - h * h * c2 * k2) * p\n\n/-- Exact finite-step conservation of the recovered quadratic Hamiltonian along the\n    symplectic Cayley / implicit-midpoint flow for all phase states `(q, p)` and step sizes `h`. -/\ntheorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :\n    H_quad (q_symp_step q p h) (p_symp_step q p h) =\n      (symp_denom h) * (symp_denom h) * H_quad q p := by\n  unfold H_quad symp_denom q_symp_step p_symp_step\n  grind\n\n#print axioms recovered_hamiltonian_symplectic_conservation\n#print axioms quadratic_hamiltonian_symplectic_flow_conservation\n",
+        "tokens_seen_by_core": 0
+      },
+      "tokens_seen_by_core": 0
+    }
+  },
+  "stage3_predict_ood": {
+    "train_graph_sizes": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "test_graph_sizes": [
+      8,
+      10,
+      12,
+      16,
+      20
+    ],
+    "n_train": 24,
+    "n_test": 20,
+    "y_true": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "y_scores": [
+      0.912796,
+      0.34212,
+      0.920855,
+      0.466062,
+      0.913238,
+      0.575964,
+      0.914401,
+      0.881823,
+      0.914624,
+      0.453651,
+      0.915093,
+      0.441162,
+      0.912458,
+      0.59768,
+      0.912717,
+      0.569338,
+      0.920691,
+      0.462701,
+      0.93026,
+      0.700687
+    ],
+    "mean_flat_score": 0.9167133,
+    "mean_frustrated_score": 0.5491188,
+    "ood_auc": 0.0,
+    "ood_acc": 0.05,
+    "raw_response_keys": [
+      "ok",
+      "engine",
+      "y_pred",
+      "log_sd",
+      "loops_used",
+      "ttt_applied",
+      "fisher_stiff",
+      "holonomy_curv",
+      "epistemic_spread",
+      "jacobi_err",
+      "casimir_drift",
+      "v12_diag",
+      "v13_diag",
+      "ultron_diag",
+      "universal_decode",
+      "universal_adm_k_steps",
+      "core_steps_trained",
+      "params_total",
+      "tokens_seen_by_core"
+    ],
+    "diag": {
+      "fisher_stiff": 0.129,
+      "holonomy_curv": 0.385,
+      "jacobi_err": 6.7e-05,
+      "tokens_seen_by_core": 0
+    }
+  },
+  "stage4_sos_certs": [
+    {
+      "name": "c5_o2_frustrated_coercivity_10x10",
+      "dim": 10,
+      "description": "3 * L_F(C_5, -I) - I_10 >= 0  (proves lambda_min(C_5, pi) >= 1/3)",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 17360,
+      "n_sos_terms": 10,
+      "rationalization_error": 0.0,
+      "v13_atlas_consolidations": 9
+    },
+    {
+      "name": "c4_o2_frustrated_coercivity_8x8",
+      "dim": 8,
+      "description": "2 * L_F(C_4, -I) - I_8 >= 0   (proves lambda_min(C_4, pi) >= 1/2)",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 15,
+      "n_sos_terms": 8,
+      "rationalization_error": 0.0,
+      "v13_atlas_consolidations": 10
+    },
+    {
+      "name": "c3_o2_frustrated_sharp_coercivity_6x6",
+      "dim": 6,
+      "description": "L_F(C_3, -I) - I_6 >= 0       (proves sharp lambda_min(C_3, pi) >= 1)",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 1,
+      "n_sos_terms": 2,
+      "rationalization_error": 0.0,
+      "v13_atlas_consolidations": 11
+    },
+    {
+      "name": "c3_o2_mobius_reflection_psd_6x6",
+      "dim": 6,
+      "description": "L_F(C_3, refl) >= 0           (non-orientable Mobius sheaf PSD, dim H^0 = 1)",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 6,
+      "n_sos_terms": 5,
+      "rationalization_error": 0.0,
+      "v13_atlas_consolidations": 12
+    }
+  ],
+  "stage4_lean_theorems": [
+    {
+      "id": "t01_sheaf_dirichlet_energy_nonneg",
+      "conjecture": "theorem sheaf_dirichlet_energy_nonneg (x1 y1 x2 y2 x3 y3 c1 s1 c2 s2 c3 s3 : \u211d) : 0 \u2264 (x2 - (c1 * x1 - s1 * y1)) ^ 2 + (y2 - (s1 * x1 + c1 * y1)) ^ 2 + (x3 - (c2 * x2 - s2 * y2)) ^ 2 + (y3 - (s2 * x2 + c2 * y2)) ^ 2 + (x1 - (c3 * x3 - s3 * y3)) ^ 2 + (y1 - (s3 * x3 + c3 * y3)) ^ 2",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 10.27,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 13,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t02_sheaf_harmonic_kernel_characterization",
+      "conjecture": "theorem sheaf_harmonic_kernel_characterization (d1x d1y d2x d2y d3x d3y : \u211d) (hzero : d1x ^ 2 + d1y ^ 2 + d2x ^ 2 + d2y ^ 2 + d3x ^ 2 + d3y ^ 2 = 0) : d1x = 0 \u2227 d1y = 0 \u2227 d2x = 0 \u2227 d2y = 0 \u2227 d3x = 0 \u2227 d3y = 0",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 32.5,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 6,
+        "v13_atlas_consolidations": 14,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t03_so2_orthogonality_norm_preservation",
+      "conjecture": "theorem so2_orthogonality_norm_preservation (c s x y : \u211d) (horth : c ^ 2 + s ^ 2 = 1) : (c * x - s * y) ^ 2 + (s * x + c * y) ^ 2 = x ^ 2 + y ^ 2",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 11.25,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 15,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t04_so2_edge_gauge_energy_invariance",
+      "conjecture": "theorem so2_edge_gauge_energy_invariance (cg sg dx dy : \u211d) (hg : cg ^ 2 + sg ^ 2 = 1) : (cg * dx - sg * dy) ^ 2 + (sg * dx + cg * dy) ^ 2 = dx ^ 2 + dy ^ 2",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 14.91,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 16,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t05_flat_bundle_so2_cycle_harmonic_existence",
+      "conjecture": "theorem flat_bundle_so2_cycle_harmonic_existence (c1 s1 c2 s2 x1 y1 : \u211d) (h1 : c1 ^ 2 + s1 ^ 2 = 1) (h2 : c2 ^ 2 + s2 ^ 2 = 1) : (x1 - ((c1 * c2 - s1 * s2) * (c2 * (c1 * x1 - s1 * y1) - s2 * (s1 * x1 + c1 * y1)) - (-(s1 * c2 + c1 * s2)) * (s2 * (c1 * x1 - s1 * y1) + c2 * (s1 * x1 + c1 * y1)))) ^ 2 + (y1 - ((-(s1 * c2 + c1 * s2)) * (c2 * (c1 * x1 - s1 * y1) - s2 * (s1 * x1 + c1 * y1)) + (c1 * c2 - s1 * s2) * (s2 * (c1 * x1 - s1 * y1) + c2 * (s1 * x1 + c1 * y1)))) ^ 2 = 0",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 31.47,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 17,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t06_frustrated_signed_triangle_exact_sos_identity",
+      "conjecture": "theorem frustrated_signed_triangle_exact_sos_identity (x1 x2 x3 : \u211d) : (x1 - x2) ^ 2 + (x2 - x3) ^ 2 + (x3 + x1) ^ 2 = (x1 ^ 2 + x2 ^ 2 + x3 ^ 2) + (x1 - x2 + x3) ^ 2",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 13.33,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 18,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t07_frustrated_signed_triangle_coercivity_bound",
+      "conjecture": "theorem frustrated_signed_triangle_coercivity_bound (x1 x2 x3 : \u211d) : x1 ^ 2 + x2 ^ 2 + x3 ^ 2 \u2264 (x1 - x2) ^ 2 + (x2 - x3) ^ 2 + (x3 + x1) ^ 2",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 16.66,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 19,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t08_frustrated_signed_triangle_h0_collapse",
+      "conjecture": "theorem frustrated_signed_triangle_h0_collapse (x1 x2 x3 : \u211d) (hzero : (x1 - x2) ^ 2 + (x2 - x3) ^ 2 + (x3 + x1) ^ 2 = 0) : x1 = 0 \u2227 x2 = 0 \u2227 x3 = 0",
+      "verified": false,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 88.54,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 61,
+        "v13_atlas_consolidations": 19,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 61 Gojo zero-LLM full-library candidates (ygg_evals=4, gojo_dec=3))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t09_frustrated_so2_2d_triangle_coercivity",
+      "conjecture": "theorem frustrated_so2_2d_triangle_coercivity (x1 y1 x2 y2 x3 y3 : \u211d) : x1 ^ 2 + y1 ^ 2 + x2 ^ 2 + y2 ^ 2 + x3 ^ 2 + y3 ^ 2 \u2264 (x1 - x2) ^ 2 + (y1 - y2) ^ 2 + (x2 - x3) ^ 2 + (y2 - y3) ^ 2 + (x3 + x1) ^ 2 + (y3 + y1) ^ 2",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 13.83,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 20,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t10_mobius_o2_reflection_cycle_partial_coercivity",
+      "conjecture": "theorem mobius_o2_reflection_cycle_partial_coercivity (x1 y1 x2 y2 x3 y3 : \u211d) : y1 ^ 2 + y2 ^ 2 + y3 ^ 2 \u2264 (x1 - x2) ^ 2 + (x2 - x3) ^ 2 + (x3 - x1) ^ 2 + (y1 - y2) ^ 2 + (y2 - y3) ^ 2 + (y3 + y1) ^ 2",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 10.97,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 21,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t11_anti_oversmoothing_heterophilic_energy_gap",
+      "conjecture": "theorem anti_oversmoothing_heterophilic_energy_gap (a : \u211d) : (a - (-a)) ^ 2 = 4 * a ^ 2 \u2227 ((-a) - (-1) * a) ^ 2 = 0",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 11.1,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 22,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t12_anti_oversmoothing_bipartite_c4_separation",
+      "conjecture": "theorem anti_oversmoothing_bipartite_c4_separation (a : \u211d) : ((a - (-a)) ^ 2 + ((-a) - a) ^ 2 + (a - (-a)) ^ 2 + ((-a) - a) ^ 2 = 16 * a ^ 2) \u2227 (((-a) + a) ^ 2 + (a + (-a)) ^ 2 + ((-a) + a) ^ 2 + (a + (-a)) ^ 2 = 0)",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 20.94,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 23,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t13_sheaf_coboundary_nilpotency_2simplex_flat",
+      "conjecture": "theorem sheaf_coboundary_nilpotency_2simplex_flat (x1 x2 x3 s12 s23 : \u211d) : s23 * (x2 - s12 * x1) + (x3 - s23 * x2) - (x3 - (s23 * s12) * x1) = 0",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 36.21,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 24,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t14_hypergraph_triangle_cocycle_gauge_invariance",
+      "conjecture": "theorem hypergraph_triangle_cocycle_gauge_invariance (t12 t23 t31 g1 g2 g3 : \u211d) : (t12 + g2 - g1) + (t23 + g3 - g2) + (t31 + g1 - g3) = t12 + t23 + t31",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 16.84,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 25,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t15_sheaf_heat_flow_energy_decay_hasDerivAt",
+      "conjecture": "theorem sheaf_heat_flow_energy_decay_hasDerivAt (lam x0 t : \u211d) : HasDerivAt (fun s : \u211d => lam * (x0 * Real.exp (-lam * s)) ^ 2) (-2 * (lam * (x0 * Real.exp (-lam * t))) ^ 2) t",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 27.57,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 26,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 3 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t16_sheaf_lyapunov_nonpos_and_coercive_gap",
+      "conjecture": "theorem sheaf_lyapunov_nonpos_and_coercive_gap (lam_min norm2 e_sheaf lx_norm : \u211d) (hlam : 0 < lam_min) (hnorm : 0 < norm2) (hcoerc : lam_min * norm2 \u2264 e_sheaf) : -2 * lx_norm ^ 2 \u2264 0 \u2227 0 < e_sheaf",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 32.87,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 2,
+        "v13_atlas_consolidations": 27,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t17_FALSE_frustrated_cycle_harmonic_disproof",
+      "conjecture": "theorem false_frustrated_cycle_harmonic_disproof (x1 x2 x3 : \u211d) : (x1 - x2) ^ 2 + (x2 - x3) ^ 2 + (x3 + x1) ^ 2 \u2264 0",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 16.15,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 28,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "id": "t18_FALSE_scalar_laplacian_preserves_heterophily_disproof",
+      "conjecture": "theorem false_scalar_laplacian_preserves_heterophily_disproof (a : \u211d) : (a - (-a)) ^ 2 \u2264 0",
+      "verified": true,
+      "status": "",
+      "tactic": "",
+      "elapsed_s": 20.26,
+      "raw": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 29,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    }
+  ],
+  "summary": {
+    "sos_verified": 4,
+    "sos_total": 4,
+    "true_theorems_verified": 15,
+    "false_conjectures_disproved": 2,
+    "ood_auc": 0.0,
+    "ood_acc": 0.05
+  }
+}
