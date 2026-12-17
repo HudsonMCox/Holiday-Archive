@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 13 Lean 4 modules (**168 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 14 Lean 4 modules (**182 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 13 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests).
+- **Zero external Rust crates** across all 14 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests up to `n = 512`).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 13 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 14 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -33,20 +33,21 @@ dynamic-optimality/
 │       ├── UnifiedValleyPotential.lean                 # Unified Phi_Unified = EnvCocked + DistinctValEnvY for T2A + T2B & 14*OPT bridge (14 theorems)
 │       ├── MonotonicityAndSurvivingTwins.lean          # Unconditional all-n monotonicity laws, half-weight refutation & surviving-twin bridge (14 theorems)
 │       ├── MultiplicityCappedValley.lean               # Multiplicity-capped Phi_K = EnvCocked + DVYCapK, Wilber-2 epochs & 13*OPT bridge (14 theorems)
-│       └── DualChannelRadonWilber2.lean                # Dual-channel Three-Grid Radon (W3) + Wilber-2 (W2) + Phi1/Phi2 & 10-16*OPT bridges (14 theorems)
+│       ├── DualChannelRadonWilber2.lean                # Dual-channel Three-Grid Radon (W3) + Wilber-2 (W2) + Phi1/Phi2 & 10-16*OPT bridges (14 theorems)
+│       └── RadonCutInjection.lean                      # 1-to-1 Three-Grid Radon-cut injection, arboral pre-flipper exclusion & scale dichotomy (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 13 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (13 files)
+│   │   └── bin/                                        # 14 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (14 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (168 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (182 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -63,6 +64,7 @@ dynamic-optimality/
 | `MonotonicityAndSurvivingTwins` | **14** | **Unconditional all-`n` height-monotonicity theorems** proving `out_h + ΔEnvCocked ≤ 2` and `kill_h + ΔDistinctValEnvY ≤ 2` for every access sequence of arbitrary length; honest refutation of half-weight `0.5·DistinctValEnvY` on `InterTwin(k = 80)` (`+22.5 > +1.5`, scaling linearly to `+102.5` at `k = 320`) and pure `DistinctValEnvY` without `EnvCocked` on outer-edge twins (`+14 > +2`); **Master Surviving-Twin All-`n` Reduction** collapsing Piece #3 solely to `surv_h ≤ 3·w₂` (`2·Greedy ≤ 37·OPT`, `Greedy ≤ 19·OPT`); two `6×6` SOS certificates. |
 | `MultiplicityCappedValley` | **14** | **Unconditional all-`n` monotonicity for the multiplicity-capped family** `Φ_K = EnvCocked + DVYCapK` (`kill_k + ΔDVYCapK ≤ 2K`, `t2a + ΔΦ_K ≤ surv_k + 2K + 2`); honest Wilber-2 epoch-microscope refutations on `Crowded_n96_C` (`7` twins in 1 epoch: `surv = 8 > 3·2`, `Uni5 = +3 > +2`); sharp **`Φ₂` (`cw = 4 ⟹ Greedy ≤ 13·OPT`, `cw = 5 ⟹ 15·OPT`)** and **`Φ₃` (`15·OPT`)** reductions; general `(2 + c_n + 2c_w)·OPT` bridge; Wilber-2 Epoch-0 ceiling (`ep0 ≤ 1`); two `6×6` SOS certificates. |
 | `DualChannelRadonWilber2` | **14** | **Dual-channel charging combining seam-free Three-Grid 1D Radon (`W₃ ≤ 6·OPT`), Wilber-2 (`W₂ ≤ 2·OPT`), and valley potentials (`Φ₁`, `Φ₂`)**: optimal **`10·OPT` ridge** (`0.5·W₃ + W₂ + Φ₂ ≤ 3`), pure-integer **`12·OPT`/`13·OPT`** bounds (`W₃ + W₂ + Φ₂ ≤ 2/3` and `W₃ + 2·W₂ + Φ₂ ≤ 1`), **`14·OPT`** (`W₃ + 2·W₂ + Φ₁ ≤ 2`), **zero-slack `16·OPT`** (`2·W₃ + W₂ + Φ₂ ≤ 0`), general `(2 + c_n + 6c₃ + 2c₂)·OPT` master theorem, refutations of single-grid `W₁` Haar seams (`+6`) and zero-potential `W₃` (`+1,000`), and two `6×6` SOS certificates. |
+| `RadonCutInjection` | **14** | **1-to-1 Three-Grid Radon-cut injection & scale dichotomy bridge**: arboral empty-rectangle pre-flipper exclusion (`x < m, m ≤ z, ¬(x < z < x_t), z ≠ x_t ⟹ x_t < z`), scale dichotomy (`n_scales = matched + unmatched ≤ w₃ + w₂`), exact assembly with unconditional `Φ₂` monotonicity (`out_h + ΔEnv ≤ 2`, `kill₂ + ΔDVYCap2 ≤ 4`) yielding **`Greedy ≤ 16·OPT`** (and `22·OPT` under double-Radon), bounded per-scale multiplicity reduction `(8 + 8M)·OPT`, zero-slack `(2, 1)` telescoping, corridor separation guarantees, and two `6×6` SOS certificates. |
 
 ---
 
@@ -149,6 +151,9 @@ $$
 - **Dual-Channel Three-Grid 1D Radon (`W₃`) + Wilber-2 (`W₂`) + Valley Potential Audit (`BitRev_2048`, `Stair_1024`, `InterTwin_k320`, `8!` exhaustive, `7,050` random up to `n = 256`, and 15 direct evolutionary killers up to `n = 256`):**
   - **Honest Separations:** Single-grid `W₁ + W₂ + Φ₁` fails (`+6` on `DualAtk_n96`) due to rigid Haar dyadic seams; zero-potential `W₃` alone fails (`+1,000` on `Stair_1024`, `+292` on `InterTwin_k320`).
   - **Seam-Free Dual-Channel Collapse:** Combining 3-shift Three-Grid `w₃(t)` + `w₂(t)` + `Φ₂` collapses `Stair_1024` (`+1,000 → +0`), `InterTwin_k320` (`+292 → +0`), and `BitRev_2048` (`+0`), achieving **`0` violations** across every structured, exhaustive, random (`n ≤ 256`), and direct adversarial test for `W₃ + W₂ + Φ₂ ≤ +3` (`Greedy ≤ 13·OPT`), `W₃ + 2·W₂ + Φ₂ ≤ +1` (`Greedy ≤ 13·OPT`), `W₃ + 2·W₂ + Φ₁ ≤ +2` (`Greedy ≤ 14·OPT`), and zero-slack **`2·W₃ + W₂ + Φ₂ ≤ +0`** (`Greedy ≤ 16·OPT`).
+- **1-to-1 Three-Grid Radon-Cut Injection & `n = 512` Zero-Slack Kill-Test (`BitRev_2048`, `Stair_1024`, `InterTwin_k320`, `8!` exhaustive, `1,430` random up to `n = 512`, and multi-start evolutionary killers up to `n = 512`):**
+  - **Exact Group-Credit Monotonicity & Arboral Exclusion:** Across `BitRev_2048`, `Stair_1024`, `InterTwin_k320`, all `40,320` `n = 8` permutations, and random sweeps up to `n = 256`, exact group-credit accounting confirms `out_h + ΔEnvCocked ≤ 2`, `kill₂ + ΔDVYCap2 ≤ 4`, and **`0` arboral empty-rectangle interloper violations** on every escaping hit.
+  - **Zero-Excess Escaping-Hit Injection:** Across every structured, exhaustive (`8!`), random (`n ≤ 512`), and direct multi-start evolutionary attack up to `n = 512` (including direct attacks on exact group-credit `exact_surv₂ + t₂B - (w₃ + w₂)` at `n = 64, 128, 256`), **`(exact_surv₂ + t₂B) - (w₃ + w₂) ≤ +0`**, **`unmatched_scales - w₂ ≤ +0`**, **`(t₂A + t₂B) - w₃ - 2·w₂ + ΔΦ₂ ≤ +0`**, and **`(t₂A + t₂B) - 2·w₃ - w₂ + ΔΦ₂ ≤ +0`** hold with **`0` violations**.
 
 ---
 

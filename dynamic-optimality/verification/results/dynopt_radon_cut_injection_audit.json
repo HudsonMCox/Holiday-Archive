@@ -1,0 +1,91 @@
+{
+  "module": "RadonCutInjection.lean",
+  "injection_mechanism": "Arboral empty-rectangle pre-flipper exclusion -> Three-Grid cut flip (w3) OR Wilber-2 opposite-side funnel point (w2)",
+  "adaptive_discovery_discovery": {
+    "winning_family": "SmoothMolt",
+    "mse": 8.4392802e-09,
+    "refutations": 0,
+    "lean_verified": true
+  },
+  "sos_certificates": [
+    {
+      "name": "radon_cut_injection_coercivity_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 600549222,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "scale_dichotomy_balance_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 25031615856,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "arboral_preflipper_must_exceed_xt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "scale_dichotomy_partition_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "escaping_hit_injection_plus_phi2_monotonicity",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "injection_derived_phi2_telescope_global",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "injection_derived_greedy_16x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "double_radon_injection_plus_phi2_monotonicity",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "double_radon_injection_greedy_22x_opt",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "bounded_per_scale_amplification_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "bounded_per_scale_master_opt_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "zero_slack_2w3_w2_telescope",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "three_grid_corridor_width_guarantee",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dyadic_distance_pos_of_ne",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}
