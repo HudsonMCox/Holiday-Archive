@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 44 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 46 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 22 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 23 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -63,6 +63,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── WeylPerturbationPseudospectrumStandalone.lean
 │   │   ├── GibbsFejerFourierMathlib.lean
 │   │   ├── GibbsFejerFourierStandalone.lean
+│   │   ├── LegendreGaussLobattoCollocationMathlib.lean
+│   │   ├── LegendreGaussLobattoCollocationStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -90,6 +92,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── hilbert_legendre_orthog_verifier.rs
 │   │       ├── weyl_perturbation_pseudospectrum_verifier.rs
 │   │       ├── gibbs_fejer_fourier_verifier.rs
+│   │       ├── legendre_gauss_lobatto_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -113,6 +116,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── hilbert_legendre_orthog_audit.json
 │   │       ├── weyl_perturbation_pseudospectrum_audit.json
 │   │       ├── gibbs_fejer_fourier_audit.json
+│   │       ├── legendre_gauss_lobatto_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -136,11 +140,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── HILBERT_LEGENDRE_ORTHOG_SPEC.md
 │   ├── WEYL_PERTURBATION_PSEUDOSPECTRUM_SPEC.md
 │   ├── GIBBS_FEJER_FOURIER_SPEC.md
+│   ├── LEGENDRE_GAUSS_LOBATTO_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (384 Mathlib4 + 483 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (397 Mathlib4 + 504 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -166,6 +171,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`HilbertLegendreOrthogMathlib.lean`](lean/HarmonicFramesPhaseless/HilbertLegendreOrthogMathlib.lean) + [`HilbertLegendreOrthogStandalone.lean`](lean/HarmonicFramesPhaseless/HilbertLegendreOrthogStandalone.lean) | 16 Mathlib4 / 21 Standalone | Legendre $L^2[-1,1]$ orthogonality (`P_0..P_6`, `28` inner products: max err `2.012e-11`) & Christoffel–Darboux identity (`50` pairs: max err `1.332e-15`), honest Hilbert monomial Gram matrix $H_8$ ill-conditioning wall ($\kappa_\infty(H_8) = 3.387 \times 10^{10}$ vs $\kappa(\text{Legendre}) = 1.0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`WeylPerturbationPseudospectrumMathlib.lean`](lean/HarmonicFramesPhaseless/WeylPerturbationPseudospectrumMathlib.lean) + [`WeylPerturbationPseudospectrumStandalone.lean`](lean/HarmonicFramesPhaseless/WeylPerturbationPseudospectrumStandalone.lean) | 15 Mathlib4 / 21 Standalone | Weyl Hermitian eigenvalue perturbation (`0/600` viol on `6x6`, max $\lvert \Delta\lambda \rvert / \lVert E \rVert_2 = 0.979575 \le 1$) & PSD monotonicity (`0/300` viol), honest non-normal `8x8` Jordan block $J_8 + 10^{-8} e_8 e_1^T$ pseudospectrum wall (`10,000,000x` Weyl violation: $\lvert \Delta\lambda \rvert = 0.1$, res `1.36e-20`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GibbsFejerFourierMathlib.lean`](lean/HarmonicFramesPhaseless/GibbsFejerFourierMathlib.lean) + [`GibbsFejerFourierStandalone.lean`](lean/HarmonicFramesPhaseless/GibbsFejerFourierStandalone.lean) | 13 Mathlib4 / 21 Standalone | Wilbraham–Gibbs persistent Fourier overshoot (`1.178980` = `8.949%` of jump across $N = 50, 200, 1000$, err `8.333e-8`) vs Fejér Cesàro kernel positivity (`0/1,999` viol, max `0.998408 <= 1`), honest $L^\infty$ vs $L^2$ convergence wall ($\lVert S_{1000} - f \rVert_\infty \ge 0.17898$ while $L^2$ tail $= 1.986\mathrm{e-}4$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`LegendreGaussLobattoCollocationMathlib.lean`](lean/HarmonicFramesPhaseless/LegendreGaussLobattoCollocationMathlib.lean) + [`LegendreGaussLobattoCollocationStandalone.lean`](lean/HarmonicFramesPhaseless/LegendreGaussLobattoCollocationStandalone.lean) | 13 Mathlib4 / 21 Standalone | Legendre–Gauss–Lobatto (`LGL`) spectral quadrature (`max_quad_err = 1.665e-16` through degree $2N-1=23$), Summation-by-Parts $W D + D^T W = B$ (`3.331e-16`) & $e^x$ collocation (`8.06e-13`), honest Runge equispaced explosion wall (`257.21` vs LGL `0.00756` = `34,027x` sharper), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -201,6 +207,7 @@ lean lean/HarmonicFramesPhaseless/HeisenbergGaborUncertaintyStandalone.lean
 lean lean/HarmonicFramesPhaseless/HilbertLegendreOrthogStandalone.lean
 lean lean/HarmonicFramesPhaseless/WeylPerturbationPseudospectrumStandalone.lean
 lean lean/HarmonicFramesPhaseless/GibbsFejerFourierStandalone.lean
+lean lean/HarmonicFramesPhaseless/LegendreGaussLobattoCollocationStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

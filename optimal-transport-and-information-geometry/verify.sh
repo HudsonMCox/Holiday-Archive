@@ -40,6 +40,8 @@ LEAN_FILES=(
   "lean/OptimalTransportInfoGeom/GaussMarkovBlueGlsStandalone.lean"
   "lean/OptimalTransportInfoGeom/ShannonAwgnCapacityMathlib.lean"
   "lean/OptimalTransportInfoGeom/ShannonAwgnCapacityStandalone.lean"
+  "lean/OptimalTransportInfoGeom/McmcDetailedBalanceMathlib.lean"
+  "lean/OptimalTransportInfoGeom/McmcDetailedBalanceStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -84,7 +86,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/OptimalTransportInfoGeom/CramerRaoFisherStandalone.lean"
   "$LEAN_BIN" "lean/OptimalTransportInfoGeom/GaussMarkovBlueGlsStandalone.lean"
   "$LEAN_BIN" "lean/OptimalTransportInfoGeom/ShannonAwgnCapacityStandalone.lean"
-  echo "PASS: all 17 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/OptimalTransportInfoGeom/McmcDetailedBalanceStandalone.lean"
+  echo "PASS: all 18 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -100,7 +103,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/optimal_transport_and_information_geometry_target
-  echo "PASS: All 17 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 18 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
