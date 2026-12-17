@@ -8,3 +8,5 @@ import NoncommutativeNonlocal.FractionalSoeMathlib
 import NoncommutativeNonlocal.FractionalSoeStandalone
 import NoncommutativeNonlocal.DysonBetaEdgeMathlib
 import NoncommutativeNonlocal.DysonBetaEdgeStandalone
+import NoncommutativeNonlocal.SteinMalliavinCltMathlib
+import NoncommutativeNonlocal.SteinMalliavinCltStandalone

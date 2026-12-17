@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 24 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 26 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 12 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 13 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -43,6 +43,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── ReggeIntrinsicDelaunayStandalone.lean
 │   │   ├── NlsHirotaRogueMathlib.lean
 │   │   ├── NlsHirotaRogueStandalone.lean
+│   │   ├── WillmoreElasticSurfaceMathlib.lean
+│   │   ├── WillmoreElasticSurfaceStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -60,6 +62,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── symplectic_nonsqueezing_verifier.rs
 │   │       ├── regge_intrinsic_delaunay_verifier.rs
 │   │       ├── nls_hirota_rogue_verifier.rs
+│   │       ├── willmore_elastic_surface_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -73,6 +76,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── symplectic_nonsqueezing_audit.json
 │   │       ├── regge_intrinsic_delaunay_audit.json
 │   │       ├── nls_hirota_rogue_audit.json
+│   │       ├── willmore_elastic_surface_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -86,11 +90,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── SYMPLECTIC_NONSQUEEZING_SPEC.md
 │   ├── REGGE_INTRINSIC_DELAUNAY_SPEC.md
 │   ├── NLS_HIROTA_ROGUE_SPEC.md
+│   ├── WILLMORE_ELASTIC_SURFACE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (218 Mathlib4 + 278 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (234 Mathlib4 + 301 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -106,6 +111,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`SymplecticNonSqueezingMathlib.lean`](lean/MicrolocalGeometricPDEs/SymplecticNonSqueezingMathlib.lean) + [`SymplecticNonSqueezingStandalone.lean`](lean/MicrolocalGeometricPDEs/SymplecticNonSqueezingStandalone.lean) | 18 Mathlib4 / 23 Standalone | Gromov symplectic non-squeezing & Williamson normal-form capacity (`0/256` violations across random $Sp(4,\mathbb{R})$, `max_sp_err = 7.03e-16`, Williamson `cap_err = 2.22e-16`) vs volume-preserving $SL(4)\setminus Sp(4)$ camel (`4.0x` radius / `16.0x` area violation), `12` live proofs/disproofs, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ReggeIntrinsicDelaunayMathlib.lean`](lean/MicrolocalGeometricPDEs/ReggeIntrinsicDelaunayMathlib.lean) + [`ReggeIntrinsicDelaunayStandalone.lean`](lean/MicrolocalGeometricPDEs/ReggeIntrinsicDelaunayStandalone.lean) | 17 Mathlib4 / 23 Standalone | Discrete Differential Geometry: exact Regge Gauss–Bonnet $\sum \kappa_v = 2\pi \chi(M)$ across deformed Tet/Oct (`0.000e0` err) & Torus $T^2$ (`8.882e-16` err), Intrinsic Delaunay edge flipping eliminating negative cotangent weights (`-0.40 -> +0.40`) & Discrete Maximum Principle violations (`u0 = -0.0833` naive -> `0` iDT violations), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`NlsHirotaRogueMathlib.lean`](lean/MicrolocalGeometricPDEs/NlsHirotaRogueMathlib.lean) + [`NlsHirotaRogueStandalone.lean`](lean/MicrolocalGeometricPDEs/NlsHirotaRogueStandalone.lean) | 16 Mathlib4 / 23 Standalone | Focusing Nonlinear Schrödinger (`NLS`) Peregrine rational rogue-wave breather (`peak |psi| = 2.999865` = `9x` intensity, `L_inf err = 2.425e-4`, `mass_err = 7.553e-13`), Benjamin–Feir modulational amplification (`1.02 -> 1.2217`) vs honest defocusing control (`1.0200`, `5.596e-15` mass drift), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`WillmoreElasticSurfaceMathlib.lean`](lean/MicrolocalGeometricPDEs/WillmoreElasticSurfaceMathlib.lean) + [`WillmoreElasticSurfaceStandalone.lean`](lean/MicrolocalGeometricPDEs/WillmoreElasticSurfaceStandalone.lean) | 16 Mathlib4 / 23 Standalone | Willmore elastic surface bending energy $W = \int H^2 dA$: conformal sphere invariance ($W = 4\pi$, `err = 3.23e-7` across `R=0.5..3.0` vs prolate ellipsoid `+5.0334`), Marques–Neves Clifford torus global minimum ($R/r = \sqrt{2} \Rightarrow W = 2\pi^2 = 19.739209$, `err = 2.842e-14`), horn-torus blowup wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -131,6 +137,7 @@ lean lean/MicrolocalGeometricPDEs/FinslerRandersStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SymplecticNonSqueezingStandalone.lean
 lean lean/MicrolocalGeometricPDEs/ReggeIntrinsicDelaunayStandalone.lean
 lean lean/MicrolocalGeometricPDEs/NlsHirotaRogueStandalone.lean
+lean lean/MicrolocalGeometricPDEs/WillmoreElasticSurfaceStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
