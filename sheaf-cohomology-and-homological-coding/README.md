@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 28 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 30 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 14 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 15 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -47,6 +47,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── ShannonHuffmanKraftStandalone.lean
 │   │   ├── CheegerIsoperimetricSpectralMathlib.lean
 │   │   ├── CheegerIsoperimetricSpectralStandalone.lean
+│   │   ├── ReedSolomonMdsMathlib.lean
+│   │   ├── ReedSolomonMdsStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -66,6 +68,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── bch_berlekamp_massey_verifier.rs
 │   │       ├── shannon_huffman_kraft_verifier.rs
 │   │       ├── cheeger_isoperimetric_spectral_verifier.rs
+│   │       ├── reed_solomon_mds_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -81,6 +84,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── bch_berlekamp_massey_audit.json
 │   │       ├── shannon_huffman_kraft_audit.json
 │   │       ├── cheeger_isoperimetric_spectral_audit.json
+│   │       ├── reed_solomon_mds_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -96,11 +100,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── BCH_BERLEKAMP_MASSEY_SPEC.md
 │   ├── SHANNON_HUFFMAN_KRAFT_SPEC.md
 │   ├── CHEEGER_ISOPERIMETRIC_SPECTRAL_SPEC.md
+│   ├── REED_SOLOMON_MDS_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (251 Mathlib4 + 322 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (267 Mathlib4 + 343 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -118,6 +123,7 @@ sheaf-cohomology-and-homological-coding/
 | [`BchBerlekampMasseyMathlib.lean`](lean/SheafHomologicalCoding/BchBerlekampMasseyMathlib.lean) + [`BchBerlekampMasseyStandalone.lean`](lean/SheafHomologicalCoding/BchBerlekampMasseyStandalone.lean) | 15 Mathlib4 / 21 Standalone | Reed–Solomon `[15, 9, 7]` over $\mathbb{F}_{16}$ saturating Singleton MDS (`wt(g) = 7 = n - k + 1`), Berlekamp–Massey + Chien + Forney decoding **455/455 (`100.0%`)** of ALL triple-symbol error patterns, honest beyond-radius `e = 4 > t = 3` wall (`0/65` recovered), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ShannonHuffmanKraftMathlib.lean`](lean/SheafHomologicalCoding/ShannonHuffmanKraftMathlib.lean) + [`ShannonHuffmanKraftStandalone.lean`](lean/SheafHomologicalCoding/ShannonHuffmanKraftStandalone.lean) | 16 Mathlib4 / 21 Standalone | Shannon source coding entropy & Kraft–McMillan optimality: dyadic Huffman zero-redundancy match (`L = H = 1.875 bits`, gap `0.00e0`, Kraft `1.0` err `0.00e0`), skewed 8-symbol `17.00%` savings (`H <= L < H + 1`), honest sub-entropy Kraft violation wall (`13/8 = 1.625 > 1`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CheegerIsoperimetricSpectralMathlib.lean`](lean/SheafHomologicalCoding/CheegerIsoperimetricSpectralMathlib.lean) + [`CheegerIsoperimetricSpectralStandalone.lean`](lean/SheafHomologicalCoding/CheegerIsoperimetricSpectralStandalone.lean) | 15 Mathlib4 / 21 Standalone | Cheeger–Alon–Milman spectral isoperimetric sandwich ($\lambda_2 / 2 \le h \le \sqrt{2\lambda_2}$): exact lower saturation on $K_8$ (`0.00e0` err) & $Q_3$ (`5.55e-17` err), interior $C_{12}$ sandwich (`0.0670 <= 0.1667 <= 0.5176`), honest disconnected $K_4 \sqcup K_4$ wall ($\lambda_2 = 5.55\mathrm{e-}17, h = 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ReedSolomonMdsMathlib.lean`](lean/SheafHomologicalCoding/ReedSolomonMdsMathlib.lean) + [`ReedSolomonMdsStandalone.lean`](lean/SheafHomologicalCoding/ReedSolomonMdsStandalone.lean) | 16 Mathlib4 / 21 Standalone | Reed–Solomon $\mathrm{RS}(16, 10)$ MDS codes over Fermat prime $\mathbb{F}_{257}$ (Singleton $d = 7$ exact witness; `100/100` exact Lagrange recovery under maximum `t = 6` erasures), honest `t = 7 > 6` erasure-threshold wall (`257` distinct codewords agree on all 9 surviving coordinates), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -145,6 +151,7 @@ lean lean/SheafHomologicalCoding/ArikanPolarCodingStandalone.lean
 lean lean/SheafHomologicalCoding/BchBerlekampMasseyStandalone.lean
 lean lean/SheafHomologicalCoding/ShannonHuffmanKraftStandalone.lean
 lean lean/SheafHomologicalCoding/CheegerIsoperimetricSpectralStandalone.lean
+lean lean/SheafHomologicalCoding/ReedSolomonMdsStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

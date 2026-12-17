@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 22 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 11 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -39,6 +39,8 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── BlackScholesItoHedgingStandalone.lean
 │   │   ├── StirlingRobbinsFactorialMathlib.lean
 │   │   ├── StirlingRobbinsFactorialStandalone.lean
+│   │   ├── RiemannEulerBaselMathlib.lean
+│   │   ├── RiemannEulerBaselStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -54,6 +56,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── sturm_liouville_bessel_verifier.rs
 │   │       ├── black_scholes_ito_hedging_verifier.rs
 │   │       ├── stirling_robbins_factorial_verifier.rs
+│   │       ├── riemann_euler_basel_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -65,6 +68,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── sturm_liouville_bessel_audit.json
 │   │       ├── black_scholes_ito_hedging_audit.json
 │   │       ├── stirling_robbins_factorial_audit.json
+│   │       ├── riemann_euler_basel_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -76,11 +80,12 @@ noncommutative-and-nonlocal-analysis/
 │   ├── STURM_LIOUVILLE_BESSEL_SPEC.md
 │   ├── BLACK_SCHOLES_ITO_HEDGING_SPEC.md
 │   ├── STIRLING_ROBBINS_FACTORIAL_SPEC.md
+│   ├── RIEMANN_EULER_BASEL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (182 Mathlib4 + 223 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (197 Mathlib4 + 244 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -94,6 +99,7 @@ noncommutative-and-nonlocal-analysis/
 | [`SturmLiouvilleBesselMathlib.lean`](lean/NoncommutativeNonlocal/SturmLiouvilleBesselMathlib.lean) + [`SturmLiouvilleBesselStandalone.lean`](lean/NoncommutativeNonlocal/SturmLiouvilleBesselStandalone.lean) | 15 Mathlib4 / 21 Standalone | Sturm–Liouville Bessel $J_0/J_1$ zeros strict interlacing (`0` violations, recurrence err `6.94e-17`), weighted $L^2([0,1], x\,dx)$ orthogonality (`1.89e-14`) & Lommel norm (`5.94e-15`), Rayleigh–Ritz $R[1-x^2] = 6.0 \ge \alpha_1^2 = 5.783186$, honest unweighted non-self-adjoint wall (`0.196082` = `1.04e13x` worse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BlackScholesItoHedgingMathlib.lean`](lean/NoncommutativeNonlocal/BlackScholesItoHedgingMathlib.lean) + [`BlackScholesItoHedgingStandalone.lean`](lean/NoncommutativeNonlocal/BlackScholesItoHedgingStandalone.lean) | 16 Mathlib4 / 21 Standalone | Black–Scholes PDE (`max_PDE_res = 8.88e-16`) & exact Put–Call Parity (`max_PCP_err = 1.42e-14`) across 10 strikes, Delta–Gamma local hedging `24.1x` tighter than Delta-only on `+5%` move, honest `-30%` crash gap wall (`61.3%` unhedged convexity bleed), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`StirlingRobbinsFactorialMathlib.lean`](lean/NoncommutativeNonlocal/StirlingRobbinsFactorialMathlib.lean) + [`StirlingRobbinsFactorialStandalone.lean`](lean/NoncommutativeNonlocal/StirlingRobbinsFactorialStandalone.lean) | 14 Mathlib4 / 21 Standalone | Stirling's asymptotic factorial & exact Robbins bounds (`0/100` viol for $n = 1..100$, width `6.939e-7` at $n=100$; 2-term Bernoulli `1.68e7x` sharper at $20!$: `2.476e-10` vs `4.158e-3`), honest naive $(n/e)^n$ prefactor wall (`25.0872x` underprediction at `100!`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RiemannEulerBaselMathlib.lean`](lean/NoncommutativeNonlocal/RiemannEulerBaselMathlib.lean) + [`RiemannEulerBaselStandalone.lean`](lean/NoncommutativeNonlocal/RiemannEulerBaselStandalone.lean) | 15 Mathlib4 / 21 Standalone | Riemann zeta Euler product & Basel $\zeta(2) = \pi^2/6$ (`1.55e-15`), $\zeta(4) = \pi^4/90$ (`1.78e-15`), `1,229`-prime Euler product (`2.07e-14` at $s=4$) & Euler-accelerated $\eta(1) = \ln 2$ (`2.22e-16`), honest $s=1$ harmonic pole ($H_{10^6} = 14.393$) & Mertens (`20.512`) divergence wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -117,6 +123,7 @@ lean lean/NoncommutativeNonlocal/MartingaleDoobAzumaStandalone.lean
 lean lean/NoncommutativeNonlocal/SturmLiouvilleBesselStandalone.lean
 lean lean/NoncommutativeNonlocal/BlackScholesItoHedgingStandalone.lean
 lean lean/NoncommutativeNonlocal/StirlingRobbinsFactorialStandalone.lean
+lean lean/NoncommutativeNonlocal/RiemannEulerBaselStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
