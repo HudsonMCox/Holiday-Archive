@@ -1,0 +1,19 @@
+name = "radon_integral_geometry"
+version = "1.0.0"
+keywords = ["math", "radon-transform", "integral-geometry", "lean4"]
+defaultTargets = ["RadonIntegralGeometry"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "RadonIntegralGeometry"
+srcDir = "lean"

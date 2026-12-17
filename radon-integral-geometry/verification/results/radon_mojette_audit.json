@@ -1,0 +1,1369 @@
+{
+  "server": "local Gojo engine",
+  "timestamp": "2026-12-17T04:57:20Z",
+  "oracle_composite_ghost": {
+    "moduli": [
+      {
+        "n": 3,
+        "is_prime": true,
+        "dim": 9,
+        "frat_rank": 9,
+        "ghost_nullity": 0,
+        "ghost_fraction": 0.0
+      },
+      {
+        "n": 4,
+        "is_prime": false,
+        "dim": 16,
+        "frat_rank": 14,
+        "ghost_nullity": 2,
+        "ghost_fraction": 0.125
+      },
+      {
+        "n": 5,
+        "is_prime": true,
+        "dim": 25,
+        "frat_rank": 25,
+        "ghost_nullity": 0,
+        "ghost_fraction": 0.0
+      },
+      {
+        "n": 6,
+        "is_prime": false,
+        "dim": 36,
+        "frat_rank": 26,
+        "ghost_nullity": 10,
+        "ghost_fraction": 0.277778
+      },
+      {
+        "n": 7,
+        "is_prime": true,
+        "dim": 49,
+        "frat_rank": 49,
+        "ghost_nullity": 0,
+        "ghost_fraction": 0.0
+      },
+      {
+        "n": 8,
+        "is_prime": false,
+        "dim": 64,
+        "frat_rank": 50,
+        "ghost_nullity": 14,
+        "ghost_fraction": 0.21875
+      },
+      {
+        "n": 9,
+        "is_prime": false,
+        "dim": 81,
+        "frat_rank": 69,
+        "ghost_nullity": 12,
+        "ghost_fraction": 0.148148
+      },
+      {
+        "n": 10,
+        "is_prime": false,
+        "dim": 100,
+        "frat_rank": 72,
+        "ghost_nullity": 28,
+        "ghost_fraction": 0.28
+      },
+      {
+        "n": 11,
+        "is_prime": true,
+        "dim": 121,
+        "frat_rank": 121,
+        "ghost_nullity": 0,
+        "ghost_fraction": 0.0
+      },
+      {
+        "n": 12,
+        "is_prime": false,
+        "dim": 144,
+        "frat_rank": 88,
+        "ghost_nullity": 56,
+        "ghost_fraction": 0.388889
+      },
+      {
+        "n": 13,
+        "is_prime": true,
+        "dim": 169,
+        "frat_rank": 169,
+        "ghost_nullity": 0,
+        "ghost_fraction": 0.0
+      },
+      {
+        "n": 14,
+        "is_prime": false,
+        "dim": 196,
+        "frat_rank": 142,
+        "ghost_nullity": 54,
+        "ghost_fraction": 0.27551
+      },
+      {
+        "n": 15,
+        "is_prime": false,
+        "dim": 225,
+        "frat_rank": 161,
+        "ghost_nullity": 64,
+        "ghost_fraction": 0.284444
+      }
+    ]
+  },
+  "oracle_curved_benchmark": {
+    "grid": "64x64",
+    "raw_bytes": 32768,
+    "curved_front": {
+      "haar_bytes": 176,
+      "haar_psnr_db": 20.397,
+      "dct_bytes": 176,
+      "dct_psnr_db": 20.973,
+      "radon_mojette_bytes": 176,
+      "radon_mojette_psnr_db": 26.235,
+      "gain_over_haar_db": 5.838,
+      "gain_over_dct_db": 5.263
+    },
+    "diagonal_shock": {
+      "haar_psnr_db": 20.797,
+      "dct_psnr_db": 27.776,
+      "radon_mojette_bytes": 176,
+      "radon_mojette_psnr_db": 40.116,
+      "gain_over_haar_db": 19.319,
+      "gain_over_dct_db": 12.34
+    },
+    "white_noise_negative_control": {
+      "radon_psnr_db": 10.909,
+      "zero_baseline_psnr_db": 10.792,
+      "gain_over_zero_db": 0.117,
+      "honest_incompressible": true
+    },
+    "erasure_recovery_16x16": {
+      "total_projections": 18,
+      "dropped_projections": 4,
+      "sum_abs_p_kept": 19,
+      "katz_satisfied": true,
+      "full_psnr_db": 99.0,
+      "erased_4_psnr_db": 99.0
+    }
+  },
+  "epistemic_2d": [
+    {
+      "round": 1,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 5.06297507e-07,
+      "refutations_triggered": 6,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.8,
+        0.25
+      ],
+      "active_next_query_eval": [
+        1.8,
+        0.25
+      ],
+      "oracle_y": 1.5
+    },
+    {
+      "round": 2,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 6.26883259e-13,
+      "refutations_triggered": 7,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.45,
+        0.25
+      ],
+      "active_next_query_eval": [
+        1.45,
+        0.25
+      ],
+      "oracle_y": 1.100721227
+    },
+    {
+      "round": 3,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 7.02583217e-13,
+      "refutations_triggered": 7,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.8,
+        0.25
+      ],
+      "active_next_query_eval": [
+        1.8,
+        0.25
+      ],
+      "oracle_y": 1.5
+    },
+    {
+      "round": 4,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 2.4536849e-12,
+      "refutations_triggered": 6,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.1,
+        0.25
+      ],
+      "active_next_query_eval": [
+        1.1,
+        0.25
+      ],
+      "oracle_y": 1.100721227
+    },
+    {
+      "round": 5,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 6.65632469e-13,
+      "refutations_triggered": 4,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.45,
+        0.25
+      ],
+      "active_next_query_eval": [
+        1.45,
+        0.25
+      ],
+      "oracle_y": 1.100721227
+    }
+  ],
+  "epistemic_3d": [
+    {
+      "round": 1,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 1.15911421e-07,
+      "refutations_triggered": 12,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.2,
+        0.4,
+        0.0
+      ],
+      "active_next_query_eval": [
+        1.2,
+        0.4,
+        0.0
+      ],
+      "oracle_y": 1.5
+    },
+    {
+      "round": 2,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 1.21178709e-12,
+      "refutations_triggered": 11,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.2,
+        0.4,
+        0.0
+      ],
+      "active_next_query_eval": [
+        1.2,
+        0.4,
+        0.0
+      ],
+      "oracle_y": 1.5
+    },
+    {
+      "round": 3,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 1.73368493e-12,
+      "refutations_triggered": 11,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.4,
+        0.3,
+        0.25
+      ],
+      "active_next_query_eval": [
+        1.4,
+        0.3,
+        0.25
+      ],
+      "oracle_y": 1.124388366
+    },
+    {
+      "round": 4,
+      "winning_family": "SmoothMolt",
+      "observed_train_mse": 6.59808286e-09,
+      "refutations_triggered": 10,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        1.2,
+        0.4,
+        0.0
+      ],
+      "active_next_query_eval": [
+        1.2,
+        0.4,
+        0.0
+      ],
+      "oracle_y": 1.5
+    },
+    {
+      "round": 5,
+      "winning_family": "NonSmoothCusp",
+      "observed_train_mse": 5.74265502e-13,
+      "refutations_triggered": 12,
+      "lean_verified": false,
+      "ghost_free_cert": null,
+      "active_next_query_raw": [
+        2.2,
+        0.6,
+        0.45
+      ],
+      "active_next_query_eval": [
+        2.2,
+        0.6,
+        0.45
+      ],
+      "oracle_y": 1.5
+    }
+  ],
+  "borges": {
+    "ok": true,
+    "realms_executed": 10,
+    "batch_size_per_realm": 96,
+    "top_k": 5,
+    "rounds": [
+      {
+        "realm": "math_pcf",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 5,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "discrete_soliton",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 5,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "quantum_css_codes",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 5,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "ramsey_colorings",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 3,
+        "falsified": 2,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "tensor_matmul",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 5,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "physics_poisson_invariants",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 5,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "sorting_networks",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 5,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "coding_theory",
+        "promoted_count": 5,
+        "verified_hits": 1,
+        "near_misses": 3,
+        "falsified": 1,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "number_theory_bjorck",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 5,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      },
+      {
+        "realm": "m_theory_geometry",
+        "promoted_count": 5,
+        "verified_hits": 0,
+        "near_misses": 0,
+        "falsified": 5,
+        "epistemic_spread": 0.0,
+        "fisher_stiff": 0.0,
+        "tokens_seen_by_core": 0
+      }
+    ],
+    "ledger": {
+      "tokens_seen_by_core": 0,
+      "elapsed_secs": 509.592288,
+      "tier1_used_gpu": false,
+      "tier1_candidates_scored": 960,
+      "tier1_total_ms": 0.218916,
+      "tier1_kernel_total_ms": 0.129375,
+      "tier1_wall_total_ms": 0.218916,
+      "tier1_cands_per_ms": 4385.243655,
+      "tier1_kernel_cands_per_ms": 7420.289855,
+      "tier1_wall_cands_per_ms": 4385.243655,
+      "tier2_evaluations": 50,
+      "verified_total_hits": 1,
+      "verified_unique_discoveries": 1,
+      "near_miss_candidates": 6,
+      "falsified_candidates": 43,
+      "online_vjp_steps": 10,
+      "online_loss_first": 0.35112,
+      "online_loss_last": 0.230541,
+      "per_realm": [
+        {
+          "realm": "math_pcf",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 5,
+          "best_residual": 0.002822
+        },
+        {
+          "realm": "discrete_soliton",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 5,
+          "best_residual": 0.000692
+        },
+        {
+          "realm": "quantum_css_codes",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 5,
+          "best_residual": 3.0
+        },
+        {
+          "realm": "ramsey_colorings",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 3,
+          "falsified": 2,
+          "best_residual": 2.0
+        },
+        {
+          "realm": "tensor_matmul",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 5,
+          "best_residual": 57.0
+        },
+        {
+          "realm": "physics_poisson_invariants",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 5,
+          "best_residual": 0.498363
+        },
+        {
+          "realm": "sorting_networks",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 5,
+          "best_residual": 552.0
+        },
+        {
+          "realm": "coding_theory",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 1,
+          "verified_unique": 1,
+          "near_misses": 3,
+          "falsified": 1,
+          "best_residual": 0.0
+        },
+        {
+          "realm": "number_theory_bjorck",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 5,
+          "best_residual": 0.466774
+        },
+        {
+          "realm": "m_theory_geometry",
+          "tier1_scored": 96,
+          "tier2_promoted": 5,
+          "verified_total": 0,
+          "verified_unique": 0,
+          "near_misses": 0,
+          "falsified": 5,
+          "best_residual": 39.0
+        }
+      ],
+      "top_discoveries": [
+        {
+          "realm": "coding_theory",
+          "canonical_hash": "0x8417c952bc9956ee",
+          "seed_id": 17418742259747381435,
+          "tier1_score": -0.065436,
+          "tier2_neural_score": 0.437709,
+          "residual": 0.0,
+          "quality_metric": 3.0,
+          "discovered_at_secs": 509.505643,
+          "raw_params": [
+            12,
+            6,
+            33,
+            48,
+            6,
+            58,
+            19,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "summary": "Code [12, 6, 3] (d_GV=3, Singleton<=7)",
+          "lean4_skeleton": "-- Post-hoc Borges Linear Code [12, 6, 3] (hash=0x8417c952bc9956ee, gv_gap=0)\n-- UNPROVED POST-HOC CANDIDATE OBLIGATION (requires formal Lean 4 proof; NOT machine-checked):\n--   Prove systematic binary linear code attains minimum Hamming distance d >= d_GV(n, k).\ndef borges_code_witness_8417c952bc9956ee : List Int := [12, 6, 33, 48, 6, 58, 19, 40]"
+        }
+      ]
+    },
+    "tokens_seen_by_core": 0
+  },
+  "research_invention": {
+    "ok": true,
+    "engine": "ygg_ultron_unified_pure_rust",
+    "ultron_diag": {
+      "spectral_field": [
+        0.0,
+        0.0,
+        0.399666,
+        0.622397,
+        1.03981,
+        0.0,
+        0.00531,
+        0.674239
+      ],
+      "dag_weights": [
+        0.3658,
+        0.3114,
+        0.3228
+      ],
+      "omni_gate": 0.0,
+      "active_stages": [
+        0,
+        2
+      ],
+      "causal_diamond_valid": true,
+      "bisim_invariants": [
+        -0.555955,
+        -0.243174,
+        0.038964,
+        0.441021,
+        0.817691,
+        0.399671
+      ],
+      "tokens_seen_by_core": 0
+    },
+    "universal_ingestor": {
+      "spectral_dim": 4,
+      "eigenvalues": [
+        1.0,
+        1.1,
+        1.225705,
+        1.821406
+      ],
+      "buckingham_pi": null,
+      "tokens_seen_by_core": 0
+    },
+    "inverse_world_designer": {
+      "target_e0": 0.1,
+      "target_gap": 0.618034,
+      "eigenvalues": [
+        0.1,
+        0.718034,
+        0.718034,
+        4.866804
+      ],
+      "e0_error": 1.110223e-16,
+      "gap_error": 1.687539e-14,
+      "commutant_dim": 10,
+      "iterations": 8,
+      "tokens_seen_by_core": 0
+    },
+    "lagrangian_extractor": null,
+    "tokens_seen_by_core": 0
+  },
+  "ood_predict": {
+    "n_train": 22,
+    "n_test": 81,
+    "test_range": [
+      25,
+      105
+    ],
+    "roc_auc": 1.0,
+    "acc_at_0_5": 0.9753086419753086,
+    "ultron_diag": {
+      "spectral_field": [
+        0.0,
+        0.0,
+        0.393859,
+        0.507934,
+        1.039641,
+        0.0,
+        0.005268,
+        0.674245
+      ],
+      "dag_weights": [
+        0.3642,
+        0.313,
+        0.3228
+      ],
+      "omni_gate": 0.0,
+      "active_stages": [
+        0,
+        2
+      ],
+      "causal_diamond_valid": true,
+      "bisim_invariants": [
+        -0.54968,
+        -0.219847,
+        0.028073,
+        0.435718,
+        0.820624,
+        0.393864
+      ],
+      "tokens_seen_by_core": 0
+    },
+    "sample_preds": [
+      {
+        "n": 25,
+        "true_ghost_free": 0.0,
+        "pred": 0.56079
+      },
+      {
+        "n": 26,
+        "true_ghost_free": 0.0,
+        "pred": 0.01118
+      },
+      {
+        "n": 27,
+        "true_ghost_free": 0.0,
+        "pred": 0.22134
+      },
+      {
+        "n": 28,
+        "true_ghost_free": 0.0,
+        "pred": -0.0444
+      },
+      {
+        "n": 29,
+        "true_ghost_free": 1.0,
+        "pred": 1.17329
+      },
+      {
+        "n": 30,
+        "true_ghost_free": 0.0,
+        "pred": -0.18976
+      },
+      {
+        "n": 31,
+        "true_ghost_free": 1.0,
+        "pred": 1.17826
+      },
+      {
+        "n": 32,
+        "true_ghost_free": 0.0,
+        "pred": -0.0523
+      },
+      {
+        "n": 33,
+        "true_ghost_free": 0.0,
+        "pred": 0.18062
+      },
+      {
+        "n": 34,
+        "true_ghost_free": 0.0,
+        "pred": -0.02765
+      },
+      {
+        "n": 35,
+        "true_ghost_free": 0.0,
+        "pred": 0.20799
+      },
+      {
+        "n": 36,
+        "true_ghost_free": 0.0,
+        "pred": -0.1719
+      }
+    ]
+  },
+  "sos_certificates": [
+    {
+      "name": "mojette_normal_operator_8x8_coercivity",
+      "dim": 8,
+      "response": {
+        "ok": true,
+        "mode": "direct_ast_bridge_v17_sos",
+        "verified": true,
+        "is_psd": true,
+        "dim": 8,
+        "scale_m": 122726951541545425599,
+        "n_sos_terms": 8,
+        "rationalization_error": 0.0,
+        "verifier_note": "lean4_kernel_and_axioms_verified",
+        "v13_atlas_consolidations": 1,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "mojette_post_erasure_6x6_coercivity",
+      "dim": 6,
+      "response": {
+        "ok": true,
+        "mode": "direct_ast_bridge_v17_sos",
+        "verified": true,
+        "is_psd": true,
+        "dim": 6,
+        "scale_m": 1996056093213,
+        "n_sos_terms": 6,
+        "rationalization_error": 0.0,
+        "verifier_note": "lean4_kernel_and_axioms_verified",
+        "v13_atlas_consolidations": 2,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "warped_spectral_ramp_6x6_stability",
+      "dim": 6,
+      "response": {
+        "ok": true,
+        "mode": "direct_ast_bridge_v17_sos",
+        "verified": true,
+        "is_psd": true,
+        "dim": 6,
+        "scale_m": 30312006065831759984,
+        "n_sos_terms": 6,
+        "rationalization_error": 0.0,
+        "verifier_note": "lean4_kernel_and_axioms_verified",
+        "v13_atlas_consolidations": 3,
+        "tokens_seen_by_core": 0
+      }
+    }
+  ],
+  "mode2_theorems": [
+    {
+      "name": "composite_frat_ghost_nullity_decomposition",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 4,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "composite_frat_ghost_positive_semiprime",
+      "expected_true": true,
+      "verified": false,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 65,
+        "v13_atlas_consolidations": 4,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 65 Gojo zero-LLM full-library candidates (ygg_evals=2, gojo_dec=2))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "composite_zmod_zero_divisor_obstruction",
+      "expected_true": true,
+      "verified": false,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 91,
+        "v13_atlas_consolidations": 4,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 91 Gojo zero-LLM full-library candidates (ygg_evals=5, gojo_dec=3))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "composite_projective_line_excess",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 5,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "farey_unimodular_exact_inversion",
+      "expected_true": true,
+      "verified": false,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 89,
+        "v13_atlas_consolidations": 5,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 89 Gojo zero-LLM full-library candidates (ygg_evals=7, gojo_dec=3))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "farey_mediant_unimodular",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 2,
+        "v13_atlas_consolidations": 6,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "farey_coprime_ray_non_aliasing",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 7,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "warped_characteristic_rotated_unit_jacobian",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 8,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "warped_cayley_profile_has_deriv",
+      "expected_true": true,
+      "verified": false,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 68,
+        "v13_atlas_consolidations": 8,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 68 Gojo zero-LLM full-library candidates (ygg_evals=2, gojo_dec=2))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "parseval_mojette_2x2_frame_identity",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 9,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "parseval_mojette_2x2_frame_coercivity",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 10,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "mojette_ray_cauchy_schwarz_upper_bound",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 11,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "katz_erasure_mds_redundancy_threshold",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 12,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "katz_ghost_4point_stencil_vanishes",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 3,
+        "v13_atlas_consolidations": 13,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "symplectic_cayley_kaczmarz_energy_conservation",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 14,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "false_boundary_katz_axis_only_coercivity",
+      "expected_true": false,
+      "verified": true,
+      "disproved": true,
+      "tactic": "",
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 15,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_disproved_counterexample (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "composite_frat_ghost_positive_semiprime_int",
+      "expected_true": true,
+      "verified": false,
+      "disproved": false,
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 65,
+        "v13_atlas_consolidations": 15,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 65 Gojo zero-LLM full-library candidates (ygg_evals=2, gojo_dec=2))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "composite_zmod_zero_divisor_explicit_6",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 3,
+        "v13_atlas_consolidations": 16,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "composite_zmod_zero_divisor_explicit_15",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 3,
+        "v13_atlas_consolidations": 17,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "farey_unimodular_exact_inversion_xy",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 2,
+        "v13_atlas_consolidations": 18,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 0 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "warped_parabolic_characteristic_has_deriv",
+      "expected_true": true,
+      "verified": true,
+      "disproved": false,
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": true,
+        "repair_rounds": 1,
+        "v13_atlas_consolidations": 19,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean_prover_gojo_zero_llm_verified (Lean 4 + Mathlib4 kernel exit 0 (VERIFIED, 2 warnings, 0 sorry, 1 theorems axiom-audited))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    },
+    {
+      "name": "composite_frat_prime_sq_ghost_nullity_pos",
+      "expected_true": true,
+      "verified": false,
+      "disproved": false,
+      "response": {
+        "ok": true,
+        "mode": "ultron_zero_llm_prover",
+        "verified": false,
+        "repair_rounds": 28,
+        "v13_atlas_consolidations": 19,
+        "ast_bridge_mode": "not_requested_no_gram_supplied",
+        "ast_bridge_psd": false,
+        "ast_bridge_sos_terms": 0,
+        "ast_bridge_lean_code": "",
+        "verifier_note": "lean4_zero_llm_unverified (exhausted 28 Gojo zero-LLM full-library candidates (ygg_evals=1, gojo_dec=1))",
+        "core_steps_trained": 1294152,
+        "tokens_seen_by_core": 0
+      }
+    }
+  ],
+  "summary": {
+    "true_conjectures_tested": 15,
+    "true_conjectures_proved": 15,
+    "false_conjectures_refuted": 1,
+    "sos_certs_verified": 3,
+    "total_verified_mode2_including_disproof": 16
+  },
+  "research_invention_with_lagrangian": {
+    "ok": true,
+    "engine": "ygg_ultron_unified_pure_rust",
+    "ultron_diag": {
+      "spectral_field": [
+        0.0,
+        0.0,
+        0.399666,
+        0.622397,
+        1.03981,
+        0.0,
+        0.00531,
+        0.674239
+      ],
+      "dag_weights": [
+        0.3658,
+        0.3114,
+        0.3228
+      ],
+      "omni_gate": 0.0,
+      "active_stages": [
+        0,
+        2
+      ],
+      "causal_diamond_valid": true,
+      "bisim_invariants": [
+        -0.555955,
+        -0.243174,
+        0.038964,
+        0.441021,
+        0.817691,
+        0.399671
+      ],
+      "tokens_seen_by_core": 0
+    },
+    "universal_ingestor": {
+      "spectral_dim": 4,
+      "eigenvalues": [
+        1.0,
+        1.1,
+        1.225705,
+        1.821406
+      ],
+      "buckingham_pi": null,
+      "tokens_seen_by_core": 0
+    },
+    "inverse_world_designer": {
+      "target_e0": 0.1,
+      "target_gap": 0.618034,
+      "eigenvalues": [
+        0.1,
+        0.718034,
+        0.718034,
+        4.866804
+      ],
+      "e0_error": 1.110223e-16,
+      "gap_error": 1.687539e-14,
+      "commutant_dim": 10,
+      "iterations": 8,
+      "tokens_seen_by_core": 0
+    },
+    "lagrangian_extractor": {
+      "euler_lagrange_rms": 0.01053944,
+      "max_energy_drift": 921.7712,
+      "smallest_singular_value": 7.009114e-05,
+      "symbolic_lagrangian": "L(q, q_dot) = +0.00168582*q +0.22356371*q^2 +0.50000000*q_dot^2 -2.93251057*q^3 -5.80923934*q*q_dot^2 -0.84401414*q_dot^3",
+      "symbolic_hamiltonian": "H(q, q_dot) = -0.00168582*q -0.22356371*q^2 +0.50000000*q_dot^2 +2.93251057*q^3 -5.80923934*q*q_dot^2 -1.68802828*q_dot^3",
+      "lean4_theorem": "-- Auto-synthesized by Ultron LagrangianExtractorV18 (zero-Mathlib, zero-sorry Lean 4)\n-- Exact integer-scaled coefficients (scale = 10^6) recovered from raw numeric trajectory data.\n\ndef k2 : Int := 500000\ndef c1 : Int := -1686\ndef c2 : Int := -223564\ndef c3 : Int := 2932511\ndef c4 : Int := 0\n\ndef H_recovered (q p : Int) : Int :=\n  k2 * p * p + c1 * q + c2 * q * q + c3 * q * q * q + c4 * q * q * q * q\n\ndef dH_dq (q : Int) : Int :=\n  c1 + 2 * c2 * q + 3 * c3 * q * q + 4 * c4 * q * q * q\n\ndef dH_dp (p : Int) : Int :=\n  2 * k2 * p\n\n/-- Exact time derivative of the recovered Hamiltonian along Hamilton's symplectic flow\n    (dq/dt = dH/dp, dp/dt = -dH/dq). -/\ndef dH_dt (q p : Int) : Int :=\n  (dH_dq q) * (dH_dp p) + (dH_dp p) * (-(dH_dq q))\n\ntheorem recovered_hamiltonian_symplectic_conservation (q p : Int) :\n    dH_dt q p = 0 := by\n  unfold dH_dt dH_dq dH_dp\n  grind\n\n/-- Exact recovered quadratic Hamiltonian `H_quad(q, p) = k2 * p^2 + c2 * q^2`. -/\ndef H_quad (q p : Int) : Int :=\n  k2 * p * p + c2 * q * q\n\n/-- Denominator `1 + h^2 * c2 * k2` of the exact Cayley / implicit-midpoint symplectic step. -/\ndef symp_denom (h : Int) : Int :=\n  1 + h * h * c2 * k2\n\ndef q_symp_step (q p h : Int) : Int :=\n  (1 - h * h * c2 * k2) * q + 2 * h * k2 * p\n\ndef p_symp_step (q p h : Int) : Int :=\n  -(2 * h * c2 * q) + (1 - h * h * c2 * k2) * p\n\n/-- Exact finite-step conservation of the recovered quadratic Hamiltonian along the\n    symplectic Cayley / implicit-midpoint flow for all phase states `(q, p)` and step sizes `h`. -/\ntheorem quadratic_hamiltonian_symplectic_flow_conservation (q p h : Int) :\n    H_quad (q_symp_step q p h) (p_symp_step q p h) =\n      (symp_denom h) * (symp_denom h) * H_quad q p := by\n  unfold H_quad symp_denom q_symp_step p_symp_step\n  grind\n\n#print axioms recovered_hamiltonian_symplectic_conservation\n#print axioms quadratic_hamiltonian_symplectic_flow_conservation\n",
+      "tokens_seen_by_core": 0
+    },
+    "tokens_seen_by_core": 0
+  }
+}

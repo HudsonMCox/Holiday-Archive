@@ -1,0 +1,6 @@
+[package]
+name = "radon_integral_geometry_verifiers"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]

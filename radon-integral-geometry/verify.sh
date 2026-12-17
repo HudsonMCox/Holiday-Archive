@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
+
+echo "=== 1. Checking Lean proof hygiene (zero sorry / admit / native_decide / custom axioms) ==="
+LEAN_FILES=(
+  "lean/RadonIntegralGeometry/RadonMojetteMathlib.lean"
+  "lean/RadonIntegralGeometry/RadonMojetteStandalone.lean"
+  "lean/RadonIntegralGeometry/John3DRadonMathlib.lean"
+  "lean/RadonIntegralGeometry/John3DRadonStandalone.lean"
+  "lean/RadonIntegralGeometry/HyperbolicHorocycleMathlib.lean"
+  "lean/RadonIntegralGeometry/HyperbolicHorocycleStandalone.lean"
+  "lean/RadonIntegralGeometry/PadicTropicalRadonMathlib.lean"
+  "lean/RadonIntegralGeometry/PadicTropicalRadonStandalone.lean"
+  "lean/RadonIntegralGeometry/FunkRadonSphericalMathlib.lean"
+  "lean/RadonIntegralGeometry/FunkRadonSphericalStandalone.lean"
+)
+
+python3 - "${LEAN_FILES[@]}" <<'PY'
+import re, sys
+bad_patterns = [
+    (r'\bsorry\b', 'sorry'),
+    (r'\badmit\b', 'admit'),
+    (r'\bnative_decide\b', 'native_decide'),
+    (r'^\s*axiom\b', 'custom axiom'),
+]
+failed = False
+for path in sys.argv[1:]:
+    text = open(path, 'r', encoding='utf-8').read()
+    text_nc = re.sub(r'/-.*?-/', '', text, flags=re.S)
+    text_nc = re.sub(r'--.*', '', text_nc)
+    for pat, label in bad_patterns:
+        if re.search(pat, text_nc, flags=re.M):
+            print(f"FAIL: found forbidden '{label}' in {path}")
+            failed = True
+if failed:
+    sys.exit(1)
+print(f"PASS: zero sorry / admit / native_decide / custom axioms across all {len(sys.argv)-1} Lean modules.")
+PY
+
+echo "=== 2. Verifying standalone Zero-Mathlib Lean 4 modules ==="
+LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo /Users/mainserver/.elan/bin/lean)}"
+if [ -x "$LEAN_BIN" ]; then
+  "$LEAN_BIN" "lean/RadonIntegralGeometry/RadonMojetteStandalone.lean"
+  "$LEAN_BIN" "lean/RadonIntegralGeometry/John3DRadonStandalone.lean"
+  "$LEAN_BIN" "lean/RadonIntegralGeometry/HyperbolicHorocycleStandalone.lean"
+  "$LEAN_BIN" "lean/RadonIntegralGeometry/PadicTropicalRadonStandalone.lean"
+  "$LEAN_BIN" "lean/RadonIntegralGeometry/FunkRadonSphericalStandalone.lean"
+  echo "PASS: all 5 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+else
+  echo "NOTE: 'lean' not on PATH; skipping standalone check."
+fi
+
+echo "=== 3. Verifying full Mathlib4 Lake build (if cache present) ==="
+if command -v lake >/dev/null 2>&1 && [ -d ".lake/packages/mathlib" ]; then
+  lake build
+  echo "PASS: Full Lake Mathlib4 build succeeded."
+else
+  echo "NOTE: Mathlib4 cache not fetched locally; run 'lake exe cache get && lake build' to verify Mathlib4 modules."
+fi
+
+echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
+if command -v cargo >/dev/null 2>&1; then
+  cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/radon_integral_geometry_target
+  echo "PASS: All 5 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+else
+  echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
+fi
