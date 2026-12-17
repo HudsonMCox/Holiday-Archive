@@ -23,3 +23,4 @@ import PvsNP.Front3_CircuitBarrier.Round4_TangentManifold4m
 import PvsNP.Front3_CircuitBarrier.Round5_VanishingIdealHankel
 import PvsNP.Front3_CircuitBarrier.Round6_ResilientHankelHybrid
 import PvsNP.Front3_CircuitBarrier.Round7_QuadSubstDisperser
+import PvsNP.Front3_CircuitBarrier.Round8_B2XorMcMinimax

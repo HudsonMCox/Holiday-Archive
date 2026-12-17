@@ -31,6 +31,7 @@ LEAN_FILES=(
   "lean/PvsNP/Front3_CircuitBarrier/Round5_VanishingIdealHankel.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round6_ResilientHankelHybrid.lean"
   "lean/PvsNP/Front3_CircuitBarrier/Round7_QuadSubstDisperser.lean"
+  "lean/PvsNP/Front3_CircuitBarrier/Round8_B2XorMcMinimax.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'

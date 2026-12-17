@@ -6,7 +6,7 @@ Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Depen
 2. **Front #2 (`NEXP ⊄ TC⁰` — Depth-2/3 Threshold `#SAT` & Williams `CAPP`):** Balanced vs. exponential weight dichotomy, regular $\mathrm{MAJ}\circ\mathrm{MAJ}$ `#SAT` pruning & communication-rank walls, Newman degree-4 rational `CAPP`, rank-1 exponential-sum factorization, and unified pole-localized Laplace–Newman `CAPP`.
 3. **Front #3 (Superlinear Boolean Circuit Barriers — Beyond $3.1n$ & $\mathrm{MC}(f) > n$):** Non-additive DAG potentials, adversarial-proof multiplicative complexity & algebraic immunity, exact $\mathbb{F}_2$ idempotence exponential capacity law, exact $4m$-gauge circuit-manifold tangent dimension, vanishing ideals, $\mathbb{F}_2$ Hankel power-of-2 doubling, and quadratic-substitution dispersers.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 25 Lean 4 modules (**441 live Gojo-verified zero-LLM theorems**, zero hand-written proofs).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 26 Lean 4 modules (**454 live Gojo-verified zero-LLM theorems**, zero hand-written proofs).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
 - **Zero external Rust crates** across all 25 exact Pure-Rust (`-O`) numerical/algebraic verifiers.
 
@@ -23,7 +23,7 @@ p-vs-np/
 ├── lakefile.toml                                   # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                       # Automated hygiene, Lake Mathlib4 & Pure-Rust verifier
 ├── lean/
-│   ├── PvsNP.lean                                  # Root barrel module importing all 25 verified suites
+│   ├── PvsNP.lean                                  # Root barrel module importing all 26 verified suites
 │   └── PvsNP/
 │       ├── Foundation/                             # 7 foundational suites (162 theorems)
 │       │   ├── PnPSubproblems.lean
@@ -46,14 +46,15 @@ p-vs-np/
 │       │   ├── Round3_WilliamsCappNewman.lean      # Newman deg-4 rational CAPP < 1/6 on 72/72 rows incl. all GHR ladders
 │       │   ├── Round4_ExpSumRankCapp.lean          # Rank-1 ExpSum smashing common-denom blowup (10.4x SVD compression)
 │       │   └── Round5_LaplaceNewmanUnified.lean    # Unified multi-scale Laplace-Newman CAPP (32x GHR SVD compression)
-│       └── Front3_CircuitBarrier/                  # 7 active rounds (105 theorems)
+│       └── Front3_CircuitBarrier/                  # 8 active rounds (118 theorems)
 │           ├── Round1_NonAdditiveDAG.lean          # 3.1n linear cap vs quadratic fanout & bottleneck cut potentials
 │           ├── Round2_AdversarialMCAI.lean         # Adversarial-proof MC(f), AI(f), Hybrid_M3xExp saturation & telescoping wall
 │           ├── Round3_ExpCapacityLaw.lean          # Exact F_2 idempotence folding law Q_max = min(C(n,2), 2^(m+1)-m-3)
 │           ├── Round4_TangentManifold4m.lean       # Exact 4m gauge Lie algebra & tangent dim 2mn+m^2-2m+n+1 (zero F_2 collapse)
 │           ├── Round5_VanishingIdealHankel.lean    # Constructive cubic witness det(B_3x3) in I_3 & F_2 Hankel 2^(m+1) law
 │           ├── Round6_ResilientHankelHybrid.lean   # Affine-resilient F_2 Hankel hybrid breaking n/2 (0.600n) & AdvHardDAG wall
-│           └── Round7_QuadSubstDisperser.lean      # Quadratic substitutions, QuadDisp_n resilience & AdvSuperHardDAG dichotomy
+│           ├── Round7_QuadSubstDisperser.lean      # Quadratic substitutions, QuadDisp_n resilience & AdvSuperHardDAG dichotomy
+│           └── Round8_B2XorMcMinimax.lean          # Real fan-in-2 B_2 Paar-CSE minimax shattering AdvSuperHardDAG (4.58-8.73n)
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`p_vs_np_verifiers`)
 │   ├── src/
@@ -66,14 +67,14 @@ p-vs-np/
 
 ---
 
-## Formal Lean 4 Modules (441 Verified Gojo Theorems, `0 sorry`)
+## Formal Lean 4 Modules (454 Verified Gojo Theorems, `0 sorry`)
 
 | Suite / Front | Modules | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :---: | :--- |
 | **Foundation** (`PvsNP.Foundation.*`) | 7 | **162** | Cook–Levin / diagonalization / Razborov–Rudich / algebrization / Williams / GCT ladder; exact $\Theta(n^5)$ `SPD_{n-2,1}` gap; Grenet $7\times 7$ Koszul $p=2$ beating Mignon–Ressayre (`85 > 72`); exact $\mathrm{SL}_2\times\mathrm{SL}_2\times\mathrm{GL}_r$ Corank-2 orbit law $4Nr - r^2 - 6$; 12-var Cauchy–Binet; quantified LSC & USC `VP ≠ VNP` separation theorems; `14× 6×6` SOS certs. |
 | **Front #1: `VP vs VNP`** (`PvsNP.Front1_VPvsVNP.*`) | 6 | **96** | Complete 3-stratum Corank-3 stabilizer classification (`C3-Skew`, `C3-ZeroRow`, `C3-Block22`); `C3-ZeroRow` exact $d=9$ threshold factorization $(d-8)(d^3+10d^2-61d+66)$; degree-6 $\mathrm{Sym}^3(\mathrm{Sym}^2)$ plethysm & $5\binom{d+1}{6}$ Plücker-Sylvester kernel; Log-Hessian $z^p$ padding decoupling & `cnull = n` commutant kernel; exact Joint $(J_4, J_5)$ laws; exact $m^*(3) = 7$ (Grenet), singular-locus triple-bottleneck $m^*(4) \ge 13$, and **DDF irreducibility pushing `m*(4) >= 14` (only `1` short of Grenet `15`!), `m*(5) >= 23`, and universal $m^*(n) \ge n^2 - 2 = 2\times$ Mignon–Ressayre**. |
 | **Front #2: `NEXP ⊄ TC⁰`** (`PvsNP.Front2_NEXPvsTC0.*`) | 5 | **78** | Quantified 2-arg `¬ ∃ k c` Williams `#SAT` & `< 1/6` `CAPP` non-containment bridges; Parseval/Markov spectral concentration; Peres depth-2 influence induction; Hadamard $\mathrm{IP}_2$ Lindsey isometry; Newman 2-pole & 3-pole partial-fraction identities; Chebyshev degree-3 double-root factorization; common-denominator $D(k)=kd$ barrier vs linear-in-$k$ rank-1 ExpSum $2kL$ bypass; Eckart–Young SVD truncation `CAPP` bound; live counterexample disproofs. |
-| **Front #3: Circuit Barrier** (`PvsNP.Front3_CircuitBarrier.*`) | 7 | **105** | Gate-elimination induction engines & `Finset.range` cubic/quadratic sums; exact $\mathbb{F}_2$ idempotence law ($45 < 56$ at $m=5$); exact circuit parameter sum $m(2n+m+1)$ and $4m$ gauge shift absorption `(u+c)(v+d) - cv - du - cd = uv`; 12-var bipartite $3\times 3$ determinant vanishing witness in $I_3(\mathcal{M}_{n,1})$; Hilbert vanishing-ideal `¬ ∃` superlinear `MC` refutation; hybrid `MC > n` threshold theorems (`2n+3k ≤ 4m ∧ 2n < 3k → n < m`, `n+2k ≤ 2m ∧ n < 2k → n < m`); quadratic-substitution degree doubling & dense-XOR $\delta=0$ ceiling. |
+| **Front #3: Circuit Barrier** (`PvsNP.Front3_CircuitBarrier.*`) | 8 | **118** | Gate-elimination induction engines & `Finset.range` cubic/quadratic sums; exact $\mathbb{F}_2$ idempotence law ($45 < 56$ at $m=5$); exact circuit parameter sum $m(2n+m+1)$ and $4m$ gauge shift absorption `(u+c)(v+d) - cv - du - cd = uv`; 12-var bipartite $3\times 3$ determinant vanishing witness in $I_3(\mathcal{M}_{n,1})$; Hilbert vanishing-ideal `¬ ∃` superlinear `MC` refutation; hybrid `MC > n` threshold theorems; quadratic-substitution degree doubling & dense-XOR $\delta=0$ ceiling; and **fan-in-2 $B_2$ Paar-CSE minimax two-case theorem beating `3.1n`** (`4.58–8.73n` on `AdvSuperHardDAG`). |
 
 ---
 

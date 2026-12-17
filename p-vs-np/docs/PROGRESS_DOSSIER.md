@@ -11,9 +11,9 @@ Work is organized across **Foundation** suites plus **three parallel hard open s
 
 ---
 
-## 2. Formal Lean 4 Verification Summary (441 Live Gojo Theorems, `0 sorry`)
+## 2. Formal Lean 4 Verification Summary (454 Live Gojo Theorems, `0 sorry`)
 
-Every theorem across all **25 Lean 4 modules** in `lean/PvsNP/` was proved live by Gojo (`tokens_seen_by_core = 0`, zero hand-written proofs) and locally audited via `lake env lean` (`rc = 0`, `0` warnings, `0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only):
+Every theorem across all **26 Lean 4 modules** in `lean/PvsNP/` was proved live by Gojo (`tokens_seen_by_core = 0`, zero hand-written proofs) and locally audited via `lake env lean` (`rc = 0`, `0` warnings, `0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only):
 
 ### A. Foundation (`PvsNP.Foundation.*` — 7 Modules, 162 Theorems)
 - `PnPSubproblems.lean` (22), `FullPnPLadder.lean` (54), `HardPnPWalls.lean` (40): Formalized structural barriers (relativization, Razborov–Rudich natural proofs, algebrization), conditional separation bridges, exact $\Theta(n^5)$ padding-resilient `SPD_{n-2,1}` rank gap $4\binom{n}{2}\binom{n}{3}$, and `6×6` integer $LDL^T$ SOS positivity certificates.
@@ -34,7 +34,7 @@ Every theorem across all **25 Lean 4 modules** in `lean/PvsNP/` was proved live 
 - **`Round4_ExpSumRankCapp.lean` (15):** Brahmagupta–Euler rank-1 complex exponential factorization; linear-in-$k$ rank accumulation $R(k) \le 2kT$ bypassing $\prod_j D_j$ blowup; cubic top-gate batch cost beating $2^n$; stable-rank Frobenius concentration.
 - **`Round5_LaplaceNewmanUnified.lean` (16):** 2-pole & 3-pole odd Newman/Zolotarev partial-fraction identities; linear-in-$k$ multi-scale rank $2kL$; dyadic pole-scale sum induction; Eckart–Young SVD truncation `< 1/6` `CAPP` triangle bound; 99%-energy tail bound.
 
-### D. Front #3: Superlinear Boolean Circuit Barrier (`PvsNP.Front3_CircuitBarrier.*` — 7 Modules, 105 Theorems)
+### D. Front #3: Superlinear Boolean Circuit Barrier (`PvsNP.Front3_CircuitBarrier.*` — 8 Modules, 118 Theorems)
 - **`Round1_NonAdditiveDAG.lean` (16):** Inductive linear gate-elimination engine; `Finset.range` quadratic & cubic sums; 4-node Cauchy–Schwarz wire-sharing SOS & exact 6-pair variance excess; hub quadratic-vs-linear separation; `HasDerivAt` bottleneck cut-energy growth.
 - **`Round2_AdversarialMCAI.lean` (15):** Inductive $\deg(f) \le \mathrm{MC}(f) + 1$; $\mathrm{AI}(f)$ to $B_2$-size chain; $\mathbb{F}_2$ idempotent bilinear AND-gate identity; 6-var trilinear expansion; quantified superlinear global-measure refutation of linear circuit size.
 - **`Round3_ExpCapacityLaw.lean` (14):** Exact exponential sum `2^(m+1)`; certification of `m = 5` idempotence folding `45 < 56`; depth-2 bilinear rank subadditivity; 6-way multi-cut pigeonhole; discrete $\mathbb{F}_2$ Leibniz derivative identity.
@@ -42,6 +42,7 @@ Every theorem across all **25 Lean 4 modules** in `lean/PvsNP/` was proved live 
 - **`Round5_VanishingIdealHankel.lean` (14):** Hilbert vanishing-ideal separation & quantified linear-`MC` refutation; **12-var degree-6 identity proving $\det(B_{3\times 3}) = 0$ on rank-2 `m=1` gates**; conormal dimension identity; Hadamard vs additive Hankel bound; `3 * 2^8 < 805` codimension certificate.
 - **`Round6_ResilientHankelHybrid.lean` (15):** Quantitative **`MC > n` hybrid threshold theorems** (`2n+3k ≤ 4m ∧ 2n < 3k → n < m` and universal real $\delta > 0$ threshold); $\delta = 0$ beating $n/2$; non-crossing gate zero-doubling; multi-partition double-counting.
 - **`Round7_QuadSubstDisperser.lean` (16):** Quadratic-substitution degree doubling; fanout pigeonhole forcing; `MC > n` at $\delta = 0.50, k > n/2$; algebraic quadratic-kill identity; formalization of dense-XOR $\delta = 0$ ceiling; `Nat` induction at elimination rate $3/2$.
+- **`Round8_B2XorMcMinimax.lean` (13):** Two-case minimax $B_2$ theorem beating `3.1n` (`31n < 10S`); fan-in-2 XOR-tree gate count induction & wire conservation; Paar density cost `Finset.range` sum; AM-GM minimax saddle bound; quantified superlinear $B_2$ refutation; shattering `AdvSuperHardDAG` inside real fan-in-2 $B_2$ (`4.58–8.73n >> 3.1n`, exact wiring law $S_{B_2} \ge 4m + S_\oplus^{\mathrm{Paar}} - 4$).
 
 ---
 
