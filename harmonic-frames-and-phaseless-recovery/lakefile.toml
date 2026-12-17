@@ -1,0 +1,19 @@
+name = "harmonic_frames_and_phaseless_recovery"
+version = "1.0.0"
+keywords = ["math", "frame-theory", "phase-retrieval", "lorentzian-polynomials", "lean4"]
+defaultTargets = ["HarmonicFramesPhaseless"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "HarmonicFramesPhaseless"
+srcDir = "lean"
