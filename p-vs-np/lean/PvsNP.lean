@@ -17,6 +17,7 @@ import PvsNP.Front1_VPvsVNP.Round9_UnconditionalM25
 import PvsNP.Front1_VPvsVNP.Round10_AtkinsonLloydDepadded
 import PvsNP.Front1_VPvsVNP.Round11_Stratum2BClosure
 import PvsNP.Front1_VPvsVNP.Round12_Split52AndUPerpW
+import PvsNP.Front1_VPvsVNP.Round13_ZeroSlackAndQuadM0
 import PvsNP.Front2_NEXPvsTC0.Round1_WeightDichotomy
 import PvsNP.Front2_NEXPvsTC0.Round2_RegularMaj2Barrier
 import PvsNP.Front2_NEXPvsTC0.Round3_WilliamsCappNewman
