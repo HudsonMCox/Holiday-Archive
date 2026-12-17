@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 72 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 74 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 36 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 37 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -91,6 +91,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── KochenSpeckerContextualityStandalone.lean
 │   │   ├── KitaevToricCodeAnyonMathlib.lean
 │   │   ├── KitaevToricCodeAnyonStandalone.lean
+│   │   ├── LovaszLocalLemmaSatMathlib.lean
+│   │   ├── LovaszLocalLemmaSatStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -132,6 +134,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── szemeredi_regularity_graph_verifier.rs
 │   │       ├── kochen_specker_contextuality_verifier.rs
 │   │       ├── kitaev_toric_code_anyon_verifier.rs
+│   │       ├── lovasz_local_lemma_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -169,6 +172,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── szemeredi_regularity_graph_audit.json
 │   │       ├── kochen_specker_contextuality_audit.json
 │   │       ├── kitaev_toric_code_anyon_audit.json
+│   │       ├── lovasz_local_lemma_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -206,11 +210,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── SZEMEREDI_REGULARITY_GRAPH_SPEC.md
 │   ├── KOCHEN_SPECKER_CONTEXTUALITY_SPEC.md
 │   ├── KITAEV_TORIC_CODE_ANYON_SPEC.md
+│   ├── LOVASZ_LOCAL_LEMMA_SAT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (595 Mathlib4 + 777 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (611 Mathlib4 + 797 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -250,6 +255,7 @@ sheaf-cohomology-and-homological-coding/
 | [`SzemerediRegularityGraphMathlib.lean`](lean/SheafHomologicalCoding/SzemerediRegularityGraphMathlib.lean) + [`SzemerediRegularityGraphStandalone.lean`](lean/SheafHomologicalCoding/SzemerediRegularityGraphStandalone.lean) | 16 Mathlib4 / 20 Standalone | Szemerédi regularity & Expander Mixing Lemma on Paley-17 tripartite blowup ($d=8/17$ err `0.000e0`, `408` triangles, `tri_gap = 0.0212`, `0/2000` EML viols, `max_disc = 0.0254`), honest Half-Graph $H_{16}$ irregularity wall (`wall_eps = 17/32 = 0.5313`, `wall_disc = 0.1172`, `4.61x` Paley), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KochenSpeckerContextualityMathlib.lean`](lean/SheafHomologicalCoding/KochenSpeckerContextualityMathlib.lean) + [`KochenSpeckerContextualityStandalone.lean`](lean/SheafHomologicalCoding/KochenSpeckerContextualityStandalone.lean) | 16 Mathlib4 / 20 Standalone | Peres–Mermin Kochen–Specker magic square quantum contextuality (`0.000e0` involution/commutation/row-col product err across 6 contexts), honest non-contextual hidden-variable wall (`0/512` classical $\pm 1$ assignments satisfy all 6 parity constraints; max `5/6`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KitaevToricCodeAnyonMathlib.lean`](lean/SheafHomologicalCoding/KitaevToricCodeAnyonMathlib.lean) + [`KitaevToricCodeAnyonStandalone.lean`](lean/SheafHomologicalCoding/KitaevToricCodeAnyonStandalone.lean) | 16 Mathlib4 / 20 Standalone | Kitaev toric code $\mathbb{Z}_2$ stabilizers on $3\times 3$ torus (`0/81` comm viols, `rX = rZ = 8`, `k = 2g = 2`, 4-fold degeneracy, exact Wilson loop anticommutation), honest genus-0 sphere cube wall ($\chi = 2 \implies k = 0$ unprotected ground state), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`LovaszLocalLemmaSatMathlib.lean`](lean/SheafHomologicalCoding/LovaszLocalLemmaSatMathlib.lean) + [`LovaszLocalLemmaSatStandalone.lean`](lean/SheafHomologicalCoding/LovaszLocalLemmaSatStandalone.lean) | 16 Mathlib4 / 20 Standalone | Lovász Local Lemma & Moser–Tardos $4$-SAT resampling ($e p (d+1) = 0.5097 < 1$: `20/20` solved in avg `2.65` steps; exact $2^{10}$ audit `9/16 > 81/256`), honest super-critical complete $3$-SAT wall ($e p (d+1) = e = 2.7183 > 1$, `0/8` SAT), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -299,6 +305,7 @@ lean lean/SheafHomologicalCoding/KruskalKatonaShadowStandalone.lean
 lean lean/SheafHomologicalCoding/SzemerediRegularityGraphStandalone.lean
 lean lean/SheafHomologicalCoding/KochenSpeckerContextualityStandalone.lean
 lean lean/SheafHomologicalCoding/KitaevToricCodeAnyonStandalone.lean
+lean lean/SheafHomologicalCoding/LovaszLocalLemmaSatStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

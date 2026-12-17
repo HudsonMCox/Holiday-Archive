@@ -68,3 +68,5 @@ import KoopmanChaosRG.AnosovCatMapMixingMathlib
 import KoopmanChaosRG.AnosovCatMapMixingStandalone
 import KoopmanChaosRG.PesinEntropyLyapunovSrbMathlib
 import KoopmanChaosRG.PesinEntropyLyapunovSrbStandalone
+import KoopmanChaosRG.BetheAnsatzXxzSpinMathlib
+import KoopmanChaosRG.BetheAnsatzXxzSpinStandalone

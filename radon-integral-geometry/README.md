@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 68 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 70 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 34 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 35 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -87,6 +87,8 @@ radon-integral-geometry/
 │   │   ├── SelbergTraceLaplacianStandalone.lean
 │   │   ├── FubiniStudyProjectiveGeomMathlib.lean
 │   │   ├── FubiniStudyProjectiveGeomStandalone.lean
+│   │   ├── BerryPhaseGeometricHolonomyMathlib.lean
+│   │   ├── BerryPhaseGeometricHolonomyStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -126,6 +128,7 @@ radon-integral-geometry/
 │   │       ├── hamburger_moment_hankel_verifier.rs
 │   │       ├── selberg_trace_laplacian_verifier.rs
 │   │       ├── fubini_study_projective_geom_verifier.rs
+│   │       ├── berry_phase_holonomy_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -161,6 +164,7 @@ radon-integral-geometry/
 │   │       ├── hamburger_moment_hankel_audit.json
 │   │       ├── selberg_trace_laplacian_audit.json
 │   │       ├── fubini_study_projective_geom_audit.json
+│   │       ├── berry_phase_holonomy_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -196,11 +200,12 @@ radon-integral-geometry/
 │   ├── HAMBURGER_MOMENT_HANKEL_SPEC.md
 │   ├── SELBERG_TRACE_LAPLACIAN_SPEC.md
 │   ├── FUBINI_STUDY_PROJECTIVE_GEOM_SPEC.md
+│   ├── BERRY_PHASE_GEOMETRIC_HOLONOMY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (546 Mathlib4 + 716 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (562 Mathlib4 + 736 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -238,6 +243,7 @@ radon-integral-geometry/
 | [`HamburgerMomentHankelMathlib.lean`](lean/RadonIntegralGeometry/HamburgerMomentHankelMathlib.lean) + [`HamburgerMomentHankelStandalone.lean`](lean/RadonIntegralGeometry/HamburgerMomentHankelStandalone.lean) | 16 Mathlib4 / 21 Standalone | Hamburger & Stieltjes moment Hankel positivity (Gaussian $\det H_0..H_4 = [1,1,2,12,288]$ err `0.000e0`, Stieltjes exponential $\det H_0..H_3 = [1,1,4,144]$ err `0.000e0`), honest sub-unit kurtosis failure wall (`[1,0,1,0,0.5]` gives $\det H_2 = -0.5$ & witness $c^\top H_2 c = -0.5 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SelbergTraceLaplacianMathlib.lean`](lean/RadonIntegralGeometry/SelbergTraceLaplacianMathlib.lean) + [`SelbergTraceLaplacianStandalone.lean`](lean/RadonIntegralGeometry/SelbergTraceLaplacianStandalone.lean) | 16 Mathlib4 / 20 Standalone | Poisson–Selberg heat trace duality & Jacobi modular inversion across 6 scales (`geo_m0_err = 0.000e0`, exact Weyl asymptotic matching), honest UV spectral truncation wall at $t = 10^{-4}$ (`62.49%` shortfall, `wall_uv_err = 17.629`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FubiniStudyProjectiveGeomMathlib.lean`](lean/RadonIntegralGeometry/FubiniStudyProjectiveGeomMathlib.lean) + [`FubiniStudyProjectiveGeomStandalone.lean`](lean/RadonIntegralGeometry/FubiniStudyProjectiveGeomStandalone.lean) | 16 Mathlib4 / 21 Standalone | Fubini–Study projective geometry on $\mathbb{CP}^1 \cong S^2$ (`gauge_err = 3.89e-16`, `u_err = 3.89e-16`, Hopf isometry `5.55e-17`, Bargmann octant `0.000e0`, Wirtinger vol $\pi$ err `1.06e-13`), honest dual chordal gauge (`2.0000`) & $SL(2,\mathbb{C})$ boost (`0.7357` rad) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BerryPhaseGeometricHolonomyMathlib.lean`](lean/RadonIntegralGeometry/BerryPhaseGeometricHolonomyMathlib.lean) + [`BerryPhaseGeometricHolonomyStandalone.lean`](lean/RadonIntegralGeometry/BerryPhaseGeometricHolonomyStandalone.lean) | 16 Mathlib4 / 20 Standalone | Berry geometric phase & Pancharatnam–Bargmann holonomy ($\theta \in \lbrace\pi/3,\pi/2,2\pi/3\rbrace$: `max_berry_err = 2.31e-7`, exact $U(1)$ gauge invariance `3.11e-15`, adiabatic RK4 survival `0.99999968`), honest conical $B=0$ monopole crossing wall (`wall_p_cross = 3.75e-33`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -285,6 +291,7 @@ lean lean/RadonIntegralGeometry/DvoretzkySphericalSectionStandalone.lean
 lean lean/RadonIntegralGeometry/HamburgerMomentHankelStandalone.lean
 lean lean/RadonIntegralGeometry/SelbergTraceLaplacianStandalone.lean
 lean lean/RadonIntegralGeometry/FubiniStudyProjectiveGeomStandalone.lean
+lean lean/RadonIntegralGeometry/BerryPhaseGeometricHolonomyStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
