@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 16 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 18 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 8 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 9 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -35,6 +35,8 @@ radon-integral-geometry/
 │   │   ├── PellContinuedFractionStandalone.lean
 │   │   ├── FermatWilsonTotientMathlib.lean
 │   │   ├── FermatWilsonTotientStandalone.lean
+│   │   ├── GaussQuadraticReciprocityMathlib.lean
+│   │   ├── GaussQuadraticReciprocityStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -48,6 +50,7 @@ radon-integral-geometry/
 │   │       ├── padic_hensel_lifting_verifier.rs
 │   │       ├── pell_continued_fraction_verifier.rs
 │   │       ├── fermat_wilson_totient_verifier.rs
+│   │       ├── gauss_quadratic_reciprocity_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -57,6 +60,7 @@ radon-integral-geometry/
 │   │       ├── padic_hensel_lifting_audit.json
 │   │       ├── pell_continued_fraction_audit.json
 │   │       ├── fermat_wilson_totient_audit.json
+│   │       ├── gauss_quadratic_reciprocity_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -66,11 +70,12 @@ radon-integral-geometry/
 │   ├── PADIC_HENSEL_LIFTING_SPEC.md
 │   ├── PELL_CONTINUED_FRACTION_SPEC.md
 │   ├── FERMAT_WILSON_TOTIENT_SPEC.md
+│   ├── GAUSS_QUADRATIC_RECIPROCITY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (150 Mathlib4 + 176 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (165 Mathlib4 + 197 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -82,6 +87,7 @@ radon-integral-geometry/
 | [`PadicHenselLiftingMathlib.lean`](lean/RadonIntegralGeometry/PadicHenselLiftingMathlib.lean) + [`PadicHenselLiftingStandalone.lean`](lean/RadonIntegralGeometry/PadicHenselLiftingStandalone.lean) | 13 Mathlib4 / 23 Standalone | p-adic Hensel's Lemma & 3-step quadratic Newton lifting to $p^8$ precision ($\sqrt{2} \in \mathbb{Z}_7$ mod $7^8 = 5{,}764{,}801$ & $\sqrt{-1} \in \mathbb{Z}_5$ mod $5^8 = 390{,}625$ exact), `0/1,024` 7-adic ultrametric/isosceles violations, honest non-residue walls ($\sqrt{3} \notin \mathbb{Z}_7$, $\sqrt{2} \notin \mathbb{Z}_5$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PellContinuedFractionMathlib.lean`](lean/RadonIntegralGeometry/PellContinuedFractionMathlib.lean) + [`PellContinuedFractionStandalone.lean`](lean/RadonIntegralGeometry/PellContinuedFractionStandalone.lean) | 15 Mathlib4 / 21 Standalone | Periodic continued fractions & Pell's equation $x^2 - D y^2 = 1$: exact Bhaskara/Fermat $D = 61$ fundamental solution $(1766319049, 226153980)$ in `i128` (`res = 1`), Hurwitz sharp constant $1/\sqrt{5}$, honest perfect-square $D = 9$ & mod-3 $x^2 - 3y^2 = -1$ obstruction walls (`0/10,000`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FermatWilsonTotientMathlib.lean`](lean/RadonIntegralGeometry/FermatWilsonTotientMathlib.lean) + [`FermatWilsonTotientStandalone.lean`](lean/RadonIntegralGeometry/FermatWilsonTotientStandalone.lean) | 15 Mathlib4 / 21 Standalone | Gauss divisor totient sum (`0/2,000` viol), Wilson primality iff (`0/199` viol across 46 primes), exhaustive `3,233/3,233` RSA-3233 roundtrip (`0` viol), honest Carmichael `561 = 3*11*17` Fermat-liar wall (`320/320` fool Fermat, immediately caught by Miller–Rabin `67^2 == 1 mod 561`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GaussQuadraticReciprocityMathlib.lean`](lean/RadonIntegralGeometry/GaussQuadraticReciprocityMathlib.lean) + [`GaussQuadraticReciprocityStandalone.lean`](lean/RadonIntegralGeometry/GaussQuadraticReciprocityStandalone.lean) | 15 Mathlib4 / 21 Standalone | Exhaustive Gauss Quadratic Reciprocity across ALL `990` distinct odd prime pairs `< 200` (`0` QR, `0` 1st-Supp, `0` 2nd-Supp viol), $\mathbb{F}_{101}$ exact `50/50` QR/QNR partition & `0/10,000` multiplicativity viol, honest composite Jacobi `(2/15) = +1` trap (`0` roots of $x^2 \equiv 2 \pmod{15}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -103,6 +109,7 @@ lean lean/RadonIntegralGeometry/FunkRadonSphericalStandalone.lean
 lean lean/RadonIntegralGeometry/PadicHenselLiftingStandalone.lean
 lean lean/RadonIntegralGeometry/PellContinuedFractionStandalone.lean
 lean lean/RadonIntegralGeometry/FermatWilsonTotientStandalone.lean
+lean lean/RadonIntegralGeometry/GaussQuadraticReciprocityStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 30 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 32 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 15 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 16 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -49,6 +49,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── TutteChromaticPlanarStandalone.lean
 │   │   ├── CatalanDyckMotzkinMathlib.lean
 │   │   ├── CatalanDyckMotzkinStandalone.lean
+│   │   ├── RamseyTuranExtremalMathlib.lean
+│   │   ├── RamseyTuranExtremalStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -69,6 +71,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── knapsack_bellman_fptas_verifier.rs
 │   │       ├── tutte_chromatic_planar_verifier.rs
 │   │       ├── catalan_dyck_motzkin_verifier.rs
+│   │       ├── ramsey_turan_extremal_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -85,6 +88,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── knapsack_bellman_fptas_audit.json
 │   │       ├── tutte_chromatic_planar_audit.json
 │   │       ├── catalan_dyck_motzkin_audit.json
+│   │       ├── ramsey_turan_extremal_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -101,11 +105,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── KNAPSACK_BELLMAN_FPTAS_SPEC.md
 │   ├── TUTTE_CHROMATIC_PLANAR_SPEC.md
 │   ├── CATALAN_DYCK_MOTZKIN_SPEC.md
+│   ├── RAMSEY_TURAN_EXTREMAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (275 Mathlib4 + 338 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (291 Mathlib4 + 359 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -124,6 +129,7 @@ algebraic-optimization-and-tensor-rank/
 | [`KnapsackBellmanFptasMathlib.lean`](lean/AlgebraicOptTensorRank/KnapsackBellmanFptasMathlib.lean) + [`KnapsackBellmanFptasStandalone.lean`](lean/AlgebraicOptTensorRank/KnapsackBellmanFptasStandalone.lean) | 13 Mathlib4 / 23 Standalone | 0–1 Knapsack exact Bellman DP (`OPT = 254` vs Dantzig LP `255.0811` and Greedy `253`), FPTAS $(1-\varepsilon)$-approximation certifying exact rounding bound at $\varepsilon = 0.05$, honest adversarial `50x` Greedy failure wall (`2` vs `100`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TutteChromaticPlanarMathlib.lean`](lean/AlgebraicOptTensorRank/TutteChromaticPlanarMathlib.lean) + [`TutteChromaticPlanarStandalone.lean`](lean/AlgebraicOptTensorRank/TutteChromaticPlanarStandalone.lean) | 16 Mathlib4 / 21 Standalone | Chromatic polynomial deletion–contraction (`P(K_4, 4) = 24`, `P(C_5, 2) = 0, P(C_5, 3) = 30`, `P(K_{3,3}, 2) = 2`), all 5 Platonic polyhedra Euler $V - E + F = 2$ & $E \le 3V - 6$ (`0` violations), honest Kuratowski $K_5$ (`E = 10 > 9`) & triangle-free $K_{3,3}$ (`E = 9 > 8`) non-planar walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CatalanDyckMotzkinMathlib.lean`](lean/AlgebraicOptTensorRank/CatalanDyckMotzkinMathlib.lean) + [`CatalanDyckMotzkinStandalone.lean`](lean/AlgebraicOptTensorRank/CatalanDyckMotzkinStandalone.lean) | 16 Mathlib4 / 21 Standalone | Catalan numbers & Andre ballot reflection (`0` violations across brute-force Dyck `n=1..8`, `1,430` out of `12,870` at `n=8` = exact `9x` ballot ratio), simultaneous Hankel unimodularity `det(C_{i+j}) = det(C_{i+j+1}) = 1` (`m=1..6`), honest reflection (`11,440` invalid = `88.89%`) & ballot-tie (`0.0000`) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RamseyTuranExtremalMathlib.lean`](lean/AlgebraicOptTensorRank/RamseyTuranExtremalMathlib.lean) + [`RamseyTuranExtremalStandalone.lean`](lean/AlgebraicOptTensorRank/RamseyTuranExtremalStandalone.lean) | 16 Mathlib4 / 21 Standalone | Mantel & Turan extremal graph bounds ($T(10, 2) = K_{5,5}$ `E = 25`, `0` triangles -> `E = 26` forces `5` triangles; $T(12, 3)$ `E = 48`), exhaustive Ramsey $R(3, 3) = 6$ across ALL `32,768/32,768` 2-colorings of $K_6$ (`0` exceptions), honest $C_5$ lower-bound wall proving $R(3, 3) > 5$, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -152,6 +158,7 @@ lean lean/AlgebraicOptTensorRank/BirkhoffPermanentVdwStandalone.lean
 lean lean/AlgebraicOptTensorRank/KnapsackBellmanFptasStandalone.lean
 lean lean/AlgebraicOptTensorRank/TutteChromaticPlanarStandalone.lean
 lean lean/AlgebraicOptTensorRank/CatalanDyckMotzkinStandalone.lean
+lean lean/AlgebraicOptTensorRank/RamseyTuranExtremalStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 28 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 30 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 14 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 15 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -47,6 +47,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── GaussAgmEllipticStandalone.lean
 │   │   ├── AndersonLocalizationTransferMathlib.lean
 │   │   ├── AndersonLocalizationTransferStandalone.lean
+│   │   ├── KeplerLrlSymplecticMathlib.lean
+│   │   ├── KeplerLrlSymplecticStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -66,6 +68,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── quantum_walk_grover_verifier.rs
 │   │       ├── gauss_agm_elliptic_verifier.rs
 │   │       ├── anderson_localization_transfer_verifier.rs
+│   │       ├── kepler_lrl_symplectic_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -81,6 +84,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── quantum_walk_grover_audit.json
 │   │       ├── gauss_agm_elliptic_audit.json
 │   │       ├── anderson_localization_transfer_audit.json
+│   │       ├── kepler_lrl_symplectic_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -96,11 +100,12 @@ topological-and-nonequilibrium-physics/
 │   ├── QUANTUM_WALK_GROVER_SPEC.md
 │   ├── GAUSS_AGM_ELLIPTIC_SPEC.md
 │   ├── ANDERSON_LOCALIZATION_TRANSFER_SPEC.md
+│   ├── KEPLER_LRL_SYMPLECTIC_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (253 Mathlib4 + 318 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (269 Mathlib4 + 339 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -118,6 +123,7 @@ topological-and-nonequilibrium-physics/
 | [`QuantumWalkGroverMathlib.lean`](lean/TopologicalNoneqPhysics/QuantumWalkGroverMathlib.lean) + [`QuantumWalkGroverStandalone.lean`](lean/TopologicalNoneqPhysics/QuantumWalkGroverStandalone.lean) | 15 Mathlib4 / 23 Standalone | Discrete-time Hadamard quantum walk (`|norm-1| = 1.05e-14`, `4.19x` faster ballistic $O(T)$ spread vs classical $O(\sqrt{T})$ at `T=60`) & Grover search (`N=256, k*=12`: `P = 0.999947`, `err = 2.44e-15`, `21.33x` higher success than classical; honest `k=25` over-rotation collapse `0.002301`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GaussAgmEllipticMathlib.lean`](lean/TopologicalNoneqPhysics/GaussAgmEllipticMathlib.lean) + [`GaussAgmEllipticStandalone.lean`](lean/TopologicalNoneqPhysics/GaussAgmEllipticStandalone.lean) | 16 Mathlib4 / 21 Standalone | Gauss Arithmetic–Geometric Mean (`AGM`) quadratic convergence computing complete elliptic integral $K(k)$ in 4–5 iterations (`err = 2.89e-15` at $\theta_0 = 90^\circ$, `+18.03%` dilation; `2.4394x` at $\theta_0 = 170^\circ$), honest homoclinic separatrix logarithmic blowup wall (`9.6778x` at $k' = 10^{-6}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`AndersonLocalizationTransferMathlib.lean`](lean/TopologicalNoneqPhysics/AndersonLocalizationTransferMathlib.lean) + [`AndersonLocalizationTransferStandalone.lean`](lean/TopologicalNoneqPhysics/AndersonLocalizationTransferStandalone.lean) | 13 Mathlib4 / 21 Standalone | 1D Anderson localization & Furstenberg $\mathrm{SL}(2,\mathbb{R})$ transfer-matrix products ($N=200{,}000$, `det_err = 0.00e0`, Thouless $W^2$ scaling `4.10x`), `8.04e3x` Landauer conductance suppression at $L=100, W=2.5$ vs clean Bloch $T=1.0$, honest Bloch $W=0$ (`gamma = 0.000e0`) & bandgap $\operatorname{acosh}(1.25) = \ln 2$ controls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KeplerLrlSymplecticMathlib.lean`](lean/TopologicalNoneqPhysics/KeplerLrlSymplecticMathlib.lean) + [`KeplerLrlSymplecticStandalone.lean`](lean/TopologicalNoneqPhysics/KeplerLrlSymplecticStandalone.lean) | 16 Mathlib4 / 21 Standalone | Kepler two-body hidden $\mathrm{SO}(4)$ Laplace–Runge–Lenz symmetry (5 eccentric $e = 0.6$ orbits via Yoshida-4: `max_L_err = 6.55e-15`, $\lvert A\rvert^2 = 1 + 2 E L^2$ err `1.11e-16`), Kepler Third Law (`0.00e0` err), honest hyperbolic escape wall ($v = 1.6 > \sqrt{2} \implies E = +0.28 > 0$, escapes to $r = 18.12$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -145,6 +151,7 @@ lean lean/TopologicalNoneqPhysics/KitaevMajoranaChainStandalone.lean
 lean lean/TopologicalNoneqPhysics/QuantumWalkGroverStandalone.lean
 lean lean/TopologicalNoneqPhysics/GaussAgmEllipticStandalone.lean
 lean lean/TopologicalNoneqPhysics/AndersonLocalizationTransferStandalone.lean
+lean lean/TopologicalNoneqPhysics/KeplerLrlSymplecticStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

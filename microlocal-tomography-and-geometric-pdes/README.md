@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 38 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 19 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -55,6 +55,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── HagenPoiseuilleHelmholtzStandalone.lean
 │   │   ├── HarmonicDirichletMvpMathlib.lean
 │   │   ├── HarmonicDirichletMvpStandalone.lean
+│   │   ├── HeatCrankNicolsonMathlib.lean
+│   │   ├── HeatCrankNicolsonStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -78,6 +80,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── simplicial_3complex_dec_verifier.rs
 │   │       ├── hagen_poiseuille_helmholtz_verifier.rs
 │   │       ├── harmonic_dirichlet_mvp_verifier.rs
+│   │       ├── heat_crank_nicolson_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
@@ -97,6 +100,7 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── simplicial_3complex_dec_audit.json
 │   │       ├── hagen_poiseuille_helmholtz_audit.json
 │   │       ├── harmonic_dirichlet_mvp_audit.json
+│   │       ├── heat_crank_nicolson_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
@@ -116,11 +120,12 @@ microlocal-tomography-and-geometric-pdes/
 │   ├── SIMPLICIAL_3COMPLEX_DEC_SPEC.md
 │   ├── HAGEN_POISEUILLE_HELMHOLTZ_SPEC.md
 │   ├── HARMONIC_DIRICHLET_MVP_SPEC.md
+│   ├── HEAT_CRANK_NICOLSON_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (309 Mathlib4 + 410 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (325 Mathlib4 + 431 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -142,6 +147,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`Simplicial3ComplexDecMathlib.lean`](lean/MicrolocalGeometricPDEs/Simplicial3ComplexDecMathlib.lean) + [`Simplicial3ComplexDecStandalone.lean`](lean/MicrolocalGeometricPDEs/Simplicial3ComplexDecStandalone.lean) | 16 Mathlib4 / 21 Standalone | 3D Simplicial Discrete Exterior Calculus (`DEC`): triangulated 3-sphere $S^3 = \partial \Delta^4$ exact chain nilpotency $\partial_1 \partial_2 = 0, \partial_2 \partial_3 = 0$ (`0` err), Betti `(1, 0, 0, 1)` & $\chi = 0$, homological surgery $\Delta^3 \to S^2$ (`b_2: 0 -> 1`), honest unsigned-boundary wall (`max = 2`, `30` nonzero entries), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HagenPoiseuilleHelmholtzMathlib.lean`](lean/MicrolocalGeometricPDEs/HagenPoiseuilleHelmholtzMathlib.lean) + [`HagenPoiseuilleHelmholtzStandalone.lean`](lean/MicrolocalGeometricPDEs/HagenPoiseuilleHelmholtzStandalone.lean) | 16 Mathlib4 / 21 Standalone | Hagen–Poiseuille viscous pipe flow (`5.76e-11` discrete Stokes ODE res, `2.89e-15` discharge err, exact `16.0x` $R^4$ law), Helmholtz minimum viscous dissipation (`0.00e0` power balance err, beating cubic by `+4.17%` & quartic by `+12.50%`), honest Reynolds turbulence wall (`4.94x` laminar underprediction at `Re = 10,000`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HarmonicDirichletMvpMathlib.lean`](lean/MicrolocalGeometricPDEs/HarmonicDirichletMvpMathlib.lean) + [`HarmonicDirichletMvpStandalone.lean`](lean/MicrolocalGeometricPDEs/HarmonicDirichletMvpStandalone.lean) | 14 Mathlib4 / 21 Standalone | Discrete harmonic functions on `17x17` grid ($u = x^2 - y^2$: `6.66e-16` max err, `0.00e0` Mean-Value residual, Max/Min principle verified), Dirichlet Principle strict energy minimum (`2.830566 < 3.138002`, excess `+0.307436`), honest superharmonic source wall (`peak = 1.468915 > 0 = max(bdry)`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HeatCrankNicolsonMathlib.lean`](lean/MicrolocalGeometricPDEs/HeatCrankNicolsonMathlib.lean) + [`HeatCrankNicolsonStandalone.lean`](lean/MicrolocalGeometricPDEs/HeatCrankNicolsonStandalone.lean) | 16 Mathlib4 / 21 Standalone | 1D Heat Equation Crank–Nicolson unconditional Cayley stability (`r = 4.0`, `8x` above FTCS limit: `1.423e-4` err, `0/64` $L^2$-dissipation viol, `16x` fewer steps than FTCS), honest explicit FTCS `r = 0.60 > 0.5` von Neumann checkerboard blowup wall (`3.409e8`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -173,6 +179,7 @@ lean lean/MicrolocalGeometricPDEs/MaxwellYeeFdtdCflStandalone.lean
 lean lean/MicrolocalGeometricPDEs/Simplicial3ComplexDecStandalone.lean
 lean lean/MicrolocalGeometricPDEs/HagenPoiseuilleHelmholtzStandalone.lean
 lean lean/MicrolocalGeometricPDEs/HarmonicDirichletMvpStandalone.lean
+lean lean/MicrolocalGeometricPDEs/HeatCrankNicolsonStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
