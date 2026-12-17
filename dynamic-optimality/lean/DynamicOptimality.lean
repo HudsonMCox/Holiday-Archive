@@ -9,3 +9,4 @@ import DynamicOptimality.OuterEnvelopeCockedPotential
 import DynamicOptimality.SymmetricValleyEnvelopePotential
 import DynamicOptimality.UnifiedValleyPotential
 import DynamicOptimality.MonotonicityAndSurvivingTwins
+import DynamicOptimality.MultiplicityCappedValley

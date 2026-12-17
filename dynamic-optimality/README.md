@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 11 Lean 4 modules (**140 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 12 Lean 4 modules (**154 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 11 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests).
+- **Zero external Rust crates** across all 12 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,048`, and evolutionary adversarial stress tests).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 11 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 12 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -31,20 +31,21 @@ dynamic-optimality/
 │       ├── OuterEnvelopeCockedPotential.lean           # Outer-envelope EnvCocked potential (+1 lock on 8! & BitRev_1024) & valley wall (13 theorems)
 │       ├── SymmetricValleyEnvelopePotential.lean       # Symmetric valley-height potential 2*EnvCocked + DistinctValEnvY & cw=4 bridge (14 theorems)
 │       ├── UnifiedValleyPotential.lean                 # Unified Phi_Unified = EnvCocked + DistinctValEnvY for T2A + T2B & 14*OPT bridge (14 theorems)
-│       └── MonotonicityAndSurvivingTwins.lean          # Unconditional all-n monotonicity laws, half-weight refutation & surviving-twin bridge (14 theorems)
+│       ├── MonotonicityAndSurvivingTwins.lean          # Unconditional all-n monotonicity laws, half-weight refutation & surviving-twin bridge (14 theorems)
+│       └── MultiplicityCappedValley.lean               # Multiplicity-capped Phi_K = EnvCocked + DVYCapK, Wilber-2 epochs & 13*OPT bridge (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 11 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (11 files)
+│   │   └── bin/                                        # 12 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (12 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (140 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (154 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -59,6 +60,7 @@ dynamic-optimality/
 | `SymmetricValleyEnvelopePotential` | **14** | Symmetric valley-height envelope potential `Φ_Val(t) = 2·EnvCocked(t) + DistinctValEnvY(t)` combining outer skylines with distinct local-valley staircase heights; left/right mirror invariance; shelf-deposit ceiling (`ΔDistinctValEnvY ≤ 2`); half-integer telescoping (`2·t2a - 8·w2 + ΔΦ_Val ≤ 3 ⟹ T2A ≤ 4·W₂ + (3/2)n`); **`Greedy ≤ 13·OPT`** three-piece reduction; `n = 15` valley resolution & `n = 128` `cw = 4` separation over outer-only `EnvCocked`; `ValTorture_k64` collapse; two `6×6` SOS certificates. |
 | `UnifiedValleyPotential` | **14** | Three-channel Piece #3 mechanism (`t2a = out + kill + surv`, `surv ≤ 4·w₂ ⟹ 2·t2a - 8·w₂ + 2·ΔEnv + ΔDVY ≤ 3`); Piece #2 same-side funnel-squeeze bound (`2·t2b - 6·w₂ + ΔDistinctValEnvY ≤ 1 ⟹ T2B ≤ 3·W₂ + (1/2)n`); **single pure-integer unified potential** `Φ_Unified(t) = EnvCocked(t) + DistinctValEnvY(t)` bounding **`t2a + t2b`** simultaneously; **`Greedy ≤ 14·OPT`** (`cw = 5`), **`16·OPT`** (`cw = 6`), and **`18·OPT`** (split assembly) reductions; two `6×6` SOS certificates. |
 | `MonotonicityAndSurvivingTwins` | **14** | **Unconditional all-`n` height-monotonicity theorems** proving `out_h + ΔEnvCocked ≤ 2` and `kill_h + ΔDistinctValEnvY ≤ 2` for every access sequence of arbitrary length; honest refutation of half-weight `0.5·DistinctValEnvY` on `InterTwin(k = 80)` (`+22.5 > +1.5`, scaling linearly to `+102.5` at `k = 320`) and pure `DistinctValEnvY` without `EnvCocked` on outer-edge twins (`+14 > +2`); **Master Surviving-Twin All-`n` Reduction** collapsing Piece #3 solely to `surv_h ≤ 3·w₂` (`2·Greedy ≤ 37·OPT`, `Greedy ≤ 19·OPT`); two `6×6` SOS certificates. |
+| `MultiplicityCappedValley` | **14** | **Unconditional all-`n` monotonicity for the multiplicity-capped family** `Φ_K = EnvCocked + DVYCapK` (`kill_k + ΔDVYCapK ≤ 2K`, `t2a + ΔΦ_K ≤ surv_k + 2K + 2`); honest Wilber-2 epoch-microscope refutations on `Crowded_n96_C` (`7` twins in 1 epoch: `surv = 8 > 3·2`, `Uni5 = +3 > +2`); sharp **`Φ₂` (`cw = 4 ⟹ Greedy ≤ 13·OPT`, `cw = 5 ⟹ 15·OPT`)** and **`Φ₃` (`15·OPT`)** reductions; general `(2 + c_n + 2c_w)·OPT` bridge; Wilber-2 Epoch-0 ceiling (`ep0 ≤ 1`); two `6×6` SOS certificates. |
 
 ---
 
@@ -129,6 +131,9 @@ $$
 - **Unconditional Monotonicity, Half-Weight Refutation & Surviving-Twin Audit (`InterTwin k = 80..320`, `BossHybrid k = 80`, `8!` exhaustive, `n = 64..128` adversarial):**
   - **Honest Counterexample Refutations:** `InterTwin(k)` refutes half-weight `0.5·DistinctValEnvY` with linear divergence (`+22.5` at `k = 80`, `+74.0` at `k = 160`, `+102.5` at `k = 320`), while outer-edge surviving twins refute pure `DistinctValEnvY` without `EnvCocked` (`+14` at `n = 64`, `+16` at `n = 128`, `w₂ = 0`).
   - **Full-Weight Lock-and-Key Verification:** On the exact same `InterTwin(k = 320)`, `BossHybrid(k = 80)`, `8!` exhaustive, and adversarial sequences, all three unconditional monotonicity invariants (`out_h + ΔEnvCocked ≤ 2`, `kill_h + ΔDistinctValEnvY ≤ 2`, `non_adj_not_in_dvy == 0`), the surviving-twin bound (`surv_h - 3·w₂ ≤ 0`), and full-weight `Φ_Unified` (`cw = 5`, `≤ +2`) hold with **`0` violations**.
+- **Wilber-2 Epoch Microscope & Multiplicity-Capped `Φ_K = EnvCocked + DVYCapK` Audit (`n = 8` exhaustive + `BitRev_1024` + `Crowded_n96_C` + direct `K = 1, 3` attacks up to `n = 128`):**
+  - **Honest Epoch-Crowding Catch (`Crowded_n96_C`):** Packing 7 surviving twins into a single Wilber-2 epoch breaks `surv_h ≤ 3·w₂` (`8 > 3·2`) and `Φ₁` at `cw = 5` (`+3 > +2`).
+  - **Multiplicity-Capped Resolution:** Both **`Φ₂ = EnvCocked + DVYCap2`** (`≤ +3` at `cw = 4, 5`, yielding `Greedy ≤ 13·OPT` / `15·OPT`) and **`Φ₁` at `cw = 6`** (`≤ +2`, yielding `Greedy ≤ 16·OPT`) pass `Crowded_n96_C`, `InterTwin(k = 80)`, `BitRev_1024`, `8!` exhaustive, random sweeps, and all direct adversarial attacks up to `n = 128` with **`0` violations**; Wilber-2 Epoch-0 stays `≤ 1` for both `surv` and `t₂B` everywhere tested.
 
 ---
 

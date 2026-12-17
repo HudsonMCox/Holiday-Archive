@@ -1,0 +1,101 @@
+{
+  "module": "MultiplicityCappedValley.lean",
+  "potential_family": "Phi_K(t) = EnvCocked(t) + sum_{(y,d)} min(K, count_val(y,d))",
+  "unconditional_capk_law": "kill_k + Delta_DVYCapK <= 2*K and t2a + Delta_Phi_K <= surv_k + 2*K + 2 (all n -> infinity)",
+  "honest_epoch_refutations": {
+    "crowded_n96_c_max_surv_per_epoch": 7,
+    "crowded_n96_c_surv_total": 8,
+    "crowded_n96_c_w2": 2,
+    "crowded_n96_c_surv_minus_3w2": 2,
+    "crowded_n96_c_k1_uni5": 3
+  },
+  "surviving_bounds_verified": {
+    "k1_cw6_max": 2,
+    "k2_cw4_max": 3,
+    "k2_cw5_max": 3,
+    "k3_cw5_max": 4,
+    "epoch0_surv_max": 1,
+    "epoch0_t2b_max": 1
+  },
+  "sos_certificates": [
+    {
+      "name": "capk_valley_potential_coupling_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 498470862474,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "wilber2_epoch_decomposition_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 186923409960,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "dvy_capk_monotone_deposit_kill_law",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "phi_capk_unconditional_master_cancellation",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dvy_capk_nonneg_from_nonneg_parts",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "dvy_cap_hierarchy_monotonicity",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_surv_le_3w2_on_crowded_n96",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "refute_uni5_le_2_on_crowded_n96_while_cw6_and_cap2_hold",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "cap2_cw4_telescope_global_extra",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "cap2_cw4_greedy_13x_dynamic_optimality_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "cap2_cw5_greedy_15x_dynamic_optimality_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "cap3_cw4_greedy_15x_dynamic_optimality_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "wilber2_epoch0_plus_alternation_epochs_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "capk_general_parameterized_opt_reduction",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "total_theorems": 14
+}
