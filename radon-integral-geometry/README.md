@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 22 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 11 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -39,6 +39,8 @@ radon-integral-geometry/
 │   │   ├── GaussQuadraticReciprocityStandalone.lean
 │   │   ├── RadonProjectionSliceMathlib.lean
 │   │   ├── RadonProjectionSliceStandalone.lean
+│   │   ├── PoissonJacobiThetaMathlib.lean
+│   │   ├── PoissonJacobiThetaStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -54,6 +56,7 @@ radon-integral-geometry/
 │   │       ├── fermat_wilson_totient_verifier.rs
 │   │       ├── gauss_quadratic_reciprocity_verifier.rs
 │   │       ├── radon_projection_slice_verifier.rs
+│   │       ├── poisson_jacobi_theta_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -65,6 +68,7 @@ radon-integral-geometry/
 │   │       ├── fermat_wilson_totient_audit.json
 │   │       ├── gauss_quadratic_reciprocity_audit.json
 │   │       ├── radon_projection_slice_audit.json
+│   │       ├── poisson_jacobi_theta_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -76,11 +80,12 @@ radon-integral-geometry/
 │   ├── FERMAT_WILSON_TOTIENT_SPEC.md
 │   ├── GAUSS_QUADRATIC_RECIPROCITY_SPEC.md
 │   ├── RADON_PROJECTION_SLICE_SPEC.md
+│   ├── POISSON_JACOBI_THETA_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (181 Mathlib4 + 218 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (194 Mathlib4 + 239 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -94,6 +99,7 @@ radon-integral-geometry/
 | [`FermatWilsonTotientMathlib.lean`](lean/RadonIntegralGeometry/FermatWilsonTotientMathlib.lean) + [`FermatWilsonTotientStandalone.lean`](lean/RadonIntegralGeometry/FermatWilsonTotientStandalone.lean) | 15 Mathlib4 / 21 Standalone | Gauss divisor totient sum (`0/2,000` viol), Wilson primality iff (`0/199` viol across 46 primes), exhaustive `3,233/3,233` RSA-3233 roundtrip (`0` viol), honest Carmichael `561 = 3*11*17` Fermat-liar wall (`320/320` fool Fermat, immediately caught by Miller–Rabin `67^2 == 1 mod 561`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GaussQuadraticReciprocityMathlib.lean`](lean/RadonIntegralGeometry/GaussQuadraticReciprocityMathlib.lean) + [`GaussQuadraticReciprocityStandalone.lean`](lean/RadonIntegralGeometry/GaussQuadraticReciprocityStandalone.lean) | 15 Mathlib4 / 21 Standalone | Exhaustive Gauss Quadratic Reciprocity across ALL `990` distinct odd prime pairs `< 200` (`0` QR, `0` 1st-Supp, `0` 2nd-Supp viol), $\mathbb{F}_{101}$ exact `50/50` QR/QNR partition & `0/10,000` multiplicativity viol, honest composite Jacobi `(2/15) = +1` trap (`0` roots of $x^2 \equiv 2 \pmod{15}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RadonProjectionSliceMathlib.lean`](lean/RadonIntegralGeometry/RadonProjectionSliceMathlib.lean) + [`RadonProjectionSliceStandalone.lean`](lean/RadonIntegralGeometry/RadonProjectionSliceStandalone.lean) | 16 Mathlib4 / 21 Standalone | 2D Radon Fourier Projection-Slice theorem (`128` angle-frequency checks: max err `5.329e-15`; Helgason mass err `6.217e-15`), honest $60^\circ$ limited-angle missing-wedge blind-spot wall (`33.33%` Fourier wedge: ghost mode `k = (0, 6)` has `2.030e-9` captured energy, `99.999999%` invisible), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`PoissonJacobiThetaMathlib.lean`](lean/RadonIntegralGeometry/PoissonJacobiThetaMathlib.lean) + [`PoissonJacobiThetaStandalone.lean`](lean/RadonIntegralGeometry/PoissonJacobiThetaStandalone.lean) | 13 Mathlib4 / 21 Standalone | Poisson summation & Jacobi theta modular inversion ($\theta(t) = t^{-1/2}\theta(1/t)$ across `10` scales: max rel err `2.809e-16`, $\theta(1) = 1.086435$), honest Lorentzian tail-truncation wall (10-term dual Poisson err `8.882e-16` beats 100-term naive sum err `0.019900` by `2.24e13x` with `10x` fewer terms), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -117,6 +123,7 @@ lean lean/RadonIntegralGeometry/PellContinuedFractionStandalone.lean
 lean lean/RadonIntegralGeometry/FermatWilsonTotientStandalone.lean
 lean lean/RadonIntegralGeometry/GaussQuadraticReciprocityStandalone.lean
 lean lean/RadonIntegralGeometry/RadonProjectionSliceStandalone.lean
+lean lean/RadonIntegralGeometry/PoissonJacobiThetaStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

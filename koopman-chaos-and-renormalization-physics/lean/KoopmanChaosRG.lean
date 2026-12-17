@@ -14,3 +14,5 @@ import KoopmanChaosRG.LorenzLyapunovKaplanMathlib
 import KoopmanChaosRG.LorenzLyapunovKaplanStandalone
 import KoopmanChaosRG.IsingOnsagerTransferMathlib
 import KoopmanChaosRG.IsingOnsagerTransferStandalone
+import KoopmanChaosRG.LaplaceResonanceDampingMathlib
+import KoopmanChaosRG.LaplaceResonanceDampingStandalone

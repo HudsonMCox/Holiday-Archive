@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 16 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 18 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 8 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 9 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -35,6 +35,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── LorenzLyapunovKaplanStandalone.lean
 │   │   ├── IsingOnsagerTransferMathlib.lean
 │   │   ├── IsingOnsagerTransferStandalone.lean
+│   │   ├── LaplaceResonanceDampingMathlib.lean
+│   │   ├── LaplaceResonanceDampingStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -48,6 +50,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── weyl_ergodic_qmc_verifier.rs
 │   │       ├── lorenz_lyapunov_kaplan_verifier.rs
 │   │       ├── ising_onsager_transfer_verifier.rs
+│   │       ├── laplace_resonance_damping_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -57,6 +60,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── weyl_ergodic_qmc_audit.json
 │   │       ├── lorenz_lyapunov_kaplan_audit.json
 │   │       ├── ising_onsager_transfer_audit.json
+│   │       ├── laplace_resonance_damping_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -66,11 +70,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── WEYL_ERGODIC_QMC_SPEC.md
 │   ├── LORENZ_LYAPUNOV_KAPLAN_SPEC.md
 │   ├── ISING_ONSAGER_TRANSFER_SPEC.md
+│   ├── LAPLACE_RESONANCE_DAMPING_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (143 Mathlib4 + 184 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (157 Mathlib4 + 205 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -82,6 +87,7 @@ koopman-chaos-and-renormalization-physics/
 | [`WeylErgodicQmcMathlib.lean`](lean/KoopmanChaosRG/WeylErgodicQmcMathlib.lean) + [`WeylErgodicQmcStandalone.lean`](lean/KoopmanChaosRG/WeylErgodicQmcStandalone.lean) | 15 Mathlib4 / 21 Standalone | Weyl equidistribution & golden-ratio Kronecker QMC (`15.6x` lower star discrepancy & `9.0x` sharper quadrature of $e^x$ than Monte Carlo at `N=4096`, satisfying Koksma–Hlawka `2.226e-4 <= 1.032e-3`), honest rational rotation $\alpha = 3/7$ periodic trap wall (`238x` worse discrepancy `0.1430 >= 1/7`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LorenzLyapunovKaplanMathlib.lean`](lean/KoopmanChaosRG/LorenzLyapunovKaplanMathlib.lean) + [`LorenzLyapunovKaplanStandalone.lean`](lean/KoopmanChaosRG/LorenzLyapunovKaplanStandalone.lean) | 14 Mathlib4 / 21 Standalone | Lorenz-63 strange attractor ($\rho = 28$): Lyapunov spectrum `(+0.91371, -0.01172, -14.56865)`, Liouville contraction sum `-13.666660` vs `-41/3` (`err = 6.21e-6`), Kaplan–Yorke fractal dimension $D_{\mathrm{KY}} = 2.06191 \in (2, 3)$, `2.42e7x` butterfly divergence, honest subcritical $\rho = 15 < 470/19$ control (`lam_max = -0.35890`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`IsingOnsagerTransferMathlib.lean`](lean/KoopmanChaosRG/IsingOnsagerTransferMathlib.lean) + [`IsingOnsagerTransferStandalone.lean`](lean/KoopmanChaosRG/IsingOnsagerTransferStandalone.lean) | 14 Mathlib4 / 21 Standalone | 1D Ising $N=16$ (`65,536` states vs $2\times 2$ transfer matrix: $Z$ rel err `8.69e-13`), Onsager 2D critical point ($K_c = 0.440687, T_c = 2.269185$, err `1.11e-16` vs Mean-Field `+76.27%`), honest 1D no-phase-transition wall ($\tanh(2) = 0.964028 < 1, \xi = 27.30$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`LaplaceResonanceDampingMathlib.lean`](lean/KoopmanChaosRG/LaplaceResonanceDampingMathlib.lean) + [`LaplaceResonanceDampingStandalone.lean`](lean/KoopmanChaosRG/LaplaceResonanceDampingStandalone.lean) | 14 Mathlib4 / 21 Standalone | Driven damped oscillator Laplace transfer resonance ($\zeta = 0.1$: $\lvert H(i) \rvert = 5.0$, RK4 steady err `2.739e-5`, peak `5.025189` err `0.000e0`; critical damping `736.6x` tighter at `t = 10` with zero overshoot), honest undamped $\zeta = 0$ secular blowup wall (`62.0484` = `12.41x` damped), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -103,6 +109,7 @@ lean lean/KoopmanChaosRG/BoseEinsteinCondensateStandalone.lean
 lean lean/KoopmanChaosRG/WeylErgodicQmcStandalone.lean
 lean lean/KoopmanChaosRG/LorenzLyapunovKaplanStandalone.lean
 lean lean/KoopmanChaosRG/IsingOnsagerTransferStandalone.lean
+lean lean/KoopmanChaosRG/LaplaceResonanceDampingStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

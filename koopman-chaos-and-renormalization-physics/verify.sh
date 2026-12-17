@@ -22,6 +22,8 @@ LEAN_FILES=(
   "lean/KoopmanChaosRG/LorenzLyapunovKaplanStandalone.lean"
   "lean/KoopmanChaosRG/IsingOnsagerTransferMathlib.lean"
   "lean/KoopmanChaosRG/IsingOnsagerTransferStandalone.lean"
+  "lean/KoopmanChaosRG/LaplaceResonanceDampingMathlib.lean"
+  "lean/KoopmanChaosRG/LaplaceResonanceDampingStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -57,7 +59,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/KoopmanChaosRG/WeylErgodicQmcStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/LorenzLyapunovKaplanStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/IsingOnsagerTransferStandalone.lean"
-  echo "PASS: all 8 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/KoopmanChaosRG/LaplaceResonanceDampingStandalone.lean"
+  echo "PASS: all 9 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -73,7 +76,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/koopman_chaos_and_renormalization_physics_target
-  echo "PASS: All 8 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 9 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
