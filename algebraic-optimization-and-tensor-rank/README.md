@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 72 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 74 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 36 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 37 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -91,6 +91,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── LanczosKrylovTridiagStandalone.lean
 │   │   ├── GinibreCircularLawMatrixMathlib.lean
 │   │   ├── GinibreCircularLawMatrixStandalone.lean
+│   │   ├── GordonMinmaxGaussianMathlib.lean
+│   │   ├── GordonMinmaxGaussianStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -132,6 +134,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── semicircle_free_conv_verifier.rs
 │   │       ├── lanczos_krylov_tridiag_verifier.rs
 │   │       ├── ginibre_circular_law_verifier.rs
+│   │       ├── gordon_minmax_gaussian_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -169,6 +172,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── semicircle_free_conv_audit.json
 │   │       ├── lanczos_krylov_tridiag_audit.json
 │   │       ├── ginibre_circular_law_audit.json
+│   │       ├── gordon_minmax_gaussian_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -206,11 +210,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── SEMICIRCLE_FREE_CONVOLUTION_SPEC.md
 │   ├── LANCZOS_KRYLOV_TRIDIAG_SPEC.md
 │   ├── GINIBRE_CIRCULAR_LAW_MATRIX_SPEC.md
+│   ├── GORDON_MINMAX_GAUSSIAN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (592 Mathlib4 + 775 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (608 Mathlib4 + 795 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -250,6 +255,7 @@ algebraic-optimization-and-tensor-rank/
 | [`SemicircleFreeConvolutionMathlib.lean`](lean/AlgebraicOptTensorRank/SemicircleFreeConvolutionMathlib.lean) + [`SemicircleFreeConvolutionStandalone.lean`](lean/AlgebraicOptTensorRank/SemicircleFreeConvolutionStandalone.lean) | 16 Mathlib4 / 20 Standalone | Semicircle law Catalan even moments $C_0..C_5 = [1,1,2,5,14,42]$ (`max_err = 9.95e-14`, odd residual `1.93e-17`) & non-crossing vs crossing 4th-moment gap (`m4_free = 8` vs `m4_class = 10`), honest classical vs free convolution support-edge wall ($4.0$ vs $2\sqrt{2}$, `+41.421%` overestimate), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LanczosKrylovTridiagMathlib.lean`](lean/AlgebraicOptTensorRank/LanczosKrylovTridiagMathlib.lean) + [`LanczosKrylovTridiagStandalone.lean`](lean/AlgebraicOptTensorRank/LanczosKrylovTridiagStandalone.lean) | 16 Mathlib4 / 20 Standalone | Lanczos Krylov tridiagonalization on $16\times 16$ SPD matrix (reorthogonalized `orth_err = 5.54e-16`, `fact_err = 2.88e-14`, `lam1_err = 2.84e-14`, `lam2_err = 2.57e-11`), honest Paige finite-precision ghost-eigenvalue wall without reorthogonalization (`orth_loss = 6.000`, spawns `4` duplicate copies of simple $\lambda_1 = 100$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GinibreCircularLawMatrixMathlib.lean`](lean/AlgebraicOptTensorRank/GinibreCircularLawMatrixMathlib.lean) + [`GinibreCircularLawMatrixStandalone.lean`](lean/AlgebraicOptTensorRank/GinibreCircularLawMatrixStandalone.lean) | 16 Mathlib4 / 21 Standalone | Complex Ginibre non-Hermitian ensemble & Schur departure from normality ($N=2$, 40k samples: $\mathbb{E}[\sum\lvert\lambda\rvert^2] = 1.504 \approx 3/2$, $\mathbb{E}[\Delta^2] = 0.506 \approx 1/2$, `0` Schur viols, Hermitian control `0.000e0`), honest $8\times 8$ Jordan nilpotent wall ($\varepsilon=10^{-8} \implies \rho=0.1$, `1.0e7x` sensitivity blowup), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GordonMinmaxGaussianMathlib.lean`](lean/AlgebraicOptTensorRank/GordonMinmaxGaussianMathlib.lean) + [`GordonMinmaxGaussianStandalone.lean`](lean/AlgebraicOptTensorRank/GordonMinmaxGaussianStandalone.lean) | 16 Mathlib4 / 20 Standalone | Gordon Gaussian min-max singular value theorem on tall $16\times 4$ matrices (exact $\sqrt{m}\pm\sqrt{n} = 4 \pm 2$ sandwich with bounded condition number), honest square $4\times 4$ Edelman heavy-tail condition-number explosion wall (`> 5000x` worst-case blowup), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -299,6 +305,7 @@ lean lean/AlgebraicOptTensorRank/GershgorinBauerFikeSpecStandalone.lean
 lean lean/AlgebraicOptTensorRank/SemicircleFreeConvolutionStandalone.lean
 lean lean/AlgebraicOptTensorRank/LanczosKrylovTridiagStandalone.lean
 lean lean/AlgebraicOptTensorRank/GinibreCircularLawMatrixStandalone.lean
+lean lean/AlgebraicOptTensorRank/GordonMinmaxGaussianStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 64 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 66 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 32 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 33 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -83,6 +83,8 @@ radon-integral-geometry/
 │   │   ├── DvoretzkySphericalSectionStandalone.lean
 │   │   ├── HamburgerMomentHankelMathlib.lean
 │   │   ├── HamburgerMomentHankelStandalone.lean
+│   │   ├── SelbergTraceLaplacianMathlib.lean
+│   │   ├── SelbergTraceLaplacianStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -120,6 +122,7 @@ radon-integral-geometry/
 │   │       ├── tverberg_radon_partition_verifier.rs
 │   │       ├── dvoretzky_spherical_section_verifier.rs
 │   │       ├── hamburger_moment_hankel_verifier.rs
+│   │       ├── selberg_trace_laplacian_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -153,6 +156,7 @@ radon-integral-geometry/
 │   │       ├── tverberg_radon_partition_audit.json
 │   │       ├── dvoretzky_spherical_section_audit.json
 │   │       ├── hamburger_moment_hankel_audit.json
+│   │       ├── selberg_trace_laplacian_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -186,11 +190,12 @@ radon-integral-geometry/
 │   ├── TVERBERG_RADON_PARTITION_SPEC.md
 │   ├── DVORETZKY_SPHERICAL_SECTION_SPEC.md
 │   ├── HAMBURGER_MOMENT_HANKEL_SPEC.md
+│   ├── SELBERG_TRACE_LAPLACIAN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (514 Mathlib4 + 675 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (530 Mathlib4 + 695 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -226,6 +231,7 @@ radon-integral-geometry/
 | [`TverbergRadonPartitionMathlib.lean`](lean/RadonIntegralGeometry/TverbergRadonPartitionMathlib.lean) + [`TverbergRadonPartitionStandalone.lean`](lean/RadonIntegralGeometry/TverbergRadonPartitionStandalone.lean) | 16 Mathlib4 / 20 Standalone | Tverberg–Radon convex hull partition ($d=2, r=3 \implies N=7$: hexagon+interior `err = 4.48e-16`, regular heptagon `err = 8.33e-16`, Radon square `err = 0.000e0`), honest sharp $N=6$ generic convex hexagon failure wall (exhaustive check across all $S(6,3)=90$ 3-partitions yields `min_margin = 0.0269 > 0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DvoretzkySphericalSectionMathlib.lean`](lean/RadonIntegralGeometry/DvoretzkySphericalSectionMathlib.lean) + [`DvoretzkySphericalSectionStandalone.lean`](lean/RadonIntegralGeometry/DvoretzkySphericalSectionStandalone.lean) | 16 Mathlib4 / 21 Standalone | Dvoretzky almost-Euclidean 2D section $E_2 \subset \ell_1^{16}$ (exact Banach–Mazur distortion $1/\cos(\pi/32) = 1.004839$ err `4.44e-16`, `orth_err = 2.22e-16`, `3.98x` compression from ambient $\sqrt{16}=4.0$), honest coordinate-plane $\operatorname{span}(e_1,e_2)$ wall ($\sqrt{2} = 1.4142$, `85.61x` larger deviation from Euclidean), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HamburgerMomentHankelMathlib.lean`](lean/RadonIntegralGeometry/HamburgerMomentHankelMathlib.lean) + [`HamburgerMomentHankelStandalone.lean`](lean/RadonIntegralGeometry/HamburgerMomentHankelStandalone.lean) | 16 Mathlib4 / 21 Standalone | Hamburger & Stieltjes moment Hankel positivity (Gaussian $\det H_0..H_4 = [1,1,2,12,288]$ err `0.000e0`, Stieltjes exponential $\det H_0..H_3 = [1,1,4,144]$ err `0.000e0`), honest sub-unit kurtosis failure wall (`[1,0,1,0,0.5]` gives $\det H_2 = -0.5$ & witness $c^\top H_2 c = -0.5 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SelbergTraceLaplacianMathlib.lean`](lean/RadonIntegralGeometry/SelbergTraceLaplacianMathlib.lean) + [`SelbergTraceLaplacianStandalone.lean`](lean/RadonIntegralGeometry/SelbergTraceLaplacianStandalone.lean) | 16 Mathlib4 / 20 Standalone | Poisson–Selberg heat trace duality & Jacobi modular inversion across 6 scales (`geo_m0_err = 0.000e0`, exact Weyl asymptotic matching), honest UV spectral truncation wall at $t = 10^{-4}$ (`62.49%` shortfall, `wall_uv_err = 17.629`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -271,6 +277,7 @@ lean lean/RadonIntegralGeometry/PrekopaLeindlerLogConcaveStandalone.lean
 lean lean/RadonIntegralGeometry/TverbergRadonPartitionStandalone.lean
 lean lean/RadonIntegralGeometry/DvoretzkySphericalSectionStandalone.lean
 lean lean/RadonIntegralGeometry/HamburgerMomentHankelStandalone.lean
+lean lean/RadonIntegralGeometry/SelbergTraceLaplacianStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

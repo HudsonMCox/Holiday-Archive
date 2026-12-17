@@ -64,3 +64,5 @@ import KoopmanChaosRG.NekhoroshevExponentialStabMathlib
 import KoopmanChaosRG.NekhoroshevExponentialStabStandalone
 import KoopmanChaosRG.RuelleZetaSymbolicDynMathlib
 import KoopmanChaosRG.RuelleZetaSymbolicDynStandalone
+import KoopmanChaosRG.AnosovCatMapMixingMathlib
+import KoopmanChaosRG.AnosovCatMapMixingStandalone

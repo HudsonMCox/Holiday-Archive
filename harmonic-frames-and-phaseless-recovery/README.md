@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 76 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 78 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 38 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 39 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -95,6 +95,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── SlepianProlateWavefunctionStandalone.lean
 │   │   ├── EspritSubspaceFrequencyMathlib.lean
 │   │   ├── EspritSubspaceFrequencyStandalone.lean
+│   │   ├── CesaroFejerSummabilityMathlib.lean
+│   │   ├── CesaroFejerSummabilityStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -138,6 +140,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── hardy_littlewood_maximal_verifier.rs
 │   │       ├── slepian_prolate_wavefunction_verifier.rs
 │   │       ├── esprit_subspace_frequency_verifier.rs
+│   │       ├── cesaro_fejer_summability_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -177,6 +180,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── hardy_littlewood_maximal_audit.json
 │   │       ├── slepian_prolate_wavefunction_audit.json
 │   │       ├── esprit_subspace_frequency_audit.json
+│   │       ├── cesaro_fejer_summability_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -216,11 +220,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── HARDY_LITTLEWOOD_MAXIMAL_SPEC.md
 │   ├── SLEPIAN_PROLATE_WAVEFUNCTION_SPEC.md
 │   ├── ESPRIT_SUBSPACE_FREQUENCY_SPEC.md
+│   ├── CESARO_FEJER_SUMMABILITY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (624 Mathlib4 + 810 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (640 Mathlib4 + 830 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -262,6 +267,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`HardyLittlewoodMaximalMathlib.lean`](lean/HarmonicFramesPhaseless/HardyLittlewoodMaximalMathlib.lean) + [`HardyLittlewoodMaximalStandalone.lean`](lean/HarmonicFramesPhaseless/HardyLittlewoodMaximalStandalone.lean) | 16 Mathlib4 / 20 Standalone | Hardy–Littlewood centered maximal operator (Vitali weak-$(1,1)$ `0/25` viols, `max_C = 0.980 <= 2`; strong-$(2,2)$ `1.212`; exact $M(\delta_0)(k) = 1/(2\lvert k\rvert + 1)$ err `0.000e0`), honest $L^1$ non-integrability wall ($\lVert M\delta_0 \rVert_1$ diverges logarithmically `3.797 -> 6.513 -> 9.282`, step $\approx \ln 16$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SlepianProlateWavefunctionMathlib.lean`](lean/HarmonicFramesPhaseless/SlepianProlateWavefunctionMathlib.lean) + [`SlepianProlateWavefunctionStandalone.lean`](lean/HarmonicFramesPhaseless/SlepianProlateWavefunctionStandalone.lean) | 16 Mathlib4 / 20 Standalone | Slepian–Landau–Pollak DPSS time–bandwidth concentration ($N=24, W=1/6 \implies 2WN=8$: Grünbaum commutator `3.19e-14`, `tr_err = 2.84e-14`, `lam0 = 1.000000`, step plunge `0.7052 -> 0.2937`), honest $K=14 > 2WN$ Shannon leakage wall (`lam13 = 1.34e-6`, `99.9999%` leakage, `746,992x` collapse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`EspritSubspaceFrequencyMathlib.lean`](lean/HarmonicFramesPhaseless/EspritSubspaceFrequencyMathlib.lean) + [`EspritSubspaceFrequencyStandalone.lean`](lean/HarmonicFramesPhaseless/EspritSubspaceFrequencyStandalone.lean) | 16 Mathlib4 / 20 Standalone | ESPRIT rotational-invariance subspace super-resolution ($M=8, f=0.20, 0.24$, `3.125x` below Rayleigh $1/8$: `freq_err = 3.33e-16`, `uc_err = 1.78e-15`), honest Rayleigh DFT periodogram merge wall (`1` unresolved lobe at `0.2192`, `dft_err = 0.0208`, `6.24e13x` sharper), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`CesaroFejerSummabilityMathlib.lean`](lean/HarmonicFramesPhaseless/CesaroFejerSummabilityMathlib.lean) + [`CesaroFejerSummabilityStandalone.lean`](lean/HarmonicFramesPhaseless/CesaroFejerSummabilityStandalone.lean) | 16 Mathlib4 / 20 Standalone | Fejér–Cesàro non-negative kernel Fourier summability ($K_N \ge 0$, `0.000e0` overshoot, exact $L^1$ unit norm), honest Dirichlet Wilbraham–Gibbs overshoot wall (`+17.93%` ringing, negative kernel lobe `-14.13`, Lebesgue constant `2.6813`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -313,6 +319,7 @@ lean lean/HarmonicFramesPhaseless/RemezEquioscillationChebyshevStandalone.lean
 lean lean/HarmonicFramesPhaseless/HardyLittlewoodMaximalStandalone.lean
 lean lean/HarmonicFramesPhaseless/SlepianProlateWavefunctionStandalone.lean
 lean lean/HarmonicFramesPhaseless/EspritSubspaceFrequencyStandalone.lean
+lean lean/HarmonicFramesPhaseless/CesaroFejerSummabilityStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
