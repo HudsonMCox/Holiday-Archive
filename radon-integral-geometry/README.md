@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 58 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 60 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 29 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 30 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -77,6 +77,8 @@ radon-integral-geometry/
 │   │   ├── BrascampLiebLoomisWhitneyStandalone.lean
 │   │   ├── PrekopaLeindlerLogConcaveMathlib.lean
 │   │   ├── PrekopaLeindlerLogConcaveStandalone.lean
+│   │   ├── TverbergRadonPartitionMathlib.lean
+│   │   ├── TverbergRadonPartitionStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -111,6 +113,7 @@ radon-integral-geometry/
 │   │       ├── mellin_transform_parseval_verifier.rs
 │   │       ├── brascamp_lieb_loomis_verifier.rs
 │   │       ├── prekopa_leindler_logconcave_verifier.rs
+│   │       ├── tverberg_radon_partition_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -141,6 +144,7 @@ radon-integral-geometry/
 │   │       ├── mellin_transform_parseval_audit.json
 │   │       ├── brascamp_lieb_loomis_audit.json
 │   │       ├── prekopa_leindler_logconcave_audit.json
+│   │       ├── tverberg_radon_partition_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -171,11 +175,12 @@ radon-integral-geometry/
 │   ├── MELLIN_TRANSFORM_PARSEVAL_SPEC.md
 │   ├── BRASCAMP_LIEB_LOOMIS_WHITNEY_SPEC.md
 │   ├── PREKOPA_LEINDLER_LOGCONCAVE_SPEC.md
+│   ├── TVERBERG_RADON_PARTITION_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (466 Mathlib4 + 613 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (482 Mathlib4 + 633 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -208,6 +213,7 @@ radon-integral-geometry/
 | [`MellinTransformParsevalMathlib.lean`](lean/RadonIntegralGeometry/MellinTransformParsevalMathlib.lean) + [`MellinTransformParsevalStandalone.lean`](lean/RadonIntegralGeometry/MellinTransformParsevalStandalone.lean) | 16 Mathlib4 / 20 Standalone | Mellin integral transform $\mathcal{M}[e^{-x}](s) = \Gamma(s)$ (`max_err = 6.66e-16`), multiplicative scale invariance ($a=3, s=2 \implies 1/9$, err `4.16e-17`) & Mellin–Plancherel Parseval isometry at $c=1$ (`1/4` err `1.25e-15`), honest strip-of-holomorphicity pole blowup wall at $s=0$ (`13.24 -> 27.05`, exact $6\ln 10$ growth), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`BrascampLiebLoomisWhitneyMathlib.lean`](lean/RadonIntegralGeometry/BrascampLiebLoomisWhitneyMathlib.lean) + [`BrascampLiebLoomisWhitneyStandalone.lean`](lean/RadonIntegralGeometry/BrascampLiebLoomisWhitneyStandalone.lean) | 16 Mathlib4 / 20 Standalone | Loomis–Whitney 3D projection volume inequality (`box ratio = 1.000`, ball $16/(9\pi) = 0.5659$ err `1.11e-16`, octahedron $2/9$ err `0.000e0`) & exact Gaussian Brascamp–Lieb equality ($\pi^{3/2}$ err `7.11e-15`), honest missing-projection unbounded cylinder wall ($L=1000 \implies \mathrm{Vol}^2/A_{xy}^2 = 10^6$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PrekopaLeindlerLogConcaveMathlib.lean`](lean/RadonIntegralGeometry/PrekopaLeindlerLogConcaveMathlib.lean) + [`PrekopaLeindlerLogConcaveStandalone.lean`](lean/RadonIntegralGeometry/PrekopaLeindlerLogConcaveStandalone.lean) | 16 Mathlib4 / 20 Standalone | Prékopa–Leindler functional Brunn–Minkowski inequality on Gaussians ($\sigma_1=1, \sigma_2=3 \implies I_h/\mathrm{RHS} = \sqrt{5/3}$ err `6.66e-16`; equal-variance saturation $\sqrt{8\pi}$ err `7.11e-15`), honest bimodal non-log-concave violation wall ($m(0) = 0.0111 \ll 0.500$, `45.01x` failure), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`TverbergRadonPartitionMathlib.lean`](lean/RadonIntegralGeometry/TverbergRadonPartitionMathlib.lean) + [`TverbergRadonPartitionStandalone.lean`](lean/RadonIntegralGeometry/TverbergRadonPartitionStandalone.lean) | 16 Mathlib4 / 20 Standalone | Tverberg–Radon convex hull partition ($d=2, r=3 \implies N=7$: hexagon+interior `err = 4.48e-16`, regular heptagon `err = 8.33e-16`, Radon square `err = 0.000e0`), honest sharp $N=6$ generic convex hexagon failure wall (exhaustive check across all $S(6,3)=90$ 3-partitions yields `min_margin = 0.0269 > 0`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -250,6 +256,7 @@ lean lean/RadonIntegralGeometry/BlaschkeSelectionHausdorffMetricStandalone.lean
 lean lean/RadonIntegralGeometry/MellinTransformParsevalStandalone.lean
 lean lean/RadonIntegralGeometry/BrascampLiebLoomisWhitneyStandalone.lean
 lean lean/RadonIntegralGeometry/PrekopaLeindlerLogConcaveStandalone.lean
+lean lean/RadonIntegralGeometry/TverbergRadonPartitionStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

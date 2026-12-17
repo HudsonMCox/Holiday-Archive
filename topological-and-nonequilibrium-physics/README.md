@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 68 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 70 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 34 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 35 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -87,6 +87,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── StinespringKrausChannelStandalone.lean
 │   │   ├── KestenPercolationBond2dMathlib.lean
 │   │   ├── KestenPercolationBond2dStandalone.lean
+│   │   ├── HaldaneChernInsulatorMathlib.lean
+│   │   ├── HaldaneChernInsulatorStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -126,6 +128,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── kosterlitz_thouless_vortex_verifier.rs
 │   │       ├── stinespring_kraus_channel_verifier.rs
 │   │       ├── kesten_percolation_2d_verifier.rs
+│   │       ├── haldane_chern_insulator_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -161,6 +164,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── kosterlitz_thouless_vortex_audit.json
 │   │       ├── stinespring_kraus_channel_audit.json
 │   │       ├── kesten_percolation_2d_audit.json
+│   │       ├── haldane_chern_insulator_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -196,11 +200,12 @@ topological-and-nonequilibrium-physics/
 │   ├── KOSTERLITZ_THOULESS_VORTEX_SPEC.md
 │   ├── STINESPRING_KRAUS_CHANNEL_SPEC.md
 │   ├── KESTEN_PERCOLATION_BOND_2D_SPEC.md
+│   ├── HALDANE_CHERN_INSULATOR_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (548 Mathlib4 + 731 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (564 Mathlib4 + 752 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -238,6 +243,7 @@ topological-and-nonequilibrium-physics/
 | [`KosterlitzThoulessVortexMathlib.lean`](lean/TopologicalNoneqPhysics/KosterlitzThoulessVortexMathlib.lean) + [`KosterlitzThoulessVortexStandalone.lean`](lean/TopologicalNoneqPhysics/KosterlitzThoulessVortexStandalone.lean) | 16 Mathlib4 / 20 Standalone | BKT 2D XY topological vortex unbinding ($T_{\mathrm{BKT}} = \pi J / 2$, quantized plaquette winding `±1, 0` err `0.000e0`, Nelson–Kosterlitz $2/\pi$ jump err `0.000e0`, subcritical confinement `F = +14.47 > 0`), honest supercritical $T = 2 T_{\mathrm{BKT}}$ unbinding wall (`F = -28.94 < 0`, unbounded proliferation), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`StinespringKrausChannelMathlib.lean`](lean/TopologicalNoneqPhysics/StinespringKrausChannelMathlib.lean) + [`StinespringKrausChannelStandalone.lean`](lean/TopologicalNoneqPhysics/StinespringKrausChannelStandalone.lean) | 16 Mathlib4 / 20 Standalone | Stinespring–Kraus CPTP trace completeness (`max_tp_err = 0.000e0`, `0/5` Choi viols on $p \in [0, 4/3]$) & amplitude damping completeness (`0.000e0`), honest non-CP depolarizing ($p=1.6 \implies \lambda_0 = -0.20$) & positive-not-CP matrix transpose ($J(\mathcal{T}) = \frac{1}{2}\mathrm{SWAP}, \lambda_{\min} = -0.50$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`KestenPercolationBond2dMathlib.lean`](lean/TopologicalNoneqPhysics/KestenPercolationBond2dMathlib.lean) + [`KestenPercolationBond2dStandalone.lean`](lean/TopologicalNoneqPhysics/KestenPercolationBond2dStandalone.lean) | 16 Mathlib4 / 20 Standalone | Kesten 2D bond percolation self-duality ($p_c = 1/2$: Wheatstone bridge `16/32` spanning configs, $R_5(1/2) = 1/2$ err `0.000e0`, duality err `2.22e-16`, RG slope $R_5'(1/2) = 13/8 = 1.625$ err `5.10e-12`), honest 1D chain no-percolation wall ($L=20, p=0.8 \implies P_{\mathrm{1D}} = 0.0115$ vs $R_5 = 0.9114$, `79.05x` collapse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HaldaneChernInsulatorMathlib.lean`](lean/TopologicalNoneqPhysics/HaldaneChernInsulatorMathlib.lean) + [`HaldaneChernInsulatorStandalone.lean`](lean/TopologicalNoneqPhysics/HaldaneChernInsulatorStandalone.lean) | 16 Mathlib4 / 21 Standalone | Haldane honeycomb Chern insulator with zero net magnetic flux (Fukui–Hatsugai–Suzuki $36\times 36$ BZ sum: $C = +1$ at $\phi=+\pi/2$, $C = -1$ at $\phi=-\pi/2$ err `< 1e-13`; Dirac gap closes at $K$ for $M_c = 0.9\sqrt{3}$, `8.01e-16`), honest trivial Semenoff-mass wall ($M=2.5 > M_c \implies C = 0$ to `2.86e-17` with open gap `1.882`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -285,6 +291,7 @@ lean lean/TopologicalNoneqPhysics/GinzburgLandauSymmetryBreakStandalone.lean
 lean lean/TopologicalNoneqPhysics/KosterlitzThoulessVortexStandalone.lean
 lean lean/TopologicalNoneqPhysics/StinespringKrausChannelStandalone.lean
 lean lean/TopologicalNoneqPhysics/KestenPercolationBond2dStandalone.lean
+lean lean/TopologicalNoneqPhysics/HaldaneChernInsulatorStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

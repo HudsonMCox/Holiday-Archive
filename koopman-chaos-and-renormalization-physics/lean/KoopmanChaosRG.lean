@@ -56,3 +56,5 @@ import KoopmanChaosRG.KuboGreenLinearResponseMathlib
 import KoopmanChaosRG.KuboGreenLinearResponseStandalone
 import KoopmanChaosRG.RosslerSpiralChaosMathlib
 import KoopmanChaosRG.RosslerSpiralChaosStandalone
+import KoopmanChaosRG.TakensDelayEmbeddingMathlib
+import KoopmanChaosRG.TakensDelayEmbeddingStandalone

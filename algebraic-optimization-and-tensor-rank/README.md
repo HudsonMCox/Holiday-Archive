@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 68 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 70 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 34 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 35 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -87,6 +87,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── GershgorinBauerFikeSpecStandalone.lean
 │   │   ├── SemicircleFreeConvolutionMathlib.lean
 │   │   ├── SemicircleFreeConvolutionStandalone.lean
+│   │   ├── LanczosKrylovTridiagMathlib.lean
+│   │   ├── LanczosKrylovTridiagStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -126,6 +128,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── marchenko_pastur_rmt_verifier.rs
 │   │       ├── bauer_fike_nonnormal_verifier.rs
 │   │       ├── semicircle_free_conv_verifier.rs
+│   │       ├── lanczos_krylov_tridiag_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -161,6 +164,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── marchenko_pastur_rmt_audit.json
 │   │       ├── bauer_fike_nonnormal_audit.json
 │   │       ├── semicircle_free_conv_audit.json
+│   │       ├── lanczos_krylov_tridiag_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -196,11 +200,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── MARCHENKO_PASTUR_RANDOM_MATRIX_SPEC.md
 │   ├── GERSHGORIN_BAUER_FIKE_SPEC.md
 │   ├── SEMICIRCLE_FREE_CONVOLUTION_SPEC.md
+│   ├── LANCZOS_KRYLOV_TRIDIAG_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (560 Mathlib4 + 734 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (576 Mathlib4 + 754 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -238,6 +243,7 @@ algebraic-optimization-and-tensor-rank/
 | [`MarchenkoPasturRandomMatrixMathlib.lean`](lean/AlgebraicOptTensorRank/MarchenkoPasturRandomMatrixMathlib.lean) + [`MarchenkoPasturRandomMatrixStandalone.lean`](lean/AlgebraicOptTensorRank/MarchenkoPasturRandomMatrixStandalone.lean) | 16 Mathlib4 / 20 Standalone | Marchenko–Pastur free-probability bulk spectral law ($\gamma=1/4$, edges `[0.25, 2.25]`, Narayana moments $m_1..m_4$ err `1.78e-15`, BBP critical attachment err `0.000e0`), honest rank-1 BBP spike escape wall ($\theta=3.0 > 0.5 \implies \lambda_{\mathrm{BBP}} = 13/3$ err `0.000e0`, escape gap `25/12`, overlap$^2 = 35/39$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GershgorinBauerFikeSpecMathlib.lean`](lean/AlgebraicOptTensorRank/GershgorinBauerFikeSpecMathlib.lean) + [`GershgorinBauerFikeSpecStandalone.lean`](lean/AlgebraicOptTensorRank/GershgorinBauerFikeSpecStandalone.lean) | 16 Mathlib4 / 20 Standalone | Bauer–Fike eigenvalue perturbation theorem (normal $\kappa=1$ shift `2.0e-9 <= 1e-4`; non-normal shear $\kappa=10.91$ shift `3.0e-4 <= 1.09e-3`), honest defective $6\times 6$ Jordan block $J_6$ wall ($\varepsilon = 10^{-6} \implies \lvert \lambda_k\rvert = 0.1$, `char_err = 1.30e-21`, `100,000x` amplification), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SemicircleFreeConvolutionMathlib.lean`](lean/AlgebraicOptTensorRank/SemicircleFreeConvolutionMathlib.lean) + [`SemicircleFreeConvolutionStandalone.lean`](lean/AlgebraicOptTensorRank/SemicircleFreeConvolutionStandalone.lean) | 16 Mathlib4 / 20 Standalone | Semicircle law Catalan even moments $C_0..C_5 = [1,1,2,5,14,42]$ (`max_err = 9.95e-14`, odd residual `1.93e-17`) & non-crossing vs crossing 4th-moment gap (`m4_free = 8` vs `m4_class = 10`), honest classical vs free convolution support-edge wall ($4.0$ vs $2\sqrt{2}$, `+41.421%` overestimate), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`LanczosKrylovTridiagMathlib.lean`](lean/AlgebraicOptTensorRank/LanczosKrylovTridiagMathlib.lean) + [`LanczosKrylovTridiagStandalone.lean`](lean/AlgebraicOptTensorRank/LanczosKrylovTridiagStandalone.lean) | 16 Mathlib4 / 20 Standalone | Lanczos Krylov tridiagonalization on $16\times 16$ SPD matrix (reorthogonalized `orth_err = 5.54e-16`, `fact_err = 2.88e-14`, `lam1_err = 2.84e-14`, `lam2_err = 2.57e-11`), honest Paige finite-precision ghost-eigenvalue wall without reorthogonalization (`orth_loss = 6.000`, spawns `4` duplicate copies of simple $\lambda_1 = 100$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -285,6 +291,7 @@ lean lean/AlgebraicOptTensorRank/HadamardFischerDetBoundStandalone.lean
 lean lean/AlgebraicOptTensorRank/MarchenkoPasturRandomMatrixStandalone.lean
 lean lean/AlgebraicOptTensorRank/GershgorinBauerFikeSpecStandalone.lean
 lean lean/AlgebraicOptTensorRank/SemicircleFreeConvolutionStandalone.lean
+lean lean/AlgebraicOptTensorRank/LanczosKrylovTridiagStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
