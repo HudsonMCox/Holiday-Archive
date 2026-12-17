@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 12 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 14 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 6 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 7 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -31,6 +31,8 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── DysonBetaEdgeStandalone.lean
 │   │   ├── SteinMalliavinCltMathlib.lean
 │   │   ├── SteinMalliavinCltStandalone.lean
+│   │   ├── MartingaleDoobAzumaMathlib.lean
+│   │   ├── MartingaleDoobAzumaStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -42,6 +44,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── fractional_soe_verifier.rs
 │   │       ├── dyson_beta_edge_verifier.rs
 │   │       ├── stein_malliavin_clt_verifier.rs
+│   │       ├── martingale_doob_azuma_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -49,6 +52,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── fractional_soe_audit.json
 │   │       ├── dyson_beta_edge_audit.json
 │   │       ├── stein_malliavin_clt_audit.json
+│   │       ├── martingale_doob_azuma_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -56,11 +60,12 @@ noncommutative-and-nonlocal-analysis/
 │   ├── FRACTIONAL_SOE_LONG_MEMORY_SPEC.md
 │   ├── DYSON_BETA_EDGE_RMT_SPEC.md
 │   ├── STEIN_MALLIAVIN_CLT_SPEC.md
+│   ├── MARTINGALE_DOOB_AZUMA_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (123 Mathlib4 + 137 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (137 Mathlib4 + 160 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -70,6 +75,7 @@ noncommutative-and-nonlocal-analysis/
 | [`FractionalSoeMathlib.lean`](lean/NoncommutativeNonlocal/FractionalSoeMathlib.lean) + [`FractionalSoeStandalone.lean`](lean/NoncommutativeNonlocal/FractionalSoeStandalone.lean) | 20 Mathlib4 / 22 Standalone | Two-zone Stieltjes SOE Caputo–Riesz fractional solver (`100.0x` RAM compression & `35.6x` speedup at `2.34e-8` err over 4,000 steps), `+145.03 dB` power-law tail gain over Markov exponential, `OOD AUC = 0.9800`, `10x10` + `8x8` SOS certs. |
 | [`DysonBetaEdgeMathlib.lean`](lean/NoncommutativeNonlocal/DysonBetaEdgeMathlib.lean) + [`DysonBetaEdgeStandalone.lean`](lean/NoncommutativeNonlocal/DysonBetaEdgeStandalone.lean) | 24 Mathlib4 / 26 Standalone | $O(N)$ Dumitriu–Edelman tridiagonal $\beta$-ensemble sampler (`171.05x` speedup at `N=256` vs $O(N^3)$ Householder), Dyson Vandermonde log-gas collision avoidance (`0` vs `1,068` crossings, `3.20e-14` CM / `4.26e-14` virial err), Tracy–Widom $N^{2/3}$ BBP spike detector (`97.8%` vs `4.4%` = `22.00x` detection gain, `0.6%` bulk FPR), `OOD AUC = 0.8925`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SteinMalliavinCltMathlib.lean`](lean/NoncommutativeNonlocal/SteinMalliavinCltMathlib.lean) + [`SteinMalliavinCltStandalone.lean`](lean/NoncommutativeNonlocal/SteinMalliavinCltStandalone.lean) | 16 Mathlib4 / 23 Standalone | Stein's Method & Malliavin–Stein fourth-moment CLT (`res = 3.831e-15`, exact Rademacher $\lvert \mathbb{E}[S_n^4]-3\rvert = 2/n$ to `4.44e-16`, KS decay `0.098 -> 0.050 -> 0.025` strictly below $1/\sqrt{n}$), honest heavy-tail Cauchy non-CLT wall (`5.04x` worse at `n=256`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`MartingaleDoobAzumaMathlib.lean`](lean/NoncommutativeNonlocal/MartingaleDoobAzumaMathlib.lean) + [`MartingaleDoobAzumaStandalone.lean`](lean/NoncommutativeNonlocal/MartingaleDoobAzumaStandalone.lean) | 14 Mathlib4 / 23 Standalone | Martingale Doob Optional Stopping (`P(hit 20) = 0.35`, `err = 1.55e-15`; `E[tau] = 91.0`, `err = 4.41e-13`), Azuma–Hoeffding sub-Gaussian tail concentration (`186.3x` tighter than Chebyshev at `n=100, t=40`), honest unbounded stopping-time wall (`P(hit +1) -> 1`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -89,6 +95,7 @@ lean lean/NoncommutativeNonlocal/PersistentHomologyStandalone.lean
 lean lean/NoncommutativeNonlocal/FractionalSoeStandalone.lean
 lean lean/NoncommutativeNonlocal/DysonBetaEdgeStandalone.lean
 lean lean/NoncommutativeNonlocal/SteinMalliavinCltStandalone.lean
+lean lean/NoncommutativeNonlocal/MartingaleDoobAzumaStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

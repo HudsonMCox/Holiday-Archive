@@ -13,11 +13,11 @@ Each top-level folder corresponds to an overarching mathematical or physical pro
 | [`radon-integral-geometry/`](radon-integral-geometry/) | Radon & Non-Euclidean Integral Geometry | 5 | 107 Mathlib4 / 111 Standalone |
 | [`microlocal-tomography-and-geometric-pdes/`](microlocal-tomography-and-geometric-pdes/) | Microlocal Tomography, DEC Hodge Cohomology & Geometric PDEs | 13 | 234 Mathlib4 / 301 Standalone |
 | [`optimal-transport-and-information-geometry/`](optimal-transport-and-information-geometry/) | Optimal Transport, Discrete Ricci Flow & Information Geometry | 9 | 153 Mathlib4 / 195 Standalone |
-| [`harmonic-frames-and-phaseless-recovery/`](harmonic-frames-and-phaseless-recovery/) | Harmonic Tight Frames, Phaseless Recovery & Lorentzian Sparsification | 10 | 208 Mathlib4 / 227 Standalone |
-| [`noncommutative-and-nonlocal-analysis/`](noncommutative-and-nonlocal-analysis/) | Free Probability, Rough Paths, Persistent Homology & Fractional PDEs | 6 | 123 Mathlib4 / 137 Standalone |
+| [`harmonic-frames-and-phaseless-recovery/`](harmonic-frames-and-phaseless-recovery/) | Harmonic Tight Frames, Phaseless Recovery & Lorentzian Sparsification | 11 | 223 Mathlib4 / 250 Standalone |
+| [`noncommutative-and-nonlocal-analysis/`](noncommutative-and-nonlocal-analysis/) | Free Probability, Rough Paths, Persistent Homology & Fractional PDEs | 7 | 137 Mathlib4 / 160 Standalone |
 | [`sheaf-cohomology-and-homological-coding/`](sheaf-cohomology-and-homological-coding/) | Cellular Sheaf Cohomology, High-Dimensional Expanders & Homological Coding | 8 | 163 Mathlib4 / 192 Standalone |
-| [`koopman-chaos-and-renormalization-physics/`](koopman-chaos-and-renormalization-physics/) | Continuous-Spectrum Koopman Operator Theory & Renormalization Physics | 3 | 70 Mathlib4 / 75 Standalone |
+| [`koopman-chaos-and-renormalization-physics/`](koopman-chaos-and-renormalization-physics/) | Continuous-Spectrum Koopman Operator Theory & Renormalization Physics | 4 | 87 Mathlib4 / 98 Standalone |
 | [`algebraic-optimization-and-tensor-rank/`](algebraic-optimization-and-tensor-rank/) | Sparse Lasserre Sum-of-Squares & Algebraic Optimization | 11 | 215 Mathlib4 / 250 Standalone |
-| [`topological-and-nonequilibrium-physics/`](topological-and-nonequilibrium-physics/) | Topological Photonics, Non-Hermitian Skin Effect & Non-Equilibrium Physics | 9 | 180 Mathlib4 / 207 Standalone |
+| [`topological-and-nonequilibrium-physics/`](topological-and-nonequilibrium-physics/) | Topological Photonics, Non-Hermitian Skin Effect & Non-Equilibrium Physics | 10 | 195 Mathlib4 / 230 Standalone |
 
-**Non-Twistor Expansion Totals:** `74` formally verified problem suites across `9` overarching domains — **`1453` Mathlib4 + `1695` Standalone = `3148` verified Lean 4 declarations** (in addition to `penrose-googly-problem/`), all audited with zero external Rust crates and automated `./verify.sh` verification.
+**Non-Twistor Expansion Totals:** `78` formally verified problem suites across `9` overarching domains — **`1514` Mathlib4 + `1787` Standalone = `3301` verified Lean 4 declarations** (in addition to `penrose-googly-problem/`), all audited with zero external Rust crates and automated `./verify.sh` verification.

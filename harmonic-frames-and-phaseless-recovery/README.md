@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning zero-mul symplectic-bent Walsh–Hadamard real ETFs & Paley/Heisenberg frames, Grassmannian subspace fusion frames & $p=6$ Sidelnikov Orthoplex trap escape, zero-SDP algebraic polarization phase retrieval, Nyquist-locked cyclic/dihedral bispectrum MRA, and real-stable/Lorentzian deterministic BSS Ramanujan spectral sparsification.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 22 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 10 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 11 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -39,6 +39,8 @@ harmonic-frames-and-phaseless-recovery/
 │   │   ├── CyclotomicNttLweStandalone.lean
 │   │   ├── GroupTestingRipMathlib.lean
 │   │   ├── GroupTestingRipStandalone.lean
+│   │   ├── GaloisLfsrFrobeniusMathlib.lean
+│   │   ├── GaloisLfsrFrobeniusStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`harmonic_frames_phaseless_verifiers`)
 │   ├── src/
@@ -54,6 +56,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── octonion_moufang_verifier.rs
 │   │       ├── cyclotomic_ntt_lwe_verifier.rs
 │   │       ├── group_testing_rip_verifier.rs
+│   │       ├── galois_lfsr_frobenius_verifier.rs
 │   └── results/
 │   │       ├── harmonic_etf_audit.json
 │   │       ├── fusion_subspace_audit.json
@@ -65,6 +68,7 @@ harmonic-frames-and-phaseless-recovery/
 │   │       ├── octonion_moufang_audit.json
 │   │       ├── cyclotomic_ntt_lwe_audit.json
 │   │       ├── group_testing_rip_audit.json
+│   │       ├── galois_lfsr_frobenius_audit.json
 └── docs/
 │   ├── HARMONIC_ETF_RADON_FRAME_SPEC.md
 │   ├── FUSION_SUBSPACE_FRAME_SPEC.md
@@ -76,11 +80,12 @@ harmonic-frames-and-phaseless-recovery/
 │   ├── OCTONION_MOUFANG_G2_SPEC.md
 │   ├── CYCLOTOMIC_NTT_LWE_SPEC.md
 │   ├── GROUP_TESTING_RIP_SPEC.md
+│   ├── GALOIS_LFSR_FROBENIUS_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (208 Mathlib4 + 227 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (223 Mathlib4 + 250 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -94,6 +99,7 @@ harmonic-frames-and-phaseless-recovery/
 | [`OctonionMoufangMathlib.lean`](lean/HarmonicFramesPhaseless/OctonionMoufangMathlib.lean) + [`OctonionMoufangStandalone.lean`](lean/HarmonicFramesPhaseless/OctonionMoufangStandalone.lean) | 15 Mathlib4 / 20 Standalone | 8D Octonion ($\mathbb{O}$) Degen–Graves composition (`0.00e0` err), Moufang alternativity (`1.12e-15`), 7D $G_2$ cross product (`2.78e-16`), 1,000-layer deep 8D unit-octonion mixing (`8x` fewer params, `9.99e-16` drift vs dense `1.79e-21` collapse), 16D Sedenion Hurwitz zero-divisor wall, `OOD AUC = 1.0000`, `10x10` + `8x8` SOS certs. |
 | [`CyclotomicNttLweMathlib.lean`](lean/HarmonicFramesPhaseless/CyclotomicNttLweMathlib.lean) + [`CyclotomicNttLweStandalone.lean`](lean/HarmonicFramesPhaseless/CyclotomicNttLweStandalone.lean) | 19 Mathlib4 / 21 Standalone | Negacyclic Cooley–Tukey / Gentleman–Sande NTT in $\mathbb{Z}_{12289}[x]/(x^N+1)$ (`18.8x` speedup at `N=1024`, `0` bit errors), Micciancio–Peikert base-4 gadget decomposition (`27.2x` homomorphic noise collapse, `40/40` vs `0/40` decryption), Kyber/Dilithium `ZMod` roots, `OOD AUC = 1.0000` (`100%` acc), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GroupTestingRipMathlib.lean`](lean/HarmonicFramesPhaseless/GroupTestingRipMathlib.lean) + [`GroupTestingRipStandalone.lean`](lean/HarmonicFramesPhaseless/GroupTestingRipStandalone.lean) | 17 Mathlib4 / 23 Standalone | Explicit Kautz–Singleton $d$-disjunct Reed–Solomon group testing & Gershgorin coherence RIP (`200/200` exact with `0` FP on $\mathbb{F}_7$ vs random `174/200` / `30` FP; `200/200 = 100%` at `11.0x` compression on $\mathbb{F}_{11}$; honest `d=7 > 3` wall `0/50`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`GaloisLfsrFrobeniusMathlib.lean`](lean/HarmonicFramesPhaseless/GaloisLfsrFrobeniusMathlib.lean) + [`GaloisLfsrFrobeniusStandalone.lean`](lean/HarmonicFramesPhaseless/GaloisLfsrFrobeniusStandalone.lean) | 15 Mathlib4 / 23 Standalone | Galois finite fields $\mathbb{F}_{2^m}$, primitive LFSR maximal $2^m-1$ periods (`31, 127, 1023, 4095`), ideal Golomb two-level autocorrelation (`R(0)=+127, R(tau)=-1` across all 126 shifts, `0` dev), AES $\mathbb{F}_{256}$ Frobenius (`0/65,536` violations), reducible `15.9x` collapse wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -117,6 +123,7 @@ lean lean/HarmonicFramesPhaseless/LatticeVoronoiCvpStandalone.lean
 lean lean/HarmonicFramesPhaseless/OctonionMoufangStandalone.lean
 lean lean/HarmonicFramesPhaseless/CyclotomicNttLweStandalone.lean
 lean lean/HarmonicFramesPhaseless/GroupTestingRipStandalone.lean
+lean lean/HarmonicFramesPhaseless/GaloisLfsrFrobeniusStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -4,3 +4,5 @@ import KoopmanChaosRG.RgCriticalMultigridMathlib
 import KoopmanChaosRG.RgCriticalMultigridStandalone
 import KoopmanChaosRG.SpinGlassTapOnsagerMathlib
 import KoopmanChaosRG.SpinGlassTapOnsagerStandalone
+import KoopmanChaosRG.Euler2DArakawaCascadeMathlib
+import KoopmanChaosRG.Euler2DArakawaCascadeStandalone

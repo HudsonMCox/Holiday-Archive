@@ -24,6 +24,8 @@ LEAN_FILES=(
   "lean/TopologicalNoneqPhysics/MagneticLaplacianChiralStandalone.lean"
   "lean/TopologicalNoneqPhysics/TemperleyLiebAnyonMathlib.lean"
   "lean/TopologicalNoneqPhysics/TemperleyLiebAnyonStandalone.lean"
+  "lean/TopologicalNoneqPhysics/KdvHirotaSolitonMathlib.lean"
+  "lean/TopologicalNoneqPhysics/KdvHirotaSolitonStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -60,7 +62,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/TopologicalNoneqPhysics/StochasticThermoStandalone.lean"
   "$LEAN_BIN" "lean/TopologicalNoneqPhysics/MagneticLaplacianChiralStandalone.lean"
   "$LEAN_BIN" "lean/TopologicalNoneqPhysics/TemperleyLiebAnyonStandalone.lean"
-  echo "PASS: all 9 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/TopologicalNoneqPhysics/KdvHirotaSolitonStandalone.lean"
+  echo "PASS: all 10 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -76,7 +79,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/topological_and_nonequilibrium_physics_target
-  echo "PASS: All 9 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 10 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi
