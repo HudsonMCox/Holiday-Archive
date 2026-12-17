@@ -12,6 +12,8 @@ LEAN_FILES=(
   "lean/AlgebraicOptTensorRank/TensorBorderRankStandalone.lean"
   "lean/AlgebraicOptTensorRank/TropicalNewtonReluMathlib.lean"
   "lean/AlgebraicOptTensorRank/TropicalNewtonReluStandalone.lean"
+  "lean/AlgebraicOptTensorRank/IsoTns2DMathlib.lean"
+  "lean/AlgebraicOptTensorRank/IsoTns2DStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -42,7 +44,8 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/AlgebraicOptTensorRank/ChordalLasserreStandalone.lean"
   "$LEAN_BIN" "lean/AlgebraicOptTensorRank/TensorBorderRankStandalone.lean"
   "$LEAN_BIN" "lean/AlgebraicOptTensorRank/TropicalNewtonReluStandalone.lean"
-  echo "PASS: all 3 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/AlgebraicOptTensorRank/IsoTns2DStandalone.lean"
+  echo "PASS: all 4 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -58,7 +61,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/algebraic_optimization_and_tensor_rank_target
-  echo "PASS: All 3 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 4 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

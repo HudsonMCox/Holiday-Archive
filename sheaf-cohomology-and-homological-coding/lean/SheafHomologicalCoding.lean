@@ -4,3 +4,5 @@ import SheafHomologicalCoding.HomologicalLdpcMathlib
 import SheafHomologicalCoding.HomologicalLdpcStandalone
 import SheafHomologicalCoding.HighDimExpandersMathlib
 import SheafHomologicalCoding.HighDimExpandersStandalone
+import SheafHomologicalCoding.TamoBargLrcMathlib
+import SheafHomologicalCoding.TamoBargLrcStandalone

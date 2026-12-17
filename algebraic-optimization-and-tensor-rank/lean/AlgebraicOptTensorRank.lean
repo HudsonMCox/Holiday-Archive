@@ -4,3 +4,5 @@ import AlgebraicOptTensorRank.TensorBorderRankMathlib
 import AlgebraicOptTensorRank.TensorBorderRankStandalone
 import AlgebraicOptTensorRank.TropicalNewtonReluMathlib
 import AlgebraicOptTensorRank.TropicalNewtonReluStandalone
+import AlgebraicOptTensorRank.IsoTns2DMathlib
+import AlgebraicOptTensorRank.IsoTns2DStandalone

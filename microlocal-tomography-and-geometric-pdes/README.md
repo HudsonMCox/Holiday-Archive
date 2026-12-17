@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Carleman-deformed Pestov $SU(2)$ geodesic X-ray coercivity past conjugate points, MAC-staggered discrete Saint-Venant symmetric 2-tensor tomography & Calderón monotonicity, spherical-mean wave Radon (3D Huygens vs 2D tail) & DEC Hodge 1-form cohomology, sub-Riemannian 3D Heisenberg Carnot & $SE(2)$ visual-cortex geometry, and symplectic/multisymplectic integrators with Maslov Airy fold-caustic optics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 10 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 12 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 5 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 6 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -29,6 +29,8 @@ microlocal-tomography-and-geometric-pdes/
 │   │   ├── SubRiemannianSe2Standalone.lean
 │   │   ├── SymplecticMaslovCausticMathlib.lean
 │   │   ├── SymplecticMaslovCausticStandalone.lean
+│   │   ├── PgaMotorGeomMathlib.lean
+│   │   ├── PgaMotorGeomStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`microlocal_geometric_pdes_verifiers`)
 │   ├── src/
@@ -39,23 +41,26 @@ microlocal-tomography-and-geometric-pdes/
 │   │       ├── spherical_hodge_dec_verifier.rs
 │   │       ├── subriemannian_se2_verifier.rs
 │   │       ├── symplectic_maslov_verifier.rs
+│   │       ├── pga_motor_geom_verifier.rs
 │   └── results/
 │   │       ├── microlocal_pestov_audit.json
 │   │       ├── tensor_tomo_saint_venant_audit.json
 │   │       ├── spherical_hodge_dec_audit.json
 │   │       ├── subriemannian_se2_audit.json
 │   │       ├── symplectic_maslov_audit.json
+│   │       ├── pga_motor_geom_audit.json
 └── docs/
 │   ├── MICROLOCAL_PESTOV_DENOISER_SPEC.md
 │   ├── TENSOR_TOMO_SAINT_VENANT_SPEC.md
 │   ├── SPHERICAL_RADON_HODGE_DEC_SPEC.md
 │   ├── SUBRIEMANNIAN_SE2_CARNOT_SPEC.md
 │   ├── SYMPLECTIC_MASLOV_CAUSTIC_SPEC.md
+│   ├── PGA_MOTOR_GEOMETRY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (85 Mathlib4 + 115 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (107 Mathlib4 + 137 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -64,6 +69,7 @@ microlocal-tomography-and-geometric-pdes/
 | [`SphericalHodgeDecMathlib.lean`](lean/MicrolocalGeometricPDEs/SphericalHodgeDecMathlib.lean) + [`SphericalHodgeDecStandalone.lean`](lean/MicrolocalGeometricPDEs/SphericalHodgeDecStandalone.lean) | 17 Mathlib4 / 23 Standalone | Iterative Neumann time-reversal spherical Radon (`84.17 dB`, `1,137.5x` lower RMSE vs naive, `3.45e9x` 3D-Huygens vs 2D-tail separation), DEC Hodge `d_1 d_0 = 0` (`2.07e15x` cleaner optical-flow divergence, `OOD AUC = 1.0000`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SubRiemannianSe2Mathlib.lean`](lean/MicrolocalGeometricPDEs/SubRiemannianSe2Mathlib.lean) + [`SubRiemannianSe2Standalone.lean`](lean/MicrolocalGeometricPDEs/SubRiemannianSe2Standalone.lean) | 16 Mathlib4 / 23 Standalone | 3D Heisenberg Carnot group vertical cut-locus (`end_err = 7.45e-17`, `OOD AUC = 1.0000` across `25,000x` Carnot scaling), $SE(2)$ orientation-score sub-Laplacian disocclusion (`+3.55 dB` vs 2D harmonic, `1.22e-15` flat control), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SymplecticMaslovCausticMathlib.lean`](lean/MicrolocalGeometricPDEs/SymplecticMaslovCausticMathlib.lean) + [`SymplecticMaslovCausticStandalone.lean`](lean/MicrolocalGeometricPDEs/SymplecticMaslovCausticStandalone.lean) | 16 Mathlib4 / 23 Standalone | Yoshida-4 symplectic 50,000-step eccentric Kepler (`28.6x` lower energy drift, `4.08e10x` lower angular-momentum drift vs RK4), `4.77e-13` multisymplectic wave box conservation, Maslov Airy caustic eliminating `1,000x` WKB blowup, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`PgaMotorGeomMathlib.lean`](lean/MicrolocalGeometricPDEs/PgaMotorGeomMathlib.lean) + [`PgaMotorGeomStandalone.lean`](lean/MicrolocalGeometricPDEs/PgaMotorGeomStandalone.lean) | 22 Mathlib4 / 22 Standalone | Projective Geometric Algebra $\mathrm{Cl}_{3,0,1}$ Study-quadric motors (`1.50e-16` 10,000-step `SE(3)` drift, `1,527x` tighter than naive `4x4`, `1.69x` faster than Gram-Schmidt), singularity-free Chasles `ScLERP` (`0.00e0` err vs `2.4901` decoupled), division-free Plücker ray-triangle meet (`207M` rays/sec, `0 NaN`), `OOD AUC = 1.0000`, `10x10` + `8x8` SOS certs. |
 
 ---
 
@@ -82,6 +88,7 @@ lean lean/MicrolocalGeometricPDEs/TensorTomoSaintVenantStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SphericalHodgeDecStandalone.lean
 lean lean/MicrolocalGeometricPDEs/SubRiemannianSe2Standalone.lean
 lean lean/MicrolocalGeometricPDEs/SymplecticMaslovCausticStandalone.lean
+lean lean/MicrolocalGeometricPDEs/PgaMotorGeomStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
