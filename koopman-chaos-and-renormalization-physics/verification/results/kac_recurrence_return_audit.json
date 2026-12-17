@@ -1,0 +1,33 @@
+{
+  "suite": "Kac Recurrence Return-Time Lemma (Markov & Irrational Rotation) & Reducible 3.33x Wall",
+  "module": "KacRecurrenceReturn",
+  "verifier": "kac_recurrence_return_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 12,
+    "standalone_theorems": 12,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_kac_return_lemma_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_markov_stationary_hit_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_reducible_ergodic_wall_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "KAC_RECURRENCE_ORACLE: pi0=0.247826 max_kac_err=1.776e-15 int_err=0.000e0 rot_mean=9.999960 rot_err=4.000e-5 wall_actual=2.00 wall_naive=6.6667 wall_int_a=0.30 wall_ratio=3.3333x",
+    "KAC_RECURRENCE_RETURN_ORACLE_PASS"
+  ]
+}

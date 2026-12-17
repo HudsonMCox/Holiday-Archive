@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 80 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 82 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 40 numerical verifiers.
+- **Zero external Rust crates** in all 41 numerical verifiers.
 
 ---
 
@@ -99,6 +99,8 @@ topological-and-nonequilibrium-physics/
 │   │   ├── PainleveTranscendentIsoStandalone.lean
 │   │   ├── ClebschGordanRacahSpinMathlib.lean
 │   │   ├── ClebschGordanRacahSpinStandalone.lean
+│   │   ├── AtiyahSingerDiracMathlib.lean
+│   │   ├── AtiyahSingerDiracStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -144,6 +146,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── gleason_frame_quantum_prob_verifier.rs
 │   │       ├── painleve_transcendent_isomono_verifier.rs
 │   │       ├── clebsch_gordan_racah_spin_verifier.rs
+│   │       ├── atiyah_singer_dirac_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -185,6 +188,7 @@ topological-and-nonequilibrium-physics/
 │   │       ├── gleason_frame_quantum_prob_audit.json
 │   │       ├── painleve_transcendent_isomono_audit.json
 │   │       ├── clebsch_gordan_racah_spin_audit.json
+│   │       ├── atiyah_singer_dirac_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -226,11 +230,12 @@ topological-and-nonequilibrium-physics/
 │   ├── GLEASON_FRAME_QUANTUM_PROB_SPEC.md
 │   ├── PAINLEVE_TRANSCENDENT_ISO_SPEC.md
 │   ├── CLEBSCH_GORDAN_RACAH_SPIN_SPEC.md
+│   ├── ATIYAH_SINGER_DIRAC_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (455 Mathlib4 + 568 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (467 Mathlib4 + 578 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -274,6 +279,7 @@ topological-and-nonequilibrium-physics/
 | [`GleasonFrameQuantumProbMathlib.lean`](lean/TopologicalNoneqPhysics/GleasonFrameQuantumProbMathlib.lean) + [`GleasonFrameQuantumProbStandalone.lean`](lean/TopologicalNoneqPhysics/GleasonFrameQuantumProbStandalone.lean) | 8 Mathlib4 / 12 Standalone | Gleason's Theorem ($d \ge 3$ unique Born density-matrix frame functions, exact trace-1 orthogonality), $d = 2$ non-Born frame-function counterexample wall ($f_6(\theta) = \cos^2(3\theta)$ satisfies $f(\theta)+f(\theta+\pi/2)=1$ to `3.78e-15` yet departs from any Born state by `sup_gap = 0.500`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PainleveTranscendentIsoMathlib.lean`](lean/TopologicalNoneqPhysics/PainleveTranscendentIsoMathlib.lean) + [`PainleveTranscendentIsoStandalone.lean`](lean/TopologicalNoneqPhysics/PainleveTranscendentIsoStandalone.lean) | 7 Mathlib4 / 8 Standalone | Painlevé II transcendent & Hastings–McLeod threshold (Ablowitz–Segur $\alpha=0.5$ bounded `0.286`, $H'$ err `1.04e-9`; critical $\alpha=1$ matches $\sqrt{-x/2}$ to `0.014`), supercritical $\alpha=1.5$ movable simple-pole wall (`1013.2`, `3540x` blowup), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ClebschGordanRacahSpinMathlib.lean`](lean/TopologicalNoneqPhysics/ClebschGordanRacahSpinMathlib.lean) + [`ClebschGordanRacahSpinStandalone.lean`](lean/TopologicalNoneqPhysics/ClebschGordanRacahSpinStandalone.lean) | 13 Mathlib4 / 14 Standalone | $SU(2)$ Clebsch–Gordan unitarity & Casimir diagonalization ($3\times 3 = 1+3+5$: `orth_err = 2.22e-16`, `casimir_err = 1.78e-15`, $\operatorname{Tr}(\mathbf{J}^2) = 36$ err `0.000e0`), triangle-forbidden $J = 3$ wall ($J(J+1) = 12$ exceeds max eigenvalue `6` by `6.0000`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`AtiyahSingerDiracMathlib.lean`](lean/TopologicalNoneqPhysics/AtiyahSingerDiracMathlib.lean) + [`AtiyahSingerDiracStandalone.lean`](lean/TopologicalNoneqPhysics/AtiyahSingerDiracStandalone.lean) | 12 Mathlib4 / 10 Standalone | Discrete Atiyah–Singer chiral Dirac index and McKean–Singer heat-kernel supertrace (`ind = +1` err `2.67e-15`, `ind = +2` err `4.89e-15`, 1D SSH zero mode `8.94e-7`, `853,003.7x` topological separation), chiral-breaking mass term $m\Gamma$ counterexample (`min_eig = 1.000000`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -327,6 +333,7 @@ lean lean/TopologicalNoneqPhysics/PottsSpinModelTransferStandalone.lean
 lean lean/TopologicalNoneqPhysics/GleasonFrameQuantumProbStandalone.lean
 lean lean/TopologicalNoneqPhysics/PainleveTranscendentIsoStandalone.lean
 lean lean/TopologicalNoneqPhysics/ClebschGordanRacahSpinStandalone.lean
+lean lean/TopologicalNoneqPhysics/AtiyahSingerDiracStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

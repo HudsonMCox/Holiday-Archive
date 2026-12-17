@@ -1,0 +1,33 @@
+{
+  "suite": "Young Convolution Inequality & Sharp Beckner Constant (2/3^{3/4}) & Violated Exponent Wall",
+  "module": "YoungConvInequality",
+  "verifier": "young_conv_inequality_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 11,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_young_conv_holder_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_beckner_sharp_gauss_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_boxcar_scaling_wall_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "YOUNG_CONV_ORACLE: beckner_exact=0.87738268 gauss_ratio=0.87738268 beckner_err=2.331e-15 osc_ratio=0.709600 l1_l2_err=8.882e-16 wall_r1=0.8165 wall_r100=8.1650 wall_r10000=81.6497 wall_blowup=100.0x",
+    "YOUNG_CONV_INEQUALITY_ORACLE_PASS"
+  ]
+}

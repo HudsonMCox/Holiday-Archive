@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 78 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 80 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 39 numerical verifiers.
+- **Zero external Rust crates** in all 40 numerical verifiers.
 
 ---
 
@@ -97,6 +97,8 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── SharkovskiiPeriod3ChaosStandalone.lean
 │   │   ├── ErgodicBirkhoffRotMathlib.lean
 │   │   ├── ErgodicBirkhoffRotStandalone.lean
+│   │   ├── KacRecurrenceReturnMathlib.lean
+│   │   ├── KacRecurrenceReturnStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -141,6 +143,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── toda_lattice_integrable_verifier.rs
 │   │       ├── sharkovskii_period3_chaos_verifier.rs
 │   │       ├── ergodic_birkhoff_rot_verifier.rs
+│   │       ├── kac_recurrence_return_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -181,6 +184,7 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── toda_lattice_integrable_audit.json
 │   │       ├── sharkovskii_period3_chaos_audit.json
 │   │       ├── ergodic_birkhoff_rot_audit.json
+│   │       ├── kac_recurrence_return_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -221,11 +225,12 @@ koopman-chaos-and-renormalization-physics/
 │   ├── TODA_LATTICE_INTEGRABLE_SPEC.md
 │   ├── SHARKOVSKII_PERIOD3_CHAOS_SPEC.md
 │   ├── ERGODIC_BIRKHOFF_ROT_SPEC.md
+│   ├── KAC_RECURRENCE_RETURN_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (358 Mathlib4 + 474 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (370 Mathlib4 + 486 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -268,6 +273,7 @@ koopman-chaos-and-renormalization-physics/
 | [`TodaLatticeIntegrableMathlib.lean`](lean/KoopmanChaosRG/TodaLatticeIntegrableMathlib.lean) + [`TodaLatticeIntegrableStandalone.lean`](lean/KoopmanChaosRG/TodaLatticeIntegrableStandalone.lean) | 9 Mathlib4 / 9 Standalone | Toda exponential lattice Flaschka Lax pair isospectrality (`eig_drift = 1.60e-13`, $\operatorname{Tr}(L^3)$ `1.27e-13`, `h_drift = 3.65e-13`), quartic anharmonic wall ($\varepsilon=0.5$: energy `6.22e-12` while Lax spectrum drifts `0.3568`, `2.29e12x` break), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SharkovskiiPeriod3ChaosMathlib.lean`](lean/KoopmanChaosRG/SharkovskiiPeriod3ChaosMathlib.lean) + [`SharkovskiiPeriod3ChaosStandalone.lean`](lean/KoopmanChaosRG/SharkovskiiPeriod3ChaosStandalone.lean) | 9 Mathlib4 / 8 Standalone | Sharkovskii ordering & Li–Yorke Period-3 chaos on logistic map ($r = 3.835$: all `5/5` prime periods $\lbrace 1,2,3,4,5\rbrace$ locked to `max_res = 1.17e-15`), sub-critical $r = 3.2$ wall (periods `1` & `2` exist, zero period-3 roots with `wall_p3_gap = 0.1191`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`ErgodicBirkhoffRotMathlib.lean`](lean/KoopmanChaosRG/ErgodicBirkhoffRotMathlib.lean) + [`ErgodicBirkhoffRotStandalone.lean`](lean/KoopmanChaosRG/ErgodicBirkhoffRotStandalone.lean) | 8 Mathlib4 / 7 Standalone | Birkhoff Ergodic Theorem on irrational golden-ratio circle rotation (`time_avg = 0.833355` vs `space_avg = 5/6`, `erg_err = 2.15e-5`, smooth `9.36e-5`), rational $\alpha = 1/3$ non-ergodic invariant-orbit wall (`wall_rat_avg = 0.5878` locked to 3-cycle, `wall_err = 7.75e-13`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KacRecurrenceReturnMathlib.lean`](lean/KoopmanChaosRG/KacRecurrenceReturnMathlib.lean) + [`KacRecurrenceReturnStandalone.lean`](lean/KoopmanChaosRG/KacRecurrenceReturnStandalone.lean) | 12 Mathlib4 / 12 Standalone | Kac's Recurrence Lemma $\mathbb{E}_A[\tau_A] = 1/\mu(A)$ (irreducible 4-state Markov chain `max_kac_err = 1.78e-15`, `int_err = 0.000e0`; irrational rotation `rot_mean = 9.999960`), reducible two-component non-ergodic counterexample (`actual = 2.00` vs $1/\mu(A) = 6.6667$, `3.3333x` ratio), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -320,6 +326,7 @@ lean lean/KoopmanChaosRG/BetheAnsatzXxzSpinStandalone.lean
 lean lean/KoopmanChaosRG/TodaLatticeIntegrableStandalone.lean
 lean lean/KoopmanChaosRG/SharkovskiiPeriod3ChaosStandalone.lean
 lean lean/KoopmanChaosRG/ErgodicBirkhoffRotStandalone.lean
+lean lean/KoopmanChaosRG/KacRecurrenceReturnStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

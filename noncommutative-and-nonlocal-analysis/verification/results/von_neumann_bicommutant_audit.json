@@ -1,0 +1,33 @@
+{
+  "suite": "von Neumann Double Commutant Theorem (M'' = M in M4) & Non-Self-Adjoint Upper-Triangular Wall",
+  "module": "VonNeumannBicommutant",
+  "verifier": "von_neumann_bicommutant_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 10,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_von_neumann_bicomm_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_commutant_block_m4_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_upper_tri_escape_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "VON_NEUMANN_BICOMMUTANT_ORACLE: dim_m=5 dim_mp=5 dim_mpp=5 m_err=3.140e-16 comm_err=0.000e0 d4_dim=4 d4_err=0.000e0 wall_dim_a=3 wall_dim_ap=1 wall_dim_app=4 wall_escape=1.0000",
+    "VON_NEUMANN_BICOMMUTANT_ORACLE_PASS"
+  ]
+}

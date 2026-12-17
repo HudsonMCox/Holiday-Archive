@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 86 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 42 numerical verifiers.
+- **Zero external Rust crates** in all 43 numerical verifiers.
 
 ---
 
@@ -103,6 +103,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── FordFulkersonMaxFlowStandalone.lean
 │   │   ├── AzumaHoeffdingMartingaleMathlib.lean
 │   │   ├── AzumaHoeffdingMartingaleStandalone.lean
+│   │   ├── BorelCantelliTailMathlib.lean
+│   │   ├── BorelCantelliTailStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -150,6 +152,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── doob_martingale_stopping_verifier.rs
 │   │       ├── ford_fulkerson_maxflow_verifier.rs
 │   │       ├── azuma_hoeffding_martingale_verifier.rs
+│   │       ├── borel_cantelli_tail_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -193,6 +196,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── doob_martingale_stopping_audit.json
 │   │       ├── ford_fulkerson_maxflow_audit.json
 │   │       ├── azuma_hoeffding_martingale_audit.json
+│   │       ├── borel_cantelli_tail_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -236,11 +240,12 @@ optimal-transport-and-information-geometry/
 │   ├── DOOB_MARTINGALE_OPTIMAL_SPEC.md
 │   ├── FORD_FULKERSON_MAXFLOW_SPEC.md
 │   ├── AZUMA_HOEFFDING_MARTINGALE_SPEC.md
+│   ├── BOREL_CANTELLI_TAIL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (414 Mathlib4 + 558 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (426 Mathlib4 + 568 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -286,6 +291,7 @@ optimal-transport-and-information-geometry/
 | [`DoobMartingaleOptimalMathlib.lean`](lean/OptimalTransportInfoGeom/DoobMartingaleOptimalMathlib.lean) + [`DoobMartingaleOptimalStandalone.lean`](lean/OptimalTransportInfoGeom/DoobMartingaleOptimalStandalone.lean) | 8 Mathlib4 / 9 Standalone | Doob Optional Stopping & $L^2$ maximal martingale inequalities ($[-4,+6]$ barrier: `ost_err = 4.89e-15`, $E[\tau] = 24$ err `2.13e-14`, exhaustive $2^{12}$ check `l2_ratio = 1.5176 <= 4`), unbounded one-sided stopping $\tau_1$ wall (`wall_viol = 1.0`, $O(\sqrt{K})$ blowup `15.92 -> 159.57`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`FordFulkersonMaxFlowMathlib.lean`](lean/OptimalTransportInfoGeom/FordFulkersonMaxFlowMathlib.lean) + [`FordFulkersonMaxFlowStandalone.lean`](lean/OptimalTransportInfoGeom/FordFulkersonMaxFlowStandalone.lean) | 10 Mathlib4 / 10 Standalone | Ford–Fulkerson / Edmonds–Karp Max-Flow Min-Cut strong duality (CLRS 6-node network `max_flow = min_cut = 23`, `0` conservation & capacity viols), no-backward-edge greedy diamond wall (`wall_greedy = 1` vs `diamond_opt = 2`, strictly stuck without residual reversal), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`AzumaHoeffdingMartingaleMathlib.lean`](lean/OptimalTransportInfoGeom/AzumaHoeffdingMartingaleMathlib.lean) + [`AzumaHoeffdingMartingaleStandalone.lean`](lean/OptimalTransportInfoGeom/AzumaHoeffdingMartingaleStandalone.lean) | 9 Mathlib4 / 10 Standalone | Azuma–Hoeffding martingale bounded-difference concentration (exhaustive $2^{12}$ paths, $\sum c_k^2 = 34.1$: `0` tail viols, `max_ratio = 0.3176`, MGF `44.14 <= 70.99`), zero-mean heavy-jump wall (`+26` w.p. `1/27`: `wall_tail = 0.3642` exceeds naive `8.48e-5` by `4,293.98x`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BorelCantelliTailMathlib.lean`](lean/OptimalTransportInfoGeom/BorelCantelliTailMathlib.lean) + [`BorelCantelliTailStandalone.lean`](lean/OptimalTransportInfoGeom/BorelCantelliTailStandalone.lean) | 12 Mathlib4 / 10 Standalone | First and Second Borel–Cantelli lemmas (convergent Basel $p_n = 1/n^2$ tail `basel_err = 1.51e-14`, `0` union-bound viols; independent harmonic survival $\prod_{k=2}^N (1-1/k) = 1/N$ err `1.39e-17`), dependent nested-interval $A_n = [0, 1/n)$ boundary counterexample (`H_10000 = 8.79`, `gap = 0.9990`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -341,6 +347,7 @@ lean lean/OptimalTransportInfoGeom/LevyKhintchineInfDivStandalone.lean
 lean lean/OptimalTransportInfoGeom/DoobMartingaleOptimalStandalone.lean
 lean lean/OptimalTransportInfoGeom/FordFulkersonMaxFlowStandalone.lean
 lean lean/OptimalTransportInfoGeom/AzumaHoeffdingMartingaleStandalone.lean
+lean lean/OptimalTransportInfoGeom/BorelCantelliTailStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

@@ -1,0 +1,33 @@
+{
+  "suite": "Polya-Burnside Cycle Index Orbit Enumeration (C6/D6/Cube S4) & Naive Division Wall",
+  "module": "PolyaBurnsideEnum",
+  "verifier": "polya_burnside_enum_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 15,
+    "standalone_theorems": 17,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_polya_cycle_index_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_burnside_orbit_stab_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_cube_s4_symmetry_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "POLYA_BURNSIDE_ORACLE: n6_k2=14 b6_k2=13 n6_k3=130 b6_k3=92 n8_k2=36 cube_k2=10 cube_k3=57 viols=0 wall_cube_naive=2.6667 wall_cube_ratio=3.75x wall_neck_deficit=3.3333",
+    "POLYA_BURNSIDE_ENUM_ORACLE_PASS"
+  ]
+}

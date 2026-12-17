@@ -1,0 +1,33 @@
+{
+  "suite": "Van der Waerden Monochromatic AP Theorem (W(2,3)=9) & Sharp n=8 Boundary Wall",
+  "module": "VanDerWaerdenAp",
+  "verifier": "van_der_waerden_ap_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 9,
+    "standalone_theorems": 9,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_van_der_waerden_w23_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_roth_ap_density_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_ramsey_ap_boundary_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "VAN_DER_WAERDEN_ORACLE: w23_n9_free=0 min_aps9=1 avg_aps9=4.000000 avg_err9=0.000e0 n10_free=0 r3_9=5 wall_n8_free=6 wall_n16_4ap_free=1744",
+    "VAN_DER_WAERDEN_AP_ORACLE_PASS"
+  ]
+}

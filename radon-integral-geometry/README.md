@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 76 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 78 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 38 numerical verifiers.
+- **Zero external Rust crates** in all 39 numerical verifiers.
 
 ---
 
@@ -95,6 +95,8 @@ radon-integral-geometry/
 │   │   ├── SzemerediTrotterIncidenceStandalone.lean
 │   │   ├── DedekindEtaModularMathlib.lean
 │   │   ├── DedekindEtaModularStandalone.lean
+│   │   ├── RamanujanTauCongMathlib.lean
+│   │   ├── RamanujanTauCongStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -138,6 +140,7 @@ radon-integral-geometry/
 │   │       ├── bunimovich_stadium_ergodic_verifier.rs
 │   │       ├── szemeredi_trotter_incidence_verifier.rs
 │   │       ├── dedekind_eta_modular_verifier.rs
+│   │       ├── ramanujan_tau_cong_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -177,6 +180,7 @@ radon-integral-geometry/
 │   │       ├── bunimovich_stadium_ergodic_audit.json
 │   │       ├── szemeredi_trotter_incidence_audit.json
 │   │       ├── dedekind_eta_modular_audit.json
+│   │       ├── ramanujan_tau_cong_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -216,11 +220,12 @@ radon-integral-geometry/
 │   ├── BUNIMOVICH_STADIUM_ERGODIC_SPEC.md
 │   ├── SZEMEREDI_TROTTER_INCIDENCE_SPEC.md
 │   ├── DEDEKIND_ETA_MODULAR_SPEC.md
+│   ├── RAMANUJAN_TAU_CONG_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (414 Mathlib4 + 521 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (427 Mathlib4 + 533 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -262,6 +267,7 @@ radon-integral-geometry/
 | [`BunimovichStadiumErgodicMathlib.lean`](lean/RadonIntegralGeometry/BunimovichStadiumErgodicMathlib.lean) + [`BunimovichStadiumErgodicStandalone.lean`](lean/RadonIntegralGeometry/BunimovichStadiumErgodicStandalone.lean) | 7 Mathlib4 / 8 Standalone | Bunimovich stadium defocusing billiard chaos ($25$ bounces: specular isometry `1.11e-15`, `6,595,371x` separation amplification), integrable circle $L=0$ wall (exact angular momentum drift `3.89e-16`, `22.30x` shear, `295,771x` quieter), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SzemerediTrotterIncidenceMathlib.lean`](lean/RadonIntegralGeometry/SzemerediTrotterIncidenceMathlib.lean) + [`SzemerediTrotterIncidenceStandalone.lean`](lean/RadonIntegralGeometry/SzemerediTrotterIncidenceStandalone.lean) | 7 Mathlib4 / 9 Standalone | Szemerédi–Trotter real point–line incidence bound $I(P,L) = O(n^{2/3}m^{2/3}+n+m)$ on integer grids (`ratios = [0.6478, 0.6669, 0.6768]`, `max_real = 0.6768`), finite-field $PG(2,\mathbb{F}_q)$ projective plane wall (`PG(2,7)`: `57` points, `456` incidences, $O(n^{3/2})$ ratios `[2.079, 4.688, 10.037]`), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DedekindEtaModularMathlib.lean`](lean/RadonIntegralGeometry/DedekindEtaModularMathlib.lean) + [`DedekindEtaModularStandalone.lean`](lean/RadonIntegralGeometry/DedekindEtaModularStandalone.lean) | 8 Mathlib4 / 10 Standalone | Dedekind $\eta(i/y) = \sqrt{y}\,\eta(iy)$ modular $S$-inversion (`mod_err = 5.301e-16`), weight-$12$ $\Delta(i/y) = y^{12}\Delta(iy)$ (`delta_err = 9.231e-15`) & Euler pentagonal theorem (`pent_err = 0.000e0`), missing $q^{1/24}$ Casimir anomaly wall at $y=3$ ($wall_ratio = e^{2\pi/9} = 2.009994$, `wall_err = 0.000e0`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`RamanujanTauCongMathlib.lean`](lean/RadonIntegralGeometry/RamanujanTauCongMathlib.lean) + [`RamanujanTauCongStandalone.lean`](lean/RadonIntegralGeometry/RamanujanTauCongStandalone.lean) | 13 Mathlib4 / 12 Standalone | Ramanujan discriminant cusp form $\Delta(q) = \sum \tau(n) q^n$ (`109` coprime multiplicativity checks, `7` Hecke prime-power recurrences, `36/36` mod-$691$ congruences, `11/11` Deligne bounds `max_ratio = 0.5898`), non-cusp $\Delta(q) + q^2$ boundary counterexample (`mult_err = 252`, `cong_err = 1`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -313,6 +319,7 @@ lean lean/RadonIntegralGeometry/BerryPhaseGeometricHolonomyStandalone.lean
 lean lean/RadonIntegralGeometry/BunimovichStadiumErgodicStandalone.lean
 lean lean/RadonIntegralGeometry/SzemerediTrotterIncidenceStandalone.lean
 lean lean/RadonIntegralGeometry/DedekindEtaModularStandalone.lean
+lean lean/RadonIntegralGeometry/RamanujanTauCongStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

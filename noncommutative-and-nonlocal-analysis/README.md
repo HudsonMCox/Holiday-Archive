@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 78 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 80 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 39 numerical verifiers.
+- **Zero external Rust crates** in all 40 numerical verifiers.
 
 ---
 
@@ -97,6 +97,8 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── EfronSteinVarianceStandalone.lean
 │   │   ├── GnsConstructCstarMathlib.lean
 │   │   ├── GnsConstructCstarStandalone.lean
+│   │   ├── VonNeumannBicommutantMathlib.lean
+│   │   ├── VonNeumannBicommutantStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -141,6 +143,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── hilbert_schmidt_trace_class_verifier.rs
 │   │       ├── efron_stein_variance_verifier.rs
 │   │       ├── gns_construct_cstar_verifier.rs
+│   │       ├── von_neumann_bicommutant_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -181,6 +184,7 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── hilbert_schmidt_trace_class_audit.json
 │   │       ├── efron_stein_variance_audit.json
 │   │       ├── gns_construct_cstar_audit.json
+│   │       ├── von_neumann_bicommutant_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -221,11 +225,12 @@ noncommutative-and-nonlocal-analysis/
 │   ├── HILBERT_SCHMIDT_TRACE_CLASS_SPEC.md
 │   ├── EFRON_STEIN_VARIANCE_SPEC.md
 │   ├── GNS_CONSTRUCT_CSTAR_SPEC.md
+│   ├── VON_NEUMANN_BICOMMUTANT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (432 Mathlib4 + 513 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (442 Mathlib4 + 523 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -268,6 +273,7 @@ noncommutative-and-nonlocal-analysis/
 | [`HilbertSchmidtTraceClassMathlib.lean`](lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassMathlib.lean) + [`HilbertSchmidtTraceClassStandalone.lean`](lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassStandalone.lean) | 7 Mathlib4 / 9 Standalone | Hilbert–Schmidt & trace-class Schatten ideal duality ($12\times 12$ compact operator: `parseval_err = 2.22e-16`, `trace_err = 4.44e-16`, strict chain `1.090 <= 1.095 <= 1.213`), identity non-compactness wall ($\lVert I_{1024}\rVert_{\mathrm{op}} = 1$ vs $\lVert I_{1024}\rVert_{\mathrm{HS}} = 32$, $\lVert I_{1024}\rVert_1 = 1024$), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`EfronSteinVarianceMathlib.lean`](lean/NoncommutativeNonlocal/EfronSteinVarianceMathlib.lean) + [`EfronSteinVarianceStandalone.lean`](lean/NoncommutativeNonlocal/EfronSteinVarianceStandalone.lean) | 14 Mathlib4 / 10 Standalone | Efron–Stein tensorized variance inequality on independent product spaces (exact linear saturation `var = es = 7.0575`, `gap = 2.24e-13`; nonlinear interaction `43.36 <= 44.22`, slack `0.8579`), correlated-copy wall ($X_i \equiv Z$: `var = 25.0` vs naive ES `2.5`, exact `10.0x` violation), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GnsConstructCstarMathlib.lean`](lean/NoncommutativeNonlocal/GnsConstructCstarMathlib.lean) + [`GnsConstructCstarStandalone.lean`](lean/NoncommutativeNonlocal/GnsConstructCstarStandalone.lean) | 11 Mathlib4 / 11 Standalone | GNS $C^{\ast}$-algebra cyclic Hilbert representation & state Cauchy–Schwarz (`pos_viols = 0`, `cs_viols = 0`, `gns_err = 1.110e-16`), indefinite unit-trace functional wall (`wall_tr = 1.0000` yet `wall_neg_val = -0.5000 < 0` on $a^{\ast}a$), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`VonNeumannBicommutantMathlib.lean`](lean/NoncommutativeNonlocal/VonNeumannBicommutantMathlib.lean) + [`VonNeumannBicommutantStandalone.lean`](lean/NoncommutativeNonlocal/VonNeumannBicommutantStandalone.lean) | 10 Mathlib4 / 10 Standalone | von Neumann Double Commutant Theorem $M'' = M$ in $M_4$ (block $\ast$-algebra $M_2 \oplus \mathbb{R}I_2$: `dim = 5`, `m_err = 3.14e-16`, `comm_err = 0.000e0`; maximal abelian $D_4$ `d4_err = 0.000e0`), non-self-adjoint upper-triangular $M_2$ counterexample (`dim A = 3`, `dim A' = 1`, `dim A'' = 4`, `escape = 1.0`), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -320,6 +326,7 @@ lean lean/NoncommutativeNonlocal/KreinRutmanPositiveConeStandalone.lean
 lean lean/NoncommutativeNonlocal/HilbertSchmidtTraceClassStandalone.lean
 lean lean/NoncommutativeNonlocal/EfronSteinVarianceStandalone.lean
 lean lean/NoncommutativeNonlocal/GnsConstructCstarStandalone.lean
+lean lean/NoncommutativeNonlocal/VonNeumannBicommutantStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

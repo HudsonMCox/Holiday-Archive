@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chordal-clique sparse Lasserre SOS decompositions, DSOS/SDSOS inner hierarchies, Motzkin Level-1 Positivstellensatz certificates, and neural-layer QC Lipschitz / CBF safety bounds.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 82 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 84 Lean 4 modules.
 - **Clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or constructive).
-- **Zero external Rust crates** in all 41 numerical verifiers.
+- **Zero external Rust crates** in all 42 numerical verifiers.
 
 ---
 
@@ -101,6 +101,8 @@ algebraic-optimization-and-tensor-rank/
 │   │   ├── SauerShelahVcDimStandalone.lean
 │   │   ├── TuttePolyChromaticMathlib.lean
 │   │   ├── TuttePolyChromaticStandalone.lean
+│   │   ├── PolyaBurnsideEnumMathlib.lean
+│   │   ├── PolyaBurnsideEnumStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`algebraic_opt_tensor_rank_verifiers`)
 │   ├── src/
@@ -147,6 +149,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── schauder_brouwer_fixed_pt_verifier.rs
 │   │       ├── sauer_shelah_vc_dim_verifier.rs
 │   │       ├── tutte_poly_chromatic_verifier.rs
+│   │       ├── polya_burnside_enum_verifier.rs
 │   └── results/
 │   │       ├── chordal_lasserre_audit.json
 │   │       ├── tensor_border_rank_audit.json
@@ -189,6 +192,7 @@ algebraic-optimization-and-tensor-rank/
 │   │       ├── schauder_brouwer_fixed_pt_audit.json
 │   │       ├── sauer_shelah_vc_dim_audit.json
 │   │       ├── tutte_poly_chromatic_audit.json
+│   │       ├── polya_burnside_enum_audit.json
 └── docs/
 │   ├── CHORDAL_LASSERRE_SOS_SPEC.md
 │   ├── STABLE_BORDER_RANK_MATMUL_SPEC.md
@@ -231,11 +235,12 @@ algebraic-optimization-and-tensor-rank/
 │   ├── SCHAUDER_BROUWER_FIXED_PT_SPEC.md
 │   ├── SAUER_SHELAH_VC_DIM_SPEC.md
 │   ├── TUTTE_POLY_CHROMATIC_SPEC.md
+│   ├── POLYA_BURNSIDE_ENUM_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (523 Mathlib4 + 626 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (538 Mathlib4 + 643 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Scope & Numerical Verification |
 | :--- | :--- | :--- |
@@ -280,6 +285,7 @@ algebraic-optimization-and-tensor-rank/
 | [`SchauderBrouwerFixedPtMathlib.lean`](lean/AlgebraicOptTensorRank/SchauderBrouwerFixedPtMathlib.lean) + [`SchauderBrouwerFixedPtStandalone.lean`](lean/AlgebraicOptTensorRank/SchauderBrouwerFixedPtStandalone.lean) | 12 Mathlib4 / 12 Standalone | Brouwer–Schauder fixed point & Sperner rainbow parity on $\Delta^2$ ($N=32$: `rainbow = 1`, fixed-point residual `9.62e-17`, `simp_err = 0.000e0`), non-convex punctured annulus wall ($\pi/3$ rotation yields uniform displacement `0.4000`, zero fixed points), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SauerShelahVcDimMathlib.lean`](lean/AlgebraicOptTensorRank/SauerShelahVcDimMathlib.lean) + [`SauerShelahVcDimStandalone.lean`](lean/AlgebraicOptTensorRank/SauerShelahVcDimStandalone.lean) | 12 Mathlib4 / 14 Standalone | Sauer–Shelah–Perles VC-dimension shatter lemma (sharp $\Phi(10,3)=176$, `0/210` 4-sets shattered, `177`-th set triggers `16`-subset shatter; intervals `56 = Phi(10,2)`), unbounded-VC exponential $2^n$ wall ($2^{20} = 1{,}048{,}576$ vs $\Phi(20,3)=1{,}351$, `776.15x` blowup), `10x10` + `8x8` + `6x6` SOS certs. |
 | [`TuttePolyChromaticMathlib.lean`](lean/AlgebraicOptTensorRank/TuttePolyChromaticMathlib.lean) + [`TuttePolyChromaticStandalone.lean`](lean/AlgebraicOptTensorRank/TuttePolyChromaticStandalone.lean) | 13 Mathlib4 / 14 Standalone | Tutte–Chromatic deletion–contraction polynomials on $C_5$ & wheel $W_5$ (`c5_viols = 0, w5_viols = 0`, exact $P(C_5,4) = P(P_5,4) - P(C_4,4) = 324 - 84 = 240$, `dc_err = 0`), odd-cycle $P(C_5, 2) = 0$ & clique $P(K_4, 3) = 0$ obstruction walls (`P(K_4, 4) = 24`), `10x10` + `8x8` + `6x6` SOS certs. |
+| [`PolyaBurnsideEnumMathlib.lean`](lean/AlgebraicOptTensorRank/PolyaBurnsideEnumMathlib.lean) + [`PolyaBurnsideEnumStandalone.lean`](lean/AlgebraicOptTensorRank/PolyaBurnsideEnumStandalone.lean) | 15 Mathlib4 / 17 Standalone | Pólya–Burnside cycle-index orbit enumeration ($C_6, C_8$ necklaces, $D_6$ bracelets, rotational cube group $S_4$ `cube_k2 = 10, cube_k3 = 57`, `0` brute-force orbit discrepancies), naive $k^n/\lvert G\rvert$ division counterexample (`64/24 = 2.6667`, `3.75x` undercount), `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -334,6 +340,7 @@ lean lean/AlgebraicOptTensorRank/HallMarriageBipartiteStandalone.lean
 lean lean/AlgebraicOptTensorRank/SchauderBrouwerFixedPtStandalone.lean
 lean lean/AlgebraicOptTensorRank/SauerShelahVcDimStandalone.lean
 lean lean/AlgebraicOptTensorRank/TuttePolyChromaticStandalone.lean
+lean lean/AlgebraicOptTensorRank/PolyaBurnsideEnumStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

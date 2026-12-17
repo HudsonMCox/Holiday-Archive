@@ -76,3 +76,5 @@ import KoopmanChaosRG.SharkovskiiPeriod3ChaosMathlib
 import KoopmanChaosRG.SharkovskiiPeriod3ChaosStandalone
 import KoopmanChaosRG.ErgodicBirkhoffRotMathlib
 import KoopmanChaosRG.ErgodicBirkhoffRotStandalone
+import KoopmanChaosRG.KacRecurrenceReturnMathlib
+import KoopmanChaosRG.KacRecurrenceReturnStandalone

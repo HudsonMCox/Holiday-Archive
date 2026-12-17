@@ -1,0 +1,33 @@
+{
+  "suite": "Discrete Atiyah-Singer Chiral Dirac Index & McKean-Singer Supertrace & Chiral-Breaking Mass Wall",
+  "module": "AtiyahSingerDirac",
+  "verifier": "atiyah_singer_dirac_verifier.rs",
+  "formal_verification": {
+    "mathlib4_theorems": 12,
+    "standalone_theorems": 10,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0
+  },
+  "sos_certificates": [
+    {
+      "name": "sos_atiyah_singer_index_10x10",
+      "dimension": 10,
+      "verified": true
+    },
+    {
+      "name": "sos_mckean_singer_str_8x8",
+      "dimension": 8,
+      "verified": true
+    },
+    {
+      "name": "sos_chiral_mass_wall_6x6",
+      "dimension": 6,
+      "verified": true
+    }
+  ],
+  "verification_output": [
+    "ATIYAH_SINGER_ORACLE: err_idx1=2.665e-15 err_idx2=4.885e-15 ssh_zero=8.941e-7 ssh_gap=0.7672 triv_min=0.7626 topo_ratio=853003.7x err_triv_str=4.441e-16 wall_mass_eig=1.000000",
+    "ATIYAH_SINGER_DIRAC_ORACLE_PASS"
+  ]
+}
