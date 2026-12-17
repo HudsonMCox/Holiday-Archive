@@ -40,6 +40,12 @@ LEAN_FILES=(
   "lean/KoopmanChaosRG/PerronFrobeniusPrimitiveMixingStandalone.lean"
   "lean/KoopmanChaosRG/NavierStokesEnstrophyCascadeMathlib.lean"
   "lean/KoopmanChaosRG/NavierStokesEnstrophyCascadeStandalone.lean"
+  "lean/KoopmanChaosRG/PoincareBendixsonLimitCycleMathlib.lean"
+  "lean/KoopmanChaosRG/PoincareBendixsonLimitCycleStandalone.lean"
+  "lean/KoopmanChaosRG/ArnoldCatErgodicMixingMathlib.lean"
+  "lean/KoopmanChaosRG/ArnoldCatErgodicMixingStandalone.lean"
+  "lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorMathlib.lean"
+  "lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorStandalone.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
@@ -84,7 +90,10 @@ if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" "lean/KoopmanChaosRG/KamTwistIrrationalToriStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/PerronFrobeniusPrimitiveMixingStandalone.lean"
   "$LEAN_BIN" "lean/KoopmanChaosRG/NavierStokesEnstrophyCascadeStandalone.lean"
-  echo "PASS: all 17 standalone Zero-Mathlib Lean 4 modules verified cleanly."
+  "$LEAN_BIN" "lean/KoopmanChaosRG/PoincareBendixsonLimitCycleStandalone.lean"
+  "$LEAN_BIN" "lean/KoopmanChaosRG/ArnoldCatErgodicMixingStandalone.lean"
+  "$LEAN_BIN" "lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorStandalone.lean"
+  echo "PASS: all 20 standalone Zero-Mathlib Lean 4 modules verified cleanly."
 else
   echo "NOTE: 'lean' not on PATH; skipping standalone check."
 fi
@@ -100,7 +109,7 @@ fi
 echo "=== 4. Compiling Pure-Rust (-O) verifiers ==="
 if command -v cargo >/dev/null 2>&1; then
   cargo build --release --manifest-path verification/Cargo.toml --target-dir /tmp/koopman_chaos_and_renormalization_physics_target
-  echo "PASS: All 17 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
+  echo "PASS: All 20 Pure-Rust (-O) verifiers compiled cleanly with zero external crates."
 else
   echo "NOTE: 'cargo' not on PATH; skipping Rust compilation."
 fi

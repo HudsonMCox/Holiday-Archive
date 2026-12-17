@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering 3-way $O(2)$ cellular sheaf cohomology phase trichotomies, Byzantine-resilient $SO(2)$ synchronization, Singer hypergraph-product single-shot homological LDPC codes, and Garland/Oppenheim high-dimensional expanders (HDXs) with sparse Paley 2-complexes.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 48 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 24 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -67,6 +67,8 @@ sheaf-cohomology-and-homological-coding/
 │   │   ├── RiemannHurwitzBranchingStandalone.lean
 │   │   ├── MinkowskiWeylPolytopeFarkasMathlib.lean
 │   │   ├── MinkowskiWeylPolytopeFarkasStandalone.lean
+│   │   ├── DeRhamMayerVietorisCohomologyMathlib.lean
+│   │   ├── DeRhamMayerVietorisCohomologyStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`sheaf_homological_coding_verifiers`)
 │   ├── src/
@@ -96,6 +98,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── smith_normal_form_torsion_verifier.rs
 │   │       ├── riemann_hurwitz_branching_verifier.rs
 │   │       ├── minkowski_weyl_farkas_verifier.rs
+│   │       ├── mayer_vietoris_cohomology_verifier.rs
 │   └── results/
 │   │       ├── cellular_sheaf_audit.json
 │   │       ├── homological_ldpc_audit.json
@@ -121,6 +124,7 @@ sheaf-cohomology-and-homological-coding/
 │   │       ├── smith_normal_form_torsion_audit.json
 │   │       ├── riemann_hurwitz_branching_audit.json
 │   │       ├── minkowski_weyl_farkas_audit.json
+│   │       ├── mayer_vietoris_cohomology_audit.json
 └── docs/
 │   ├── CELLULAR_SHEAF_SYNC_SPEC.md
 │   ├── HOMOLOGICAL_LDPC_ECC_SPEC.md
@@ -146,11 +150,12 @@ sheaf-cohomology-and-homological-coding/
 │   ├── SMITH_NORMAL_FORM_TORSION_SPEC.md
 │   ├── RIEMANN_HURWITZ_BRANCHING_SPEC.md
 │   ├── MINKOWSKI_WEYL_FARKAS_SPEC.md
+│   ├── DE_RHAM_MAYER_VIETORIS_COHOMOLOGY_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (403 Mathlib4 + 532 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (419 Mathlib4 + 553 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -178,6 +183,7 @@ sheaf-cohomology-and-homological-coding/
 | [`SmithNormalFormTorsionMathlib.lean`](lean/SheafHomologicalCoding/SmithNormalFormTorsionMathlib.lean) + [`SmithNormalFormTorsionStandalone.lean`](lean/SheafHomologicalCoding/SmithNormalFormTorsionStandalone.lean) | 15 Mathlib4 / 21 Standalone | Exact `i128` integer Smith Normal Form $U A V = \operatorname{diag}(1, 2, 6, 12)$ ($\det U = \det V = 1$, exact torsion order `144`) & $\mathbb{R}P^2$ torsion $H_1(\mathbb{R}P^2; \mathbb{Z}) = \mathbb{Z}/2\mathbb{Z}$, honest $\mathbb{Q}$-field blindness ($H_1(\mathbb{R}P^2; \mathbb{Q}) = 0$) & non-unimodular $\det W = 2$ (`288` vs `144`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RiemannHurwitzBranchingMathlib.lean`](lean/SheafHomologicalCoding/RiemannHurwitzBranchingMathlib.lean) + [`RiemannHurwitzBranchingStandalone.lean`](lean/SheafHomologicalCoding/RiemannHurwitzBranchingStandalone.lean) | 16 Mathlib4 / 21 Standalone | Exact `i64` Riemann–Hurwitz ramification across 9 hyperelliptic covers, 12 smooth Fermat curves $g = (n-1)(n-2)/2$ & 10 étale torus covers, honest odd-ramification parity obstruction (`2g-2 = -3`) & nodal cubic wall ($p_a = 1$ vs $p_g = 0$, $\delta = 1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`MinkowskiWeylPolytopeFarkasMathlib.lean`](lean/SheafHomologicalCoding/MinkowskiWeylPolytopeFarkasMathlib.lean) + [`MinkowskiWeylPolytopeFarkasStandalone.lean`](lean/SheafHomologicalCoding/MinkowskiWeylPolytopeFarkasStandalone.lean) | 15 Mathlib4 / 21 Standalone | Exact `i64` Farkas Lemma alternative (primal witness $A[1,2]^T = [5,4]$ with `0/441` dual viol) & Minkowski–Weyl cross-polytope V-rep/H-rep (`8` active incidences), honest infeasible cone Farkas certificate wall ($y = [2, -1]$ gives $A^T y = [0, 3] \ge 0, b_2^T y = -2 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`DeRhamMayerVietorisCohomologyMathlib.lean`](lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyMathlib.lean) + [`DeRhamMayerVietorisCohomologyStandalone.lean`](lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyStandalone.lean) | 16 Mathlib4 / 21 Standalone | Simplicial Mayer–Vietoris long exact sequence & exact integer chain-complex Betti gluing on $S^2$ (`(1,0,1)`, $\chi=2$) and $T^2$ (`(1,2,1)`, $\chi=0$, $\partial_1\partial_2 = 0$, `MV_chi_err = 0`), honest missing-connecting-$\delta$ naive additive gluing wall (misses $b_2(S^2)=1$ & $b_2(T^2)=1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -215,6 +221,7 @@ lean lean/SheafHomologicalCoding/GershgorinBirkhoffDoublyStochasticStandalone.le
 lean lean/SheafHomologicalCoding/SmithNormalFormTorsionStandalone.lean
 lean lean/SheafHomologicalCoding/RiemannHurwitzBranchingStandalone.lean
 lean lean/SheafHomologicalCoding/MinkowskiWeylPolytopeFarkasStandalone.lean
+lean lean/SheafHomologicalCoding/DeRhamMayerVietorisCohomologyStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

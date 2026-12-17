@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 36 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 42 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 18 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 21 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -55,6 +55,12 @@ radon-integral-geometry/
 │   │   ├── CaratheodoryHellyRadonConvexStandalone.lean
 │   │   ├── IsoperimetricWirtingerSteinerMathlib.lean
 │   │   ├── IsoperimetricWirtingerSteinerStandalone.lean
+│   │   ├── AbelRadonInversionMathlib.lean
+│   │   ├── AbelRadonInversionStandalone.lean
+│   │   ├── SantaloIntegralGeometryMathlib.lean
+│   │   ├── SantaloIntegralGeometryStandalone.lean
+│   │   ├── XrayHelgasonRangeMomentMathlib.lean
+│   │   ├── XrayHelgasonRangeMomentStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -78,6 +84,9 @@ radon-integral-geometry/
 │   │       ├── cayley_menger_ptolemy_edm_verifier.rs
 │   │       ├── caratheodory_helly_radon_convex_verifier.rs
 │   │       ├── isoperimetric_wirtinger_steiner_verifier.rs
+│   │       ├── abel_radon_inversion_verifier.rs
+│   │       ├── santalo_integral_geometry_verifier.rs
+│   │       ├── xray_helgason_range_moment_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -97,6 +106,9 @@ radon-integral-geometry/
 │   │       ├── cayley_menger_ptolemy_edm_audit.json
 │   │       ├── caratheodory_helly_radon_convex_audit.json
 │   │       ├── isoperimetric_wirtinger_steiner_audit.json
+│   │       ├── abel_radon_inversion_audit.json
+│   │       ├── santalo_integral_geometry_audit.json
+│   │       ├── xray_helgason_range_moment_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -116,11 +128,14 @@ radon-integral-geometry/
 │   ├── CAYLEY_MENGER_PTOLEMY_EDM_SPEC.md
 │   ├── CARATHEODORY_HELLY_RADON_CONVEX_SPEC.md
 │   ├── ISOPERIMETRIC_WIRTINGER_STEINER_SPEC.md
+│   ├── ABEL_RADON_INVERSION_SPEC.md
+│   ├── SANTALO_INTEGRAL_GEOMETRY_SPEC.md
+│   ├── XRAY_HELGASON_RANGE_MOMENT_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (299 Mathlib4 + 386 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (344 Mathlib4 + 449 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -142,6 +157,9 @@ radon-integral-geometry/
 | [`CayleyMengerPtolemyEdmMathlib.lean`](lean/RadonIntegralGeometry/CayleyMengerPtolemyEdmMathlib.lean) + [`CayleyMengerPtolemyEdmStandalone.lean`](lean/RadonIntegralGeometry/CayleyMengerPtolemyEdmStandalone.lean) | 16 Mathlib4 / 21 Standalone | Cayley–Menger Euclidean distance matrix determinant (3-4-5 right triangle $\det = -576$, exact Heron area $6$, equilateral tetrahedron volume), Ptolemy cyclic quadrilateral equality on $3 \times 4$ rectangle vs strict non-cyclic kite gap (`36`), honest non-Euclidean $(1,1,3)$ triangle-violation wall ($\det = +45 > 0$, negative area$^2$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CaratheodoryHellyRadonConvexMathlib.lean`](lean/RadonIntegralGeometry/CaratheodoryHellyRadonConvexMathlib.lean) + [`CaratheodoryHellyRadonConvexStandalone.lean`](lean/RadonIntegralGeometry/CaratheodoryHellyRadonConvexStandalone.lean) | 15 Mathlib4 / 21 Standalone | Combinatorial convexity trio in $\mathbb{R}^2$: Radon 4-point partition (`err = 0.000e0`), Carathéodory 3-vertex 12-gon recovery (`err = 0.000e0`) & Helly 4-halfplane intersection, honest Helly pairwise-only sharpness wall ($3/3$ pairs intersect yet global $\min \sum d_i^2 = 1.0 > 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`IsoperimetricWirtingerSteinerMathlib.lean`](lean/RadonIntegralGeometry/IsoperimetricWirtingerSteinerMathlib.lean) + [`IsoperimetricWirtingerSteinerStandalone.lean`](lean/RadonIntegralGeometry/IsoperimetricWirtingerSteinerStandalone.lean) | 14 Mathlib4 / 21 Standalone | Planar isoperimetric inequality $L^2 - 4\pi A \ge 0$, Bonnesen annular strengthening (square margin `3.010290`), regular $n$-gon monotonicity $Q_3 \uparrow Q_{1024} = 0.999997$ & Steiner symmetrization perimeter drop (`2.485281`), honest $100 \times 1$ needle (`Q = 0.0308`, deficit `39,547.36`) & figure-8 signed-area (`err = 2.0`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`AbelRadonInversionMathlib.lean`](lean/RadonIntegralGeometry/AbelRadonInversionMathlib.lean) + [`AbelRadonInversionStandalone.lean`](lean/RadonIntegralGeometry/AbelRadonInversionStandalone.lean) | 15 Mathlib4 / 21 Standalone | Exact circular Abel–Radon transform & inversion ($f_1 = 1 - \rho^2$, $f_2 = (1 - \rho^2)^2$, forward/inverse err $\le 1.11\text{e-}15$), Volterra semigroup $A^2[f_1] = \frac{\pi}{2}(1-r^2)^2$ (`6.66e-16`) & mass conservation (`6.66e-16`), honest Hadamard $H^{1/2}$ high-frequency noise wall (`14.54x` half-deriv & `400x` full-deriv amplification), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`SantaloIntegralGeometryMathlib.lean`](lean/RadonIntegralGeometry/SantaloIntegralGeometryMathlib.lean) + [`SantaloIntegralGeometryStandalone.lean`](lean/RadonIntegralGeometry/SantaloIntegralGeometryStandalone.lean) | 15 Mathlib4 / 21 Standalone | Blaschke–Santaló inequality & Mahler volume product ($M(Q^2) = 8 < M(H_6) = 9 < M(B_2^2) = \pi^2$, bipolar & $SL(2,\mathbb{R})$ invariance err `0.000e0`, 3D gap `6.879`), honest un-centered shift $c = (0.9, 0)$ blowup wall ($M = 800/19 = 4.266\pi^2$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`XrayHelgasonRangeMomentMathlib.lean`](lean/RadonIntegralGeometry/XrayHelgasonRangeMomentMathlib.lean) + [`XrayHelgasonRangeMomentStandalone.lean`](lean/RadonIntegralGeometry/XrayHelgasonRangeMomentStandalone.lean) | 15 Mathlib4 / 21 Standalone | Helgason–Ludwig 2D Radon range moment consistency ($m_0, m_1, m_2$ err $\le 1.78\text{e-}15$, exact 7-24-25 $m_2$ harmonic $1/8$, forbidden $\lvert n\rvert>k$ harmonics `4.41e-16`), honest inconsistent gain-drift sinogram wall ($n=3$ harmonic `0.25` in $m_0$, outside $\mathrm{Range}(R)$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -173,6 +191,9 @@ lean lean/RadonIntegralGeometry/BuffonBarbierCroftonStandalone.lean
 lean lean/RadonIntegralGeometry/CayleyMengerPtolemyEdmStandalone.lean
 lean lean/RadonIntegralGeometry/CaratheodoryHellyRadonConvexStandalone.lean
 lean lean/RadonIntegralGeometry/IsoperimetricWirtingerSteinerStandalone.lean
+lean lean/RadonIntegralGeometry/AbelRadonInversionStandalone.lean
+lean lean/RadonIntegralGeometry/SantaloIntegralGeometryStandalone.lean
+lean lean/RadonIntegralGeometry/XrayHelgasonRangeMomentStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

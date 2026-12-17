@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 34 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 40 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 17 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 20 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -53,6 +53,12 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── PerronFrobeniusPrimitiveMixingStandalone.lean
 │   │   ├── NavierStokesEnstrophyCascadeMathlib.lean
 │   │   ├── NavierStokesEnstrophyCascadeStandalone.lean
+│   │   ├── PoincareBendixsonLimitCycleMathlib.lean
+│   │   ├── PoincareBendixsonLimitCycleStandalone.lean
+│   │   ├── ArnoldCatErgodicMixingMathlib.lean
+│   │   ├── ArnoldCatErgodicMixingStandalone.lean
+│   │   ├── VanDerPolRelaxationOscillatorMathlib.lean
+│   │   ├── VanDerPolRelaxationOscillatorStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -75,6 +81,9 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── kam_twist_irrational_tori_verifier.rs
 │   │       ├── perron_frobenius_primitive_verifier.rs
 │   │       ├── navier_stokes_enstrophy_cascade_verifier.rs
+│   │       ├── poincare_bendixson_cycle_verifier.rs
+│   │       ├── arnold_cat_mixing_verifier.rs
+│   │       ├── van_der_pol_relaxation_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -93,6 +102,9 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── kam_twist_irrational_tori_audit.json
 │   │       ├── perron_frobenius_primitive_audit.json
 │   │       ├── navier_stokes_enstrophy_cascade_audit.json
+│   │       ├── poincare_bendixson_cycle_audit.json
+│   │       ├── arnold_cat_mixing_audit.json
+│   │       ├── van_der_pol_relaxation_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -111,11 +123,14 @@ koopman-chaos-and-renormalization-physics/
 │   ├── KAM_TWIST_IRRATIONAL_TORI_SPEC.md
 │   ├── PERRON_FROBENIUS_PRIMITIVE_SPEC.md
 │   ├── NAVIER_STOKES_ENSTROPHY_CASCADE_SPEC.md
+│   ├── POINCARE_BENDIXSON_LIMIT_CYCLE_SPEC.md
+│   ├── ARNOLD_CAT_ERGODIC_MIXING_SPEC.md
+│   ├── VAN_DER_POL_RELAXATION_OSCILLATOR_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (277 Mathlib4 + 373 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (321 Mathlib4 + 436 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -136,6 +151,9 @@ koopman-chaos-and-renormalization-physics/
 | [`KamTwistIrrationalToriMathlib.lean`](lean/KoopmanChaosRG/KamTwistIrrationalToriMathlib.lean) + [`KamTwistIrrationalToriStandalone.lean`](lean/KoopmanChaosRG/KamTwistIrrationalToriStandalone.lean) | 14 Mathlib4 / 21 Standalone | Chirikov standard map symplectic area preservation (`det_err = 1.11e-16`) & golden-mean KAM torus confinement below Greene $K_c$ ($K = 0.5$: `max_dev = 0.371`), honest supercritical resonance-overlap chaos wall ($K = 3.0$: RMS spread `165.21`, `445.36x` wider), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`PerronFrobeniusPrimitiveMixingMathlib.lean`](lean/KoopmanChaosRG/PerronFrobeniusPrimitiveMixingMathlib.lean) + [`PerronFrobeniusPrimitiveMixingStandalone.lean`](lean/KoopmanChaosRG/PerronFrobeniusPrimitiveMixingStandalone.lean) | 16 Mathlib4 / 21 Standalone | Perron–Frobenius primitive Markov mixing ($P^2 \ge 1/4 > 0$, TV err at $k = 40$ is `6.063e-13`) & sharp Wielandt exponent $(3 - 1)^2 + 1 = 5$ ($1$ zero in $W^4$, $W^5 \ge 1$), honest imprimitive 3-cycle $C_3$ oscillation wall (TV frozen at `2/3`, `1.10e12x` worse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`NavierStokesEnstrophyCascadeMathlib.lean`](lean/KoopmanChaosRG/NavierStokesEnstrophyCascadeMathlib.lean) + [`NavierStokesEnstrophyCascadeStandalone.lean`](lean/KoopmanChaosRG/NavierStokesEnstrophyCascadeStandalone.lean) | 15 Mathlib4 / 21 Standalone | 2D incompressible viscous Navier–Stokes Taylor–Green vortex (`div_err = 0.000e0`, exact dissipation $dE/dt = -2\nu Z$ err `6.245e-16` across $64^2$ grid), honest 3D vortex-stretching finite-time blowup wall ($\dot{\Omega} = \Omega^2$: `100.0` at $t = 0.99$, `148.59x` above 2D decay), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`PoincareBendixsonLimitCycleMathlib.lean`](lean/KoopmanChaosRG/PoincareBendixsonLimitCycleMathlib.lean) + [`PoincareBendixsonLimitCycleStandalone.lean`](lean/KoopmanChaosRG/PoincareBendixsonLimitCycleStandalone.lean) | 14 Mathlib4 / 21 Standalone | Poincaré–Bendixson trapping annulus ($\dot{r}(1)=+3, \dot{r}(3)=-15$) & Stuart–Landau limit cycle ($r^\ast=2$, RK4 err $\le 3.55\text{e-}15$, Floquet $e^{-8}$ err `1.75e-9`), honest 3D Lorenz chaotic escape wall ($\nabla\cdot F = -41/3 < 0$ yet $\lambda_{\max} = 0.849 > 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ArnoldCatErgodicMixingMathlib.lean`](lean/KoopmanChaosRG/ArnoldCatErgodicMixingMathlib.lean) + [`ArnoldCatErgodicMixingStandalone.lean`](lean/KoopmanChaosRG/ArnoldCatErgodicMixingStandalone.lean) | 15 Mathlib4 / 21 Standalone | Arnold Cat Map $SL(2,\mathbb{Z})$ hyperbolic mixing ($\lambda_+ = \varphi^2$, $h_{\mathrm{KS}} = 2\ln\varphi$, exact Lucas periodic orbits $L_{2n}-2$, Fourier mixing tail `1.65e-16`), honest discrete pixel-torus Dyson–Falk recurrence wall ($\Pi(10)=30, \Pi(12)=12, \Pi(100)=150$, `0` mismatch), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`VanDerPolRelaxationOscillatorMathlib.lean`](lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorMathlib.lean) + [`VanDerPolRelaxationOscillatorStandalone.lean`](lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorStandalone.lean) | 15 Mathlib4 / 21 Standalone | van der Pol self-sustained limit cycle & Liénard zero-cycle-work balance (weak $\mu=0.05$ Krylov–Bogoliubov period err `6.08e-8`, strong $\mu=2.0$ work `2.96e-7`), honest stiff relaxation ($\mu=20$, $\lambda=-60$, coarse RK4 $\Delta t = 0.1$ blowup vs fine $\Delta t = 10^{-3}$) wall, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -166,6 +184,9 @@ lean lean/KoopmanChaosRG/FeigenbaumPeriodDoublingStandalone.lean
 lean lean/KoopmanChaosRG/KamTwistIrrationalToriStandalone.lean
 lean lean/KoopmanChaosRG/PerronFrobeniusPrimitiveMixingStandalone.lean
 lean lean/KoopmanChaosRG/NavierStokesEnstrophyCascadeStandalone.lean
+lean lean/KoopmanChaosRG/PoincareBendixsonLimitCycleStandalone.lean
+lean lean/KoopmanChaosRG/ArnoldCatErgodicMixingStandalone.lean
+lean lean/KoopmanChaosRG/VanDerPolRelaxationOscillatorStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

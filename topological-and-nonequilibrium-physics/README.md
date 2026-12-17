@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning chiral-protected SSH topological waveguides, imaginary-gauge Hatano–Nelson non-Hermitian skin-effect stabilization, PT-symmetric exceptional-point sensors, and non-equilibrium thermodynamic / Floquet / integrable wave physics.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 46 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 23 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -65,6 +65,10 @@ topological-and-nonequilibrium-physics/
 │   │   ├── OnsagerReciprocalLinearRespStandalone.lean
 │   │   ├── GronwallBellmanPeanoOdeMathlib.lean
 │   │   ├── GronwallBellmanPeanoOdeStandalone.lean
+│   │   ├── ChernSimonsBerryCurvatureMathlib.lean
+│   │   ├── ChernSimonsBerryCurvatureStandalone.lean
+│   │   ├── KramersEscapeArrheniusBarrierMathlib.lean
+│   │   ├── KramersEscapeArrheniusBarrierStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`topological_noneq_physics_verifiers`)
 │   ├── src/
@@ -93,6 +97,8 @@ topological-and-nonequilibrium-physics/
 │   │       ├── hamilton_jacobi_symplectic_verifier.rs
 │   │       ├── onsager_reciprocal_linear_resp_verifier.rs
 │   │       ├── gronwall_bellman_peano_ode_verifier.rs
+│   │       ├── chern_simons_berry_verifier.rs
+│   │       ├── kramers_arrhenius_barrier_verifier.rs
 │   └── results/
 │   │       ├── topological_photonics_audit.json
 │   │       ├── integrable_lax_toda_audit.json
@@ -117,6 +123,8 @@ topological-and-nonequilibrium-physics/
 │   │       ├── hamilton_jacobi_symplectic_audit.json
 │   │       ├── onsager_reciprocal_linear_resp_audit.json
 │   │       ├── gronwall_bellman_peano_ode_audit.json
+│   │       ├── chern_simons_berry_audit.json
+│   │       ├── kramers_arrhenius_barrier_audit.json
 └── docs/
 │   ├── TOPOLOGICAL_NONHERMITIAN_PHOTONICS_SPEC.md
 │   ├── INTEGRABLE_LAX_TODA_SPEC.md
@@ -141,11 +149,13 @@ topological-and-nonequilibrium-physics/
 │   ├── HAMILTON_JACOBI_SYMPLECTIC_SPEC.md
 │   ├── ONSAGER_RECIPROCAL_LINEAR_RESP_SPEC.md
 │   ├── GRONWALL_BELLMAN_PEANO_ODE_SPEC.md
+│   ├── CHERN_SIMONS_BERRY_CURVATURE_SPEC.md
+│   ├── KRAMERS_ESCAPE_ARRHENIUS_BARRIER_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (383 Mathlib4 + 507 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (411 Mathlib4 + 549 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -172,6 +182,8 @@ topological-and-nonequilibrium-physics/
 | [`HamiltonJacobiSymplecticMathlib.lean`](lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticMathlib.lean) + [`HamiltonJacobiSymplecticStandalone.lean`](lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticStandalone.lean) | 16 Mathlib4 / 21 Standalone | Symplectic Störmer–Verlet Liouville phase-space volume preservation ($\det D\Phi = 1$ exact) & bounded shadow-Hamiltonian energy conservation, honest explicit Euler non-symplectic exponential energy blowup wall (`euler_ratio_100 = 2.0694`, blows past `1e6` by step 345), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`OnsagerReciprocalLinearRespMathlib.lean`](lean/TopologicalNoneqPhysics/OnsagerReciprocalLinearRespMathlib.lean) + [`OnsagerReciprocalLinearRespStandalone.lean`](lean/TopologicalNoneqPhysics/OnsagerReciprocalLinearRespStandalone.lean) | 16 Mathlib4 / 21 Standalone | Onsager reciprocity (`recip_err = 0.000e0`), strict positive entropy production ($\det L = 11$, $\sigma_{\min} = 4 - \sqrt{5}$) & Kelvin–Thomson $\Pi = T S$ (`5.551e-17`), honest magnetic Casimir–Hall skew (`gap = 8.0`, `diss = 0.0`) & Second-Law violation (`det = -1`, $\sigma = -3 < 0$) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`GronwallBellmanPeanoOdeMathlib.lean`](lean/TopologicalNoneqPhysics/GronwallBellmanPeanoOdeMathlib.lean) + [`GronwallBellmanPeanoOdeStandalone.lean`](lean/TopologicalNoneqPhysics/GronwallBellmanPeanoOdeStandalone.lean) | 15 Mathlib4 / 21 Standalone | Grönwall–Bellman exponential envelope bound & Picard–Lipschitz uniqueness on damped Bernoulli / logistic ODEs (zero envelope violations across 2000 RK4 steps), honest non-Lipschitz Peano bifurcation wall ($\dot{y} = 2\sqrt{y}$, $y(0)=0$ admits $y_1 \equiv 0$ and $y_2 = t^2$, splitting by $4.0$ at $t=2$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`ChernSimonsBerryCurvatureMathlib.lean`](lean/TopologicalNoneqPhysics/ChernSimonsBerryCurvatureMathlib.lean) + [`ChernSimonsBerryCurvatureStandalone.lean`](lean/TopologicalNoneqPhysics/ChernSimonsBerryCurvatureStandalone.lean) | 13 Mathlib4 / 21 Standalone | Fukui–Hatsugai–Suzuki discrete Berry curvature & quantized QWZ Chern number ($C_1 = -1, +1, 0$ err $\le 1.22\text{e-}15$, local $U(1)$ gauge invariance `3.33e-16` across $32^2$ BZ), honest $m=0$ Dirac gap-closing wall ($\Delta_{\min} = 2.45\text{e-}16$, jump $\Delta C_1 = +2$) & naive connection gauge drift (`8.976`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KramersEscapeArrheniusBarrierMathlib.lean`](lean/TopologicalNoneqPhysics/KramersEscapeArrheniusBarrierMathlib.lean) + [`KramersEscapeArrheniusBarrierStandalone.lean`](lean/TopologicalNoneqPhysics/KramersEscapeArrheniusBarrierStandalone.lean) | 15 Mathlib4 / 21 Standalone | Eyring–Kramers double-well barrier escape ($U(x) = \frac{1}{4}(x^2-1)^2$, exact Pontryagin MFPT matching Kramers to `4.34%` at $\Delta U/T=10$ & `2.00%` at $\Delta U/T=20$, Arrhenius slope err `5.55e-17`), honest low-barrier $T=5.0$ high-temperature breakdown wall (`81.06%` error), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -208,6 +220,8 @@ lean lean/TopologicalNoneqPhysics/TuringGrayScottDiffusionStandalone.lean
 lean lean/TopologicalNoneqPhysics/HamiltonJacobiSymplecticStandalone.lean
 lean lean/TopologicalNoneqPhysics/OnsagerReciprocalLinearRespStandalone.lean
 lean lean/TopologicalNoneqPhysics/GronwallBellmanPeanoOdeStandalone.lean
+lean lean/TopologicalNoneqPhysics/ChernSimonsBerryCurvatureStandalone.lean
+lean lean/TopologicalNoneqPhysics/KramersEscapeArrheniusBarrierStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
