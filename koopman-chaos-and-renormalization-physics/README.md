@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers covering Christoffel–Darboux spectral measure projections, $G$-unitary measure-preserving `mpEDMD`, and exact `ResDMD` pseudospectrum certification across chaotic continuous-spectrum flows.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 56 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 28 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -69,6 +69,12 @@ koopman-chaos-and-renormalization-physics/
 │   │   ├── HenonMapStrangeAttractorStandalone.lean
 │   │   ├── LaplaceBeltramiHeatKernelMathlib.lean
 │   │   ├── LaplaceBeltramiHeatKernelStandalone.lean
+│   │   ├── BirkhoffPoincareRecurrenceShiftMathlib.lean
+│   │   ├── BirkhoffPoincareRecurrenceShiftStandalone.lean
+│   │   ├── KuramotoPhaseSyncOrderMathlib.lean
+│   │   ├── KuramotoPhaseSyncOrderStandalone.lean
+│   │   ├── KuboGreenLinearResponseMathlib.lean
+│   │   ├── KuboGreenLinearResponseStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`koopman_chaos_rg_verifiers`)
 │   ├── src/
@@ -99,6 +105,9 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── duffing_homoclinic_melnikov_verifier.rs
 │   │       ├── henon_attractor_dissipative_verifier.rs
 │   │       ├── heat_kernel_weyl_asymptotics_verifier.rs
+│   │       ├── poincare_recurrence_circle_verifier.rs
+│   │       ├── kuramoto_phase_sync_verifier.rs
+│   │       ├── kubo_green_linear_response_verifier.rs
 │   └── results/
 │   │       ├── koopman_chaos_audit.json
 │   │       ├── rg_critical_multigrid_audit.json
@@ -125,6 +134,9 @@ koopman-chaos-and-renormalization-physics/
 │   │       ├── duffing_homoclinic_melnikov_audit.json
 │   │       ├── henon_attractor_dissipative_audit.json
 │   │       ├── heat_kernel_weyl_asymptotics_audit.json
+│   │       ├── poincare_recurrence_circle_audit.json
+│   │       ├── kuramoto_phase_sync_audit.json
+│   │       ├── kubo_green_linear_response_audit.json
 └── docs/
 │   ├── KOOPMAN_CHRISTOFFEL_CHAOS_SPEC.md
 │   ├── RG_CRITICAL_MULTIGRID_SPEC.md
@@ -151,11 +163,14 @@ koopman-chaos-and-renormalization-physics/
 │   ├── DUFFING_HOMOCLINIC_MELNIKOV_SPEC.md
 │   ├── HENON_MAP_STRANGE_ATTRACTOR_SPEC.md
 │   ├── LAPLACE_BELTRAMI_HEAT_KERNEL_SPEC.md
+│   ├── BIRKHOFF_POINCARE_RECURRENCE_SHIFT_SPEC.md
+│   ├── KURAMOTO_PHASE_SYNC_ORDER_SPEC.md
+│   ├── KUBO_GREEN_LINEAR_RESPONSE_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (392 Mathlib4 + 541 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (440 Mathlib4 + 601 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -184,6 +199,9 @@ koopman-chaos-and-renormalization-physics/
 | [`DuffingHomoclinicMelnikovMathlib.lean`](lean/KoopmanChaosRG/DuffingHomoclinicMelnikovMathlib.lean) + [`DuffingHomoclinicMelnikovStandalone.lean`](lean/KoopmanChaosRG/DuffingHomoclinicMelnikovStandalone.lean) | 15 Mathlib4 / 21 Standalone | Duffing double-well homoclinic separatrix ($H(x_0,v_0) \equiv 0$ err `2.22e-16`), Melnikov damping ($4/3$ err `1.11e-15`) & forcing ($\sqrt{2}\pi\,\mathrm{sech}(\pi/2)$ err `4.44e-16`) integrals & Smale horseshoe threshold $\gamma_c = 0.3765$, honest sub-threshold $\gamma=0.2 < \gamma_c$ wall ($\max M(t_0) = -0.313 < 0$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`HenonMapStrangeAttractorMathlib.lean`](lean/KoopmanChaosRG/HenonMapStrangeAttractorMathlib.lean) + [`HenonMapStrangeAttractorStandalone.lean`](lean/KoopmanChaosRG/HenonMapStrangeAttractorStandalone.lean) | 12 Mathlib4 / 21 Standalone | Hénon 2D dissipative diffeomorphism ($a=1.4, b=0.3$, `det J = -0.3` err `0.000e0`, exact inverse `5.27e-16`, Liouville sum $\lambda_1+\lambda_2 = \ln 0.3$ err `6.88e-15`, $D_{\mathrm{KY}} = 1.258$), honest basin-escape (`|x_5| > 1e12` from $(2,0)$) & conservative $b=1$ walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`LaplaceBeltramiHeatKernelMathlib.lean`](lean/KoopmanChaosRG/LaplaceBeltramiHeatKernelMathlib.lean) + [`LaplaceBeltramiHeatKernelStandalone.lean`](lean/KoopmanChaosRG/LaplaceBeltramiHeatKernelStandalone.lean) | 16 Mathlib4 / 21 Standalone | 2D torus Laplace–Beltrami heat-kernel trace $Z(t)$, Jacobi–Poisson modular inversion & Weyl short-time law ($t \to 0^+$ err `< 1e-12`, Weyl counting `N(10000) = 31417` vs $10000\pi$, rel err `3.42e-5`), honest long-time zero-mode topological floor wall ($Z(10) = 1.000182 \ge b_0 = 1$ vs Weyl `0.314159`, `68.6%` breakdown), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BirkhoffPoincareRecurrenceShiftMathlib.lean`](lean/KoopmanChaosRG/BirkhoffPoincareRecurrenceShiftMathlib.lean) + [`BirkhoffPoincareRecurrenceShiftStandalone.lean`](lean/KoopmanChaosRG/BirkhoffPoincareRecurrenceShiftStandalone.lean) | 16 Mathlib4 / 20 Standalone | Golden irrational circle rotation Weyl equidistribution ($N=10^5$ Fourier means `< 1.02e-5`), Kac exact return-time lemma ($\bar{\tau} = 5.00002$ vs $1/0.2 = 5.0$, err `2.00e-5`, Fibonacci `max_gap = 8`), honest rational $\alpha=2/5$ non-ergodic splitting wall (`freq = 0.20` vs `0.00`, split `0.20`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KuramotoPhaseSyncOrderMathlib.lean`](lean/KoopmanChaosRG/KuramotoPhaseSyncOrderMathlib.lean) + [`KuramotoPhaseSyncOrderStandalone.lean`](lean/KoopmanChaosRG/KuramotoPhaseSyncOrderStandalone.lean) | 16 Mathlib4 / 20 Standalone | Kuramoto $N=512$ Lorentzian oscillator synchronization ($K_c=2.0$, Ott–Antonsen supercritical $r(4)=0.7074$ err `2.48e-4`, $r(8)=0.8668$ err `8.10e-4`, $U(1)$ gauge err `4.44e-16`), honest subcritical $K=0.5 < K_c$ incoherent collapse wall (`r_sub = 0.0144`, `sync_drop = 0.693`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`KuboGreenLinearResponseMathlib.lean`](lean/KoopmanChaosRG/KuboGreenLinearResponseMathlib.lean) + [`KuboGreenLinearResponseStandalone.lean`](lean/KoopmanChaosRG/KuboGreenLinearResponseStandalone.lean) | 16 Mathlib4 / 20 Standalone | Green–Kubo diffusion integral & Einstein–Smoluchowski FDT ($D = k_B T/(m\gamma) = 0.5$ err `2.15e-13`) & Lorentzian Wiener–Khinchin PSD Parseval sum rule ($S_v(0) = 2D$, var err `7.99e-14`), honest undamped ballistic ($\gamma = 0$) linear divergence wall (`D(10) = 20, D(100) = 200`, `400x` damped $D$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -222,6 +240,9 @@ lean lean/KoopmanChaosRG/LogisticBifurcationSharkovskyStandalone.lean
 lean lean/KoopmanChaosRG/DuffingHomoclinicMelnikovStandalone.lean
 lean lean/KoopmanChaosRG/HenonMapStrangeAttractorStandalone.lean
 lean lean/KoopmanChaosRG/LaplaceBeltramiHeatKernelStandalone.lean
+lean lean/KoopmanChaosRG/BirkhoffPoincareRecurrenceShiftStandalone.lean
+lean lean/KoopmanChaosRG/KuramotoPhaseSyncOrderStandalone.lean
+lean lean/KoopmanChaosRG/KuboGreenLinearResponseStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

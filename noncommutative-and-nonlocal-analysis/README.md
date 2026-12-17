@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning Voiculescu $R$-/$S$-transform free deconvolution & BBP optimal shrinkage, Terry Lyons rough-path Chen/Shuffle–Hopf algebras & $O(1)$-RAM Lyndon streaming compression, $\mathbb{F}_2$ persistent homology & multiparameter signed-barcode TDA, and non-local Caputo–Riesz fractional PDEs with $O(\log T)$ Stieltjes sum-of-exponentials power-law memory.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 52 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 56 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 26 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 28 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -71,6 +71,10 @@ noncommutative-and-nonlocal-analysis/
 │   │   ├── RieszRepresentationHilbertProjStandalone.lean
 │   │   ├── StoneWeierstrassBernsteinApproxMathlib.lean
 │   │   ├── StoneWeierstrassBernsteinApproxStandalone.lean
+│   │   ├── DavisKahanSinThetaBoundMathlib.lean
+│   │   ├── DavisKahanSinThetaBoundStandalone.lean
+│   │   ├── HellmannFeynmanVirialMathlib.lean
+│   │   ├── HellmannFeynmanVirialStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`noncommutative_nonlocal_verifiers`)
 │   ├── src/
@@ -102,6 +106,8 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── uniform_boundedness_banach_verifier.rs
 │   │       ├── riesz_projection_hilbert_verifier.rs
 │   │       ├── bernstein_weierstrass_verifier.rs
+│   │       ├── davis_kahan_sintheta_verifier.rs
+│   │       ├── hellmann_feynman_virial_verifier.rs
 │   └── results/
 │   │       ├── free_prob_deconv_audit.json
 │   │       ├── rough_path_sig_audit.json
@@ -129,6 +135,8 @@ noncommutative-and-nonlocal-analysis/
 │   │       ├── uniform_boundedness_banach_audit.json
 │   │       ├── riesz_projection_hilbert_audit.json
 │   │       ├── bernstein_weierstrass_audit.json
+│   │       ├── davis_kahan_sintheta_audit.json
+│   │       ├── hellmann_feynman_virial_audit.json
 └── docs/
 │   ├── FREE_PROB_SPECTRAL_DECONV_SPEC.md
 │   ├── ROUGH_PATH_SIGNATURE_SPEC.md
@@ -156,11 +164,13 @@ noncommutative-and-nonlocal-analysis/
 │   ├── BAIRE_CATEGORY_UNIFORM_BOUNDED_SPEC.md
 │   ├── RIESZ_REPRESENTATION_HILBERT_PROJ_SPEC.md
 │   ├── STONE_WEIERSTRASS_BERNSTEIN_APPROX_SPEC.md
+│   ├── DAVIS_KAHAN_SINTHETA_BOUND_SPEC.md
+│   ├── HELLMANN_FEYNMAN_VIRIAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (418 Mathlib4 + 559 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (450 Mathlib4 + 599 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -190,6 +200,8 @@ noncommutative-and-nonlocal-analysis/
 | [`BaireCategoryUniformBoundedMathlib.lean`](lean/NoncommutativeNonlocal/BaireCategoryUniformBoundedMathlib.lean) + [`BaireCategoryUniformBoundedStandalone.lean`](lean/NoncommutativeNonlocal/BaireCategoryUniformBoundedStandalone.lean) | 14 Mathlib4 / 21 Standalone | Banach–Steinhaus uniform boundedness dichotomy: Fejér Cesàro norm $\equiv 1$ (`8.88e-16`) vs Dirichlet Lebesgue constant logarithmic divergence ($L_4 = 1.880 \uparrow L_{256} = 3.519$, slope `0.4036` vs $4/\pi^2$), honest continuous unit-ball resonance witness wall ($S_{64}f(0) = 2.950 \gg 1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`RieszRepresentationHilbertProjMathlib.lean`](lean/NoncommutativeNonlocal/RieszRepresentationHilbertProjMathlib.lean) + [`RieszRepresentationHilbertProjStandalone.lean`](lean/NoncommutativeNonlocal/RieszRepresentationHilbertProjStandalone.lean) | 14 Mathlib4 / 21 Standalone | Hilbert orthogonal projection of $e^x$ onto $\mathcal{P}_3$ (`ortho_err = 1.90e-16`, `pyth_err = 0.000e0`) & Riesz representation for $x^2$ ($\lVert g \rVert_2^2 = 2/5$, `sat_err = 0.000e0`), honest unbounded Dirac point-evaluation $\delta_0$ tent wall ($\lvert \delta_0(\phi_{1000}) \rvert / \lVert \phi_{1000} \rVert_2 = \sqrt{1500} = 38.73$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`StoneWeierstrassBernsteinApproxMathlib.lean`](lean/NoncommutativeNonlocal/StoneWeierstrassBernsteinApproxMathlib.lean) + [`StoneWeierstrassBernsteinApproxStandalone.lean`](lean/NoncommutativeNonlocal/StoneWeierstrassBernsteinApproxStandalone.lean) | 15 Mathlib4 / 21 Standalone | Constructive Stone–Weierstrass Bernstein approximation & Korovkin identities ($B_n[t^2] = x^2 + x(1-x)/n$, defect err `4.50e-15`, $\lvert x - 0.5 \rvert$ monotone decay `0.0982 -> 0.0125`), honest non-point-separating even subalgebra wall (`min ||x - p||_inf = 1.0` across 729 even polys), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`DavisKahanSinThetaBoundMathlib.lean`](lean/NoncommutativeNonlocal/DavisKahanSinThetaBoundMathlib.lean) + [`DavisKahanSinThetaBoundStandalone.lean`](lean/NoncommutativeNonlocal/DavisKahanSinThetaBoundStandalone.lean) | 16 Mathlib4 / 20 Standalone | Davis–Kahan $\sin\Theta$ eigenspace perturbation theorem (`0/5` viols on $A=\mathrm{diag}(5,1)$, `tightness = 0.999999999`, Weyl shift `0.0025 <= 0.1`, $SO(2)$ rot err `1.39e-17`), honest vanishing spectral-gap ($\delta = 0$) $45^\circ$ rotation wall ($\sin\theta = 1/\sqrt{2}$ err `0.000e0`, `7,071x` amplification of $\lVert E\rVert=10^{-4}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`HellmannFeynmanVirialMathlib.lean`](lean/NoncommutativeNonlocal/HellmannFeynmanVirialMathlib.lean) + [`HellmannFeynmanVirialStandalone.lean`](lean/NoncommutativeNonlocal/HellmannFeynmanVirialStandalone.lean) | 16 Mathlib4 / 20 Standalone | Hellmann–Feynman force theorem across 5 avoided-crossing couplings (`exact_err = 2.22e-16`, `fd_err = 2.00e-10`) & quantum harmonic-oscillator Virial equipartition across 16 Fock states (`max_err = 1.78e-15`), honest non-eigenstate variational trial Pulay-force error wall (`true = 0.240` vs `naive_HF = 0.878`, Pulay err `0.638`), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -229,6 +241,8 @@ lean lean/NoncommutativeNonlocal/ParsevalPlancherelDftConvolStandalone.lean
 lean lean/NoncommutativeNonlocal/BaireCategoryUniformBoundedStandalone.lean
 lean lean/NoncommutativeNonlocal/RieszRepresentationHilbertProjStandalone.lean
 lean lean/NoncommutativeNonlocal/StoneWeierstrassBernsteinApproxStandalone.lean
+lean lean/NoncommutativeNonlocal/DavisKahanSinThetaBoundStandalone.lean
+lean lean/NoncommutativeNonlocal/HellmannFeynmanVirialStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash

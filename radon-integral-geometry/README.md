@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning composite-modulus `ZMod(pq)` Radon-Mojette ghosts, 3D divisor-chain separation and blind Fritz John ultrahyperbolic self-healing, hyperbolic Poincaré $\mathbb{H}^2$ / Bruhat–Tits horocycle Radon transforms, ultrametric $p$-adic Vladimirov–Kozyrev & zero-mul tropical 26-DOP Radon envelopes, and parity-complete Funk–Radon + $SO(3)$ spherical-harmonic inversion.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 50 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 54 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 25 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 27 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -69,6 +69,10 @@ radon-integral-geometry/
 │   │   ├── SteinerParallelOffsetFormulaStandalone.lean
 │   │   ├── CavalieriArchimedesSliceMathlib.lean
 │   │   ├── CavalieriArchimedesSliceStandalone.lean
+│   │   ├── BlaschkeSelectionHausdorffMetricMathlib.lean
+│   │   ├── BlaschkeSelectionHausdorffMetricStandalone.lean
+│   │   ├── MellinTransformParsevalMathlib.lean
+│   │   ├── MellinTransformParsevalStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`radon_integral_geometry_verifiers`)
 │   ├── src/
@@ -99,6 +103,8 @@ radon-integral-geometry/
 │   │       ├── bessel_hankel_radon_verifier.rs
 │   │       ├── steiner_parallel_offset_verifier.rs
 │   │       ├── cavalieri_archimedes_slice_verifier.rs
+│   │       ├── hausdorff_blaschke_metric_verifier.rs
+│   │       ├── mellin_transform_parseval_verifier.rs
 │   └── results/
 │   │       ├── radon_mojette_audit.json
 │   │       ├── john_3d_radon_audit.json
@@ -125,6 +131,8 @@ radon-integral-geometry/
 │   │       ├── bessel_hankel_radon_audit.json
 │   │       ├── steiner_parallel_offset_audit.json
 │   │       ├── cavalieri_archimedes_slice_audit.json
+│   │       ├── hausdorff_blaschke_metric_audit.json
+│   │       ├── mellin_transform_parseval_audit.json
 └── docs/
 │   ├── RADON_MOJETTE_RIDGELET_SPEC.md
 │   ├── JOHN_3D_RADON_MULTIFRONT_SPEC.md
@@ -151,11 +159,13 @@ radon-integral-geometry/
 │   ├── BESSEL_HANKEL_RADON_TRANSFORM_SPEC.md
 │   ├── STEINER_PARALLEL_OFFSET_FORMULA_SPEC.md
 │   ├── CAVALIERI_ARCHIMEDES_SLICE_SPEC.md
+│   ├── BLASCHKE_SELECTION_HAUSDORFF_METRIC_SPEC.md
+│   ├── MELLIN_TRANSFORM_PARSEVAL_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (402 Mathlib4 + 533 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (434 Mathlib4 + 573 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -184,6 +194,8 @@ radon-integral-geometry/
 | [`BesselHankelRadonTransformMathlib.lean`](lean/RadonIntegralGeometry/BesselHankelRadonTransformMathlib.lean) + [`BesselHankelRadonTransformStandalone.lean`](lean/RadonIntegralGeometry/BesselHankelRadonTransformStandalone.lean) | 14 Mathlib4 / 21 Standalone | 2D radial Hankel–Bessel transform Gaussian self-duality (`4.44e-15`), Laguerre–Gaussian mode (`1.11e-15`) & 2D Hankel–Plancherel energy conservation (`1.78e-15`), honest unweighted 1D cosine transform Jacobian-drop wall ($\sqrt{2\pi}$ vs $2\pi$ at $k=0$, `60.11%` error), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SteinerParallelOffsetFormulaMathlib.lean`](lean/RadonIntegralGeometry/SteinerParallelOffsetFormulaMathlib.lean) + [`SteinerParallelOffsetFormulaStandalone.lean`](lean/RadonIntegralGeometry/SteinerParallelOffsetFormulaStandalone.lean) | 16 Mathlib4 / 21 Standalone | Steiner parallel-body Minkowski polynomial in 2D ($4 \times 3$ rect, $A'=L$ err `3.68e-9`, $d^2A = 2\pi$ err `0.000e0`) & 3D ($2 \times 3 \times 4$ box decomp err `0.000e0`), honest inward erosion beyond inradius ($r=-3$ phantom area `8.274 > 0`) & reflex L-shape (`deficit = 1 - pi/4 = 0.2146`) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`CavalieriArchimedesSliceMathlib.lean`](lean/RadonIntegralGeometry/CavalieriArchimedesSliceMathlib.lean) + [`CavalieriArchimedesSliceStandalone.lean`](lean/RadonIntegralGeometry/CavalieriArchimedesSliceStandalone.lean) | 13 Mathlib4 / 21 Standalone | Cavalieri–Archimedes cylinder–hemisphere–cone slice identity ($2/3$ ratio err `6.66e-16`) & Steinmetz bicylinder volume $16/3$ (`err = 0.000e0`), honest sheared-cube ($s=3$) surface-area fallacy wall (volume invariant `1.0`, lateral area jumps `2.081x` to $2 + 2\sqrt{10}$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`BlaschkeSelectionHausdorffMetricMathlib.lean`](lean/RadonIntegralGeometry/BlaschkeSelectionHausdorffMetricMathlib.lean) + [`BlaschkeSelectionHausdorffMetricStandalone.lean`](lean/RadonIntegralGeometry/BlaschkeSelectionHausdorffMetricStandalone.lean) | 16 Mathlib4 / 20 Standalone | Hausdorff metric & support-function $L^\infty$ isometry ($d_H(B_2^2, Q^2) = \sqrt{2}-1$ err `0.000e0`, inscribed $P_n$ quadratic $O(n^{-2})$ rate err `2.22e-16`, `250.23x` ratio, triangle slack `0.048`), honest directed-Hausdorff asymmetry (`gap = 1.0`) & staircase-perimeter non-convergence (`d_H = 3.54e-4` yet `+41.421%` arc excess) walls, `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`MellinTransformParsevalMathlib.lean`](lean/RadonIntegralGeometry/MellinTransformParsevalMathlib.lean) + [`MellinTransformParsevalStandalone.lean`](lean/RadonIntegralGeometry/MellinTransformParsevalStandalone.lean) | 16 Mathlib4 / 20 Standalone | Mellin integral transform $\mathcal{M}[e^{-x}](s) = \Gamma(s)$ (`max_err = 6.66e-16`), multiplicative scale invariance ($a=3, s=2 \implies 1/9$, err `4.16e-17`) & Mellin–Plancherel Parseval isometry at $c=1$ (`1/4` err `1.25e-15`), honest strip-of-holomorphicity pole blowup wall at $s=0$ (`13.24 -> 27.05`, exact $6\ln 10$ growth), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -222,6 +234,8 @@ lean lean/RadonIntegralGeometry/BrunnMinkowskiMixedVolumeStandalone.lean
 lean lean/RadonIntegralGeometry/BesselHankelRadonTransformStandalone.lean
 lean lean/RadonIntegralGeometry/SteinerParallelOffsetFormulaStandalone.lean
 lean lean/RadonIntegralGeometry/CavalieriArchimedesSliceStandalone.lean
+lean lean/RadonIntegralGeometry/BlaschkeSelectionHausdorffMetricStandalone.lean
+lean lean/RadonIntegralGeometry/MellinTransformParsevalStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
