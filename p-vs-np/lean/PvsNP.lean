@@ -13,6 +13,7 @@ import PvsNP.Front1_VPvsVNP.Round5_StrengthJacYoung
 import PvsNP.Front1_VPvsVNP.Round6_SingPencilOrderK
 import PvsNP.Front1_VPvsVNP.Round7_ExactGrenetM15
 import PvsNP.Front1_VPvsVNP.Round8_UniversalLeftKernel
+import PvsNP.Front1_VPvsVNP.Round9_UnconditionalM25
 import PvsNP.Front2_NEXPvsTC0.Round1_WeightDichotomy
 import PvsNP.Front2_NEXPvsTC0.Round2_RegularMaj2Barrier
 import PvsNP.Front2_NEXPvsTC0.Round3_WilliamsCappNewman
@@ -32,3 +33,4 @@ import PvsNP.Front3_CircuitBarrier.Round8_B2XorMcMinimax
 import PvsNP.Front3_CircuitBarrier.Round9_InterleavedB2Lower
 import PvsNP.Front3_CircuitBarrier.Round10_B2MotifQuadElim
 import PvsNP.Front3_CircuitBarrier.Round11_TwoStepCounterMotifs
+import PvsNP.Front3_CircuitBarrier.Round12_GlobalChargingD1D2
