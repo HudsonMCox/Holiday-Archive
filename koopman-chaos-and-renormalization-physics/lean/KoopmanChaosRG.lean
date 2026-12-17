@@ -66,3 +66,5 @@ import KoopmanChaosRG.RuelleZetaSymbolicDynMathlib
 import KoopmanChaosRG.RuelleZetaSymbolicDynStandalone
 import KoopmanChaosRG.AnosovCatMapMixingMathlib
 import KoopmanChaosRG.AnosovCatMapMixingStandalone
+import KoopmanChaosRG.PesinEntropyLyapunovSrbMathlib
+import KoopmanChaosRG.PesinEntropyLyapunovSrbStandalone

@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization, standalone zero-Mathlib Lean 4 suites, and **Pure-Rust (`-O`, zero external crates)** numerical verifiers spanning globally strict 4th-order MTW(s) Radon-OT & 24-cell 5-designs, unbalanced Hellinger–Kantorovich (WFR) transport & zero-mul 8D $E_8$ 7-design barycenters, rotation-invariant $E_8$-Sliced Gromov–Wasserstein & Strassen Martingale OT, Birkhoff-certified Anderson Schrödinger bridges, Voronoi-cut Ollivier–Ricci curvature flow, and Amari dual-flat Bregman–Voronoi / Fisher–Rao geometry.
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 74 Lean 4 modules.
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 76 Lean 4 modules.
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Classical.choice]`, or purely constructive).
-- **Zero external Rust crates** in all 37 numerical verifiers (`tokens_seen_by_core == 0`).
+- **Zero external Rust crates** in all 38 numerical verifiers (`tokens_seen_by_core == 0`).
 
 ---
 
@@ -93,6 +93,8 @@ optimal-transport-and-information-geometry/
 │   │   ├── SchumacherQuantumCompressStandalone.lean
 │   │   ├── DudleyEntropyIntegralMathlib.lean
 │   │   ├── DudleyEntropyIntegralStandalone.lean
+│   │   ├── FeynmanKacPathSemigroupMathlib.lean
+│   │   ├── FeynmanKacPathSemigroupStandalone.lean
 ├── verification/
 │   ├── Cargo.toml                                  # Zero-dependency Rust crate (`optimal_transport_info_geom_verifiers`)
 │   ├── src/
@@ -135,6 +137,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── girsanov_cameron_martin_verifier.rs
 │   │       ├── schumacher_quantum_compress_verifier.rs
 │   │       ├── dudley_entropy_integral_verifier.rs
+│   │       ├── feynman_kac_path_semigroup_verifier.rs
 │   └── results/
 │   │       ├── radon_ot_mtw_audit.json
 │   │       ├── wfr_e8_barycenter_audit.json
@@ -173,6 +176,7 @@ optimal-transport-and-information-geometry/
 │   │       ├── girsanov_cameron_martin_audit.json
 │   │       ├── schumacher_quantum_compress_audit.json
 │   │       ├── dudley_entropy_integral_audit.json
+│   │       ├── feynman_kac_path_semigroup_audit.json
 └── docs/
 │   ├── RADON_SLICED_OT_QUANTIZER_SPEC.md
 │   ├── WFR_E8_RADON_BARYCENTER_SPEC.md
@@ -211,11 +215,12 @@ optimal-transport-and-information-geometry/
 │   ├── GIRSANOV_CAMERON_MARTIN_SPEC.md
 │   ├── SCHUMACHER_QUANTUM_COMPRESS_SPEC.md
 │   ├── DUDLEY_ENTROPY_INTEGRAL_SPEC.md
+│   ├── FEYNMAN_KAC_PATH_SEMIGROUP_SPEC.md
 ```
 
 ---
 
-## Formal Lean 4 Modules (576 Mathlib4 + 776 Standalone Theorems, `0 sorry`)
+## Formal Lean 4 Modules (592 Mathlib4 + 797 Standalone Theorems, `0 sorry`)
 
 | Modules | Verified Theorems | Key Discoveries & Benchmarks |
 | :--- | :--- | :--- |
@@ -256,6 +261,7 @@ optimal-transport-and-information-geometry/
 | [`GirsanovCameronMartinMathlib.lean`](lean/OptimalTransportInfoGeom/GirsanovCameronMartinMathlib.lean) + [`GirsanovCameronMartinStandalone.lean`](lean/OptimalTransportInfoGeom/GirsanovCameronMartinStandalone.lean) | 16 Mathlib4 / 21 Standalone | Girsanov–Cameron–Martin Brownian measure change ($\mathbb{E}_P[Z_T]=1$ err `2.44e-15`, mean shift err `8.44e-15`, variance invariance err `4.00e-15`, $D_{\mathrm{KL}}(Q\Vert P) = \frac{1}{2}\theta^2 T$ err `1.02e-14`), honest uncompensated Itô drift wall (`naive_mass = 20.09` at $\theta=2, T=1.5$; `90.02x` blowup at $\theta=3, T=1$), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`SchumacherQuantumCompressMathlib.lean`](lean/OptimalTransportInfoGeom/SchumacherQuantumCompressMathlib.lean) + [`SchumacherQuantumCompressStandalone.lean`](lean/OptimalTransportInfoGeom/SchumacherQuantumCompressStandalone.lean) | 16 Mathlib4 / 20 Standalone | Schumacher quantum source coding on $\rho^{\otimes n}$ ($S(\rho) = H_2(0.85) = 0.60984$ bits, `tr_err = 8.88e-16`; at $R=0.80 > S(\rho)$, `64x` dim reduction with `F30 = 0.9825, F60 = 0.9946`), honest sub-entropy converse wall ($R=0.35 < S(\rho)$ collapses optimal fidelity to `0.0581` at $n=60$, `17.1x` loss), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 | [`DudleyEntropyIntegralMathlib.lean`](lean/OptimalTransportInfoGeom/DudleyEntropyIntegralMathlib.lean) + [`DudleyEntropyIntegralStandalone.lean`](lean/OptimalTransportInfoGeom/DudleyEntropyIntegralStandalone.lean) | 16 Mathlib4 / 20 Standalone | Dudley chaining entropy integral & finite Gaussian max bound ($\mathbb{E}[\max(g_1,g_2)]=1/\sqrt{\pi}$ err `6.01e-13`, `0/6` viols across $M=2..256$, exact $B_2^d$ integral $I(1)=1.415735$ err `2.51e-13`), honest non-Donsker critical $\ln N = \varepsilon^{-2}$ wall (`2.303 -> 13.816`, `6.000x` log divergence), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
+| [`FeynmanKacPathSemigroupMathlib.lean`](lean/OptimalTransportInfoGeom/FeynmanKacPathSemigroupMathlib.lean) + [`FeynmanKacPathSemigroupStandalone.lean`](lean/OptimalTransportInfoGeom/FeynmanKacPathSemigroupStandalone.lean) | 16 Mathlib4 / 21 Standalone | Feynman–Kac harmonic path-integral semigroup & Mehler kernel (`semi_err = 8.33e-17`, Hermite decay `1.67e-16`, exact trace `0.000e0`, $E_0 = 1/2$ err `3.16e-15`), honest unbounded-below $V(x) = -x^4$ wall (`E(L=2..4) = -8.125 -> -168.125`, `20.69x` collapse), `OOD AUC = 1.0000`, `10x10` + `8x8` + `6x6` SOS certs. |
 
 ---
 
@@ -306,6 +312,7 @@ lean lean/OptimalTransportInfoGeom/BorellTisGaussianConcStandalone.lean
 lean lean/OptimalTransportInfoGeom/GirsanovCameronMartinStandalone.lean
 lean lean/OptimalTransportInfoGeom/SchumacherQuantumCompressStandalone.lean
 lean lean/OptimalTransportInfoGeom/DudleyEntropyIntegralStandalone.lean
+lean lean/OptimalTransportInfoGeom/FeynmanKacPathSemigroupStandalone.lean
 ```
 - **Full Mathlib4 v4.36.0 build:**
 ```bash
