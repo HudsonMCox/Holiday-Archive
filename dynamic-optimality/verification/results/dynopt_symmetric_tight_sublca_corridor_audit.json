@@ -1,0 +1,85 @@
+{
+  "module": "SymmetricTightSubLcaAndDoubleCorridor",
+  "lean_file": "SymmetricTightSubLcaAndDoubleCorridor.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "symmetric_tight_sub_lca_hall_slack_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "double_forbidden_corridor_expansion_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "symmetric_tight_sub_lca_degree_six_floor",
+      "verified": true
+    },
+    {
+      "name": "witness_column_splits_endpoint_intervals",
+      "verified": true
+    },
+    {
+      "name": "b_tight_hall_implies_b_desc_hall_and_two_t2a_le_w3",
+      "verified": true
+    },
+    {
+      "name": "five_halves_hall_ratio_yields_10opt_regime",
+      "verified": true
+    },
+    {
+      "name": "b_tight_and_b_desc_exact_hall_spectrum_witnesses",
+      "verified": true
+    },
+    {
+      "name": "exhaustive_btight_deg6_exact_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "ka2_nested_expanding_forbidden_corridors",
+      "verified": true
+    },
+    {
+      "name": "ka2_left_forbidden_zone_visibility_exclusion",
+      "verified": true
+    },
+    {
+      "name": "ka2_right_forbidden_zone_clobber_exclusion",
+      "verified": true
+    },
+    {
+      "name": "ka2_corridor_width_growth_across_a_phases",
+      "verified": true
+    },
+    {
+      "name": "ka2_double_forbidden_zone_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "symmetric_tight_hall_11opt_master_theorem",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "exhaustive_n2_to_n8_g2a_edges": 216850,
+    "exhaustive_btight_endpoint_grid_checks": 1301100,
+    "exhaustive_btight_miss_y": 0,
+    "exhaustive_btight_miss_t": 0,
+    "min_hall_ratio_b_desc": 2.63,
+    "min_hall_ratio_b_tight": 2.164,
+    "def_2e_b_tight_all_cases": 0,
+    "bitrev_256_b_tight_hall": 2.863,
+    "k_kr_32_32_b_tight_hall": 2.38,
+    "b2b_de_v8_k32_b_tight_hall": 2.164,
+    "evo_btight_48_hall": 2.414,
+    "evo_btight_64_hall": 2.566,
+    "ka2_double_forbidden_pairs_audited": 707,
+    "ka2_left_forbidden_violations": 0,
+    "ka2_right_forbidden_violations": 0
+  },
+  "all_verified": true
+}
