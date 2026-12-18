@@ -1,0 +1,95 @@
+{
+  "module": "CreationRowChargingAndT2ACloneObstruction",
+  "dataset_rows": 71,
+  "discovery": {
+    "winning_family": "SmoothMolt",
+    "observed_train_mse": 3.98308946e-07,
+    "refutations_triggered": 1,
+    "lean_verified": true
+  },
+  "symbolic_dynamics": {
+    "symbolic_lagrangian": "L(q, q_dot) = -0.35728714*q -0.00466390*q^2 +0.50000000*q_dot^2"
+  },
+  "sos_certificates": [
+    {
+      "name": "creation_row_type_transition_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 9531120,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "global_radon_t2a_dominance_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 56495322,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "t2b_creation_chain_exact_decomposition",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "disjoint_consumer_interval_separation",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_positive_forces_wilber2_switch_span",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2b_absorbed_by_t2a_and_w2",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2a_v5_inward_elevator_refutes_t2a_phi2_for_every_constant",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2a_v5_m4_k64_concrete_witness",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2a_v5_creation_row_radon_prepayment",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "samedir_m4_creation_row_radon_prepayment",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "b2b_funnel_tightness_witness",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "bitrev_2048_global_t2a_radon_ceiling",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "creation_chain_11opt_master_reduction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "creation_chain_parameterized_master_reduction",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "theorem_count": 14,
+  "sorry_count": 0
+}

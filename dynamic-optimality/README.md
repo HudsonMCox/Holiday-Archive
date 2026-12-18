@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 20 Lean 4 modules (**266 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 21 Lean 4 modules (**280 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 20 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,276`, constructive elevator/clone gadgets, and evolutionary adversarial stress tests up to `n = 512`).
+- **Zero external Rust crates** across all 21 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 2,276`, constructive elevator/clone gadgets, and evolutionary adversarial stress tests up to `n = 512`).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 20 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 21 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -40,20 +40,21 @@ dynamic-optimality/
 │       ├── DualChannelNecessityAndShielding.lean       # Constructive OneScaleT2B refutation of pure-W3, RightEnv sandwich & Scale+Shield (14 theorems)
 │       ├── ScaleShieldInterleaving.lean                # Unconditional Type-2B R-L-R interleaving, InwardSteppingStone & Scale+Shield (14 theorems)
 │       ├── StrictDyadicMatchingAndEpochs.lean          # Unconditional matched_Ik <= 3*w3 LCA collision bound & strict I_k / epochs (14 theorems)
-│       └── ElevatorCloneObstructionAndUnifiedCredit.lean # Unified Phi2 credit, Phi_same & 3-tier height-cap clone obstruction (14 theorems)
+│       ├── ElevatorCloneObstructionAndUnifiedCredit.lean # Unified Phi2 credit, Phi_same & 3-tier height-cap clone obstruction (14 theorems)
+│       └── CreationRowChargingAndT2ACloneObstruction.lean # Creation-row T2B transitions, T2A_V5 obstruction & 11*OPT reduction (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 20 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (20 files)
+│   │   └── bin/                                        # 21 Pure-Rust (-O) exact 2D-grid, Radon & skyline-potential verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (21 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (266 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (280 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -77,6 +78,7 @@ dynamic-optimality/
 | `ScaleShieldInterleaving` | **14** | **Unconditional Type-2B right-left-right interleaving & orthogonal Scale-Plus-Shield reductions**: column `x_j` blocks every access `> x_j` from lifting `x_{j+1}` above `y_j`, forcing an interleaved access `perm[r*] ≤ x_j < x_t` strictly in `(y_j, y_{j+1})` (`2(m - 1)` strict crossings for `m` left Type-2B hits); constructive `InwardSteppingStone_k64` anti-dodge collapse (`t₂B → 1, w₂ = 128`); honest unsided `esc_shield` `+1` separation at `n = 128`; orthogonal Scale-Plus-Shield reductions (`Greedy ≤ 17·OPT` at `+1` slack, parameterized `(8 + 6c_sc + 2c_sh)·OPT`, and zero-slack `12·OPT` / `16·OPT`); two `6×6` SOS certificates. |
 | `StrictDyadicMatchingAndEpochs` | **14** | **Unconditional Three-Grid LCA collision bound (`matched_Ik ≤ 3·w₃`) & strict `I_k` / epoch separation**: single-side exclusivity (`0` left/right collisions on any dyadic node) + Three-Grid `1/6`-padding (`W ≤ 6d < 8d`) trapping at most 3 dyadic scales per flipping node (`unconditional_matched_ik_le_3w3` for all `n → ∞`); strict single-node Half-A assembly (`sc_sided ≤ 3·w₃ + 2·w₂`, zero `±2` fudge window); combined Half-A + Half-B + `Φ₂` monotonicity reductions (`Greedy ≤ 32·OPT`, `26·OPT` under empirical `ikColl ≤ 2`); honest refutations of `strict_unm ≤ w₂` (`+2`) and single-epoch uniqueness (`1sc1ep = 3 > 1`); two `6×6` SOS certificates. |
 | `ElevatorCloneObstructionAndUnifiedCredit` | **14** | **Unified `Φ₂` credit accounting, `Φ_same` descendant-link potential, & 3-tier Height-Cap Clone Obstruction Hierarchy**: unconditional unified `Φ₂` monotonicity across ALL `(t₂A + t₂B)` hits (`out_all + ΔEnv ≤ 2`, `kill₂_all + ΔDVYCap2 ≤ 4`); unconditional monotonicity of `Φ_same` (`ΔΦ_same ≤ 2`); Tier-1 `InwElev_m1_k64` refuting uncredited `t₂B` escape (`+56`) while unified `Φ₂` absorbs it (`ΔΦ₂ = -60`); Tier-2 `InwElev_m3/m4` linearly refuting `Φ₂` and uncapped `DVY` for EVERY constant `C`, while `Φ_same` absorbs both `InwElev_m4` and `AccVal_m4` (`ΔΦ_same = -(k - 2)`); Tier-3 `SameDirVal_m3/m4` linearly refuting `Φ₂ + Φ_same` for EVERY constant `C`, establishing the **General Height-Cap Clone Obstruction Theorem** for all caps `K ≥ 1`; global amortized budget preservation (`4484 ≤ (11362 + 2823)/3`, ratio `0.3161`); Global Creation-Row Charging Master Reduction; two `6×6` SOS certificates. |
+| `CreationRowChargingAndT2ACloneObstruction` | **14** | **Creation-row type-transition decomposition (`T₂B = B₁ + B_A + B_B`), `T₂A`-only clone-elevator obstruction (`T2A_V5`), & zero-potential `11·OPT` reduction**: unconditional `B₁ ≤ T₁ ≤ n - 1` and `B_A ≤ T₂A`; unconditional Disjoint Consumer-Interval Law (`x₁ < q₁ < x₂ < q₂ < ... < p`) and Wilber-2 activation span (`t₂B ≥ 1 ⟹ w₂ ≥ 1`); honest universal refutation of `Φ₂` on **`T₂A` ALONE** (`T2A_V5_inw_m4_k64`: `t₂A = 65, s₂A = 64, t₂B = 0, w₃ = 5, w₂ = 2, ΔΦ₂ = +3`, gap `+61`); creation-row Radon prepayment (`crW3 = 552` on `T2A_V5_m4_k64`, `crW3 = 405` on `SameDir_m4_k64`, global `5·T₂A ≤ W₃` on both); sharp `B_B ≤ W₂` tightness (`132 ≤ 134`); **`11·OPT` zero-potential Global Creation-Chain Master Reduction** (`B_B ≤ W₂ ∧ 2·T₂A ≤ W₃ ⟹ Greedy ≤ 11·OPT`); two `6×6` SOS certificates. |
 
 ---
 
@@ -188,6 +190,9 @@ $$
     - **Tier 1 (`InwElev_m1_k64`):** `t₂A = 1, t₂B = 63, w₃ = 5, w₂ = 2` linearly refutes uncredited escape `(s₂_a + t₂B) - (w₃ + w₂) = +56`, while unified `Φ₂` credit absorbs it completely (`ΔΦ₂ = -60`, `(1,1) = -3`, `(2,1) = -8`).
     - **Tier 2 (`InwElev_m3/m4_k64`, `AccVal_m4_k64`):** Adding `m = 3, 4` decoy clones per row saturates `DVYCap2` (`ΔΦ₂ = +2, +3`, `ΔΦ_uncap = +1`), linearly refuting `Φ₂` and uncapped `DVY` for EVERY constant `C` (`(1,1) = +61`, `(2,2) = +54`), while `Φ_same` absorbs both `InwElev_m4` and `AccVal_m4` (`ΔΦ_same = -62`, `p3s(2,1) = -6`).
     - **Tier 3 (`SameDir_m3/m4_k64`, `n = 2,276`):** Planting protected `(b_r, z_r)` pairs with `dr[z_r] = +1` inside every decoy gap keeps `Φ_same` saturated (`ΔΦ_same = +1`), linearly refuting `Φ₂ + Φ_same` for EVERY constant `C` (`p3s(2,1) = +55`, `(2,2) = +53`), while global amortized sums remain deeply bounded (`∑ tot = 4,484`, `∑ W₃ = 11,362`, `∑ W₂ = 2,823`, ratio `0.3161`).
+- **Creation-Row Type-Transition Charging & `T₂A`-Only Clone-Elevator Audit (`T2A_V5_inw_m4_k64`, `SameDir_m4_k64`, `B2B_Funnel_k64`, `BitRev_2048`, `8!` exhaustive, random `n = 64..256`, and `13,500` evolutionary mutations):**
+  - **Symmetric `T₂A`-Only Obstruction (`T2A_V5_inw_m4_k64`):** Proves the height-cap clone obstruction applies to `T₂A` alone (`t₂A = 65, s₂A = 64, t₂B = 0, w₃ = 5, w₂ = 2, ΔΦ₂ = +3`, `(1,1) = +61`), while all 64 creation rows cross `x_t` with `crW3 = 552`, `ColAlt(x_t) = 130`, and global `T₂A / W₃ = 1,027 / 5,247 = 0.1957 < 1/5`.
+  - **Zero-Violation Global Creation-Chain Invariants:** Across all `40,320` `n = 8` permutations, `BitRev_2048`, `T2A_V5_m4_k64`, `SameDir_m4_k64`, `B2B_Funnel_k64`, `230` random sequences (`n ≤ 256`), and `13,500` hostile mutations: **`0` Disjoint Consumer-Interval violations**, **`0` violations of `t₂B ≥ 1 ⟹ w₂ ≥ 1`**, **`0` violations of `B_from_B ≤ W₂`** (tight at `132 ≤ 134` on `B2B_Funnel_k64`), and **`0` violations of `2·T₂A ≤ W₃`** (`max T₂A / W₃ = 0.3515` on `BitRev_2048`, `0.3163` under hostile evolution).
 
 ---
 
