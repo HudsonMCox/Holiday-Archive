@@ -1,0 +1,95 @@
+{
+  "module": "TwoEndpointFlowOrientability",
+  "observations": 24,
+  "discovery": {
+    "winning_family": "SmoothMolt",
+    "observed_train_mse": 6.7992984e-06,
+    "refutations_triggered": 1,
+    "lean_verified": true
+  },
+  "symbolic_dynamics": {
+    "symbolic_lagrangian": "L(q, q_dot) = -0.33394365*q +0.00160799*q^2 +0.50000000*q_dot^2"
+  },
+  "sos_certificates": [
+    {
+      "name": "two_endpoint_bb_orientability_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 1386,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "two_endpoint_t2a_half_radon_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 273017413710,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "b2b_double_elevator_refutes_per_step_b2b_for_every_constant",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "b2b_double_elevator_k64_concrete_witness",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "b2b_consecutive_outward_source_refutation",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "two_endpoint_orientation_implies_global_bb_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "two_endpoint_orientation_implies_global_t2a_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "hakimi_subgraph_density_necessity_bb",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "hakimi_subgraph_density_necessity_t2a",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "t2a_v5_m32_clone_saturation_yet_zero_flow_deficit",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "bipartite_k32_32_zero_flow_deficit",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "bitrev_16384_asymptotic_radon_ceiling",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "two_endpoint_flow_11opt_master_theorem",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "two_endpoint_flow_parameterized_master_theorem",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "theorem_count": 14,
+  "sorry_count": 0
+}
