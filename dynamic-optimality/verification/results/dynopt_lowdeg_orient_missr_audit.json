@@ -1,0 +1,91 @@
+{
+  "module": "LowDegreeFlipOrientationAndRightMissSeparation",
+  "lean_file": "LowDegreeFlipOrientationAndRightMissSeparation.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "low_degree_orientation_reserve_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "ka2_miss_r_resilience_w2_ge_a_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "low_degree_orientation_edge_ceiling_3v",
+      "verified": true
+    },
+    {
+      "name": "single_tree_lowdeg3_directional_29opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "single_tree_lowdeg5_combined_25opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "three_round_wave_peeling_two_degenerate_bound",
+      "verified": true
+    },
+    {
+      "name": "lowdeg_orientation_and_hub_peeling_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "honest_orient_deeplca_separation_witness",
+      "verified": true
+    },
+    {
+      "name": "honest_mr_shield_miss_r_and_2a_refutation_witness",
+      "verified": true
+    },
+    {
+      "name": "ka2_single_miss_r_resilience_forces_w2_ge_a",
+      "verified": true
+    },
+    {
+      "name": "ka2_reversed_shield_collapse_witness",
+      "verified": true
+    },
+    {
+      "name": "ka2_resilient_w2_ge_a_dominates_kab_edges",
+      "verified": true
+    },
+    {
+      "name": "ka2_zero_miss_l_and_bounded_miss_r_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "single_tree_complete_master_ladder_13_21_25_29_opt",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "structured_and_random_low_deg_load_hl_max": 2,
+    "evo_15k_low_deg_load_hl_max": 3,
+    "evo_15k_low_deg_load_hall_max": 5,
+    "hub_grad_evo_9k_core3_v": 0,
+    "hub_grad_evo_9k_degen_l_max": 2,
+    "hub_grad_evo_9k_hub_degen_max": 2,
+    "hub_grad_evo_9k_peel_rounds_max": 3,
+    "orient_deeplca_b2b_de_k64_drop": "145 -> 2",
+    "orient_deeplca_kkr_32_32_hr_drop": "31 -> 3",
+    "orient_deeplca_farleftp_k32_honest_refutation": 32,
+    "ka2_honest_mr_shield_viols_k33": 155,
+    "ka2_honest_mr_shield_viols_k43": 631,
+    "ka2_honest_miss_r_viols_mr_guided": 116,
+    "ka2_honest_miss_r_viols_w2_guided": 21,
+    "ka2_honest_w2_below_2a_at_a3": 4,
+    "ka2_honest_w2_below_2a_at_a4": 6,
+    "ka2_max_miss_r_per_pair": 1,
+    "ka2_miss_l_violations_all": 0,
+    "ka2_ml_shield_violations_all": 0,
+    "ka2_rev_sealed_k3_to_k8_max_a": 0,
+    "ka2_evo_min_w2_minus_a": 2
+  },
+  "all_verified": true
+}

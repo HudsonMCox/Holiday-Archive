@@ -10,7 +10,7 @@ Each top-level folder corresponds to a mathematical or physical problem domain, 
 | :--- | :--- | :---: | :--- |
 | [`penrose-googly-problem/`](penrose-googly-problem/) | Penrose's 1976 Googly Problem (Ambitwistor, Large-Data, Palatial $A_\infty$) | 5 | 125+ |
 | [`p-vs-np/`](p-vs-np/) | **P vs NP** (Multi-Front Program: `VP vs VNP`, `NEXP ⊄ TC⁰`, Superlinear Boolean Circuit Barriers) | 50 | 831 verified theorems (`0 sorry`) |
-| [`dynamic-optimality/`](dynamic-optimality/) | **Dynamic Optimality Conjecture** (1D Mojette–Radon Lower Bounds, Single-Grid Flip-Core Anatomy & `M_L`-Shield Left-Record Law) | 33 | 448 verified theorems (`0 sorry`) |
+| [`dynamic-optimality/`](dynamic-optimality/) | **Dynamic Optimality Conjecture** (1D Mojette–Radon Lower Bounds, One-Step Low-Degree Flip Orientation & `K_{a,2}` Funnel Resilience) | 34 | 462 verified theorems (`0 sorry`) |
 | [`radon-integral-geometry/`](radon-integral-geometry/) | Radon & Non-Euclidean Integral Geometry | 43 | 469 Mathlib4 / 574 Standalone |
 | [`microlocal-tomography-and-geometric-pdes/`](microlocal-tomography-and-geometric-pdes/) | Microlocal Tomography, DEC Hodge Cohomology & Geometric PDEs | 43 | 517 Mathlib4 / 628 Standalone |
 | [`optimal-transport-and-information-geometry/`](optimal-transport-and-information-geometry/) | Optimal Transport, Discrete Ricci Flow & Information Geometry | 47 | 467 Mathlib4 / 608 Standalone |
