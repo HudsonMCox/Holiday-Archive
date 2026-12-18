@@ -1,0 +1,100 @@
+{
+  "module": "HighestSubLcaAndPerPhaseFunnelRecords",
+  "lean_file": "HighestSubLcaAndPerPhaseFunnelRecords.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "hi_tight_three_halves_hall_slack_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "ka2_per_phase_double_funnel_record_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "hi_tight_exact_degree_six_and_neighborhood_hierarchy",
+      "verified": true
+    },
+    {
+      "name": "hi_tight_three_halves_hall_implies_three_t2a_le_two_w3",
+      "verified": true
+    },
+    {
+      "name": "lo_tight_refutation_versus_hi_tight_witness",
+      "verified": true
+    },
+    {
+      "name": "hi_tight_b2b_de_v8_scaling_and_k32_boundary_witness",
+      "verified": true
+    },
+    {
+      "name": "hi_tight_farleftp_outstar_kkr32_resolution_witness",
+      "verified": true
+    },
+    {
+      "name": "ka2_per_phase_double_record_forces_linear_wilber2",
+      "verified": true
+    },
+    {
+      "name": "ka2_consistent_phase_order_forces_double_wilber2",
+      "verified": true
+    },
+    {
+      "name": "ka2_per_phase_zero_miss_exact_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "bipartite_kab_edge_dominance_from_per_phase_wilber2",
+      "verified": true
+    },
+    {
+      "name": "bipartite_kab_double_wilber2_surplus",
+      "verified": true
+    },
+    {
+      "name": "hi_tight_three_halves_hall_13opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "combined_btight_11opt_and_hitight_13opt_master_hierarchy",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "bitrev_256_b_tight_hall": 2.863,
+    "bitrev_256_hi_tight_hall": 2.438,
+    "bitrev_256_lo_tight_hall": 0.499,
+    "bitrev_256_lo_tight_def2": 2062,
+    "outstar_k64_hi_tight_hall": 2.567,
+    "farleftp_k16_m4_hi_tight_hall": 2.126,
+    "farleftp_k32_m4_hi_tight_hall": 2.112,
+    "k_kr_32_32_hi_tight_hall": 2.047,
+    "k_kr_32_32_hi_tight_def2": 0,
+    "k_kr_32_32_lo_tight_hall": 1.054,
+    "k_kr_32_32_lo_tight_def2": 2873,
+    "b2b_de_v8_k8_hi_tight_hall": 2.333,
+    "b2b_de_v8_k16_hi_tight_hall": 2.146,
+    "b2b_de_v8_k32_hi_tight_hall": 1.992,
+    "b2b_de_v8_k32_hi_tight_def2": 1,
+    "b2b_de_v8_k32_hi_tight_def32": 0,
+    "b2b_de_v8_k32_b_tight_hall": 2.164,
+    "b2b_de_v8_k64_hi_tight_hall": 2.131,
+    "b2b_de_v8_k64_hi_tight_def2": 0,
+    "b2b_de_v8_k64_b_tight_hall": 2.227,
+    "ka2_phases_audited_total": 8514,
+    "ka2_phases_cliques_k4_to_k6": 15,
+    "ka2_phases_sealed_k24_to_k510": 230,
+    "ka2_phases_mutated_k33": 468,
+    "ka2_phases_evo_k33": 2890,
+    "ka2_phases_evo_k43": 4911,
+    "ka2_phase_miss_left_total": 0,
+    "ka2_phase_miss_right_total": 0,
+    "ka2_evo_k33_min_w2_v1": 6,
+    "ka2_evo_k43_min_w2_v1": 8
+  },
+  "all_verified": true
+}
