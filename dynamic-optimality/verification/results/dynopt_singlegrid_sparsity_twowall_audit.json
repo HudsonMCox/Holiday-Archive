@@ -1,0 +1,97 @@
+{
+  "module": "SingleGridFlipGraphSparsityAndTwoWall",
+  "lean_file": "SingleGridFlipGraphSparsityAndTwoWall.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "single_grid_flip_graph_sparsity_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "ka2_two_wall_earliest_touch_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "single_grid_hi_tight_simplicity_and_distinct_times",
+      "verified": true
+    },
+    {
+      "name": "single_grid_two_orientability_implies_three_halves_hall",
+      "verified": true
+    },
+    {
+      "name": "single_tree_two_orientability_13opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "single_tree_degen3_17opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "single_tree_directional_degen2_21opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "bitrev_degeneracy_collapse_exact_witness",
+      "verified": true
+    },
+    {
+      "name": "single_grid_sparsity_and_honest_k4_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "honest_canonical_order_separation_witness",
+      "verified": true
+    },
+    {
+      "name": "ka2_two_wall_earliest_touch_sandwich",
+      "verified": true
+    },
+    {
+      "name": "ka2_two_wall_minimality_exclusion",
+      "verified": true
+    },
+    {
+      "name": "ka2_two_wall_and_honest_lstar_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "single_tree_master_hierarchy_13_17_21_opt",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "bitrev_512_g2a_l_degen": 8,
+    "bitrev_1024_g2a_l_degen": 9,
+    "bitrev_2048_g2a_l_degen": 10,
+    "bitrev_2048_g2a_l_edges": 9217,
+    "bitrev_2048_h0_degen": 1,
+    "bitrev_2048_h1_h2_degen": 2,
+    "exhaustive_7fact_grids": 15120,
+    "exhaustive_7fact_max_degen_l": 1,
+    "exhaustive_7fact_max_degen_all": 2,
+    "exhaustive_7fact_min_h_g": 1.0,
+    "k_kr_32_32_h_g_min": 0.55,
+    "b2b_de_v8_k32_h_g_min": 0.559,
+    "evo_single_grid_48_h_g_min": 0.535,
+    "global_max_degen_l": 2,
+    "global_max_degen_all": 3,
+    "global_single_grid_def2": 0,
+    "farleftp_k32_deep_t_plus": 32,
+    "farleftp_k32_shal_t_plus": 46,
+    "b2b_de_v8_k64_shal_t_plus": 145,
+    "ka2_two_wall_phases_audited": 5587,
+    "ka2_two_wall_violations": 0,
+    "ka2_cumulative_phases_zero_miss": 14101,
+    "ka2_cumulative_miss_l": 0,
+    "ka2_cumulative_miss_r": 0,
+    "global_k4_in_directional_hl": 0,
+    "honest_k4_in_combined_h0_80rand_n128": 2,
+    "ka2_honest_lstar_viol_evo": 301
+  },
+  "all_verified": true
+}

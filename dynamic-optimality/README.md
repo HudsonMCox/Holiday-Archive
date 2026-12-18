@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 31 Lean 4 modules (**420 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 32 Lean 4 modules (**434 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 31 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 2 .. 8` permutation audits, scaling up to `n = 16,384`, constructive elevator/clone/bipartite/hourglass/clique `K_m` & `K_{a,b}` gadgets, exact Dinic max-flow, flip-level `B_tight`/`hi_tight`/`lo_tight` sub-LCA Hall matching, Betti cycle-excess, triangle/contracted-core, double forbidden-zone corridors, per-phase double funnel records, exact Record-Max flip identity, ghost-catalyst accounting & weighted peeling orientability, and evolutionary adversarial stress tests up to `n = 512`).
+- **Zero external Rust crates** across all 32 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 2 .. 8` permutation audits, scaling up to `n = 16,384`, constructive elevator/clone/bipartite/hourglass/clique `K_m` & `K_{a,b}` gadgets, exact Dinic max-flow, single-grid & three-grid flip-graph sparsity (`H_g`, `hi_tight`, `B_tight`), Betti cycle-excess, triangle/contracted-core, double forbidden-zone corridors, Two-Wall earliest-touch & per-phase funnel records, exact Record-Max flip identity, ghost-catalyst accounting & weighted peeling orientability, and evolutionary adversarial stress tests up to `n = 512`).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 31 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 32 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -51,20 +51,21 @@ dynamic-optimality/
 │       ├── ShieldErosionAndRecordMaxFlips.lean         # K_{a,2} shield-erosion, DE-powered K_{a,b} & exact Record-Max w1_g identity (14 theorems)
 │       ├── DescendantFlipHallMatching.lean             # Unconditional sub-LCA descendant-flip law & flip-level Hall 11*OPT reduction (14 theorems)
 │       ├── SymmetricTightSubLcaAndDoubleCorridor.lean  # Unconditional B_tight deg>=6, Hall >= 2.164 & K_{a,2} double corridors (14 theorems)
-│       └── HighestSubLcaAndPerPhaseFunnelRecords.lean  # Exact-deg-6 hi_tight (3/2-Hall, 13*OPT) & K_{a,2} per-phase funnel records (14 theorems)
+│       ├── HighestSubLcaAndPerPhaseFunnelRecords.lean  # Exact-deg-6 hi_tight (3/2-Hall, 13*OPT) & K_{a,2} per-phase funnel records (14 theorems)
+│       └── SingleGridFlipGraphSparsityAndTwoWall.lean  # Single-grid H_g sparsity (13-21*OPT from W1+W2) & K_{a,2} Two-Wall law (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 31 Pure-Rust (-O) exact 2D-grid, Radon, hi_tight & per-phase funnel verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (31 files)
+│   │   └── bin/                                        # 32 Pure-Rust (-O) exact 2D-grid, Radon, single-grid H_g & Two-Wall verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (32 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (420 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (434 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -99,6 +100,7 @@ dynamic-optimality/
 | `DescendantFlipHallMatching` | **14** | **Unconditional Sub-LCA Descendant-Flip Existence Law & Flip-Level Hall Matching Reduction**: proves every `G_2A` edge `e = (y → t)` unconditionally has `≥ 1` flipping node `u* ≤ LCA_g(perm[y], perm[t])` at row `t` in **all 3 shifted grids** (`deg_{B_desc}(e) ≥ 3`, `0 / 650,550` misses across all `216,850` `G_2A` edges of `n = 2..8`); refines `2·T₂A ≤ W₃` to the local flip-level bipartite Hall condition **`def(2·G_2A → DescFlips) = 0`** (matching each `G_2A` edge to two distinct sub-LCA flips at `{y, t}` with `0` deficit across `BitRev_64..512`, `OutStar_k64/k128`, `B2B_DE_v8_k32`, `K_kr_16_16`, `K_kr_32_32`, `EvoFW_64/96`, exhaustive `n = 7`, and `n = 48` evolutionary killers); honestly separates top-1 highest-flip restriction `hi6` on `K_kr_32_32` (`def_hi6 = 74 → def_all = 0`); formalizes left-jumper funnel preservation on `K_{a,2}` shield ties (`L_0 = L_1 = 34` jumped by `p = 26 < 33` still forces `w₂(v_1) = 4 = 2a`, and seeded `K_{3,3}`/`K_{4,3}` evolution never drops `w₂(v_1)` below `2a`) and the **Zero-Potential Flip-Level Descendant-Hall `11·OPT` Master Reduction**; two `6×6` SOS certificates. |
 | `SymmetricTightSubLcaAndDoubleCorridor` | **14** | **Unconditional Symmetric Tight Sub-LCA Flip Theorem (`deg_{B_tight}(e) ≥ 6`) & `K_{a,2}` Double Forbidden-Zone Corridors**: proves every `G_2A` edge `e = (y → t)` at column `x` unconditionally flips `≥ 1` node `u_y* ≤ LCA_g(perm[y], x)` at row `y` AND `≥ 1` node `u_t* ≤ LCA_g(x, perm[t])` at row `t` in all 3 shifted grids (`deg_{B_tight}(e) ≥ 6` for all `n → ∞`, `0 / 1,301,100` misses across all `216,850` `G_2A` edges of `n = 2..8`); establishes exact Dinic minimum Hall expansion ratios `≥ 2.164` on `B_tight(P)` (and `≥ 2.630 > 5/2` on `B_desc(P)`, yielding `5·G ≤ 49·OPT` in the `5/2`-Hall regime) with `def(2·G_2A → B_tight) = 0` everywhere; proves the **unconditional `K_{a,2}` Double Forbidden-Zone Corridor Law** (`(x_0, L_0) ⊆ ... ⊆ (x_{a-1}, L_{a-1})` around `p(v_1)` is 100% access-free throughout `(u_i, v_1)`, `0 / 707` violations); formalizes the **Symmetric Tight-Hall `11·OPT` Master Reduction**; two `6×6` SOS certificates. |
 | `HighestSubLcaAndPerPhaseFunnelRecords` | **14** | **Exact-Degree-6 `hi_tight` Flip Graph (`3/2`-Hall `13·OPT`) & `K_{a,2}` Per-Phase Double Funnel-Record Theorem**: separates the top-1 highest tight sub-LCA flip graph `hi_tight(P)` (exact degree `6`) from deepest-flip `lo_tight(P)` (honestly refuted: `BitRev_256` `def₂ = 2,062, H = 0.499`; `K_kr_32_32` `def₂ = 2,873, H = 1.054`) and full `B_tight(P)` (`def₂ = 0, H ≥ 2.164` everywhere); shows `hi_tight` resolves `K_kr_32_32` (`def_hi6 = 74 → def_hitight = 0, H = 2.047`), `FarLeftP_k32_m4` (`H = 2.112`), `OutStar_k64` (`H = 2.567`), `BitRev_64..256` (`H ≥ 2.438`), and `B2B_DE_v8_k64` (`H = 2.131`), honestly records the `B2B_DE_v8_k32` finite-size dip (`def₂ = 1, H = 1.992`) while universal `3/2`-Hall (`def(3·E → 2·hi_tight) = 0`) holds everywhere (`G ≤ 13·OPT`); formalizes the **`K_{a,2}` Per-Phase Double Funnel-Record Law** (`0 / 8,514` misses of `≥ 1` new LEFT and `≥ 1` new RIGHT funnel record of `v_1` per phase `(u_{i-1}, u_i]`, forcing `w₂(v_1) ≥ a`, empirically `≥ 2a`, and dominating every `K_{a,b}` core); combined `11·OPT`/`13·OPT` zero-potential hierarchy; two `6×6` SOS certificates. |
+| `SingleGridFlipGraphSparsityAndTwoWall` | **14** | **Single-Grid Flip-Graph Sparsity (`H_g = (Flips_g, E_2A)`) & Unconditional `K_{a,2}` Two-Wall Earliest-Touch Theorem**: proves `H_g` in ANY single static binary tree `T_g` is unconditionally simple (`max_mult = 1`), collapses `BitRev_512..2048` from `Θ(log n)` row degeneracy (`8 → 9 → 10` on `9,217` left edges) to a forest in `H_0` (`degen = 1`) and `degen = 2` in `H_1, H_2`, and obeys `degen(H_g^(L)) ≤ 2` (`K_4`-free), `degen(H_g) ≤ 3` (honestly noting `K_4` occurs in combined `H_0` on `2 / 80` random `n = 128` perms), and `def(1·E(H_g) → 2·V(H_g)) = 0` (`H_g ≥ 0.535 > 1/2`) everywhere — implying 3-grid `3/2`-Hall AND yielding `13·OPT` / `17·OPT` / `21·OPT` from **ONE single tree `W_1` + `W_2`** with zero potentials; proves the **unconditional `K_{a,2}` Two-Wall Earliest-Touch Theorem** (`p(v_1) < p(r*_i) < y_{i-1}`, `0 / 5,587` viols) alongside honest `l*` separation (`301` viols) while `miss_L = miss_R = 0` across `14,101` cumulative phases; two `6×6` SOS certificates. |
 
 ---
 
@@ -251,6 +253,10 @@ $$
 - **Exact-Degree-6 `hi_tight` vs `lo_tight` Scaling & `K_{a,2}` Per-Phase Double Funnel-Record Audit (`BitRev_64..256`, `OutStar_k64`, `FarLeftP_k16/32_m4`, `K_kr_16/32_32`, `B2B_DE_v8_k8..64`, `K_4..K_6`, `SEALED K_{2,4}..K_{5,10}`, `800`-step mutated `K_{3,3}`, and `2,500`-step direct evolutionary searches on `K_{3,3}` & `K_{4,3}`):**
   - **Sharp Top-vs-Bottom Flip Separation:** Deepest-flip `lo_tight` is linearly refuted (`BitRev_256`: `def₂ = 2,062, H = 0.499`; `K_kr_32_32`: `def₂ = 2,873, H = 1.054`), whereas highest-flip `hi_tight` (exact degree `6`) closes `K_kr_32_32` (`def_hi6 = 74 → def_hitight = 0, H = 2.047`), `FarLeftP_k32_m4` (`def₂ = 0, H = 2.112`), `OutStar_k64` (`H = 2.567`), `BitRev_64..256` (`H = 2.438..2.626`), and `B2B_DE_v8_k64` (`def₂ = 0, H = 2.131`), with an honest finite-size boundary `def₂ = 1, H = 1.992` at `B2B_DE_v8_k32` while universal **`def(3·E → 2·hi_tight) == 0`** (`G ≤ 13·OPT`) and **`def(2·E → B_tight) == 0`** (`H ≥ 2.164`, `G ≤ 11·OPT`) hold everywhere.
   - **Zero Per-Phase Double Funnel-Record Misses (`8,514 / 8,514` Phases):** Across all `8,514` `K_{a,2}` phases `I_i = (u_{i-1}, u_i]` (`15` in `K_4..K_6`, `230` in `SEALED K_{2,4}..K_{5,10}`, `468` in mutated `K_{3,3}`, `2,890` in 2,500-step evo `K_{3,3}`, `4,911` in 2,500-step evo `K_{4,3}`), **`miss_L == 0`** and **`miss_R == 0`**, with `min w₂(v_1) == 2a` (`6` on `K_{3,3}`, `8` on `K_{4,3}`).
+- **Single-Grid Flip-Graph Sparsity (`H_g = (Flips_g, E_2A)`) & Unconditional `K_{a,2}` Two-Wall Earliest-Touch Audit (`BitRev_512..2048`, `15,120` exhaustive `7!` grids, `FarLeftP_k32_m4`, `K_kr_32_32`, `B2B_DE_v8_k64`, random sweeps, `9,000+` evo steps, & `5,587` `K_{a,2}` phases):**
+  - **`Θ(log n) → O(1)` Single-Tree Degeneracy Collapse:** On `BitRev_512..2048`, raw `G_2A_L` degeneracy climbs `8 → 9 → 10` (`9,217` left edges), yet single-tree `H_0` is a literal forest (`degen = 1`, `tri = 0`) and `H_1, H_2` stay at `degen = 2` (`max_mult = 1`, `def2 = [0, 0, 0]`).
+  - **Universal Single-Tree Sparsity & Honest Boundaries:** Across all `15,120` `7!` grids (`max_degen_L = 1, max_degen_all = 2, min_H = 1.000`), torture families, random sweeps, and `9,000+` evolutionary steps: **`degen(H_g^(L)) ≤ 2` (`K_4`-free)**, **`degen(H_g) ≤ 3`**, and **`def(1·E(H_g) → 2·V(H_g)) = 0`** (`H_g ≥ 0.535 > 1/2`) everywhere, honestly recording that `K_4` occurs in combined `H_0` (`2 / 80` random `n = 128`) and fixed canonical peeling orders grow linearly (`FarLeftP_k32`: `deepT+ = 32, shalT+ = 46`; `B2B_DE_v8_k64`: `shalT+ = 145`).
+  - **Zero Two-Wall Violations:** `0 / 5,587` violations of `p(v_1) < p(r*_i) < y_{i-1}` across `K_4..K_6`, `SEALED K_{2,4}..K_{5,10}`, and `3,000` evo steps on `K_{3,3}` & `K_{4,3}` (honestly noting `301` `l* > maxL` violations while `miss_L = miss_R = 0` holds across all `14,101` cumulative phases).
 
 ---
 
