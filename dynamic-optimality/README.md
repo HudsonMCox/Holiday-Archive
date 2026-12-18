@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 27 Lean 4 modules (**364 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 28 Lean 4 modules (**378 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 27 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 2 .. 8` permutation audits, scaling up to `n = 16,384`, constructive elevator/clone/bipartite/hourglass/clique `K_m` gadgets, exact Dinic max-flow, Betti cycle-excess, triangle/contracted-core, empty-subtree flip dichotomy, ghost-catalyst accounting & weighted peeling orientability, and evolutionary adversarial stress tests up to `n = 512`).
+- **Zero external Rust crates** across all 28 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 2 .. 8` permutation audits, scaling up to `n = 16,384`, constructive elevator/clone/bipartite/hourglass/clique `K_m` & `K_{a,b}` gadgets, exact Dinic max-flow, Betti cycle-excess, triangle/contracted-core, shield-erosion, exact Record-Max flip identity, ghost-catalyst accounting & weighted peeling orientability, and evolutionary adversarial stress tests up to `n = 512`).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 27 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 28 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -47,20 +47,21 @@ dynamic-optimality/
 │       ├── Wilber2MultiplicityAndCycleExcess.lean      # Unconditional t2B>=2=>w2>=2, w2=1 contraction, Betti cycle-excess & 11*OPT (14 theorems)
 │       ├── ParallelDiamondAndCoreDecomposition.lean    # Parallel diamond forcing, 2-degenerate closure & hybrid 3-core 13*OPT (14 theorems)
 │       ├── TriangleOrderingAndContractedCoreDensity.lean # Universal triangle w2>=2, unicyclic upgrade & contracted 2-core 13*OPT (14 theorems)
-│       └── CliqueRefutationAndGhostCatalystAccounting.lean # Constructive K_m refutations, empty-subtree dichotomy & ghost-catalyst 13*OPT (14 theorems)
+│       ├── CliqueRefutationAndGhostCatalystAccounting.lean # Constructive K_m refutations, empty-subtree dichotomy & ghost-catalyst 13*OPT (14 theorems)
+│       └── ShieldErosionAndRecordMaxFlips.lean         # K_{a,2} shield-erosion, DE-powered K_{a,b} & exact Record-Max w1_g identity (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 27 Pure-Rust (-O) exact 2D-grid, Radon, clique & ghost-catalyst verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (27 files)
+│   │   └── bin/                                        # 28 Pure-Rust (-O) exact 2D-grid, Radon, shield-erosion & Record-Max verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (28 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (364 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (378 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -91,6 +92,7 @@ dynamic-optimality/
 | `ParallelDiamondAndCoreDecomposition` | **14** | **Unconditional Parallel Diamond Forcing Law on `G_BB_L`, 2-Degenerate Closure of `G_2A`, & Hybrid 3-Core Peeling Reduction**: proves at most one intermediate vertex `c_i` across `k` parallel left-scan paths `z → c_i → t*` can reuse a single `T₂B` column (`w₂ = 1`), forcing `k - 1` intermediates to have `w₂(c_i) ≥ 2` and yielding `|E(H)| + 3 ≤ W₂(H)` and `β₁(H) + 2 ≤ excess(H)` unconditionally for all `k ≥ 1`; proves **unconditional `13·OPT` closure** whenever `G_BB` is a forest and `G_2A` is 2-degenerate (closing `T2A_V5_m4`, `T2A_V5_m32`, `T2A_V5_FarLeftP`, and `K_kr(64, 32)` automatically); **Hybrid 2-Shell + 3-Core Peeling `13·OPT` Master Reduction** (`3-core(G_2A)` weighted peeling `≤ 1/2` + `w₃ ≥ 3` on the 2-shell); exact 3-core witnesses (`BitRev_2048`, `SameDir_m4_k64`, `B2B_DE_v8_k64` all with `miss9 = 0, coll9 = 1`); honest refutation of 2-core one-sided degree bounds (`out/w₂ = 2.0, in/w₂ = 1.5`) while `β₁ - excess ≤ -2`; two `6×6` SOS certificates. |
 | `TriangleOrderingAndContractedCoreDensity` | **14** | **Unconditional No-Mixed-2-1-Triangle Law, Universal Triangle `w₂ ≥ 2` Theorem, Unicyclic Upgrade, & Contracted 2-Core Floor**: proves no triangle in `G_BB` can have two left-scan edges and one right-scan chord (or vice versa) by access-ordering transitivity; proves **every single vertex of every triangle `C_3` in `G_BB` satisfies `w₂(v) ≥ 2`** (`excess ≥ 3`, `β₁ + 2 ≤ excess`, `|E| + 3 ≤ W₂`); upgrades every cycle `C` (`|V| ≥ 3`) via distinct source+sink (`v_min, v_max`) to `|E(C)| + 2 ≤ W₂(C)`; establishes the **Contracted 2-Core `2·|V(H')| ≤ W₂(H')` Floor** (automatically closing `K_4 - e`, `K_4`, `K_5`, and every contracted 2-core with `|E(H')| ≤ 2·|V(H')|`); honestly refutes subsequence-only `2·|E(H₃)| ≤ W₃(P|_{H₃})` while `2·|E(H₃)| ≤ fullW₃` holds; **Contracted-Core Average-Degree-4 + 3-Core `13·OPT` Master Theorem**; two `6×6` SOS certificates. |
 | `CliqueRefutationAndGhostCatalystAccounting` | **14** | **Constructive Arbitrary Clique `K_m` Refutation, Unconditional Empty-Subtree Three-Grid Flip Dichotomy, & Ghost-Catalyst 3-Core Accounting**: proves unconditional clique coordinate & column monotonicity in `G_BB_L` (`p(v_0) > ... > p(v_{m-1})`); constructs exact cliques `K_3 .. K_{10}` in `G_BB_L` via 3-step equal-height staircase decoupling, **decisively refuting `G_BB` planarity** (`K_5`: `E = 10 > 9`), minor-exclusion, bounded degeneracy (`degen = m - 1`), and contracted 2-core average-degree-4 bounds (`K_6 .. K_{10}`: `E/V = 2.5 .. 4.5 > 2`), while establishing **exact cubic Wilber-2 dominance** `W₂(K_m) = m·(m - 1)·(m + 4) = 2·(m + 4)·|E(K_m)|` and `BB_peel = 0.5000`; proves the **unconditional Empty-Subtree Flip Dichotomy** (any prior access in the child-subtree of `LCA_g(perm[v-1], perm[v])` containing `perm[v]` forces `w₁_g(v) ≥ 2`, so `w₃(v) = 3` forces all 3 child-subtrees empty); honestly refutes `2A_peel(3-core) ≤ 1/2` (`7/13 = 0.5385` at `n = 96`, while `≤ 2/3` and `2E/fullW₃ ≤ 0.7447` hold) and one-sided `out_deg/w₃` & `in_deg/w₃` (`OutStar_k128`: `127/18 = 7.0556`); resolves the subsequence-`W₃` anomaly via **Ghost-Catalyst Accounting** (`E_full = E_surv + E_ghost`, `fullW₃ = subW₃ + ΔW₃`: `35/62` ghost edges at `n = 48` paid by `+95` injected flips) and formalizes the **Weighted Clique-Safe + Ghost-Catalyst `13·OPT` Master Reduction**; two `6×6` SOS certificates. |
+| `ShieldErosionAndRecordMaxFlips` | **14** | **Unconditional `K_{a,2}` Disjoint Sink-Block Separation, Non-Decreasing Shield-Boundary Law, & Exact Record-Max Three-Grid Flip Identity**: proves every directed `K_{a,2}` in `G_BB_L` (`p(v_1) < p(v_0)`) satisfies unconditional sink-block separation `x_{a-1} < ... < x_0 < p(v_1) < y_{a-1} < ... < y_0 < p(v_0)` and unconditional non-decreasing shielding `p(v_1) < L_0 ≤ L_1 ≤ ... ≤ L_{a-1}` (preventing any intrusion into `(p(v_1), L_{i-1})` without clobbering `x_{i-1}`); constructs DE-powered bipartite cores `K_{a, b-1}` achieving constant `w₂(u_i) = 4` on all `a` sources yet forced `w₂(v_j) = 2a` on all `b - 1` left sinks (`W₂ = 2·|E| + 4a`, exact `K_{8, 31}`: `E = 248, W₂ = 528`), while honestly refuting uncoordinated `shared_right_in(v) ≤ w₂(v)` (`5 > 2` at `n = 64`); proves the **unconditional Exact Record-Max Characterization of `w₁_g(v)`** (`0` flips strictly above `LCA_g(perm[v-1], perm[v])` and exact equality to strictly increasing sibling-subtree max-timestamp records across all `949,938` exhaustive `n = 2..8` × 3-grid triples); audits `9LCA` coverage on `G_2A` 3-cores (`BitRev_512`: `miss = 0, coll = 1`; `EvoFW_64`: `miss = 2, coll = 2`, `2E/fullW₃ = 0.6919 ≤ 1`) and formalizes the **Shield-Erosion + Record-Max `13·OPT` Master Reduction**; two `6×6` SOS certificates. |
 
 ---
 
@@ -228,6 +230,10 @@ $$
   - **Exact Arbitrary Cliques `K_m ⊆ G_BB_L`:** 3-step equal-height staircase decoupling produces exact `K_3 .. K_{10}` (`n = 177 .. 7,541`) with `0` coordinate-monotonicity violations, refuting `G_BB` planarity (`K_5`: `E = 10 > 9`), excluded minors, bounded degeneracy (`degen = m - 1`), and contracted 2-core average-degree-4 (`K_6 .. K_{10}`: `E/V = 2.500 .. 4.500`), while maintaining exact `W₂(K_m) = m·(m - 1)·(m + 4)`, `w₂(v_{m-1}) = 2·(m - 1)`, and full-graph `BB_peel = 0.5000` for every `m = 3 .. 8`.
   - **Exhaustive Empty-Subtree Dichotomy:** `0` violations across all `46,232` permutations (`n = 2 .. 8`, `316,646` row checks, `90,178` rows with `w₃ = 3`).
   - **Honest `G_2A` Separations & Ghost-Catalyst Dissection:** `OutStar_k128` refutes one-sided `out_deg/w₃` and `in_deg/w₃` (`out = in = 127, w₃ = 18`, ratio `7.0556`); `EvoFW_96` refutes `2A_peel(3-core) ≤ 1/2` (`7/13 = 0.5385`, while `≤ 2/3` and `2E/fullW₃ = 0.7447 ≤ 1` hold); on the `n = 48` subsequence-anomaly witness (`2E/subW₃ = 1.1071`), `35 / 62` (`56.5%`) of the 3-core edges are non-core ghost edges compensated by `+95` injected flips (`fullW₃ = 207`, `2E/fullW₃ = 0.5990`), and on `BitRev_512` (`E_full = 3,321 = 2,513 surv + 808 ghost`, `fullW₃ = 9,942 = 9,572 sub + 370 delta`) the combined reserve keeps `2E/fullW₃ = 0.6681 ≤ 1`.
+- **`K_{a,2}` Shield-Erosion, DE-Powered `K_{a, b-1}`, & Exact Record-Max Three-Grid Flip Audit (`K_4..K_7`, `SEALED K_{2,4}..K_{8,32}`, `n = 2..8` exhaustive `46,232` perms / `949,938` triples, `BitRev_64..512`, `EvoFW_64/96`, and `2,000`-step mutated `K_{2,3}`):**
+  - **Zero Separation or Non-Decreasing Shield Violations:** `0` Disjoint Sink-Block Separation violations and `0` non-decreasing shield-boundary (`L_0 ≤ L_1 ≤ ... ≤ L_{a-1}`) violations across every `K_m`, `SEALED K_{a, b}`, and all `2,000` mutations (while ties `L_i = L_{i-1}` occur under mutation at `L = 34`, and uncoordinated `shared_right_in(v) ≤ w₂(v)` is honestly refuted at `sh_R = 5, w₂ = 2`, `n = 64`).
+  - **Exact DE-Powered `K_{a, b-1}` Double-`W₂` Dominance:** Even with inward elevators locking `w₂(u_i) = 4` on all `a` sources, every left sink is forced to `w₂(v_j) = 2a`, yielding exact `W₂(K_{a, b-1}) = 2·|E| + 4a` (`K_{8, 31}`: `E = 248, W₂ = 528`, `E/W₂ = 0.4697 < 1/2`, `BB_peel = 1.0000`).
+  - **Exact Record-Max Identity & `9LCA` Audit:** `0 / 949,938` mismatches between `w₁_g(v)` and strictly increasing sibling-subtree max-timestamp records walking up to `LCA_g(perm[v-1], perm[v])`, and `0 / 949,938` flips strictly above `LCA_g`; on `G_2A` 3-cores, `BitRev_64..512` achieve `miss_9LCA = 0, max_coll = 1`, while `EvoFW_64` honestly shows `miss_9LCA = 2, max_coll = 2` with `2E/fullW₃ = 0.6919 ≤ 1`.
 
 ---
 

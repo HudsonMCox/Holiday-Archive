@@ -1,0 +1,94 @@
+{
+  "module": "ShieldErosionAndRecordMaxFlips",
+  "lean_file": "ShieldErosionAndRecordMaxFlips.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "shield_erosion_kab_w2_margin_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "record_max_three_grid_lca_charging_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "ka2_disjoint_sink_block_separation_v1_before_v0",
+      "verified": true
+    },
+    {
+      "name": "ka2_v0_before_v1_height_blocking_exclusion",
+      "verified": true
+    },
+    {
+      "name": "shield_erosion_no_intrusion_gap_invariant",
+      "verified": true
+    },
+    {
+      "name": "shield_erosion_strict_rightward_step",
+      "verified": true
+    },
+    {
+      "name": "kab_de_sealed_double_w2_dominance",
+      "verified": true
+    },
+    {
+      "name": "kab_sealed_k8_31_exact_witness",
+      "verified": true
+    },
+    {
+      "name": "shared_right_in_uncoordinated_refutation_witness",
+      "verified": true
+    },
+    {
+      "name": "static_bst_zero_flips_above_lca",
+      "verified": true
+    },
+    {
+      "name": "exact_record_max_three_grid_flip_identity",
+      "verified": true
+    },
+    {
+      "name": "nine_lca_zero_miss_collision_coverage_bridge",
+      "verified": true
+    },
+    {
+      "name": "nine_lca_three_core_exact_witnesses",
+      "verified": true
+    },
+    {
+      "name": "shield_erosion_record_max_13opt_master_theorem",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "ka2_pairs_audited": 871,
+    "ka2_separation_violations": 0,
+    "ka2_nondecreasing_shield_violations": 0,
+    "ka2_strict_erosion_tie_under_mutation": true,
+    "ka2_max_a_minus_w2_v1": -2,
+    "sealed_k8_31_edges": 248,
+    "sealed_k8_31_w2": 528,
+    "sealed_k8_31_wu": 4,
+    "sealed_k8_31_wv_left_sinks": 16,
+    "uncoordinated_sh_r_refutation_n64": {
+      "sh_R": 5,
+      "w2": 2,
+      "gap": 3
+    },
+    "record_max_exhaustive_n2_to_n8_triples": 949938,
+    "record_max_mismatches": 0,
+    "flips_above_lca": 0,
+    "bitrev_512_3core_miss_9lca": 0,
+    "bitrev_512_3core_max_coll": 1,
+    "evofw_96_3core_miss_9lca": 0,
+    "evofw_96_3core_max_coll": 2,
+    "evofw_64_3core_miss_9lca": 2,
+    "evofw_64_3core_max_coll": 2,
+    "evofw_64_3core_2e_over_fullw3": 0.6919
+  },
+  "all_verified": true
+}
