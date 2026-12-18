@@ -1,0 +1,83 @@
+{
+  "module": "WeightedPeelingAndGraphSimplicity",
+  "lean_file": "WeightedPeelingAndGraphSimplicity.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "weighted_peeling_13opt_margin_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "k4_3core_wilber2_surplus_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "left_t2b_strict_access_dominance",
+      "verified": true
+    },
+    {
+      "name": "right_t2b_strict_access_dominance",
+      "verified": true
+    },
+    {
+      "name": "gbb_opposite_side_exclusion",
+      "verified": true
+    },
+    {
+      "name": "gbb_active_vertex_wilber2_bound",
+      "verified": true
+    },
+    {
+      "name": "weighted_peeling_bb_orientation_bound",
+      "verified": true
+    },
+    {
+      "name": "weighted_peeling_2a_orientation_bound",
+      "verified": true
+    },
+    {
+      "name": "handshaking_density_to_peeling_2a",
+      "verified": true
+    },
+    {
+      "name": "span_shorter_farleftp_linear_refutation",
+      "verified": true
+    },
+    {
+      "name": "span_shorter_k64_exact_witness",
+      "verified": true
+    },
+    {
+      "name": "k4_3core_k22_refutation_and_w2_surplus",
+      "verified": true
+    },
+    {
+      "name": "double_hourglass_time_ext_linear_refutation",
+      "verified": true
+    },
+    {
+      "name": "weighted_peeling_13opt_master_reduction",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "exhaustive_8_factorial": 40320,
+    "span_shorter_farleftp_k64_load": 66,
+    "span_shorter_farleftp_k64_w3": 5,
+    "span_shorter_farleftp_k64_peel_2a": 0.5,
+    "k4_3core_n64_vertices": 4,
+    "k4_3core_n64_edges": 6,
+    "k4_3core_n64_k22_dir": 2,
+    "k4_3core_n64_sum_w2": 18,
+    "k4_3core_n64_bb_peel": 1.0,
+    "double_hourglass_k32_text_ratio": 15.5,
+    "double_hourglass_k32_bb_peel": 1.0,
+    "max_bb_peel_all_tests": 1.0,
+    "max_2a_peel_all_tests": 0.6667
+  },
+  "all_verified": true
+}
