@@ -1,0 +1,90 @@
+{
+  "module": "UnifiedExtremal2CorePeelingMaster",
+  "lean_file": "UnifiedExtremal2CorePeelingMaster.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "gbb_extremal_pair_2core_peel_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "unified_2core_extremal_master_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "gbb_extremal_pair_2core_induction_implies_e_le_w2",
+      "verified": true
+    },
+    {
+      "name": "gbb_leaf_peeling_preserves_e_le_w2",
+      "verified": true
+    },
+    {
+      "name": "gbb_directional_split_2w2_edge_ceiling",
+      "verified": true
+    },
+    {
+      "name": "unconditional_mirror_double_de_interval_sweep_exclusion",
+      "verified": true
+    },
+    {
+      "name": "gbb_single_extremal_selector_refutation_witness",
+      "verified": true
+    },
+    {
+      "name": "gbb_double_de_2core_linear_max_x_growth",
+      "verified": true
+    },
+    {
+      "name": "exhaustive_8fact_empty_2core_forest_witness",
+      "verified": true
+    },
+    {
+      "name": "arbitrary_induced_2core_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "unified_2core_extremal_17opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "unified_2core_extremal_21opt_directional_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "unified_2core_extremal_19_23_opt_split_bb_master",
+      "verified": true
+    },
+    {
+      "name": "complete_unified_extremal_peeling_ladder_13_17_19_21_23_opt",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "exhaustive_8fact_perms": 40320,
+    "exhaustive_8fact_full_gbb_v2_max": 0,
+    "exhaustive_8fact_hl_v2_max": 0,
+    "gbb_km_xpair_tpair_max": 0.5,
+    "gbb_sealed_kab_xpair_tpair_max": 1.0,
+    "gbb_double_de_2core_24_max_x_and_min_t": 7.667,
+    "gbb_double_de_2core_24_xpair_and_tpair": 1.0,
+    "gbb_double_de_2core_16_100arb_xpair_and_tpair": 0.4,
+    "gbb_mirror_double_de_4_to_24_v2": 0,
+    "gbb_honest_single_selector_failures": {
+      "min_x_evo_n48_96": 1.5,
+      "max_t_evo_n48_96": 1.5,
+      "max_x_double_de_24": 7.667,
+      "min_t_double_de_24": 7.667
+    },
+    "gbb_evo_and_80k_arb_2cores_xpair_max": 1.0,
+    "gbb_evo_and_80k_arb_2cores_tpair_max": 1.0,
+    "hl_144k_arb_induced_2cores_t_deep_max": 2,
+    "hl_144k_arb_induced_2cores_x_deep_max": 2,
+    "hl_144k_arb_induced_2cores_t_pair_max": 3
+  },
+  "all_verified": true
+}
