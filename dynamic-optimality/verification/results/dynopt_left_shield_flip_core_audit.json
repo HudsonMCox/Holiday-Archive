@@ -1,0 +1,93 @@
+{
+  "module": "LeftRecordShieldAndFlipCoreAnatomy",
+  "lean_file": "LeftRecordShieldAndFlipCoreAnatomy.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "ka2_ml_shield_left_record_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "subdivided_hub_2core_density_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "ka2_ml_shield_forbids_later_left_access",
+      "verified": true
+    },
+    {
+      "name": "ka2_ml_shield_implies_per_phase_left_record",
+      "verified": true
+    },
+    {
+      "name": "ka2_two_guard_invariant_locks_ml_shield",
+      "verified": true
+    },
+    {
+      "name": "ka2_ml_ge_xi_immediate_left_record",
+      "verified": true
+    },
+    {
+      "name": "ka2_ml_shield_and_honest_llast_separation_witness",
+      "verified": true
+    },
+    {
+      "name": "ka2_double_record_phases_force_linear_w2",
+      "verified": true
+    },
+    {
+      "name": "honest_non_series_parallel_refutation_witness",
+      "verified": true
+    },
+    {
+      "name": "honest_k23_and_min_in_out_refutation_witness",
+      "verified": true
+    },
+    {
+      "name": "subdivided_hub_2core_density_theorem",
+      "verified": true
+    },
+    {
+      "name": "k_kr_32_32_subdivided_hub_2core_witness",
+      "verified": true
+    },
+    {
+      "name": "directional_degen2_plus_bb_21opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "single_tree_2orient_plus_bb_13opt_master_theorem",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "ka2_ml_shield_phases_audited": 5772,
+    "ka2_ml_shield_violations": 0,
+    "ka2_subcase_c2_phases": 781,
+    "ka2_llast_shield_events": 771,
+    "k_kr_32_32_hr_g0_sp_residual_v": 112,
+    "k_kr_32_32_hr_g0_sp_residual_e": 420,
+    "k_kr_32_32_hr_g1_sp_residual_v": 76,
+    "k_kr_32_32_hr_g1_sp_residual_e": 455,
+    "k_kr_32_32_hr_g1_2core_v_low": 459,
+    "k_kr_32_32_hr_g1_2core_v_high": 76,
+    "k_kr_32_32_hr_g1_2core_e_hh": 0,
+    "k_kr_32_32_hr_g1_2core_e_tot": 914,
+    "bitrev_2048_hl_g1_sp_residual_v": 30,
+    "bitrev_2048_hl_g1_sp_residual_e": 52,
+    "bitrev_2048_hl_g2_sp_residual_v": 56,
+    "bitrev_2048_hl_g2_sp_residual_e": 99,
+    "evo_k23_n96_max_common_nbrs": 3,
+    "evo_k23_n96_c4_pairs": 10,
+    "bitrev_2048_g2_max_min_in_out": 3,
+    "evo_min_io_n128_max_min_in_out": 3,
+    "global_directional_degen_max": 2,
+    "ka2_honest_llast_gt_maxl_violations_on_subcase_c2": 658,
+    "ka2_miss_l_violations": 0
+  },
+  "all_verified": true
+}
