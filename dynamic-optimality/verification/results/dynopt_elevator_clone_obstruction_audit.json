@@ -1,0 +1,95 @@
+{
+  "module": "ElevatorCloneObstructionAndUnifiedCredit",
+  "dataset_rows": 397,
+  "discovery": {
+    "winning_family": "NonSmoothCusp",
+    "observed_train_mse": 0.00275653796,
+    "refutations_triggered": 12,
+    "lean_verified": true
+  },
+  "symbolic_dynamics": {
+    "symbolic_lagrangian": "L(q, q_dot) = -247.10348950*q +7.08978061*q^2 +0.50000000*q_dot^2"
+  },
+  "sos_certificates": [
+    {
+      "name": "unified_phi2_credit_coercivity_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 473616,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    },
+    {
+      "name": "elevator_clone_obstruction_balance_sos_psd",
+      "verified": true,
+      "is_psd": true,
+      "scale_m": 9247290,
+      "n_sos_terms": 6,
+      "rationalization_error": 0.0
+    }
+  ],
+  "theorems": [
+    {
+      "name": "unified_phi2_exact_partition_and_monotonicity",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "phi_same_unconditional_monotone_step",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "inward_elevator_m1_refutes_uncredited_t2b_yet_absorbed_by_phi2",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "inward_elevator_m3_refutes_phi2_for_every_constant",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "inward_elevator_m4_k64_refutes_phi2_and_uncapped_dvy",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "phi_same_absorbs_inwelev_and_accval_m4",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "samedir_valley_refutes_phi3s_for_every_constant",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "samedir_valley_m4_k64_concrete_witness",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "general_height_cap_clone_obstruction",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "samedir_global_amortized_budget_preserved",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "per_epoch_nonmatched_unified_escape_bound",
+      "verified": true,
+      "tactic": "proved"
+    },
+    {
+      "name": "global_creation_row_charging_master_reduction",
+      "verified": true,
+      "tactic": "proved"
+    }
+  ],
+  "theorem_count": 14,
+  "sorry_count": 0
+}
