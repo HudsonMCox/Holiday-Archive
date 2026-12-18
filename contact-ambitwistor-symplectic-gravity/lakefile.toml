@@ -1,0 +1,19 @@
+name = "contact_ambitwistor_symplectic_gravity"
+version = "1.0.0"
+keywords = ["math", "twistor-theory", "contact-geometry", "symplectic-gravity", "general-relativity", "quantum-gravity"]
+defaultTargets = ["ContactAmbitwistorGravity"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ContactAmbitwistorGravity"
+srcDir = "lean"
