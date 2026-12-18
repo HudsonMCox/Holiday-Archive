@@ -1,0 +1,115 @@
+{
+  "module": "ExtremalTripleFlipPeelingAndRightKillerShield",
+  "lean_file": "ExtremalTripleFlipPeelingAndRightKillerShield.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "extremal_triple_2core_peel_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "ka2_right_killer_shield_and_resilience_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "extremal_triple_2core_induction_implies_2degen",
+      "verified": true
+    },
+    {
+      "name": "extremal_triple_3core_induction_implies_3degen",
+      "verified": true
+    },
+    {
+      "name": "single_tree_extremal_triple_directional_21opt_master",
+      "verified": true
+    },
+    {
+      "name": "single_tree_extremal_triple_combined_17opt_master",
+      "verified": true
+    },
+    {
+      "name": "minimal_extremal_triple_separation_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "honest_load_ge_4_and_peel_rounds_4_refutation_witness",
+      "verified": true
+    },
+    {
+      "name": "flip_direction_exclusivity_exact_lca_partition",
+      "verified": true
+    },
+    {
+      "name": "unconditional_ka2_right_killer_shield_exclusion",
+      "verified": true
+    },
+    {
+      "name": "kill_mr_unshielded_collapse_witness",
+      "verified": true
+    },
+    {
+      "name": "honest_ka2_multi_miss_r_two_witness",
+      "verified": true
+    },
+    {
+      "name": "ka2_general_k_miss_r_compensation_floor",
+      "verified": true
+    },
+    {
+      "name": "single_tree_extremal_and_ka2_combined_17_21_opt_master",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "exhaustive_7fact_3g_t_deep_max": 1,
+    "exhaustive_7fact_3g_x_deep_max": 1,
+    "structured_and_random_2core_t_deep_max": 2,
+    "structured_and_random_2core_x_deep_max": 2,
+    "evo_121k_2core_t_deep_max": 2,
+    "evo_121k_2core_x_deep_max": 2,
+    "combined_h0_3core_t_deep_max": 3,
+    "combined_h0_3core_x_deep_max": 3,
+    "honest_smaller_subset_failures": {
+      "deep_only_kkr": 13,
+      "shal_only_kkr": 22,
+      "t_pair_evo64": 4,
+      "x_pair_evo64": 4,
+      "tx_quad_evo64": 4,
+      "t_shal_evo": 3
+    },
+    "honest_load_ge_hl_n128_refutation": 4,
+    "honest_peel_rounds_hl_n96_128_refutation": 4,
+    "core_attack_36k_core3_v": 0,
+    "core_attack_36k_degen_l_max": 2,
+    "core_attack_36k_hub_degen_max": 2,
+    "kill_mr_unshielded_stolen_common_len": 0,
+    "kill_mr_surviving_w2_a4_a12": [
+      9,
+      25
+    ],
+    "honest_ka2_miss_r_per_pair_max": 2,
+    "honest_ka2_mr2_witnesses": [
+      {
+        "a": 5,
+        "w2": 8,
+        "miss_r_pair": 2
+      },
+      {
+        "a": 4,
+        "w2": 7,
+        "miss_r_pair": 2,
+        "missed_phases": [
+          1,
+          2
+        ]
+      }
+    ],
+    "ka2_miss_l_violations_all": 0,
+    "ka2_min_w2_minus_a": 1
+  },
+  "all_verified": true
+}
