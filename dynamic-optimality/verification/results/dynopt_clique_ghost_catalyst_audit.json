@@ -1,0 +1,93 @@
+{
+  "module": "CliqueRefutationAndGhostCatalystAccounting",
+  "lean_file": "CliqueRefutationAndGhostCatalystAccounting.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "clique_cubic_w2_peeling_reserve_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "ghost_catalyst_three_core_accounting_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "clique_left_scan_coordinate_monotonicity",
+      "verified": true
+    },
+    {
+      "name": "clique_target_column_strict_ordering",
+      "verified": true
+    },
+    {
+      "name": "clique_k5_nonplanarity_and_w2_slack_witness",
+      "verified": true
+    },
+    {
+      "name": "clique_k6_k10_refutes_avg_deg_four_witness",
+      "verified": true
+    },
+    {
+      "name": "clique_sink_w2_linear_peeling_margin",
+      "verified": true
+    },
+    {
+      "name": "weighted_peeling_survives_unbounded_degeneracy",
+      "verified": true
+    },
+    {
+      "name": "occupied_child_subtree_forces_two_grid_flips",
+      "verified": true
+    },
+    {
+      "name": "three_grid_base_floor_forces_empty_subtrees",
+      "verified": true
+    },
+    {
+      "name": "g2a_three_core_half_peel_and_outstar_refutation",
+      "verified": true
+    },
+    {
+      "name": "ghost_catalyst_three_core_accounting",
+      "verified": true
+    },
+    {
+      "name": "ghost_catalyst_n48_exact_dissection_witness",
+      "verified": true
+    },
+    {
+      "name": "weighted_clique_safe_ghost_catalyst_13opt_master",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "km_exact_cliques_verified_range": "m=3..10",
+    "k5_n": 831,
+    "k5_edges": 10,
+    "k5_w2": 180,
+    "k6_n": 1462,
+    "k6_edges": 15,
+    "k6_e_over_v": 2.5,
+    "k6_w2": 300,
+    "k10_n": 7541,
+    "k10_edges": 45,
+    "k10_e_over_v": 4.5,
+    "k10_w2": 1260,
+    "km_full_gbb_peel_m3_to_m8": 0.5,
+    "g2a_3core_max_peel_n96_refutes_half": 0.5385,
+    "g2a_3core_max_2e_over_fullw3_n96": 0.7447,
+    "outstar_k128_out_deg": 127,
+    "outstar_k128_w3": 18,
+    "ghost_n48_e_full": 62,
+    "ghost_n48_e_surv": 27,
+    "ghost_n48_e_ghost": 35,
+    "ghost_n48_sub_w3": 112,
+    "ghost_n48_delta_w3": 95,
+    "ghost_n48_full_w3": 207
+  },
+  "all_verified": true
+}
