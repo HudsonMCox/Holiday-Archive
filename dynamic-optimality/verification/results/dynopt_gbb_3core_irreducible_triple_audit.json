@@ -1,0 +1,92 @@
+{
+  "module": "GbbThreeCorePeelingAndIrreducibleFlipTriple",
+  "lean_file": "GbbThreeCorePeelingAndIrreducibleFlipTriple.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "gbb_3core_deg2_elimination_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "hl_irreducible_extremal_triple_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "unconditional_gbb_deg2_peeling_preserves_e_le_w2",
+      "verified": true
+    },
+    {
+      "name": "unconditional_gbb_deg2_contraction_preserves_deficit",
+      "verified": true
+    },
+    {
+      "name": "gbb_3core_reduction_from_deg2_elimination",
+      "verified": true
+    },
+    {
+      "name": "gbb_3core_extremal_peeling_induction",
+      "verified": true
+    },
+    {
+      "name": "honest_par_diam_linear_2core_xpair_tpair_refutation",
+      "verified": true
+    },
+    {
+      "name": "par_diam_exact_audit_and_3core_collapse_witness",
+      "verified": true
+    },
+    {
+      "name": "gbb_3core_extremal_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "honest_hl_all_six_proper_subsets_refuted_witness",
+      "verified": true
+    },
+    {
+      "name": "gbb_3core_and_single_tree_17opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "gbb_3core_and_irreducible_triple_21opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "gbb_3core_minx_alone_directional_19_23_opt_master",
+      "verified": true
+    },
+    {
+      "name": "gbb_k_parallel_diamond_excess_reserve_theorem",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "par_diam_16_v2": 34,
+    "par_diam_16_min_x_ratio": 8.0,
+    "par_diam_16_max_x_ratio": 5.333,
+    "par_diam_16_2core_xpair_and_tpair": 5.333,
+    "par_diam_16_min_any_ratio": 0.5,
+    "par_diam_and_chain_v3": 0,
+    "gbb_3core_km_minx_and_maxt": 0.5,
+    "gbb_3core_sealed_k610_v3": 15,
+    "gbb_3core_sealed_k610_minx_and_maxt": 0.5,
+    "gbb_3core_mut_sealed_k44_max_v3": 11,
+    "gbb_3core_mut_sealed_k44_minx_and_maxt": 0.667,
+    "gbb_3core_mut_sealed_k44_tpair": 0.5,
+    "gbb_3core_evo_19k_max_v3": 0,
+    "hl_all_six_proper_subsets_refuted": {
+      "deep_only": 13,
+      "min_t_only": 5,
+      "max_t_only": 31,
+      "t_pair": 4,
+      "max_t_deep": 13,
+      "min_t_deep_n128": 3
+    },
+    "hl_full_triple_t_deep_max": 2
+  },
+  "all_verified": true
+}
