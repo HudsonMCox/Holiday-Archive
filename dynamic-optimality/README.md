@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 23 Lean 4 modules (**308 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 24 Lean 4 modules (**322 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 23 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 16,384`, constructive elevator/clone/bipartite/hourglass gadgets, exact Dinic max-flow & weighted peeling orientability, and evolutionary adversarial stress tests up to `n = 512`).
+- **Zero external Rust crates** across all 24 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 16,384`, constructive elevator/clone/bipartite/hourglass gadgets, exact Dinic max-flow, Betti cycle-excess & weighted peeling orientability, and evolutionary adversarial stress tests up to `n = 512`).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 23 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 24 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -43,20 +43,21 @@ dynamic-optimality/
 │       ├── ElevatorCloneObstructionAndUnifiedCredit.lean # Unified Phi2 credit, Phi_same & 3-tier height-cap clone obstruction (14 theorems)
 │       ├── CreationRowChargingAndT2ACloneObstruction.lean # Creation-row T2B transitions, T2A_V5 obstruction & 11*OPT reduction (14 theorems)
 │       ├── TwoEndpointFlowOrientability.lean           # Two-endpoint max-flow orientability (G_BB, G_2A), B2B_DE_v8 & 11*OPT flow theorem (14 theorems)
-│       └── WeightedPeelingAndGraphSimplicity.lean      # Unconditional G_BB simplicity, weighted peeling orientations & 13*OPT reduction (14 theorems)
+│       ├── WeightedPeelingAndGraphSimplicity.lean      # Unconditional G_BB simplicity, weighted peeling orientations & 13*OPT reduction (14 theorems)
+│       └── Wilber2MultiplicityAndCycleExcess.lean      # Unconditional t2B>=2=>w2>=2, w2=1 contraction, Betti cycle-excess & 11*OPT (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 23 Pure-Rust (-O) exact 2D-grid, Radon & peeling/flow verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (23 files)
+│   │   └── bin/                                        # 24 Pure-Rust (-O) exact 2D-grid, Radon & cycle-excess/peeling verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (24 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (308 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (322 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -83,6 +84,7 @@ dynamic-optimality/
 | `CreationRowChargingAndT2ACloneObstruction` | **14** | **Creation-row type-transition decomposition (`T₂B = B₁ + B_A + B_B`), `T₂A`-only clone-elevator obstruction (`T2A_V5`), & zero-potential `11·OPT` reduction**: unconditional `B₁ ≤ T₁ ≤ n - 1` and `B_A ≤ T₂A`; unconditional Disjoint Consumer-Interval Law (`x₁ < q₁ < x₂ < q₂ < ... < p`) and Wilber-2 activation span (`t₂B ≥ 1 ⟹ w₂ ≥ 1`); honest universal refutation of `Φ₂` on **`T₂A` ALONE** (`T2A_V5_inw_m4_k64`: `t₂A = 65, s₂A = 64, t₂B = 0, w₃ = 5, w₂ = 2, ΔΦ₂ = +3`, gap `+61`); creation-row Radon prepayment (`crW3 = 552` on `T2A_V5_m4_k64`, `crW3 = 405` on `SameDir_m4_k64`, global `5·T₂A ≤ W₃` on both); sharp `B_B ≤ W₂` tightness (`132 ≤ 134`); **`11·OPT` zero-potential Global Creation-Chain Master Reduction** (`B_B ≤ W₂ ∧ 2·T₂A ≤ W₃ ⟹ Greedy ≤ 11·OPT`); two `6×6` SOS certificates. |
 | `TwoEndpointFlowOrientability` | **14** | **Two-endpoint max-flow orientability of `G_BB` (`cap = w₂`) and `G_2A` (`cap = w₃/2`)**: honest universal refutation of per-step `b2b_L(t) ≤ C·(w₃ + w₂)` via double-elevator `B2B_DE_v8(k)` (`b2b_L = 64, w₃ = 5, w₂ = 2`, gap `+57`); refutation of consecutive `B_from_B` outward monotonicity (`r₁ = 45 > 44 = r₂`); two-endpoint orientability & Hakimi induced subgraph density laws (`|E_BB(S)| ≤ W₂(S)` and `2·|E_2A(S)| ≤ W₃(S)`); exact zero-deficit flow audits on 32-clone `T2A_V5_m32_k32` (`n = 2,436`), multi-zone `K_kr_k32_r32` (`n = 2,420`), `B2B_DE_v8_k64`, and `BitRev_16384` (`T₂A / W₃ = 0.3687 < 3/8`); **Zero-Potential Two-Endpoint Flow `11·OPT` & `(12c_a + 2c_b + 3)·OPT` Master Theorems**; two `6×6` SOS certificates. |
 | `WeightedPeelingAndGraphSimplicity` | **14** | **Unconditional `G_BB` graph simplicity (`max_mult = 1`), weighted peeling orientations, & constructive obstructions**: unconditional Opposite-Side Access Ordering (`p(t) < p(y)` for left-scan `T₂B`, `p(y) < p(t)` for right-scan `T₂B`) excluding opposite-side parallel edges for all `n → ∞`; unconditional `|V_active(G_BB)| ≤ W₂(P)`; weighted peeling orientation bounds & Handshaking density bridge; constructive linear refutation of `Span-Shorter` on `G_2A` via `T2A_V5_FarLeftP(k, m = 4)` (`load = k + 2, w₃ = 5`, ratio `13.20` at `k = 64`); explicit `n = 64` `K_4` 3-core & directed `K_{2,2}` refutation of `degeneracy(G_BB_L) ≤ 2` (`|V| = 4, |E| = 6, K_{2,2} = 2`, yet `∑ w₂ = 18 = 3·|E|`); linear refutation of pure source/consumer charging and time-extremal peeling (`t_ext`) via `B2B_DE_v8_out(k)` (`out = 63, in = 64, w₂ = 2`) and `B2B_TrueHourglass(k)` (`(k - 1)/2 = 15.50` at `k = 32`); **Zero-Potential `13·OPT` Weighted Peeling Master Theorem** (`BB_peel ≤ 1 ∧ 2A_peel ≤ 2/3 ⟹ Greedy ≤ 13·OPT`); two `6×6` SOS certificates. |
+| `Wilber2MultiplicityAndCycleExcess` | **14** | **Unconditional Wilber-2 Multiplicity Law (`t₂B ≥ 2 ⟹ w₂ ≥ 2`), `w₂ = 1` degree-2 contraction, & Euler Betti-number cycle-excess density**: unconditional Three-Grid consecutive-step base floor (`w₃(t) ≥ 3` for all `t ≥ 1`, immediately peeling all degree `≤ 2` vertices of `G_2A` at ratio `≤ 2/3`); **unconditional `t₂B(t) ≥ 2 ⟹ w₂(t) ≥ 2` for all `n → ∞`** (two-sided empty-rectangle exclusion + same-side leftmost-blocker descent `b* = min(S_blk)`); unconditional `w₂(v) = 1 ⟹ in_deg ≤ 1 ∧ out_deg ≤ 1 ∧ deg ≤ 2` with exact deficit invariance under leaf deletion and degree-2 contraction (eliminating all `w₂ = 1` vertices from `|E_BB(S)| ≤ W₂(S)`); **Euler Betti-number cycle-excess identity** `W₂(H) - |E_BB(H)| = c(H) + ∑(w₂ - 1) - β₁(H)` unconditionally closing **all forests (`β₁ = 0`) and all unicyclic components (`β₁ = 1`)** of `G_BB`; **Betti-Excess + Radon `11·OPT` Master Theorem**; two `6×6` SOS certificates. |
 
 ---
 
@@ -204,6 +206,10 @@ $$
   - **Unconditional Graph Laws:** **`0` Opposite-Side Access Ordering violations** (`p(t) < p(y)` for left-scan `T₂B`, `p(y) < p(t)` for right-scan `T₂B`), **`max_mult(G_BB) ≤ 1`** (`G_BB` is unconditionally simple), and **`|V_active(G_BB)| ≤ W₂(P)`** across every sequence tested.
   - **Three Constructive Obstructions:** `T2A_V5_FarLeftP(k, m = 4)` linearly refutes `Span-Shorter` on `G_2A` (`(k + 2)/5 = 66/5 = 13.20` at `k = 64`); explicit `n = 64` witness `K4_K22_W64` refutes `degeneracy(G_BB_L) ≤ 2` and `K_{2,2}`-freeness (`K_4` 3-core with `|V| = 4, |E| = 6, K_{2,2} = 2`, yet `∑ w₂ = 18 = 3·|E|`); `B2B_DE_v8_out(k)` (`out = 63, in = 64, w₂ = 2` at `k = 64`) and `B2B_TrueHourglass(k)` linearly refute pure source/consumer charging and time-extremal peeling `t_ext` (`(k - 1)/2 = 31/2 = 15.50` at `k = 32`).
   - **Unbroken General Weighted Peeling:** Across **every single exhaustive, structured, random, constructive killer, and evolutionary test**, general weighted peeling holds with **`BB_peel(any) ≤ 1`** (`1/1`) and **`2A_peel(any) ≤ 2/3`** (`0` violations).
+- **Wilber-2 Multiplicity, `w₂ = 1` Contraction, & Betti Cycle-Excess Audit (`8!` exhaustive, `K4_K22_W64`, `BitRev_256`, `B2B_Funnel_k64`, `B2B_DE_v8_k64`, `SameDir_m4_k64`, `K_kr(8..64)`, `500` random `n ≤ 128`, and `220,000` targeted evolutionary hunt steps):**
+  - **Zero Violations of Unconditional Laws:** `0` violations of `w₃(t) ≥ 3` (`t ≥ 1`), `t₂B(t) ≥ 2 ⟹ w₂(t) ≥ 2`, `w₂(v) = 1 ⟹ in_deg ≤ 1 ∧ out_deg ≤ 1 ∧ deg ≤ 2`, and `0` `w₂ = 1` vertices in any 2-core of `G_BB`.
+  - **Betti Cycle-Excess & Densest-Subgraph Trees:** Across all structured torture gadgets (including `K4_K22_W64`), the exact Dinic densest induced subgraph `S*` of `G_BB` is a **tree** with `|E(S*)| = |V(S*)| - 1` and `W₂(S*) = |V(S*)|`; on every 2-core across `220,000` targeted evolutionary steps (`n = 48, 64, 96`), `min w₂ ≥ 2` and `β₁ - ∑(w₂ - 1) ≤ -2` (`-20` on `K4_K22_W64`).
+  - **Honest `9LCA` Greedy Collision Separation:** On `K_kr(k, r)` for `(8, 8) .. (64, 32)`, greedy `9LCA` flip-node collisions grow `1 → 2 → 3 → 5` (`comb / w₃ = 1.389`), separating naive local `9LCA` charging from exact flow density (`≤ 0.296`) and weighted peeling (`≤ 2/3`).
 
 ---
 

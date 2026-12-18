@@ -1,0 +1,84 @@
+{
+  "module": "Wilber2MultiplicityAndCycleExcess",
+  "lean_file": "Wilber2MultiplicityAndCycleExcess.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "cycle_excess_wilber2_margin_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "three_grid_base_floor_peeling_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "three_grid_consecutive_step_floor",
+      "verified": true
+    },
+    {
+      "name": "t2a_degree_two_peeling_from_base_floor",
+      "verified": true
+    },
+    {
+      "name": "t2b_two_sided_funnel_ordering",
+      "verified": true
+    },
+    {
+      "name": "t2b_same_side_blocker_funnel_sandwich",
+      "verified": true
+    },
+    {
+      "name": "w2_one_forces_degree_at_most_two",
+      "verified": true
+    },
+    {
+      "name": "w2_one_leaf_deletion_preserves_deficit",
+      "verified": true
+    },
+    {
+      "name": "w2_one_degree_two_contraction_invariant",
+      "verified": true
+    },
+    {
+      "name": "euler_betti_wilber2_excess_identity",
+      "verified": true
+    },
+    {
+      "name": "forest_gbb_unconditional_strict_bound",
+      "verified": true
+    },
+    {
+      "name": "unicyclic_gbb_unconditional_strict_bound",
+      "verified": true
+    },
+    {
+      "name": "betti_excess_implies_hakimi_bb_density",
+      "verified": true
+    },
+    {
+      "name": "betti_excess_plus_radon_11opt_master_theorem",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "exhaustive_8_factorial": 40320,
+    "min_w3_for_t_ge_1": 3,
+    "w2_eq_1_max_t2b_all_tests": 1,
+    "w2_eq_1_max_in_deg_gbb": 1,
+    "w2_eq_1_max_out_deg_gbb": 1,
+    "w2_eq_1_max_deg_gbb": 2,
+    "w2_eq_1_in_2core_count": 0,
+    "evo_2core_min_w2_n48_64_96": 2,
+    "evo_2core_max_betti_minus_excess": -2,
+    "k4_3core_betti": 3,
+    "k4_3core_excess_w2": 14,
+    "k_kr_64_32_coll9": 5,
+    "k_kr_64_32_comb_per_w3": 1.389,
+    "k_kr_64_32_exact_dens_2a": 0.296
+  },
+  "all_verified": true
+}
