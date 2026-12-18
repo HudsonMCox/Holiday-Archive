@@ -19,6 +19,19 @@ LEAN_FILES=(
   "lean/ContactAmbitwistorGravity/KerrSymplecticObservables.lean"
   "lean/ContactAmbitwistorGravity/GravitationalBootstrapAndInterferometry.lean"
   "lean/ContactAmbitwistorGravity/DeSitterSymplecticCosmology.lean"
+  "lean/ContactAmbitwistorGravity/MicroscopicEntropyPhaseTransition.lean"
+  "lean/ContactAmbitwistorGravity/ReggeBlackHoleSmatrixBounds.lean"
+  "lean/ContactAmbitwistorGravity/DeSitterMatrixHorizonHamiltonian.lean"
+  "lean/ContactAmbitwistorGravity/CelestialMellinAndAnomalyBounds.lean"
+  "lean/ContactAmbitwistorGravity/CrossingSymmetricReggeBlackHole.lean"
+  "lean/ContactAmbitwistorGravity/FuzzySphereLocalityAndSpin2.lean"
+  "lean/ContactAmbitwistorGravity/LorentzianMicrocanonicalFeshbach.lean"
+  "lean/ContactAmbitwistorGravity/StieltjesMandelstamPhragmenLindelof.lean"
+  "lean/ContactAmbitwistorGravity/SymanzikUnimodularDiffeomorphisms.lean"
+  "lean/ContactAmbitwistorGravity/MicroscopicMatrixETHDerivation.lean"
+  "lean/ContactAmbitwistorGravity/LargeNOperatorContinuumLimit.lean"
+  "lean/ContactAmbitwistorGravity/HyperfunctionJaffeSmatrixBounds.lean"
+  "lean/ContactAmbitwistorGravity/MatrixGravitonBorelResurgence.lean"
 )
 
 python3 - "${LEAN_FILES[@]}" <<'PY'
