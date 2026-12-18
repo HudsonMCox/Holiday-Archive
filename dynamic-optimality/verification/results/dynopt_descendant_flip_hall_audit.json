@@ -1,0 +1,89 @@
+{
+  "module": "DescendantFlipHallMatching",
+  "lean_file": "DescendantFlipHallMatching.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "descendant_flip_hall_reserve_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "left_jumper_funnel_tie_preservation_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "single_grid_sub_lca_descendant_flip_exists",
+      "verified": true
+    },
+    {
+      "name": "three_grid_descendant_flip_degree_floor",
+      "verified": true
+    },
+    {
+      "name": "descendant_flip_hall_implies_two_t2a_le_w3",
+      "verified": true
+    },
+    {
+      "name": "zero_deficit_descendant_flow_closes_g2a",
+      "verified": true
+    },
+    {
+      "name": "k_kr_32_32_hi6_vs_all_descendant_separation_witness",
+      "verified": true
+    },
+    {
+      "name": "outstar_k128_descendant_flip_closure_witness",
+      "verified": true
+    },
+    {
+      "name": "evofw64_nine_lca_miss_resolved_by_descendant_flips",
+      "verified": true
+    },
+    {
+      "name": "bitrev512_and_evofw96_full_zero_deficit_witnesses",
+      "verified": true
+    },
+    {
+      "name": "ka2_shield_tie_left_jumper_funnel_witness",
+      "verified": true
+    },
+    {
+      "name": "ka2_double_degree_w2_floor_witnesses",
+      "verified": true
+    },
+    {
+      "name": "descendant_hall_plus_burying_cost_budget",
+      "verified": true
+    },
+    {
+      "name": "descendant_flip_hall_11opt_master_theorem",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "exhaustive_n2_to_n8_g2a_edges": 216850,
+    "exhaustive_descendant_flip_grid_checks": 650550,
+    "exhaustive_descendant_flip_misses": 0,
+    "k_kr_32_32_edges_full": 4159,
+    "k_kr_32_32_def_hi6": 74,
+    "k_kr_32_32_def_all_desc": 0,
+    "outstar_k128_edges_full": 381,
+    "outstar_k128_def_all_desc": 0,
+    "bitrev_512_edges_full": 3331,
+    "bitrev_512_def_all_desc": 0,
+    "evofw_64_miss_9lca": 2,
+    "evofw_64_miss_desc": 0,
+    "evofw_64_def_all_desc": 0,
+    "evofw_96_def_all_desc": 0,
+    "exhaustive_n7_max_def_all_desc": 0,
+    "evo_killer_n48_3000steps_max_def_all_desc": 0,
+    "ka2_tie_step612_w2_v1": 4,
+    "ka2_seeded_evo_k3_min_w2_v1": 6,
+    "ka2_seeded_evo_k4_min_w2_v1": 8
+  },
+  "all_verified": true
+}
