@@ -1,0 +1,88 @@
+{
+  "module": "GbbHalfWilberCoreDensityAndAllSelectorRefutations",
+  "lean_file": "GbbHalfWilberCoreDensityAndAllSelectorRefutations.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "gbb_half_wilber2_core_density_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "hl_adversarial_triple_stability_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "pigeonhole_half_w2_density_forces_peelable_excess",
+      "verified": true
+    },
+    {
+      "name": "half_w2_3core_density_implies_global_e_le_w2_with_reserve",
+      "verified": true
+    },
+    {
+      "name": "weighted_degeneracy_peeling_induction_e_le_w2",
+      "verified": true
+    },
+    {
+      "name": "honest_sm3d_linear_3core_all_coord_selectors_refutation",
+      "verified": true
+    },
+    {
+      "name": "honest_zig_sealed_and_mindeg_3core_refutation",
+      "verified": true
+    },
+    {
+      "name": "sm3d_exact_3core_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "zig_sealed_and_half_w2_sharpness_audit_witness",
+      "verified": true
+    },
+    {
+      "name": "honest_hl_all_max_depth_refuted_and_adversarial_triple_witness",
+      "verified": true
+    },
+    {
+      "name": "half_w2_3core_and_single_tree_17opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "half_w2_3core_and_irreducible_triple_21opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "half_w2_global_tightening_16_20_opt_master_theorem",
+      "verified": true
+    },
+    {
+      "name": "half_w2_core_excess_reserve_theorem",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "sm3d_2_16_v3": 30,
+    "sm3d_2_16_e3": 68,
+    "sm3d_2_16_w2_3": 161,
+    "sm3d_2_16_minx_and_maxt_ratio": 3.5,
+    "sm3d_2_16_maxx_and_mint_ratio": 5.0,
+    "sm3d_2_16_txquad_ratio": 3.5,
+    "sm3d_2_16_min_any_ratio": 0.429,
+    "sealed_k610_mindeg_refutation": 1.25,
+    "zig_sealed_4_24_6_maxw2_refutation": 1.714,
+    "zig_sealed_6_30_8_e_over_w2": 0.459,
+    "evodensity_2c_exact_sharp_e_over_w2": 0.5,
+    "evodensity_2c_exact_sharp_wdegen": 1.0,
+    "evodensity_3c_max_e_over_w2": 0.4706,
+    "hl_all_max_depth_refuted_kkr_and_flp": 13,
+    "hl_glued_modes_0_to_3_max_t_deep": 2,
+    "hl_glued_modes_0_to_3_v3": 0,
+    "hl_86400_adversarial_induced_2cores_max_t_deep": 2,
+    "hl_86400_adversarial_induced_2cores_max_x_deep": 2
+  },
+  "all_verified": true
+}
