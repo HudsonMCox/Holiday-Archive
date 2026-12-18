@@ -1,0 +1,93 @@
+{
+  "module": "ParallelDiamondAndCoreDecomposition",
+  "lean_file": "ParallelDiamondAndCoreDecomposition.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "parallel_diamond_w2_surplus_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "three_core_hybrid_peeling_margin_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "parallel_diamond_case_x1_lt_x0_blocked",
+      "verified": true
+    },
+    {
+      "name": "parallel_diamond_case_x0_lt_x1_blocked",
+      "verified": true
+    },
+    {
+      "name": "parallel_diamond_k_path_w2_surplus",
+      "verified": true
+    },
+    {
+      "name": "parallel_diamond_betti_excess_margin",
+      "verified": true
+    },
+    {
+      "name": "two_degenerate_g2a_unconditional_radon_bound",
+      "verified": true
+    },
+    {
+      "name": "forest_bb_plus_two_degenerate_2a_13opt_closure",
+      "verified": true
+    },
+    {
+      "name": "hybrid_2shell_plus_3core_radon_bound",
+      "verified": true
+    },
+    {
+      "name": "hybrid_3core_peeling_13opt_master_reduction",
+      "verified": true
+    },
+    {
+      "name": "four_torture_families_empty_cores_closure",
+      "verified": true
+    },
+    {
+      "name": "bitrev_2048_3core_exact_witness",
+      "verified": true
+    },
+    {
+      "name": "samedir_and_b2b_de_3core_zero_miss9_witness",
+      "verified": true
+    },
+    {
+      "name": "bb_2core_one_sided_degree_refutation_yet_betti_negative",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "empty_cores_torture_families": [
+      "T2A_V5_m4_k64",
+      "T2A_V5_m32_k32",
+      "T2A_V5_FarLeftP_k64",
+      "K_kr_64_32"
+    ],
+    "bitrev_2048_3core_v": 2040,
+    "bitrev_2048_3core_e": 17401,
+    "bitrev_2048_3core_peel": 0.45,
+    "bitrev_2048_3core_miss9": 0,
+    "bitrev_2048_3core_coll9": 1,
+    "samedir_m4_k64_3core_v": 317,
+    "samedir_m4_k64_3core_e": 630,
+    "samedir_m4_k64_3core_miss9": 0,
+    "samedir_m4_k64_3core_coll9": 1,
+    "b2b_de_v8_k64_3core_v": 258,
+    "b2b_de_v8_k64_3core_e": 573,
+    "b2b_de_v8_k64_3core_miss9": 0,
+    "b2b_de_v8_k64_3core_coll9": 1,
+    "evo_150k_bb_2core_max_out_over_w2": 2.0,
+    "evo_150k_bb_2core_max_in_over_w2": 1.5,
+    "evo_150k_bb_2core_max_betti_minus_excess": -2,
+    "evo_150k_2a_3core_max_peel": 0.5
+  },
+  "all_verified": true
+}
