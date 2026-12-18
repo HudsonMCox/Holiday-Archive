@@ -2,9 +2,9 @@
 
 Machine-checked **Lean 4 + Mathlib4 (`v4.36.0`)** formalization and **Zero-Dependency Pure-Rust (`-O`)** exact 2D-grid, 1D Mojette–Radon, and skyline-potential verification suite investigating the **Binary Search Tree Dynamic Optimality Conjecture** (Sleator & Tarjan, 1985) through the geometric arborally-satisfied view (Demaine–Harmon–Iacono–Pătrașcu, 2009) and multi-scale 1D Radon projections:
 
-- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 25 Lean 4 modules (**336 kernel-verified theorems**).
+- **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** across all 26 Lean 4 modules (**350 kernel-verified theorems**).
 - **100% clean `#print axioms`** (`[propext, Classical.choice, Quot.sound]`, `[propext, Quot.sound]`, or `[propext]`).
-- **Zero external Rust crates** across all 25 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 16,384`, constructive elevator/clone/bipartite/hourglass gadgets, exact Dinic max-flow, Betti cycle-excess, 2-core/3-core & weighted peeling orientability, and evolutionary adversarial stress tests up to `n = 512`).
+- **Zero external Rust crates** across all 26 exact Pure-Rust (`-O`) verifiers (exhaustive `n = 5, 6, 7, 8` permutation audits, scaling up to `n = 16,384`, constructive elevator/clone/bipartite/hourglass gadgets, exact Dinic max-flow, Betti cycle-excess, triangle/contracted-core & weighted peeling orientability, and evolutionary adversarial stress tests up to `n = 512`).
 
 > **Status:** Active mathematical research archive. **Dynamic Optimality remains open**; every machine-checked theorem, empirical law, counterexample boundary, and remaining structural gap is documented in detail below and in [`docs/PROGRESS_DOSSIER.md`](docs/PROGRESS_DOSSIER.md).
 
@@ -19,7 +19,7 @@ dynamic-optimality/
 ├── lakefile.toml                                       # Reproducible Lake + Mathlib4 v4.36.0 project
 ├── verify.sh                                           # Automated Lean hygiene, Lake & Pure-Rust verifier
 ├── lean/
-│   ├── DynamicOptimality.lean                          # Root barrel module importing all 25 formal suites
+│   ├── DynamicOptimality.lean                          # Root barrel module importing all 26 formal suites
 │   └── DynamicOptimality/
 │       ├── MojetteRadonLowerBounds.lean                # 1D Mojette-Radon mass conservation, toll duality & IRB bridge (13 theorems)
 │       ├── SeamFreeThreeGridPeeling.lean               # Three-Grid seam-free windows, multi-front peeling & 4-angle Parseval (12 theorems)
@@ -45,20 +45,21 @@ dynamic-optimality/
 │       ├── TwoEndpointFlowOrientability.lean           # Two-endpoint max-flow orientability (G_BB, G_2A), B2B_DE_v8 & 11*OPT flow theorem (14 theorems)
 │       ├── WeightedPeelingAndGraphSimplicity.lean      # Unconditional G_BB simplicity, weighted peeling orientations & 13*OPT reduction (14 theorems)
 │       ├── Wilber2MultiplicityAndCycleExcess.lean      # Unconditional t2B>=2=>w2>=2, w2=1 contraction, Betti cycle-excess & 11*OPT (14 theorems)
-│       └── ParallelDiamondAndCoreDecomposition.lean    # Parallel diamond forcing, 2-degenerate closure & hybrid 3-core 13*OPT (14 theorems)
+│       ├── ParallelDiamondAndCoreDecomposition.lean    # Parallel diamond forcing, 2-degenerate closure & hybrid 3-core 13*OPT (14 theorems)
+│       └── TriangleOrderingAndContractedCoreDensity.lean # Universal triangle w2>=2, unicyclic upgrade & contracted 2-core 13*OPT (14 theorems)
 ├── verification/
 │   ├── Cargo.toml                                      # Zero-dependency Rust crate (`dynamic_optimality_verifiers`)
 │   ├── src/
 │   │   ├── lib.rs
-│   │   └── bin/                                        # 25 Pure-Rust (-O) exact 2D-grid, Radon & core-decomposition verifiers
-│   └── results/                                        # Reproducible sanitized JSON audit logs (25 files)
+│   │   └── bin/                                        # 26 Pure-Rust (-O) exact 2D-grid, Radon & triangle/core verifiers
+│   └── results/                                        # Reproducible sanitized JSON audit logs (26 files)
 └── docs/
     └── PROGRESS_DOSSIER.md                             # Complete mathematical dossier, verified laws & honest open boundaries
 ```
 
 ---
 
-## Formal Lean 4 Modules (336 Kernel-Verified Theorems, `0 sorry`)
+## Formal Lean 4 Modules (350 Kernel-Verified Theorems, `0 sorry`)
 
 | Module (`DynamicOptimality.*`) | Verified Theorems | Key Machine-Checked Results |
 | :--- | :---: | :--- |
@@ -87,6 +88,7 @@ dynamic-optimality/
 | `WeightedPeelingAndGraphSimplicity` | **14** | **Unconditional `G_BB` graph simplicity (`max_mult = 1`), weighted peeling orientations, & constructive obstructions**: unconditional Opposite-Side Access Ordering (`p(t) < p(y)` for left-scan `T₂B`, `p(y) < p(t)` for right-scan `T₂B`) excluding opposite-side parallel edges for all `n → ∞`; unconditional `|V_active(G_BB)| ≤ W₂(P)`; weighted peeling orientation bounds & Handshaking density bridge; constructive linear refutation of `Span-Shorter` on `G_2A` via `T2A_V5_FarLeftP(k, m = 4)` (`load = k + 2, w₃ = 5`, ratio `13.20` at `k = 64`); explicit `n = 64` `K_4` 3-core & directed `K_{2,2}` refutation of `degeneracy(G_BB_L) ≤ 2` (`|V| = 4, |E| = 6, K_{2,2} = 2`, yet `∑ w₂ = 18 = 3·|E|`); linear refutation of pure source/consumer charging and time-extremal peeling (`t_ext`) via `B2B_DE_v8_out(k)` (`out = 63, in = 64, w₂ = 2`) and `B2B_TrueHourglass(k)` (`(k - 1)/2 = 15.50` at `k = 32`); **Zero-Potential `13·OPT` Weighted Peeling Master Theorem** (`BB_peel ≤ 1 ∧ 2A_peel ≤ 2/3 ⟹ Greedy ≤ 13·OPT`); two `6×6` SOS certificates. |
 | `Wilber2MultiplicityAndCycleExcess` | **14** | **Unconditional Wilber-2 Multiplicity Law (`t₂B ≥ 2 ⟹ w₂ ≥ 2`), `w₂ = 1` degree-2 contraction, & Euler Betti-number cycle-excess density**: unconditional Three-Grid consecutive-step base floor (`w₃(t) ≥ 3` for all `t ≥ 1`, immediately peeling all degree `≤ 2` vertices of `G_2A` at ratio `≤ 2/3`); **unconditional `t₂B(t) ≥ 2 ⟹ w₂(t) ≥ 2` for all `n → ∞`** (two-sided empty-rectangle exclusion + same-side leftmost-blocker descent `b* = min(S_blk)`); unconditional `w₂(v) = 1 ⟹ in_deg ≤ 1 ∧ out_deg ≤ 1 ∧ deg ≤ 2` with exact deficit invariance under leaf deletion and degree-2 contraction (eliminating all `w₂ = 1` vertices from `|E_BB(S)| ≤ W₂(S)`); **Euler Betti-number cycle-excess identity** `W₂(H) - |E_BB(H)| = c(H) + ∑(w₂ - 1) - β₁(H)` unconditionally closing **all forests (`β₁ = 0`) and all unicyclic components (`β₁ = 1`)** of `G_BB`; **Betti-Excess + Radon `11·OPT` Master Theorem**; two `6×6` SOS certificates. |
 | `ParallelDiamondAndCoreDecomposition` | **14** | **Unconditional Parallel Diamond Forcing Law on `G_BB_L`, 2-Degenerate Closure of `G_2A`, & Hybrid 3-Core Peeling Reduction**: proves at most one intermediate vertex `c_i` across `k` parallel left-scan paths `z → c_i → t*` can reuse a single `T₂B` column (`w₂ = 1`), forcing `k - 1` intermediates to have `w₂(c_i) ≥ 2` and yielding `|E(H)| + 3 ≤ W₂(H)` and `β₁(H) + 2 ≤ excess(H)` unconditionally for all `k ≥ 1`; proves **unconditional `13·OPT` closure** whenever `G_BB` is a forest and `G_2A` is 2-degenerate (closing `T2A_V5_m4`, `T2A_V5_m32`, `T2A_V5_FarLeftP`, and `K_kr(64, 32)` automatically); **Hybrid 2-Shell + 3-Core Peeling `13·OPT` Master Reduction** (`3-core(G_2A)` weighted peeling `≤ 1/2` + `w₃ ≥ 3` on the 2-shell); exact 3-core witnesses (`BitRev_2048`, `SameDir_m4_k64`, `B2B_DE_v8_k64` all with `miss9 = 0, coll9 = 1`); honest refutation of 2-core one-sided degree bounds (`out/w₂ = 2.0, in/w₂ = 1.5`) while `β₁ - excess ≤ -2`; two `6×6` SOS certificates. |
+| `TriangleOrderingAndContractedCoreDensity` | **14** | **Unconditional No-Mixed-2-1-Triangle Law, Universal Triangle `w₂ ≥ 2` Theorem, Unicyclic Upgrade, & Contracted 2-Core Floor**: proves no triangle in `G_BB` can have two left-scan edges and one right-scan chord (or vice versa) by access-ordering transitivity; proves **every single vertex of every triangle `C_3` in `G_BB` satisfies `w₂(v) ≥ 2`** (`excess ≥ 3`, `β₁ + 2 ≤ excess`, `|E| + 3 ≤ W₂`); upgrades every cycle `C` (`|V| ≥ 3`) via distinct source+sink (`v_min, v_max`) to `|E(C)| + 2 ≤ W₂(C)`; establishes the **Contracted 2-Core `2·|V(H')| ≤ W₂(H')` Floor** (automatically closing `K_4 - e`, `K_4`, `K_5`, and every contracted 2-core with `|E(H')| ≤ 2·|V(H')|`); honestly refutes subsequence-only `2·|E(H₃)| ≤ W₃(P|_{H₃})` while `2·|E(H₃)| ≤ fullW₃` holds; **Contracted-Core Average-Degree-4 + 3-Core `13·OPT` Master Theorem**; two `6×6` SOS certificates. |
 
 ---
 
@@ -216,6 +218,10 @@ $$
   - **Automatic `13·OPT` Empty-Core Closure:** `T2A_V5_m4_k64`, `T2A_V5_m32_k32` (`n = 2,436`), `T2A_V5_FarLeftP_k64`, and `K_kr(64, 32)` (`n = 4,564`) ALL have an **empty `G_BB` 2-core** (`V = 0`) AND an **empty `G_2A` 3-core** (`V = 0`), placing all four torture families inside our unconditionally proved forest + 2-degenerate `13·OPT` theorem.
   - **Sharp 3-Core Peeling Ceiling (`≤ 1/2`):** Every non-empty `G_2A` 3-core across `BitRev_256..2048` (`V = 2,040, E = 17,401`), `SameDir_m4_k64` (`V = 317, E = 630`), `B2B_DE_v8_k64` (`V = 258, E = 573`), `K4_K22_W64`, `500` random perms, and `150k` evolutionary steps obeys **`2A_peel(3-core, w₃) ≤ 1/2`** (`0.500`), with **`miss9 = 0, coll9 = 1`** on every structured 3-core.
   - **Parallel Diamond & 2-Core Boundary:** `0` Parallel Diamond reusable-column violations across all tests; dedicated `150k` evolution refutes one-sided 2-core degree bounds (`out/w₂ = 2.0, in/w₂ = 1.5`) while `β₁(2-core) - ∑(w₂ - 1) ≤ -2` remains unbroken.
+- **Universal Triangle Laws, Contracted 2-Core `|E| ≤ 2|V|` Floor, & Subsequence-`W₃` Separation Audit (`8!` exhaustive, `K4_K22_W64`, `BitRev_256..2048`, `600` random `n ≤ 128`, and `90k` targeted evolutionary steps):**
+  - **Zero Triangle Violations:** `0` mixed-2-1 triangles and `triMinW2 ≥ 2` across all tests (`K4_K22_W64`: `6` triangles, all `w₂ ≥ 2`; exact tight `C_3` witness `V=3, E=3, W₂=6`, `K_4 - e` witness `V=4, E=5, W₂=9`).
+  - **Contracted 2-Core Average-Degree Ceiling:** Across all tests, `max |E(H')| / |V(H')| = 1.667 < 2.0` (`|E|/W₂ ≤ 0.538`) and `2·|V(H')| ≤ W₂(H')` holds with `0` violations.
+  - **Honest Subsequence-`W₃` Separation:** Targeted evolution pushes `2·|E(H₃)| / W₃(P|_{H₃})` to `1.333 > 1` at `n = 48` (honestly refuting the subsequence-only shortcut), while `2·|E(H₃)| / fullW₃(H₃)` holds at `≤ 0.703` (`BitRev_2048`) everywhere.
 
 ---
 

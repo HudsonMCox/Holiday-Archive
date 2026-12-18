@@ -1,0 +1,82 @@
+{
+  "module": "TriangleOrderingAndContractedCoreDensity",
+  "lean_file": "TriangleOrderingAndContractedCoreDensity.lean",
+  "theorem_count": 14,
+  "sos_certificates": [
+    {
+      "name": "contracted_core_average_degree_margin_sos_psd",
+      "dim": 6,
+      "verified": true
+    },
+    {
+      "name": "universal_triangle_excess_margin_sos_psd",
+      "dim": 6,
+      "verified": true
+    }
+  ],
+  "theorems": [
+    {
+      "name": "no_mixed_21_left_left_right_triangle",
+      "verified": true
+    },
+    {
+      "name": "no_mixed_21_right_right_left_triangle",
+      "verified": true
+    },
+    {
+      "name": "same_side_triangle_middle_column_blocking",
+      "verified": true
+    },
+    {
+      "name": "universal_triangle_all_vertices_w2_ge_2",
+      "verified": true
+    },
+    {
+      "name": "cycle_source_and_sink_distinct_w2_ge_2",
+      "verified": true
+    },
+    {
+      "name": "contracted_core_w2_floor_2v",
+      "verified": true
+    },
+    {
+      "name": "contracted_core_avg_deg_4_closes_gbb",
+      "verified": true
+    },
+    {
+      "name": "k4_and_k5_automatic_closure_from_w2_floor",
+      "verified": true
+    },
+    {
+      "name": "k4_minus_e_tightest_2core_exact_witness",
+      "verified": true
+    },
+    {
+      "name": "c3_tightest_2core_exact_witness",
+      "verified": true
+    },
+    {
+      "name": "subseq_w3_3core_honest_refutation_yet_full_w3_bound",
+      "verified": true
+    },
+    {
+      "name": "contracted_core_avg4_plus_3core_13opt_master_theorem",
+      "verified": true
+    }
+  ],
+  "verified_observations": {
+    "mixed_21_triangles_all_tests": 0,
+    "triangle_min_w2_all_tests": 2,
+    "c3_tightest_v": 3,
+    "c3_tightest_e": 3,
+    "c3_tightest_w2": 6,
+    "k4_minus_e_tightest_v": 4,
+    "k4_minus_e_tightest_e": 5,
+    "k4_minus_e_tightest_w2": 9,
+    "max_bb_2core_e_over_v": 1.667,
+    "max_bb_2core_e_over_w2": 0.538,
+    "max_a2_3core_2e_over_subw3_refutation": 1.333,
+    "max_a2_3core_2e_over_fullw3": 0.703
+  },
+  "all_verified": true
+}
