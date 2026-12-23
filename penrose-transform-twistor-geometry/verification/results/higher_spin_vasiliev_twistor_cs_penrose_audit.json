@@ -1,0 +1,7 @@
+{
+  "suite": "higher_spin_vasiliev_twistor_cs_penrose",
+  "hs_moyal_non_trivial_bracket_norm": 17.940000,
+  "max_hs_moyal_jacobi_err": 1.243e-14,
+  "penrose_helicity_duality_violations": 0,
+  "all_passed": true
+}

@@ -1,0 +1,7 @@
+{
+  "suite": "twistor_resurgence_ecalle_borel_transseries",
+  "max_borel_laplace_euler_ode_err": 4.046e-13,
+  "gevrey1_optimal_truncation_err_g01": 1.859e-4,
+  "gevrey1_n30_factorial_divergence_wall": 1.994e2,
+  "all_passed": true
+}

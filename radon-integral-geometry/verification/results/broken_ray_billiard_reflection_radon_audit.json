@@ -1,0 +1,7 @@
+{
+  "suite": "broken_ray_billiard_reflection_radon",
+  "bounces_50_max_speed_err": 1.710e-14,
+  "bounces_50_max_angmom_err": 3.331e-16,
+  "odd_mirror_kernel_cancel_err": 0.000e0,
+  "all_passed": true
+}

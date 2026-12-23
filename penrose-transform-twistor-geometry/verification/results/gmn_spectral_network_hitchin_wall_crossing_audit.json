@@ -1,0 +1,6 @@
+{
+  "suite": "gmn_spectral_network_hitchin_wall_crossing",
+  "max_ks_pentagon_wall_crossing_err": 1.110e-16,
+  "max_cluster_symplectic_form_err": 4.324e-10,
+  "all_passed": true
+}

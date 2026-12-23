@@ -1,0 +1,7 @@
+{
+  "suite": "symmetric_cone_gindikin_wishart_radon",
+  "max_spd_cholesky_det_err": 3.553e-15,
+  "max_cayley_spectral_radius": 0.733333,
+  "indefinite_cone_det_wall": -1.0,
+  "all_passed": true
+}

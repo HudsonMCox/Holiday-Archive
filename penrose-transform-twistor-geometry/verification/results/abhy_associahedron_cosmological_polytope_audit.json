@@ -1,0 +1,8 @@
+{
+  "suite": "abhy_associahedron_cosmological_polytope",
+  "stasheff_6pt_triangulations": 14,
+  "m5_subamplitude": 1.23635049,
+  "x13_residue_m6": 1.23635050,
+  "abhy_factorization_residue_err": 5.546e-9,
+  "all_passed": true
+}

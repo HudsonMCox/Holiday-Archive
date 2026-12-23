@@ -1,0 +1,7 @@
+{
+  "suite": "magnetic_thermostat_anosov_pestov_radon",
+  "max_magnetic_unit_speed_err": 2.209e-14,
+  "magnetic_potential_gauge_err": 4.316e-14,
+  "max_gaussian_thermostat_speed_err": 1.554e-14,
+  "all_passed": true
+}

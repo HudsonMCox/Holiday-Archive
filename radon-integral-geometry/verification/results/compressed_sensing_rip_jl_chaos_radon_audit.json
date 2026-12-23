@@ -1,0 +1,9 @@
+{
+  "suite": "compressed_sensing_rip_jl_chaos_radon",
+  "frame_coherence_delta2": 0.979063,
+  "welch_lower_bound": 0.258199,
+  "rip_2sparse_checks": 480,
+  "rip_violations": 0,
+  "max_hermite_chaos_ortho_err": 4.974e-14,
+  "all_passed": true
+}

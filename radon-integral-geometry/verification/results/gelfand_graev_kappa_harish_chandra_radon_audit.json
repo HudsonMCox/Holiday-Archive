@@ -1,0 +1,7 @@
+{
+  "suite": "gelfand_graev_kappa_harish_chandra_radon",
+  "max_harish_chandra_transform_err": 3.677e-13,
+  "h3_plancherel_inversion_err": 6.661e-16,
+  "sl2c_spinor_bracket_inv_err": 5.979e-16,
+  "all_passed": true
+}

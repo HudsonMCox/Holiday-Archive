@@ -1,0 +1,10 @@
+{
+  "suite": "mojette_katz_ehrhart_polytopal_radon",
+  "katz_sum_abs_p": 7,
+  "mass_conservation_violations": 0,
+  "bin_count_violations": 0,
+  "ghost_invisible_10_01_max": 0,
+  "ghost_detected_11_peak": 2,
+  "pick_triangle_2area_exact": 12,
+  "all_passed": true
+}
