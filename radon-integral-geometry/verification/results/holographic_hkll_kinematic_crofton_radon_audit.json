@@ -1,0 +1,6 @@
+{
+  "suite": "holographic_hkll_kinematic_crofton_radon",
+  "rt_strong_subadditivity_margin": 0.259511,
+  "kinematic_crofton_cmi_err": 1.704e-6,
+  "all_passed": true
+}

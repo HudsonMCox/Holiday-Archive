@@ -1,0 +1,6 @@
+{
+  "suite": "lightcone_vlasov_boltzmann_radon",
+  "max_lorentz_lightcone_err": 1.443e-14,
+  "two_stream_penrose_instability_d2_wall": 0.219788,
+  "all_passed": true
+}

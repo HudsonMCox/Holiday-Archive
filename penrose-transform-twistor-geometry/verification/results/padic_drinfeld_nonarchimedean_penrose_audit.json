@@ -1,0 +1,9 @@
+{
+  "suite": "padic_drinfeld_nonarchimedean_penrose",
+  "p5_ultrametric_violations": 0,
+  "p5_isosceles_violations": 0,
+  "p5_plucker_incidence_violations": 0,
+  "p5_tropical_valuation_balance_violations": 0,
+  "fq_klein_quadric_count_err": 0,
+  "all_passed": true
+}

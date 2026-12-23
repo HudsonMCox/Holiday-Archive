@@ -1,0 +1,7 @@
+{
+  "suite": "neural_barron_ridge_rnorm_radon",
+  "max_relu_decomp_err": 0.000e0,
+  "min_path_norm_amgm_margin": 1.250e-3,
+  "parity_curse_d16_modes_wall": 65536,
+  "all_passed": true
+}

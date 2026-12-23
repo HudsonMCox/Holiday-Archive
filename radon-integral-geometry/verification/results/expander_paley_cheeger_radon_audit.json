@@ -1,0 +1,11 @@
+{
+  "suite": "expander_paley_cheeger_radon",
+  "paley13_srg_matrix_violations": 0,
+  "paley13_lambda_max": 2.302776,
+  "ramanujan_2sqrt5_bound": 4.472136,
+  "eml_subset_pair_checks": 10609,
+  "eml_violations": 0,
+  "max_eml_tightness_ratio": 0.584579,
+  "disconnected_zero_cheeger_wall": 0.0,
+  "all_passed": true
+}

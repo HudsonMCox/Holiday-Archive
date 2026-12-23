@@ -1,0 +1,7 @@
+{
+  "suite": "ambitwistor_chy_klt_penrose",
+  "max_chy_4pt_scattering_eq_err": 1.110e-16,
+  "max_klt_crossing_double_copy_err": 2.220e-16,
+  "sl2c_mobius_cross_ratio_err": 0.000e0,
+  "all_passed": true
+}

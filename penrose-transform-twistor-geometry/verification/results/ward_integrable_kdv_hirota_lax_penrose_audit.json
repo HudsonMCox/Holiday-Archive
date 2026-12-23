@@ -1,0 +1,7 @@
+{
+  "suite": "ward_integrable_kdv_hirota_lax_penrose",
+  "kdv_exact_1soliton_pde_err": 7.417e-6,
+  "toda_flaschka_momentum_id_err": 2.220e-16,
+  "non_soliton_wrong_speed_kdv_wall": 1.229784,
+  "all_passed": true
+}

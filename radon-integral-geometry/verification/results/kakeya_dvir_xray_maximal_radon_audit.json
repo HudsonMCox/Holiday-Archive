@@ -1,0 +1,10 @@
+{
+  "suite": "kakeya_dvir_xray_maximal_radon",
+  "dvir_bound_violations": 0,
+  "missing_direction_violations": 0,
+  "faber_sharp_size_mismatches": 0,
+  "f17_kakeya_size": 161,
+  "f17_dvir_lower_bound": 153,
+  "wolff_minus_bush_3d_gap": 0.500,
+  "all_passed": true
+}

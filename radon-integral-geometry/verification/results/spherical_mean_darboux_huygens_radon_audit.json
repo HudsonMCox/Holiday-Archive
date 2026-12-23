@@ -1,0 +1,6 @@
+{
+  "suite": "spherical_mean_darboux_huygens_radon",
+  "darboux_3d_epd_pde_err": 2.169e-9,
+  "huygens_2d_even_dim_tail_wall": 0.577350,
+  "all_passed": true
+}

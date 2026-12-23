@@ -1,0 +1,8 @@
+{
+  "suite": "quaternionic_kahler_g2_spin7_penrose",
+  "max_7d_g2_cross_lagrange_err": 8.882e-16,
+  "max_7d_g2_orthogonality_err": 2.359e-16,
+  "dim_g2": 14,
+  "dim_spin7": 21,
+  "all_passed": true
+}

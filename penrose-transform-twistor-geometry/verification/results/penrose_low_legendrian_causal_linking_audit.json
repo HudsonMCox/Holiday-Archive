@@ -1,0 +1,9 @@
+{
+  "suite": "penrose_low_legendrian_causal_linking",
+  "gauss_hopf_causal_linking": -1.000000000000,
+  "hopf_linking_err": 4.219e-15,
+  "gauss_spacelike_unlinked_err": 1.581e-17,
+  "bennequin_eliashberg_violations": 0,
+  "overtwisted_bennequin_excess_wall": 1,
+  "all_passed": true
+}

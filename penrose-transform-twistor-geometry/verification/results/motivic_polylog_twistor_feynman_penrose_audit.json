@@ -1,0 +1,7 @@
+{
+  "suite": "motivic_polylog_twistor_feynman_penrose",
+  "max_abel_5term_dilog_err": 4.441e-16,
+  "euler_dilog_reflection_err": 2.220e-16,
+  "rogers_golden_ratio_dilog_err": 5.551e-17,
+  "all_passed": true
+}

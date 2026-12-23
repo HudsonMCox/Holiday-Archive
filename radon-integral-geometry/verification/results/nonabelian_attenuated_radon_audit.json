@@ -1,0 +1,13 @@
+{
+  "suite": "nonabelian_attenuated_radon",
+  "max_cocycle_err": 1.776e-15,
+  "min_cosh_margin": 5.669e-4,
+  "max_potential_annihilation": 8.331e-10,
+  "solenoidal_energy": 3.020700,
+  "max_su2_norm_err": 4.441e-16,
+  "max_nonabelian_commutator": 1.925730,
+  "pestov_neg_k_coercive": 2.000,
+  "pestov_pos_k_wall": -1.000,
+  "all_passed": true
+}
+

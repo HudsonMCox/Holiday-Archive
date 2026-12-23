@@ -1,0 +1,7 @@
+{
+  "suite": "topological_euler_pht_ect_radon",
+  "ect_tetrahedron_violations": 0,
+  "chi_s2_even_invertible": 2,
+  "schapira_s1_odd_sphere_zero_wall": 0,
+  "all_passed": true
+}

@@ -1,0 +1,9 @@
+{
+  "suite": "split22_penrose_john_xray",
+  "max_rp3_xray_vs_exact_err": 2.665e-15,
+  "max_fritz_john_ultrahyperbolic_pde_err": 5.551e-9,
+  "max_schouten_spinor_err": 3.469e-16,
+  "non_twistor_gaussian_john_wall": 0.687081,
+  "all_passed": true
+}
+

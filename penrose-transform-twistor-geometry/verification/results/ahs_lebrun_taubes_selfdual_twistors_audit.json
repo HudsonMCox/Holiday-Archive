@@ -1,0 +1,9 @@
+{
+  "suite": "ahs_lebrun_taubes_selfdual_twistors",
+  "max_lebrun_h3_laplacian_err": 4.016e-7,
+  "c1_cubed_s4_cp3": 64,
+  "c1_cubed_cp2_flag_f12": 48,
+  "c1_cubed_2cp2": 32,
+  "c1_cubed_k3bar": 0,
+  "all_passed": true
+}

@@ -1,0 +1,7 @@
+{
+  "suite": "carrollian_bms4_bondi_peeling_penrose",
+  "witt_superrotation_jacobi_violations": 0,
+  "bondi_news_mass_loss_flux": 0.499955,
+  "bondi_flux_exact_err": 4.540e-5,
+  "all_passed": true
+}

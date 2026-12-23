@@ -1,0 +1,12 @@
+{
+  "suite": "symplectic_metaplectic_moyal_radon",
+  "max_sp2r_area_err": 8.882e-16,
+  "max_robertson_schrodinger_det_err": 1.110e-15,
+  "max_variance_trace_err": 8.882e-16,
+  "fock1_wigner_origin_wall": -0.318310,
+  "fock1_radon_marginal_min": -9.196e-16,
+  "max_fock1_marginal_err": 9.196e-16,
+  "heisenberg_weyl_p11_exact_inv_err": 0.000e0,
+  "all_passed": true
+}
+

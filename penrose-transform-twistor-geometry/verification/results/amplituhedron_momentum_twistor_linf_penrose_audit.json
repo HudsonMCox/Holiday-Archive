@@ -1,0 +1,9 @@
+{
+  "suite": "amplituhedron_momentum_twistor_linf_penrose",
+  "min_gr46_positive_4bracket": 0.702240,
+  "five_term_plucker_err": 0.000e0,
+  "canonical_form_spurious_pole_cancel_err": 2.776e-17,
+  "dual_conformal_cross_ratio_err": 6.939e-18,
+  "non_positive_sign_flip_wall": -0.702240,
+  "all_passed": true
+}

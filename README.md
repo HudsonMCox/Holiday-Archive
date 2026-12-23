@@ -11,7 +11,8 @@ Each top-level folder corresponds to a mathematical or physical problem domain, 
 | [`penrose-googly-problem/`](penrose-googly-problem/) | Penrose's 1976 Googly Problem (Ambitwistor, Large-Data, Palatial $A_\infty$) | 5 | 125+ |
 | [`p-vs-np/`](p-vs-np/) | **P vs NP** (Multi-Front Program: `VP vs VNP`, `NEXP ⊄ TC⁰`, Superlinear Boolean Circuit Barriers) | 50 | 831 verified theorems (`0 sorry`) |
 | [`dynamic-optimality/`](dynamic-optimality/) | **Dynamic Optimality Conjecture** (1D Mojette–Radon Lower Bounds, `G_BB` Half-Wilber-2 Core Density & Irreducible Single-Tree Flip Triple) | 38 | 518 verified theorems (`0 sorry`) |
-| [`radon-integral-geometry/`](radon-integral-geometry/) | Radon & Non-Euclidean Integral Geometry | 43 | 469 Mathlib4 / 574 Standalone |
+| [`radon-integral-geometry/`](radon-integral-geometry/) | Radon & Non-Euclidean Integral Geometry | 64 | 850 Mathlib4 / 931 Standalone |
+| [`penrose-transform-twistor-geometry/`](penrose-transform-twistor-geometry/) | Penrose Transform & Twistor Geometry | 21 | 376 Mathlib4 / 357 Standalone |
 | [`microlocal-tomography-and-geometric-pdes/`](microlocal-tomography-and-geometric-pdes/) | Microlocal Tomography, DEC Hodge Cohomology & Geometric PDEs | 43 | 517 Mathlib4 / 628 Standalone |
 | [`optimal-transport-and-information-geometry/`](optimal-transport-and-information-geometry/) | Optimal Transport, Discrete Ricci Flow & Information Geometry | 47 | 467 Mathlib4 / 608 Standalone |
 | [`harmonic-frames-and-phaseless-recovery/`](harmonic-frames-and-phaseless-recovery/) | Harmonic Tight Frames, Phaseless Recovery & Lorentzian Sparsification | 49 | 539 Mathlib4 / 651 Standalone |
@@ -21,4 +22,4 @@ Each top-level folder corresponds to a mathematical or physical problem domain, 
 | [`algebraic-optimization-and-tensor-rank/`](algebraic-optimization-and-tensor-rank/) | Sparse Lasserre Sum-of-Squares & Algebraic Optimization | 46 | 578 Mathlib4 / 683 Standalone |
 | [`topological-and-nonequilibrium-physics/`](topological-and-nonequilibrium-physics/) | Topological Photonics, Non-Hermitian Skin Effect & Non-Equilibrium Physics | 41 | 467 Mathlib4 / 578 Standalone |
 
-**Summary Across the 9 Domains Above:** `402` formally verified problem suites — **`4526` Mathlib4 + `5499` Standalone = `10025` verified Lean 4 theorems** (`0 sorry`, `0 admit`, `0 native_decide`, clean `#print axioms`), with zero external Rust dependencies and automated `./verify.sh` verification.
+**Summary Across the 10 Mathlib4+Standalone Domains Above:** `444` formally verified problem suites — **`5283` Mathlib4 + `6213` Standalone = `11496` verified Lean 4 theorems** (`0 sorry`, `0 admit`, `0 native_decide`, clean `#print axioms`), with zero external Rust dependencies and automated `./verify.sh` verification.

@@ -1,0 +1,9 @@
+{
+  "suite": "derived_category_dmodule_beilinson_penrose",
+  "cp3_serre_duality_checked": 101,
+  "cp3_serre_duality_violations": 0,
+  "chi_o_neg6_spin2": -10,
+  "beilinson_gram_det": 1,
+  "koszul_inverse_check": 0,
+  "all_passed": true
+}

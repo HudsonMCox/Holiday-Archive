@@ -1,0 +1,9 @@
+{
+  "suite": "vline_compton_conebeam_radon",
+  "vline_directional_laplacian_err": 1.168e-8,
+  "compton_min_denom": 1.000000,
+  "klein_nishina_max_angular_bound": 2.000000,
+  "helical_tuy_completeness_dot": 0.250,
+  "single_circle_missing_plane_wall": 0.500,
+  "all_passed": true
+}

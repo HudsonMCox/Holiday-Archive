@@ -1,0 +1,7 @@
+{
+  "suite": "subriemannian_heisenberg_carnot_radon",
+  "kohn_sublaplacian_folland_err": 8.327e-8,
+  "koranyi_anisotropic_homog_err": 0.000e0,
+  "euclidean_laplacian_mismatch_wall": 3.502346,
+  "all_passed": true
+}

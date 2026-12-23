@@ -1,0 +1,10 @@
+{
+  "suite": "geodesic_boundary_rigidity_finsler_radon",
+  "randers_strong_convexity_margin": 0.829100,
+  "max_randers_asymmetry_err": 1.110e-16,
+  "max_jacobi_wronskian_err": 7.105e-15,
+  "s2_conjugate_point_wall_at_pi": 1.225e-16,
+  "h2_no_conjugate_point_at_pi": 11.548739,
+  "fold_caustic_cancellation_wall": 0.000e0,
+  "all_passed": true
+}

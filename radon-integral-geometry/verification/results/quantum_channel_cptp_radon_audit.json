@@ -1,0 +1,8 @@
+{
+  "suite": "quantum_channel_cptp_radon",
+  "max_kraus_tp_err": 0.000e0,
+  "min_choi_psd_det": -1.110e-16,
+  "fujiwara_algoet_err": 0.000e0,
+  "non_cp_transpose_choi_neg_eig_wall": -1.000,
+  "all_passed": true
+}

@@ -1,0 +1,9 @@
+{
+  "suite": "curved_ads_ds_partially_massless_penrose",
+  "max_infinity_twistor_det_err": 1.110e-16,
+  "partially_massless_higuchi_saturation": 0.000e0,
+  "higuchi_forbidden_ghost_band_wall": -3.000,
+  "ads4_bf_stability_margin": 1.000,
+  "ds4_shadow_sum": 3.000000,
+  "all_passed": true
+}

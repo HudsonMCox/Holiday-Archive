@@ -1,0 +1,7 @@
+{
+  "suite": "free_prob_gaussian_slice_mp_radon",
+  "max_wigner_catalan_c0_to_c4_err": 3.020e-14,
+  "voiculescu_stieltjes_quad_err": 0.000e0,
+  "free_vs_classical_kurtosis_gap": 1.000,
+  "all_passed": true
+}

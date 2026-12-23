@@ -1,0 +1,8 @@
+{
+  "suite": "sliced_wasserstein_monge_ampere_radon",
+  "w2_sq": 8.180000,
+  "sw2_sq": 4.090000,
+  "sw2_half_w2_exact_err": 8.882e-16,
+  "non_monotone_rearrangement_excess_wall": 42.840000,
+  "all_passed": true
+}

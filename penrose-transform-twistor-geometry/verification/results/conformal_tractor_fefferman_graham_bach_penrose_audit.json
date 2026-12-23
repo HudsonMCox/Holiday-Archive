@@ -1,0 +1,7 @@
+{
+  "suite": "conformal_tractor_fefferman_graham_bach_penrose",
+  "max_6d_ambient_null_cone_err": 3.553e-15,
+  "conformal_4d_green_laplacian_err": 1.348e-6,
+  "conformal_killing_dim_4d": 15,
+  "all_passed": true
+}

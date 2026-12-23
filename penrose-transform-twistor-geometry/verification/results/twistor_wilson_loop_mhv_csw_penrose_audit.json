@@ -1,0 +1,8 @@
+{
+  "suite": "twistor_wilson_loop_mhv_csw_penrose",
+  "a6_nmhv_bcfw_rep1": 1.49489907e-1,
+  "a6_nmhv_bcfw_rep2": 1.49489907e-1,
+  "csw_bcfw_6term_duality_rel_err": 7.050e-15,
+  "sl4_dual_conformal_u1_err": 1.184e-14,
+  "all_passed": true
+}

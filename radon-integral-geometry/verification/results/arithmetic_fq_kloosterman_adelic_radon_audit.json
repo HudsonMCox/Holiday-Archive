@@ -1,0 +1,8 @@
+{
+  "suite": "arithmetic_fq_kloosterman_adelic_radon",
+  "pg2_f5_points": 31,
+  "pg2_f5_exact_radon_inv_err": 0.000e0,
+  "kloosterman_weil_violations": 0,
+  "max_kloosterman_weil_ratio": 0.965334,
+  "all_passed": true
+}

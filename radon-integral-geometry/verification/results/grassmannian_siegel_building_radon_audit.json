@@ -1,0 +1,12 @@
+{
+  "suite": "grassmannian_siegel_building_radon",
+  "max_plucker_gr24_err": 8.882e-16,
+  "max_siegel_h2_det_id_err": 1.421e-14,
+  "max_cayley_disk_norm": 0.594671,
+  "max_a2_hecke_err": 1.776e-15,
+  "min_a2_ramanujan_gap": 1.000,
+  "gr24_dim": 4,
+  "non_plucker_obstruction_wall": 1.000,
+  "all_passed": true
+}
+

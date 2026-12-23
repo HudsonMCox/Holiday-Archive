@@ -1,0 +1,7 @@
+{
+  "suite": "fractional_riesz_caffarelli_silvestre_radon",
+  "max_caffarelli_silvestre_laplacian_err": 3.331e-8,
+  "max_dtn_fourier_half_laplacian_err": 9.999e-5,
+  "max_riesz_radon_intertwine_err": 2.220e-16,
+  "all_passed": true
+}

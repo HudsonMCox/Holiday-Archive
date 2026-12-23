@@ -1,0 +1,7 @@
+{
+  "suite": "complex_cpn_cauchy_fantappie_radon",
+  "max_kahler_wirtinger_norm_err": 2.220e-16,
+  "bergman_interior_val": 8.000,
+  "bergman_boundary_blowup_wall": 1.000e9,
+  "all_passed": true
+}

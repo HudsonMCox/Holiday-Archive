@@ -1,0 +1,11 @@
+{
+  "suite": "celestial_mellin_lw1inf_penrose",
+  "lw1inf_jacobi_triples_checked": 15625,
+  "lw1inf_jacobi_violations": 0,
+  "lw1inf_wedge_violations": 0,
+  "celestial_beta_2_3_err": 1.042e-8,
+  "supertwistor_parke_taylor_u1_decoupling_err": 5.419e-17,
+  "out_of_wedge_obstruction_wall": 2,
+  "all_passed": true
+}
+

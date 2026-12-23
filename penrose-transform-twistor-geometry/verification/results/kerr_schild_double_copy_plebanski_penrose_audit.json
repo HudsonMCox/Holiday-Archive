@@ -1,0 +1,7 @@
+{
+  "suite": "kerr_schild_double_copy_plebanski_penrose",
+  "max_kerr_schild_det_err": 1.776e-15,
+  "max_plebanski_sdiff_jacobi_err": 5.829e-16,
+  "non_null_kerr_schild_det_wall": 0.500,
+  "all_passed": true
+}

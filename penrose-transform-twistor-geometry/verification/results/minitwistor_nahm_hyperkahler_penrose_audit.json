@@ -1,0 +1,8 @@
+{
+  "suite": "minitwistor_nahm_hyperkahler_penrose",
+  "max_nahm_lax_isospectral_drift": 8.660e-15,
+  "max_hyperkahler_s2_complex_struct_err": 2.220e-16,
+  "gibbons_hawking_harmonic_laplacian_err": 0.000e0,
+  "non_hyperkahler_laplacian_wall": 6.000,
+  "all_passed": true
+}

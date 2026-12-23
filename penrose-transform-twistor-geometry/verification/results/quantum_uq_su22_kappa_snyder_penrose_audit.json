@@ -1,0 +1,6 @@
+{
+  "suite": "quantum_uq_su22_kappa_snyder_penrose",
+  "max_hecke_rmatrix_err": 4.441e-16,
+  "snyder_minimum_length_err": 0.000e0,
+  "all_passed": true
+}

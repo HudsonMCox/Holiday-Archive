@@ -1,0 +1,7 @@
+{
+  "suite": "quaternionic_octonionic_clifford_radon",
+  "max_degen_8square_octonion_norm_err": 3.553e-15,
+  "max_octonion_left_moufang_err": 2.665e-15,
+  "octonion_nonassociative_associator_wall": 7.918964,
+  "all_passed": true
+}

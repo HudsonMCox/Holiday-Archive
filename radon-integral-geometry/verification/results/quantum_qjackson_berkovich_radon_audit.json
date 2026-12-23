@@ -1,0 +1,8 @@
+{
+  "suite": "quantum_qjackson_berkovich_radon",
+  "max_q_jackson_integral_err": 2.176e-14,
+  "q_to_1_classical_limit_err": 3.333e-7,
+  "max_tropical_biconjugate_err": 0.000e0,
+  "q_root_of_unity_obstruction_wall": 0.000e0,
+  "all_passed": true
+}
